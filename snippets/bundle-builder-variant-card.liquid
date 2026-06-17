@@ -1,0 +1,84 @@
+{% liquid
+  assign options = ''
+  for option in variant.options
+    assign option_dc = option | downcase
+    assign options = options | append: option_dc
+    if forloop.last == false
+      assign options = options | append: ', '
+    endif
+  endfor
+
+  assign line_price = variant.compare_at_price
+  if line_price == 0 or line_price == blank or line_price <= variant.price
+    assign line_price = variant.price
+  endif
+  assign price = variant.price
+  assign bundle_discount = discount_value
+
+  assign final_price = line_price
+  if bundle_discount > 0
+    assign price_diff = line_price | times: bundle_discount
+    assign final_price = line_price | minus: price_diff
+  endif
+%}
+
+<div
+  class="bundle-variant-card"
+  data-id="{{ variant.id }}"
+  data-line-price="{{ line_price }}"
+  data-title="{{ variant.product.title }}"
+  data-price-raw="{{ final_price }}"
+  data-price="{{ final_price | money }}"
+  data-compare-at-price-raw="{% if line_price > final_price %}{{ line_price }}{% endif %}"
+  data-compare-at-price="{% if line_price > final_price %}{{ line_price | money }}{% endif %}"
+  data-options="{{ options }}"
+>
+  <div
+    class="bundle-variant-card--media"
+  >
+    <a
+      href="{{ variant.url }}"
+      aria-label="{{ variant.product.title }}"
+    >
+      {{
+        variant.product.featured_image
+        | image_url: width: 164
+        | image_tag: loading: 'eager', class: 'bundle-variant-card--image', alt: variant.featured_image.alt
+      }}
+    </a>
+  </div>
+  <div
+    class="bundle-variant-card--content"
+  >
+    <a href="{{ variant.url }}" class="bundle-variant-card--title">{{ variant.product.title }}</a>
+    <div class="bundle-variant-card__details">
+      <div>
+        <div>
+          {% for option in variant.options %}
+            <span class="bundle-variant-card--option">{{ option }}</span>
+            {% if forloop.last == false %}
+              <span class="bundle-variant-card--option-separator">{{ ' ' }}/{{ ' ' }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div>
+          {% if line_price > final_price %}
+            <span class="bundle-variant-card--original-price">{{ line_price | money }}</span>
+          {% endif %}
+          <span class="bundle-variant-card--final-price">{{ final_price | money }}</span>
+        </div>
+      </div>
+
+      <div class="bundle-variant-card--actions">
+        {% render 'product-badges', context: 'bundle-picker', product: variant.product, show_first_only: true %}
+        <button class="{% if variant.available == false %}sold-out{% endif %}">
+          {% if variant.available == false %}
+            {{ 'products.product.custom_bundle_picker.variant_cards_buttons.sold_out' | t }}
+          {% else %}
+            {{ 'products.product.custom_bundle_picker.variant_cards_buttons.select' | t }}
+          {% endif %}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

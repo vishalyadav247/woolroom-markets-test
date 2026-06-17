@@ -1,0 +1,353 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_Wi8dfa": {
+      "type": "media-banner",
+      "blocks": {
+        "image_WHWH7M": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/marlow-s-hero.jpg",
+            "image_desktop": "shopify://shop_images/marlow-s-hero.jpg",
+            "image_overlay_opacity": 55,
+            "image_overlay_color": "#3f3f3f",
+            "text_color": "#f1ede5",
+            "text_color_mobile": "#f1ede5",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "Woolroom Marlow",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "",
+            "sub_title": "",
+            "button_1_label": "Book a Sleep Consultation",
+            "button_1_style": "button button--secondary",
+            "button_1_link": "https://woolroom.appointedd.com/booking-widget/69a01eff415811bf76938fd5",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_WHWH7M"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "",
+        "mobile_image_ratio": "ratio--mobile-1",
+        "desktop_image_ratio": "ratio--3-1"
+      }
+    },
+    "rich_text_qa4jEY": {
+      "type": "rich-text",
+      "blocks": {
+        "custom_liquid_HMxkWt": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "{% assign now = 'now' | date: \"%s\" %}\n{% assign start = \"2026-04-05 00:00:00 +0000\" | date: \"%s\" %}\n{% assign end = \"2026-04-05 23:59:59 +0000\" | date: \"%s\" %}\n\n{% if now >= start and now <= end %}\n <p> <b>URGENT NOTICE: </b>Unfortunately, our Marlow store is closed today, 5th April 2026.</p>\n{% endif %}"
+          }
+        }
+      },
+      "block_order": [
+        "custom_liquid_HMxkWt"
+      ],
+      "custom_css": [
+        "p {text-align: center;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_THgjWY": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_xQmUXy": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Marlow",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_Bccqc4": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p><strong>Showroom Details</strong></p><p>38 West Street</p><p>Marlow</p><p>Buckinghamshire</p><p>SL7 2NB</p><p><strong>Opening Hours</strong></p><p>Monday - Saturday: 09:30 - 17:00</p><p>Sunday: 11:00 - 16:00</p><p><strong>T</strong>: <a href=\"tel:+441628472287\">01628 472287</a></p><p><strong>E</strong>: <a href=\"mailto:marlow@thewoolroom.com\">marlow@thewoolroom.com</a></p><p><strong>Nearest Train Station</strong></p><p>Marlow 0.7miles (approx. 15 minute walk)</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_xQmUXy",
+        "multiline_richtext_Bccqc4"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 42,
+        "section_margin_bottom_desktop": 31,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Marlow-map.jpg",
+        "image_desktop": "shopify://shop_images/Marlow-map.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--16-9",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_BfFJjd": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_GGHFXf": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h3",
+            "text": "In-Store",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_wzrBfc": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>We have a selection of our natural mattreses and beds available in our showroom for you to try and help you create your perfect sleep sanctuary at home:<br/><br/><strong>Mattresses:</strong></p><ul><li>Hebridean - Regular</li><li>Standen - Regular/Firm</li><li>Rodmarton - Regular/Firm</li><li>Blackwell - Regular/Firm</li><li>Lindisfarne - Regular/Firm</li></ul><p><strong>Beds:</strong></p><ul><li>Audley Divan on Legs</li><li>Isabella Bedstead</li><li>Kingston Ottoman</li><li>Sophia Bedstead</li><li>Chartwell FE Divan</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_GGHFXf",
+        "multiline_richtext_wzrBfc"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 40,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Marlow-image-nsp2.jpg",
+        "image_desktop": "shopify://shop_images/Marlow-image-nsp2.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--16-9",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_QyEa6y": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_iLw9MC": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h3",
+            "text": "A day in Marlow",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_HjKm3n": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>A day out in Marlow offers a charming mix of natural beauty, historic sites, and culinary delights.<br/><br/>Why not take a leisurely walk through Higginson Park, where you can enjoy views of the Thames.<br/><br/>For lunch, indulge in one of the many excellent restaurants that Marlow has to offer, including the only 2 Michelin starred pub in the UK, The Hand & Flowers which is run by renowned chef Tom Kerridge.<br/><br/>Afterward, take a stroll across the iconic Marlow Bridge, and don't miss a visit to the Marlow Lock, where you can watch the river traffic and appreciate the historic significance of the area.<br/><br/>Finish your day with a relaxing drink at The Two Brewers, the town's oldest pub, offering a cosy atmosphere and local ales.<br/><br/></p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_iLw9MC",
+        "multiline_richtext_HjKm3n"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 40,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Marlow-Lock-Woolroom.jpg",
+        "image_desktop": "shopify://shop_images/Marlow-Lock-Woolroom.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--16-9",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_zR6Pmt": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_3VmFkW": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h3",
+            "text": "Book a Sleep Consultation",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_K3iPbY": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "Need help finding your best night's sleep? Our team of sleep experts are on hand to help.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_AqbpCP": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Simply book using the below link and a member of the team will be able to guide you into your best night's sleep!",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_diprdM": {
+          "type": "button",
+          "settings": {
+            "button_text": "Book a sleep consultation",
+            "button_style": "button button--primary",
+            "button_url": "https://woolroom.appointedd.com/booking-widget/69a01eff415811bf76938fd5",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_3VmFkW",
+        "text_K3iPbY",
+        "text_AqbpCP",
+        "button_diprdM"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Deluxe-washable-temp-reg-SB.png",
+        "image_desktop": "shopify://shop_images/Deluxe-washable-temp-reg-SB.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_Wi8dfa",
+    "rich_text_qa4jEY",
+    "split_media_content_THgjWY",
+    "split_media_content_BfFJjd",
+    "split_media_content_QyEa6y",
+    "split_media_content_zR6Pmt"
+  ]
+}

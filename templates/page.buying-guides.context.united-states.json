@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.buying-guides.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "split_media_content_GaVPnb": {
+      "settings": {},
+      "blocks": {
+        "title_CLXiK3": {
+          "settings": {
+            "text": "Comforter Buying Guide"
+          }
+        },
+        "text_CqF96j": {
+          "settings": {
+            "text": "Wondering how to choose a comforter? Have a look at our comforter buying guide for advice on everything from luxury comforters to washable organic comforters."
+          }
+        },
+        "button_XPamUc": {
+          "settings": {
+            "button_text": "Read Comforter Buying Guide",
+            "button_url": "shopify://pages/comforter-buying-guides"
+          }
+        }
+      }
+    },
+    "split_media_content_4WKaUP": {
+      "settings": {},
+      "blocks": {
+        "title_dVHicx": {
+          "settings": {
+            "text": "Mattress Protector, Pads & Toppers Buying Guides"
+          }
+        },
+        "text_K3xmcU": {
+          "settings": {
+            "text": "Investing in a mattress topper, pad or protector is the perfect way to complement your bedding, giving you an enhanced sleeping experience. Need advice on how each one can help? Find answers to your questions with our mattress topper buying guide."
+          }
+        },
+        "button_epnjAJ": {
+          "settings": {
+            "button_text": "Read Protector, Pads & Toppers Buying Guide",
+            "button_url": "shopify://pages/mattress-protector-pads-and-toppers-buying-guides"
+          }
+        }
+      }
+    },
+    "rich_text_XUdi4r": {
+      "settings": {},
+      "blocks": {
+        "content_aLxMXc": {
+          "disabled": true,
+          "settings": {}
+        },
+        "content_x7eEUH": {
+          "disabled": false,
+          "settings": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.our-stockists.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_WrNhUD": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "cta_banners_GaXLKY": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_pDdtF": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_DGpLC": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We currently have no Stockists in the United States. </p><p>Please keep an eye on this page for any updates as we hope to have some stockists of the wonderful wool products soon.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_DGpLC"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_WrNhUD",
+    "cta_banners_GaXLKY",
+    "rich_text_pDdtF"
+  ]
+}

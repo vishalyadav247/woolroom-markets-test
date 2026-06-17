@@ -1,0 +1,68 @@
+
+{%- comment -%}
+Values:
+
+    columns_desktop: Number of columns on desktop
+    columns_mobile: Number of columns on desktop
+
+{%- endcomment -%}
+
+{%- if feature_url != blank -%}
+<a href="{{ feature_url }}">
+{%- endif -%}
+
+{%- if feature_image != blank -%}
+  {% assign mobile_image = feature_image_mobile %}
+  {% assign desktop_image = feature_image %}
+  {% if mobile_image == blank %}
+    {% assign mobile_image = desktop_image %}
+  {% endif %}
+{% else %}
+  {% assign mobile_image = product.featured_image %}
+  {% assign desktop_image = product.featured_image %}
+{%- endif -%}
+
+
+  {%- if desktop_image != blank -%}
+
+    <picture>
+      <source
+        media="(max-width: 749px)"
+        srcset="{{ mobile_image | image_url: width: 375 }} 375w,
+                {{ mobile_image | image_url: width: 550 }} 550w,
+                {{ mobile_image | image_url: width: 750 }} 750w"
+        sizes="calc( 100vw / {{ columns_mobile }}">
+      <source
+        media="(min-width: 750px)"
+        srcset="{{ desktop_image | image_url: width: 375 }} 375w,
+                {{ desktop_image | image_url: width: 550 }} 550w,
+                {{ desktop_image | image_url: width: 750 }} 750w,
+                {{ desktop_image | image_url: width: 1100 }} 1100w,
+                {{ desktop_image | image_url: width: 1500 }} 15000w,
+                {{ desktop_image | image_url: width: 1780 }} 1780w,
+                {{ desktop_image | image_url: width: 2000 }} 2000w,
+                {{ desktop_image | image_url: width: 3000 }} 3000w,
+                {{ desktop_image | image_url: width: 3840 }} 3840w"
+        sizes="(min-width: 750px) calc( 100vw / {{ columns_desktop }})"> 
+      <img
+        class="carousel__feature-image"
+        src="{{ desktop_image | image_url: width: 900 }}"
+        alt="{{ desktop_image.alt }}"
+        height="{{ desktop_image.height }}"
+        width="{{ desktop_image.width }}"
+        loading="lazy" />
+    </picture>
+
+  {%- endif -%}
+
+  <div class="carousel__feature-content">
+    <h3 class="carousel__copy rte">
+      {{ feature_heading }}
+    </h3>
+    <div class="carousel__copy rte">
+      {{ feature_copy }}
+    </div>
+  </div>
+  {%- if feature_url != blank -%}
+</a>
+{%- endif -%}

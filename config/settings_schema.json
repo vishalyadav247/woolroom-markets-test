@@ -1,0 +1,531 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Underscore",
+    "theme_version": "2.3.1",
+    "theme_author": "IDHL",
+    "theme_documentation_url": "https://github.com/Fostr-io/underscore/wiki",
+    "theme_support_url": "https://www.fostr.io/"
+  },
+  {
+    "name": "t:settings_schema.layout.name",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1600,
+        "step": 100,
+        "default": 1200,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.page_width.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "page_width_full",
+        "default": true,
+        "label": "t:settings_schema.layout.settings.page_width_full.label"
+      },
+      {
+        "type": "range",
+        "id": "page_width_narrow",
+        "min": 750,
+        "max": 1200,
+        "step": 50,
+        "default": 750,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.page_width_narrow.label"
+      },
+      {
+        "type": "range",
+        "id": "page_width_wide",
+        "min": 1000,
+        "max": 1800,
+        "step": 100,
+        "default": 1800,
+        "unit": "px",
+        "label": "t:settings_schema.layout.settings.page_width_narrow.label"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings_schema.logo.settings.favicon.label",
+        "info": "t:settings_schema.logo.settings.favicon.info"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.social-media.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.social-media.settings.header.content"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "t:settings_schema.social-media.settings.social_facebook_link.label",
+        "info": "t:settings_schema.social-media.settings.social_facebook_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "t:settings_schema.social-media.settings.social_instagram_link.label",
+        "info": "t:settings_schema.social-media.settings.social_instagram_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "t:settings_schema.social-media.settings.social_youtube_link.label",
+        "info": "t:settings_schema.social-media.settings.social_youtube_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "t:settings_schema.social-media.settings.social_tiktok_link.label",
+        "info": "t:settings_schema.social-media.settings.social_tiktok_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "t:settings_schema.social-media.settings.social_twitter_link.label",
+        "info": "t:settings_schema.social-media.settings.social_twitter_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat_link",
+        "label": "t:settings_schema.social-media.settings.social_snapchat_link.label",
+        "info": "t:settings_schema.social-media.settings.social_snapchat_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "t:settings_schema.social-media.settings.social_pinterest_link.label",
+        "info": "t:settings_schema.social-media.settings.social_pinterest_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_tumblr_link",
+        "label": "t:settings_schema.social-media.settings.social_tumblr_link.label",
+        "info": "t:settings_schema.social-media.settings.social_tumblr_link.info"
+      },
+      {
+        "type": "text",
+        "id": "social_vimeo_link",
+        "label": "t:settings_schema.social-media.settings.social_vimeo_link.label",
+        "info": "t:settings_schema.social-media.settings.social_vimeo_link.info"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.currency_format.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.currency_format.settings.content"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.currency_format.settings.paragraph"
+      },
+      {
+        "type": "checkbox",
+        "id": "currency_code_enabled",
+        "label": "t:settings_schema.currency_format.settings.currency_code_enabled.label",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.cart.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "hide_upsells_in_cart",
+        "label": "Hide upsells in cart",
+        "default": false,
+        "info": "When enabled, upsells will not be shown in the cart page, they will show in checkout as individual products."
+      },
+
+      {
+        "type": "header",
+        "content": "t:settings_schema.cart.settings.cart_drawer.header"
+      },
+      {
+        "type": "collection",
+        "id": "cart_drawer_collection",
+        "label": "t:settings_schema.cart.settings.cart_drawer.collection.label",
+        "info": "t:settings_schema.cart.settings.cart_drawer.collection.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "t:settings_schema.cart.settings.show_cart_note.label",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Click & Collect"
+      },
+      {
+        "type": "url",
+        "id": "click_and_collect_url",
+        "label": "Enabled",
+        "info": "Click & Collect URL"
+      },
+      {
+        "type": "header",
+        "content": "Free Shipping"
+      },
+      {
+        "type": "checkbox",
+        "id": "free_shipping_enabled",
+        "label": "Enabled",
+        "info": "Displays free shipping message.",
+        "default": true
+      },
+      {
+        "type": "paragraph",
+        "content": "Free shipping rates will be pulled from the market metafields."
+      },
+      {
+        "type": "paragraph",
+        "content": "Set Free shipping thresholds for up-to 3 separate currencies."
+      },
+      {
+        "type": "paragraph",
+        "content": "Only enable this when free shipping rates has been set up for each of the currencies below, this feature informs the customer the amount needed to spend to reach the free delivery threshold. Setting the threshold to 0 disables this feature for that currency."
+      },
+      {
+        "type": "header",
+        "content": "United Kingdom",
+        "info": "Set free shipping options for United Kingdom"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold_gbp",
+        "label": "Threshold",
+        "default": 0,
+        "info": "Set value to 0 to not show the free shipping message for this currency."
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_duration_gbp",
+        "label": "Shipping Estimate",
+        "info": "Set number of days for shipping."
+      },
+      {
+        "type": "header",
+        "content": "United States",
+        "info": "Set free shipping options for United States"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold_usd",
+        "label": "Threshold",
+        "default": 0,
+        "info": "Set value to 0 to not show the free shipping message for this currency."
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_duration_usd",
+        "label": "Shipping Estimate",
+        "info": "Set number of days for shipping."
+      },
+      {
+        "type": "header",
+        "content": "Europe",
+        "info": "Set free shipping options for Europe"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold_eur",
+        "label": "Threshold",
+        "default": 0,
+        "info": "Set value to 0 to not show the free shipping message for this currency."
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_duration_eur",
+        "label": "Shipping Estimate",
+        "info": "Set number of days for shipping."
+      },
+      {
+        "type": "header",
+        "content": "Cart Upsells"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_upsells",
+        "label": "Show Up-sells in Cart",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_crossells",
+        "label": "Show Cross-sells in Cart",
+        "default": false
+      },
+      {
+        "type": "collection",
+        "id": "fallback_collection",
+        "label": "Collection",
+        "info": "Upsells Fallback collection"
+      },
+      {
+        "type": "text",
+        "id": "recommended_products_heading",
+        "default": "Goes well with",
+        "label": "Recommended products heading",
+        "info": "A heading letting customers know about recommended products"
+      },
+      {
+        "type": "text",
+        "id": "upsell_products_heading",
+        "default": "We think you may also like",
+        "label": "Upsell products heading",
+        "info": "A heading letting customers know about upsells"
+      },
+      {
+        "type": "number",
+        "id": "upsell_limit",
+        "label": "Limit",
+        "default": 2,
+        "info": "Set a limit of upsells to show."
+      },
+      {
+        "type": "header",
+        "content": "Gift Wrapping",
+        "info": "Giftwrapping options in cart"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_free_giftwrap",
+        "label": "Show Free Giftwrap option in Cart",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_upsell_giftwrap",
+        "label": "Show Upsell Giftwrap option in Cart",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "upsell_giftwrap_heading",
+        "default": "Add a gift box",
+        "label": "Giftbox heading",
+        "info": "A heading letting customers know about giftbox upsell"
+      },
+      {
+        "type": "product",
+        "id": "upsell_giftwrap",
+        "label": "Upsell Giftwrap product in Cart"
+      }
+    ]
+  },
+  {
+    "name": "Article Card",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_article_card_category",
+        "default": true,
+        "label": "Show Category badge"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_article_tag_badges",
+        "default": true,
+        "label": "Show Article Tags"
+      }
+    ]
+  },
+  {
+    "name": "Gnatta Live Chat",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_gnatta_chat",
+        "label": "Enable Gnatta Live Chat",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Trustpilot",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_trustpilot",
+        "label": "Enable Trustpilot product card stars instead of Judge.me",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "trustpilot_business_unit_id",
+        "label": "Trustpilot Business Unit ID",
+        "default": "59b869070000ff0005ab0598"
+      }
+    ]
+  },
+  {
+    "name": "Klaviyo",
+    "settings": [
+      {
+        "type": "text",
+        "id": "klaviyo_public_api_key",
+        "label": "Klaviyo Public API Key",
+        "default": "RpmDUn"
+      },
+      {
+        "type": "header",
+        "content": "BIS Subscriptions List ID",
+        "info": "User that wish to be added to email list through BIS will be added to this list"
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_bis_email_subscriptions_list_id",
+        "label": "BIS Email Subscriptions List ID",
+        "default": "SgRHBx"
+      }
+    ]
+  },
+  {
+    "name": "Cookie Bot",
+    "settings": [
+      {
+        "type": "text",
+        "id": "cookie_bot_cbid",
+        "label": "Cookie Bot CBID",
+        "default": "22b77979-7080-4dbc-b17a-f1af1b8335c5"
+      }
+    ]
+  },
+  {
+    "name": "Theme Setup",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Typography"
+      },
+      {
+        "type": "paragraph",
+        "content": "Please set all text sizes in rem, with a base of 10px (eg. 16px = 1.6rem)"
+      },
+      {
+        "type": "text",
+        "id": "heading_font",
+        "label": "Heading Font",
+        "info": "Set font of heading text"
+      },
+      {
+        "type": "text",
+        "id": "body_font",
+        "label": "Body Font",
+        "info": "Set font of body text"
+      }
+    ]
+  },
+  {
+    "name": "Hreflang",
+    "settings": [
+      {
+        "type": "text",
+        "id": "default_hreflang",
+        "label": "Default Hreflang",
+        "default": "en-GB",
+      },
+      {
+        "type": "checkbox",
+        "id": "use_default_hreflang",
+        "default": false,
+        "label": "Use default Hreflang",
+      },
+      {
+        "type": "text",
+        "id": "locale_paths",
+        "label": "Locale Paths",
+        "default": "fr,en-CA,en-GB,en-US",
+        "info": "Comma separated list of locale paths. Used to generate hreflang links."
+      }
+    ]
+  },
+  {
+    "name": "Addresses",
+    "settings": [
+      {
+        "type": "header",
+        "content": "UK (Default)"
+      },
+      {
+        "type": "text",
+        "id": "uk_address_street",
+        "label": "Address"
+      },
+      {
+        "type": "text",
+        "id": "uk_address_city",
+        "label": "City"
+      },
+      {
+        "type": "text",
+        "id": "uk_address_county",
+        "label": "State/County"
+      },
+      {
+        "type": "text",
+        "id": "uk_address_postcode",
+        "label": "Postal/zip code"
+      },
+      {
+        "type": "header",
+        "content": "US"
+      },
+      {
+        "type": "text",
+        "id": "us_address_street",
+        "label": "Address"
+      },
+      {
+        "type": "text",
+        "id": "us_address_city",
+        "label": "City"
+      },
+      {
+        "type": "text",
+        "id": "us_address_county",
+        "label": "State/County"
+      },
+      {
+        "type": "text",
+        "id": "us_address_postcode",
+        "label": "Postal/zip code"
+      },
+      {
+        "type": "header",
+        "content": "Canada"
+      },
+      {
+        "type": "text",
+        "id": "ca_address_street",
+        "label": "Address"
+      },
+      {
+        "type": "text",
+        "id": "ca_address_city",
+        "label": "City"
+      },
+      {
+        "type": "text",
+        "id": "ca_address_county",
+        "label": "State/County"
+      },
+      {
+        "type": "text",
+        "id": "ca_address_postcode",
+        "label": "Postal/zip code"
+      }
+    ]
+  }
+]

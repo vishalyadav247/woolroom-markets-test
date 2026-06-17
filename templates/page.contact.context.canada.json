@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.contact.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "contact_form_wRbzhR": {
+      "settings": {
+        "form_title": "Send us a Message"
+      },
+      "blocks": {
+        "contact_Jjh3x9": {
+          "settings": {
+            "country_icon": "country-ca",
+            "country_name": "Canada",
+            "phone_number": "US - +1 855 255 4136",
+            "opening_hours": "Monday – Friday: 07:00am – 10:00pm EDT\nSaturday & Sunday - Closed"
+          }
+        },
+        "content_rFi6Cp": {
+          "disabled": true,
+          "settings": {}
+        },
+        "email_94t7wJ": {
+          "settings": {
+            "copy": "",
+            "email_address": "customercare@thewoolroom.com"
+          }
+        },
+        "content_zTq9KL": {
+          "settings": {
+            "title": "Chat with Us",
+            "copy": "Chat with one of our expert sleep associates during our opening times."
+          }
+        },
+        "content_M6hj9": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "icon": "pen",
+            "title": "Write to Us",
+            "copy": "Woolroom Canada, 1250 Rene Levesque Blvd, West 20th Floor, Montreal, QC, H3B 4W8",
+            "show_live_chat": false
+          }
+        }
+      },
+      "block_order": [
+        "contact_Jjh3x9",
+        "content_rFi6Cp",
+        "email_94t7wJ",
+        "content_zTq9KL",
+        "content_M6hj9"
+      ]
+    },
+    "rich_text_zEDygA": {
+      "settings": {},
+      "blocks": {
+        "custom_liquid_bYcNpF": {
+          "settings": {
+            "custom_liquid": "{% assign now = 'now' | date: \"%s\" %}\n{% assign start = \"2026-04-01 00:00:00 +0000\" | date: \"%s\" %}\n{% assign end = \"2026-04-06 23:59:59 +0000\" | date: \"%s\" %}\n\n{% if now >= start and now <= end %}\n<h3><b>Easter Holiday Weekend</b></h3>\n<p>Some of our team will be taking a well-earned break over the Easter weekend, so we’ll be running with a smaller team than usual. We’re still here, just a little slower getting back to you.</p>\n<p>Our warehouse partners will also be on slightly different schedules. Because of this, orders may take a little longer to be processed and dispatched.</p>\n<p>Thanks so much for your patience, and we hope you’re enjoying a slow, cozy Easter weekend 🐣</p><br>\n{% endif %}"
+          }
+        }
+      }
+    }
+  }
+}

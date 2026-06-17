@@ -1,0 +1,173 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/sleep-sanctuary-image-1-desktop_b8d3976e-1367-4a29-9917-dbed44d680ad.jpg",
+        "image_mobile": "shopify://shop_images/sleep-sanctuary-image-1-desktop_b8d3976e-1367-4a29-9917-dbed44d680ad.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_yiqcBF": {
+      "type": "rich-text",
+      "blocks": {
+        "content_CV4wrQ": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>In a fast-paced world, where time is a precious commodity, the importance of a good night's sleep often takes a back seat. However, a recent survey conducted by Woolroom and Mortar Research has brought to light a startling reality – a sleep crisis is looming over a significant portion of the population.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_CV4wrQ"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_UMLbLC": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_mVqAXD": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "The Survey",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_pENghW": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>The survey, which engaged 2,057 respondents aged 18 and over, uncovered a shocking statistic: 60% admitted to getting less than six hours of sleep per night. </p><p>Particularly concerning is the fact that 38% of women reported insufficient rest compared to 33% of men. </p><p>Delving deeper into the data, the report revealed an alarming trend: 8% are functioning on just five hours, and 4% are surviving with a mere three to five hours of sleep each night.<br/><br/><a href=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Clean-Sleep-Report-2024-Rebrand-digi.pdf?v=1753366320\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Clean-Sleep-Report-2024-Rebrand-digi.pdf?v=1753366320\">Read the report here</a></p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_mVqAXD",
+        "multiline_richtext_pENghW"
+      ],
+      "custom_css": [
+        "a {color: #3f3f3f;}"
+      ],
+      "name": "The Survey",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede4",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/CSR-AC.png",
+        "image_desktop": "shopify://shop_images/CSR-AC.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "rich_text_8pGtL7": {
+      "type": "rich-text",
+      "blocks": {
+        "content_qcLRH6": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>The Impact</h2><p>The repercussions of this widespread sleep deprivation extend beyond mere tiredness. Scientific studies have linked inadequate sleep to a range of health issues, including obesity, diabetes, cardiovascular problems, and compromised immune function. Moreover, insufficient sleep impairs cognitive functions, impacting memory, attention, problem-solving, productivity, and decision-making – ultimately diminishing overall quality of life.<br/><br/>Despite an overwhelming 83% of respondents recognising the significance of a good night's sleep for their wellbeing, the majority struggle to achieve the recommended amount. This awareness-behaviour gap underscores the urgent need for effective solutions to address the sleep crisis.</p><h2>The Solution</h2><p>Enter Woolroom, a family-run business committed to revolutionising the way we sleep. The key lies in reevaluating our sleep environment and the materials we surround ourselves with. Woolroom offers a range of natural and sustainable bedding solutions scientifically proven to enhance sleep quality.<br/><br/>Wool bedding, in particular, boasts numerous benefits, including temperature regulation, hypoallergenic properties, and enhanced comfort. By harnessing the power of natural materials, Woolroom empowers individuals to transform their sleep environment and reclaim their restful nights.<br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_qcLRH6"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_yiqcBF",
+    "split_media_content_UMLbLC",
+    "rich_text_8pGtL7"
+  ]
+}

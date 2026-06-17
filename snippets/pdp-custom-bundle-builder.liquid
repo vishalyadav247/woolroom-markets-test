@@ -1,0 +1,524 @@
+{{ 'pdp-custom-bundle-builder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pdp-custom-bundle-builder.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+
+{% liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign product_form_id = product_form_id
+
+  assign toppers = selected_variant.metafields.custom.bundle_builder_toppers.value
+  assign protectors = selected_variant.metafields.custom.bundle_builder_protectors.value
+  assign duvets = selected_variant.metafields.custom.bundle_builder_duvets.value
+  assign duvets_sizes = selected_variant.metafields.custom.bundle_builder_duvets_sizes.value
+  assign pillows = selected_variant.metafields.custom.bundle_builder_pillow.value
+  assign pillows_optional = selected_variant.metafields.custom.bundle_builder_pillow_optional.value
+  assign pillows_sizes = selected_variant.metafields.custom.bundle_builder_pillows_sizes.value
+
+  assign pillows_optional_size = 0
+
+  for pillow in pillows_optional
+    assign pillows_optional_size = pillows_optional_size | plus: 1
+  endfor
+
+  assign shop_bundle_discounts = shop.metafields.woolroom_app.bundles_setup.value.bundles
+  assign bundle_discount_name = product.metafields.custom.bundle_discount_name_new
+  assign bundle_discount_value = 0
+  for discount in shop_bundle_discounts
+    if discount.bundleName == bundle_discount_name
+      assign bundle_discount_value = discount.bundleDiscountPercentage | times: 1.00 | divided_by: 100
+      break
+    endif
+  endfor
+
+  assign bundle_size = 3
+
+  assign selected_size = ''
+  for option in product.options_with_values
+    for value in option.values
+      if value.selected
+        assign selected_size = value.name
+        break
+      endif
+    endfor
+  endfor
+%}
+
+<bundle-builder
+  data-section-id="{{ section.id }}"
+  data-url="{{ product.url }}"
+  data-form-id="{{ product_form_id }}"
+  data-bundle-discount-name="{{ bundle_discount_name }}"
+  {% if bundle_discount_value > 0 %}
+    data-bundle-discount-value="{{ bundle_discount_value }}"
+  {% endif %}
+  data-parent-title="{{ product.title }}"
+  data-bundle-size="{{ bundle_size }}"
+  data-currency-symbol="{{ cart.currency.symbol }}"
+>
+  <collapsible-content
+    class="collapsible-content type-button"
+    id="collapsible-content-select-bed-size"
+  >
+    <button
+      slot="header"
+      class="collapsible-content__header"
+      aria-expanded="true"
+    >
+      <div>
+        <span class="collapsible-content__title">
+          {{- 'products.product.custom_bundle_picker.steps.step_1.title' | t -}}
+        </span>
+        <span class="currently-selected-variant-title">{{ selected_size }}</span>
+      </div>
+      <span class="collapsible-content__icon">
+        {% render 'icon-minus' %}
+        {% render 'icon-plus' %}
+      </span>
+    </button>
+    <div
+      class="collapsible__content"
+      aria-hidden="true"
+    >
+      <div>
+        {%- for option in product.options_with_values -%}
+          <div class="bundle-size-options" id="custom-bundle-variants">
+            {%- for value in option.values -%}
+              <button
+                class="
+                  bundle-size-card
+                  {% if value.selected %} selected {% endif %}
+                "
+                data-variant-id="{{ value.variant.id }}"
+                data-variant-value="{{ value.name }}"
+              >
+                <span class="bundle-size-card--circle"></span>
+                <span class="bundle-size-card--name">{{ value.name }}</span>
+              </button>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </collapsible-content>
+  {% comment %} Base Layers {% endcomment %}
+  <div class="bundle-variant-options" data-parent-id="{{ product.selected_or_first_available_variant.id }}">
+    <collapsible-content
+      class="collapsible-content type-button"
+      id="bundle-builder--base-layers"
+    >
+      <button
+        slot="header"
+        class="collapsible-content__header"
+        aria-expanded="false"
+      >
+        <div>
+          <span class="collapsible-content__title">
+            {{- 'products.product.custom_bundle_picker.steps.step_2.title' | t -}}
+          </span>
+          <span class="currently-selected-variant-title"></span>
+          <div class="currently-selected-variant-price-wrapper">
+            <span class="currently-selected-variant-price--compare-at"></span>
+            <span class="currently-selected-variant-price"></span>
+          </div>
+        </div>
+        <span class="collapsible-content__icon">
+          {% render 'icon-minus' %}
+          {% render 'icon-plus' %}
+        </span>
+      </button>
+      <div
+        class="collapsible__content"
+        aria-hidden="true"
+      >
+        <div>
+          <p class="variant-group-title">
+            {{ 'products.product.custom_bundle_picker.steps.step_2.protectors_title' | t }}
+          </p>
+          {%- for protector in protectors -%}
+            {% render 'bundle-builder-variant-card', variant: protector, discount_value: bundle_discount_value %}
+          {% endfor %}
+          <p class="variant-group-title">
+            {{ 'products.product.custom_bundle_picker.steps.step_2.toppers_title' | t }}
+          </p>
+          {%- for topper in toppers -%}
+            {% render 'bundle-builder-variant-card', variant: topper, discount_value: bundle_discount_value %}
+          {% endfor %}
+        </div>
+      </div>
+    </collapsible-content>
+    {% comment %} Duvets {% endcomment %}
+    <collapsible-content
+      class="collapsible-content type-button"
+      id="bundle-builder--duvets"
+    >
+      <button
+        slot="header"
+        class="collapsible-content__header"
+        aria-expanded="false"
+      >
+        <div>
+          <span class="collapsible-content__title">
+            {{- 'products.product.custom_bundle_picker.steps.step_3.title' | t -}}
+          </span>
+          <span class="currently-selected-variant-title"></span>
+          <div class="currently-selected-variant-price-wrapper">
+            <span class="currently-selected-variant-price--compare-at"></span>
+            <span class="currently-selected-variant-price"></span>
+          </div>
+        </div>
+        <span class="collapsible-content__icon">
+          {% render 'icon-minus' %}
+          {% render 'icon-plus' %}
+        </span>
+      </button>
+      <div
+        class="collapsible__content"
+        aria-hidden="true"
+      >
+        <div>
+          {% comment %} Duvet Size Picker {% endcomment %}
+          <collapsible-content
+            class="collapsible-content type-button"
+            id="collapsible-content-select-duvet-size"
+          >
+            <button
+              slot="header"
+              class="collapsible-content__header"
+              aria-expanded="true"
+            >
+              <div>
+                <span class="collapsible-content__title size-title">
+                  {{- 'products.product.custom_bundle_picker.steps.step_3.duvet_size_title' | t -}}
+                </span>
+                <span class="currently-selected-duvet-size"></span>
+              </div>
+              <span class="collapsible-content__icon">
+                {% render 'icon-minus' %}
+                {% render 'icon-plus' %}
+              </span>
+            </button>
+            <div
+              class="collapsible__content"
+              aria-hidden="false"
+            >
+              <div>
+                <div class="bundle-size-options duvet-sizes">
+                  {%- for duvet_size in duvets_sizes -%}
+                    {% assign size_downcase = duvet_size | downcase %}
+                    <button
+                      class="bundle-size-card duvet-size-card"
+                      data-size-value="{{ size_downcase }}"
+                      data-size-value-visual="{{ duvet_size }}"
+                    >
+                      <span class="bundle-size-card--circle"></span>
+                      <span class="bundle-size-card--name">{{ duvet_size }}</span>
+                    </button>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </collapsible-content>
+          {% comment %} Duvet Picker {% endcomment %}
+          <collapsible-content
+            class="collapsible-content type-button hidden"
+            id="collapsible-content-select-duvet-variant"
+          >
+            <button
+              slot="header"
+              class="collapsible-content__header"
+              aria-expanded="false"
+            >
+              <div>
+                <span class="collapsible-content__title">
+                  {{- 'products.product.custom_bundle_picker.steps.step_3.duvet_variant_title' | t -}}
+                </span>
+                <span class="currently-selected-variant-title"></span>
+                <div class="currently-selected-variant-price-wrapper">
+                  <span class="currently-selected-variant-price--compare-at"></span>
+                  <span class="currently-selected-variant-price"></span>
+                </div>
+              </div>
+              <span class="collapsible-content__icon">
+                {% render 'icon-minus' %}
+                {% render 'icon-plus' %}
+              </span>
+            </button>
+            <div
+              class="collapsible__content"
+              aria-hidden="true"
+            >
+              <div>
+                <div class="bundle-size-options duvet-variants">
+                  {%- for duvet in duvets -%}
+                    {% render 'bundle-builder-variant-card', variant: duvet, discount_value: bundle_discount_value %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </collapsible-content>
+        </div>
+      </div>
+    </collapsible-content>
+    {% comment %} Pillow {% endcomment %}
+    <collapsible-content
+      class="collapsible-content type-button"
+      id="bundle-builder--pillows"
+    >
+      <button
+        slot="header"
+        class="collapsible-content__header"
+        aria-expanded="false"
+      >
+        <div>
+          <span class="collapsible-content__title">
+            {{- 'products.product.custom_bundle_picker.steps.step_4.title' | t -}}
+          </span>
+          <span class="currently-selected-variant-title"></span>
+          <div class="currently-selected-variant-price-wrapper">
+            <span class="currently-selected-variant-price--compare-at"></span>
+            <span class="currently-selected-variant-price"></span>
+          </div>
+        </div>
+        <span class="collapsible-content__icon">
+          {% render 'icon-minus' %}
+          {% render 'icon-plus' %}
+        </span>
+      </button>
+      <div
+        class="collapsible__content"
+        aria-hidden="true"
+      >
+        <div>
+          {% comment %} Pillow Size Picker {% endcomment %}
+          <collapsible-content
+            class="collapsible-content type-button"
+            id="collapsible-content-select-pillow-size"
+          >
+            <button
+              slot="header"
+              class="collapsible-content__header"
+              aria-expanded="true"
+            >
+              <div>
+                <span class="collapsible-content__title">
+                  {{- 'products.product.custom_bundle_picker.steps.step_4.pillow_size_title' | t -}}
+                </span>
+                <span class="currently-selected-pillow-size"></span>
+              </div>
+              <span class="collapsible-content__icon">
+                {% render 'icon-minus' %}
+                {% render 'icon-plus' %}
+              </span>
+            </button>
+            <div
+              class="collapsible__content"
+              aria-hidden="false"
+            >
+              <div>
+                <div class="bundle-size-options pillow-sizes">
+                  {%- for pillow_size in pillows_sizes -%}
+                    {% assign size_downcase = pillow_size | downcase %}
+                    <button
+                      class="bundle-size-card pillow-size-card"
+                      data-size-value="{{ size_downcase }}"
+                      data-size-value-visual="{{ pillow_size }}"
+                    >
+                      <span class="bundle-size-card--circle"></span>
+                      <span class="bundle-size-card--name">{{ pillow_size }}</span>
+                    </button>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </collapsible-content>
+          {% comment %} Pillow Picker {% endcomment %}
+          <collapsible-content
+            class="collapsible-content type-button hidden"
+            id="collapsible-content-select-pillow-variant"
+          >
+            <button
+              slot="header"
+              class="collapsible-content__header"
+              aria-expanded="false"
+            >
+              <div>
+                <span class="collapsible-content__title">
+                  {{- 'products.product.custom_bundle_picker.steps.step_4.pillow_variant_title' | t -}}
+                </span>
+                <span class="currently-selected-variant-title"></span>
+                <div class="currently-selected-variant-price-wrapper">
+                  <span class="currently-selected-variant-price--compare-at"></span>
+                  <span class="currently-selected-variant-price"></span>
+                </div>
+              </div>
+              <span class="collapsible-content__icon">
+                {% render 'icon-minus' %}
+                {% render 'icon-plus' %}
+              </span>
+            </button>
+            <div
+              class="collapsible__content"
+              aria-hidden="true"
+            >
+              <div>
+                <div class="bundle-size-options pillow-variants">
+                  {%- for pillow in pillows -%}
+                    {% render 'bundle-builder-variant-card', variant: pillow, discount_value: bundle_discount_value %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </collapsible-content>
+        </div>
+      </div>
+    </collapsible-content>
+    {% if pillows_optional_size > 0 %}
+      {% comment %} Pillow Optional {% endcomment %}
+      <collapsible-content
+        class="collapsible-content type-button"
+        id="bundle-builder--pillows-optional"
+      >
+        <button
+          slot="header"
+          class="collapsible-content__header"
+          aria-expanded="false"
+        >
+          <div>
+            <span class="collapsible-content__title">
+              {{- 'products.product.custom_bundle_picker.steps.step_5.title' | t -}}
+            </span>
+            <span class="currently-selected-variant-title"></span>
+            <div class="currently-selected-variant-price-wrapper">
+              <span class="currently-selected-variant-price--compare-at"></span>
+              <span class="currently-selected-variant-price"></span>
+            </div>
+          </div>
+          <span class="collapsible-content__icon">
+            {% render 'icon-minus' %}
+            {% render 'icon-plus' %}
+          </span>
+        </button>
+        <div
+          class="collapsible__content"
+          aria-hidden="true"
+        >
+          <div>
+            {% comment %} Pillow Size Picker {% endcomment %}
+            <collapsible-content
+              class="collapsible-content type-button"
+              id="collapsible-content-select-pillow-size"
+            >
+              <button
+                slot="header"
+                class="collapsible-content__header"
+                aria-expanded="true"
+              >
+                <div>
+                  <span class="collapsible-content__title">
+                    {{- 'products.product.custom_bundle_picker.steps.step_5.pillow_size_title' | t -}}
+                  </span>
+                  <span class="currently-selected-pillow-size"></span>
+                </div>
+                <span class="collapsible-content__icon">
+                  {% render 'icon-minus' %}
+                  {% render 'icon-plus' %}
+                </span>
+              </button>
+              <div
+                class="collapsible__content"
+                aria-hidden="false"
+              >
+                <div>
+                  <div class="bundle-size-options pillow-sizes">
+                    {%- for pillow_size in pillows_sizes -%}
+                      {% assign size_downcase = pillow_size | downcase %}
+                      <button
+                        class="bundle-size-card pillow-size-card"
+                        data-size-value="{{ size_downcase }}"
+                        data-size-value-visual="{{ pillow_size }}"
+                      >
+                        <span class="bundle-size-card--circle"></span>
+                        <span class="bundle-size-card--name">{{ pillow_size }}</span>
+                      </button>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </collapsible-content>
+            {% comment %} Pillow Picker {% endcomment %}
+            <collapsible-content
+              class="collapsible-content type-button hidden"
+              id="collapsible-content-select-pillow-variant"
+            >
+              <button
+                slot="header"
+                class="collapsible-content__header"
+                aria-expanded="false"
+              >
+                <div>
+                  <span class="collapsible-content__title">
+                    {{- 'products.product.custom_bundle_picker.steps.step_5.pillow_variant_title' | t -}}
+                  </span>
+                  <span class="currently-selected-variant-title"></span>
+                  <div class="currently-selected-variant-price-wrapper">
+                    <span class="currently-selected-variant-price--compare-at"></span>
+                    <span class="currently-selected-variant-price"></span>
+                  </div>
+                </div>
+                <span class="collapsible-content__icon">
+                  {% render 'icon-minus' %}
+                  {% render 'icon-plus' %}
+                </span>
+              </button>
+              <div
+                class="collapsible__content"
+                aria-hidden="true"
+              >
+                <div>
+                  <div class="bundle-size-options pillow-variants">
+                    {%- for pillow in pillows_optional -%}
+                      {% render 'bundle-builder-variant-card', variant: pillow, discount_value: bundle_discount_value %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </collapsible-content>
+          </div>
+        </div>
+      </collapsible-content>
+    {% endif %}
+    <div class="bundle-builder-summary-box">
+      <p>{{ 'products.product.custom_bundle_picker.summary_box.title' | t }}</p>
+      <div class="bed-size-summary">
+        <span>{{ 'products.product.custom_bundle_picker.summary_box.bed_size' | t }}</span>
+        <span>{{ selected_size }}</span>
+      </div>
+      <div class="base-layer-summary hidden">
+        <span>{{ 'products.product.custom_bundle_picker.summary_box.base_layer' | t }}</span>
+        <span></span>
+      </div>
+      <div class="duvet-summary hidden">
+        <span>{{ 'products.product.custom_bundle_picker.summary_box.duvet' | t }}</span>
+        <span></span>
+      </div>
+      <div class="pillow-summary hidden">
+        <span>{{ 'products.product.custom_bundle_picker.summary_box.pillow_1' | t }}</span>
+        <span></span>
+      </div>
+      <div class="pillow-optional-summary hidden">
+        <span>{{ 'products.product.custom_bundle_picker.summary_box.pillow_2' | t }}</span>
+        <span></span>
+      </div>
+    </div>
+    <div class="variant-inputs"></div>
+    {% if bundle_discount_value > 0 %}
+      <input
+        class="bundle--input"
+        id="custom-bundle-discount-value-{{ random_number }}"
+        type="hidden"
+        name="[properties][Bundle Discount]"
+        value="{{ bundle_discount_value | times: 100 | round }}% off!"
+        form="{{ product_form_id }}"
+      >
+    {% endif %}
+  </div>
+</bundle-builder>

@@ -1,0 +1,42 @@
+{% liquid
+  assign svg_color = 'rgb(var(--color-base-light))'
+  assign hover_svg_color = 'rgb(var(--color-base-light))'
+  assign icon_size = '16px'
+
+  if button_style contains 'secondary'
+    assign svg_color = 'rgb(var(--color-base-dark))'
+    assign hover_svg_color = 'rgb(var(--color-base-light))'
+  endif
+
+  if button_style contains 'large'
+    assign icon_size = '20px'
+  endif
+%}
+
+<div
+  class="pdp-content-box rte"
+  style="
+    background-color: {{ background_color }};
+    color: {{ text_color }};
+    text-align: {{ text_alignment }};
+  "
+>
+  {% if text != blank %}
+    {{ text }}
+  {% endif %}
+  {% if button_label != blank %}
+    <a href="{{ button_url }}" class="{{ button_style }}">
+      {% render 'ua_icon',
+        id: 'pdp-content-box-button-icon',
+        icon: button_icon,
+        height: icon_size,
+        width: icon_size,
+        img_size: '100',
+        svg_color: svg_color,
+        hover_svg_color: hover_svg_color,
+        margin: '0px 16px 0px 0px'
+      %}
+      <span>{{ button_label }}</span>
+    </a>
+  {% endif %}
+</div>

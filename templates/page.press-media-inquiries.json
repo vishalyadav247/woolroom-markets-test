@@ -1,0 +1,106 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "image_mobile": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_nx4L8q": {
+      "type": "rich-text",
+      "blocks": {
+        "content_A4jkEp": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Media Contact</h3><p>For media inquiries about Woolrooom, please contactmedia@thewoolroom.com. Your email will then be passed onto our PR & Media team.<br/><br/>For any non-press related business inquiries, please contactcustomercare@thewoolroom.comwhere our team will respond to you directly.</p><h3>Recent Coverage</h3>"
+          }
+        }
+      },
+      "block_order": [
+        "content_A4jkEp"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "newsletter_4fTaUe": {
+      "type": "newsletter",
+      "name": "Newsletter Signup",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 0,
+        "layout": "content_layout",
+        "background_color": "#769990",
+        "text_color": "#ffffff",
+        "left_content": "",
+        "newsletter_consent": "By subscribing, you agree to receive marketing emails from us. You can unsubscribe at any time.",
+        "right_content": "",
+        "button_label": "",
+        "button_style": "button button--primary",
+        "button_link": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_nx4L8q",
+    "newsletter_4fTaUe"
+  ]
+}

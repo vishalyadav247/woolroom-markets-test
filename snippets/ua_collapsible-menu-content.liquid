@@ -1,0 +1,66 @@
+<div class="{{ additional_classes }}">
+  <div class="collapsible-content isolate">
+    <div class="collapsible-content__wrapper section-{{ block.id }}-padding">
+      <div class="grid grid--1-col collapsible-content__grid">
+        <div class="grid__item">
+          <div
+            class="accordion {% if menu_style == "accordion_mobile" %} accordion--mobile-only {% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <details
+              id="Details-{{ block.id }}-{{ section.id }}"
+              class="{% if menu_style == "accordion_mobile" %} accordion--mobile-only {% endif%}"
+
+              {% if show_content == true %}
+                closed
+              {% endif %}
+            >
+              <summary
+                id="Summary-{{ block.id }}-{{ section.id }} {% if menu_style == "accordion_mobile" %} Summary--accordion-mobile {% endif %}"
+                class="{% if hide_header == true %} desktop--hidden{% endif %}"
+              >
+                <p class="accordion__title inline-richtext">
+                  {{ title }}
+                </p>
+                {% if icon_type == 'chevron' %}
+                  {% render 'icon-chevron-down' %}
+                {% else %}
+                  {% render 'icon-plus' %}
+                {% endif %}
+              </summary>
+              <ul
+                class="accordion__content rte"
+                id="CollapsibleAccordion-{{ block.id }}-{{ section.id }}"
+                aria-labelledby="Summary-{{ block.id }}-{{ section.id }}"
+              >
+                {%- for link in menu_linklist -%}
+                  {% assign link_title_dc = link.title | downcase %}
+                  {% if link_title_dc contains '| cookies_button' %}
+                    <li>
+                      <p
+                        style="cursor: pointer; margin: 0;"
+                        onClick="Cookiebot.renew();"
+                        class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}{% if animated_underline == true %} animated--underline{% endif %}"
+                      >
+                        {{ link.title | split: '|' | first }}
+                      </p>
+                    </li>
+                  {% else %}
+                    <li>
+                      <a
+                        href="{{ link.url }}"
+                        class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}{% if animated_underline == true %} animated--underline{% endif %}"
+                      >
+                        {{ link.title }}
+                      </a>
+                    </li>
+                  {% endif %}
+                {%- endfor -%}
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

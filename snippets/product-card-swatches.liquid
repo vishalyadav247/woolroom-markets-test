@@ -1,0 +1,56 @@
+{% liquid
+  assign show_swatches = false
+  for option in product.options_with_values
+    assign swatch_count = option.values | map: 'swatch' | compact | size
+    if swatch_count > 0
+      assign show_swatches = true
+    endif
+  endfor
+%}
+{% if show_swatches %}
+  <div class="product-card__swatches">
+    {% for option in product.options_with_values %}
+      {% liquid
+        assign swatch_count = option.values | map: 'swatch' | compact | size
+
+        unless swatch_count > 0
+          continue
+        endunless
+        assign selected_value = option.selected_value
+      %}
+      {% for value in option.values %}
+        {% liquid
+          assign is_selected = false
+          if value == selected_value
+            assign is_selected = true
+          endif
+
+          assign product_url = value.product_url | default: product.url
+          assign product_url = product_url | split: '?' | first
+        %}
+        {% if is_selected %}
+          <a
+            href="{{ product_url }}?variant={{ value.variant.id }}"
+            class="animated--underline product-card__swatch selected"
+            title="{{ value.name }}"
+            aria-label="{{ value.name }}"
+            data-product-url="{{ product_url }}"
+            data-variant-id="{{ value.variant.id }}"
+          >
+            {% render 'swatch', swatch: value.swatch %}
+          </a>
+        {% else %}
+          <div
+            class="animated--underline product-card__swatch"
+            title="{{ value.name }}"
+            aria-label="{{ value.name }}"
+            data-product-url="{{ product_url }}"
+            data-variant-id="{{ value.variant.id }}"
+          >
+            {% render 'swatch', swatch: value.swatch %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+{% endif %}

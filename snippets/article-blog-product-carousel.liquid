@@ -1,0 +1,200 @@
+{%- liquid
+  assign carousel_products = blank
+  if carousel.products != blank
+    assign carousel_products = carousel.products.value
+  endif
+  assign has_products = false
+  assign product_count = 0
+  if carousel_products != blank
+    assign product_count = carousel_products.size | default: 0
+    if product_count > 0
+      assign has_products = true
+    endif
+  endif
+-%}
+
+{% if has_products %}
+  {%- liquid
+    assign heading = ''
+    if carousel.carousel_title != blank
+      assign heading = carousel.carousel_title.value
+    endif
+
+    assign intro_html = ''
+    if carousel.intro_body_copy != blank
+      assign intro_html = carousel.intro_body_copy | metafield_tag
+    endif
+
+    assign button_label = ''
+    if carousel.cta_label != blank
+      assign button_label = carousel.cta_label.value
+    endif
+
+    assign button_link = ''
+    if carousel.cta_url != blank
+      assign button_link = carousel.cta_url.value
+    endif
+
+    assign show_button = false
+    if button_label != blank and button_link != blank
+      assign show_button = true
+    endif
+
+    assign columns_desktop = 3
+    assign columns_tablet = 2
+    assign columns_mobile = 1
+
+    assign cards_fit_desktop = false
+    if product_count <= columns_desktop
+      assign cards_fit_desktop = true
+    endif
+    assign cards_fit_tablet = false
+    if product_count <= columns_tablet
+      assign cards_fit_tablet = true
+    endif
+    assign cards_fit_mobile = false
+    if product_count <= columns_mobile
+      assign cards_fit_mobile = true
+    endif
+
+    assign overflow_desktop = 'half'
+    assign overflow_tablet = 'quarter'
+
+    assign columns_desktop_adjusted = columns_desktop
+    case overflow_desktop
+      when 'quarter'
+        assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.25
+      when 'half'
+        assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.5
+      when 'three-quarter'
+        assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.75
+    endcase
+
+    if columns_tablet == blank
+      assign columns_tablet = columns_desktop
+    endif
+    if overflow_tablet == blank
+      assign overflow_tablet = overflow_desktop
+    endif
+
+    assign columns_tablet_adjusted = columns_tablet
+    case overflow_tablet
+      when 'quarter'
+        assign columns_tablet_adjusted = columns_tablet_adjusted | plus: 0.25
+      when 'half'
+        assign columns_tablet_adjusted = columns_tablet_adjusted | plus: 0.5
+      when 'three-quarter'
+        assign columns_tablet_adjusted = columns_tablet_adjusted | plus: 0.75
+    endcase
+
+  -%}
+
+  {% capture slider_unique_id %}article-blog-carousel-{{ section_id }}-{{ index }}{% endcapture %}
+  {% assign slider_unique_id = slider_unique_id | strip %}
+
+
+{%- style -%}
+
+  /* When not full width carousel calculates its width as just 100% of its container */
+  .article-product-carousel {
+    --main-width: 100%;
+  }
+
+  .article-product-carousel ul.slider{
+    display: flex;
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .article-product-carousel ul.slider li.grid__item {
+      width: 100%;
+      max-width: calc(( var(--main-width) - var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }} ) / {{ columns_tablet_adjusted }} );
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    /* Desktop */
+    .article-product-carousel {
+      --margin-left: var(--padding-sections-tablet);
+    }
+
+    .article-product-carousel ul.slider li.grid__item {
+      width: 100%;
+      max-width: calc(( var(--main-width) - var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }} ) / {{ columns_desktop_adjusted }} );
+    }
+    /* Cards fit - override fractional overflow */
+    .article-product-carousel .slider-component--cards-fit-desktop ul.slider {
+      width: var(--main-width-fit);
+    }
+  }
+{%- endstyle -%}
+
+  <section class="article-product-carousel carousel isolate section--carousel" aria-label="{{ heading | escape }}" data-slider-reference="{{ carousel.internal_name.value }}">
+    <div class="collection__title title-wrapper title-wrapper--no-top-margin collection__title--desktop-slider">
+      <div class="collection__title__text">
+        {% if heading != blank %}
+          <h2 class="title">{{ heading | escape }}</h2>
+        {% endif %}
+        {% if intro_html != blank %}
+          <div class="collection__description">{{ intro_html }}</div>
+        {% endif %}
+      </div>
+      {% if show_button %}
+        <a class="collection__title__button button" href="{{ button_link }}">
+          <span>{{ button_label }}</span>
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="slider-buttons-parent">
+      <slider-component
+        data-reset_scroll="true"
+        id="Slider-parent-{{ slider_unique_id }}"
+        class="
+          {% if cards_fit_desktop %} slider-component--cards-fit-desktop{% endif %}
+          {% if cards_fit_tablet %} slider-component--cards-fit-tablet{% endif %}
+          {% if cards_fit_mobile %} slider-component--cards-fit-mobile{% endif %}"
+      >
+        <ul
+          id="Slider-{{ slider_unique_id }}"
+          class="slider grid product-grid contains-card contains-card--product slider slider--desktop slider--tablet"
+          role="list"
+          aria-label="{{ heading | escape }}"
+        >
+          {% for product in carousel_products %}
+            <li id="Slide-{{ slider_unique_id }}-{{ forloop.index }}" class="grid__item slider__slide">
+              {% render 'card-product',
+                card_product: product,
+                image_ratio: settings.product_card_image_ratio,
+                show_rating: false,
+                section_id: slider_unique_id %}
+            </li>
+          {% endfor %}
+        </ul>
+
+        <slideshow-indicators data-target-el="#Slider-parent-{{ slider_unique_id }}" class="slider-buttons" style="--slider-buttons-color: rgb(var(--color-foreground));">
+          <button type="button" class="slider-button slider-button--prev slide-nav" name="previous" aria-label="{{ 'general.slider.previous_slide' | t }}" aria-controls="Slider-{{ slider_unique_id }}">
+            {% render 'icon-chevron-left' class: 'medium-hide large-up-hide' %}
+            {% render 'icon-arrow-left' class: 'small-hide' %}
+            <span class="small-hide">{{ 'general.slider.previous_slide' | t }}</span>
+          </button>
+
+          <ul>
+            {% for product in carousel_products %}
+              <li>
+                <button class="pdp-media-indicators__button" type="button" aria-label="View slide {{ forloop.index }}">
+                  <span class="visually-hidden">View slide {{ forloop.index }}</span>
+                </button>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <button type="button" class="slider-button slider-button--next slide-nav" name="next" aria-label="{{ 'general.slider.next_slide' | t }}" aria-controls="Slider-{{ slider_unique_id }}">
+            <span class="small-hide">{{ 'general.slider.next_slide' | t }}</span>
+            {% render 'icon-arrow-right' class: 'small-hide' %}
+            {% render 'icon-chevron-right' class: 'medium-hide large-up-hide' %}
+          </button>
+        </slideshow-indicators>
+      </slider-component>
+    </div>
+  </section>
+{% endif %}

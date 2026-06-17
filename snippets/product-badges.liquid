@@ -1,0 +1,42 @@
+{% doc %}
+  Renders a list of product badges.
+
+  @param {string} context - The context in which the logo is rendered (e.g., 'pdp', 'product-card').
+  @param {object} product - The product object.
+  @param {boolean} [show_first_only] - Optional. If true, only the first badge will be displayed.
+
+  @example
+  {% render 'product-badges', context: 'pdp', product: product, show_first_only: false %}
+  {% render 'product-badges', context: 'product-card', product: product, show_first_only: false %}
+{% enddoc %}
+
+{% liquid
+  assign product_badges_mo = product.metafields.custom.product_badges.value
+  assign product_badges_size = 0
+
+  for badge in product_badges_mo
+    assign product_badges_size = product_badges_size | plus: 1
+  endfor
+%}
+
+{% if product_badges_size > 0 %}
+  <div class="product-badges__wrapper {{ context }}">
+    {% for badge in product_badges_mo %}
+      {% if show_first_only and forloop.index > 1 %}
+        {% break %}
+      {% endif %}
+      {% if badge.label and badge.color and badge.background_color %}
+        <div
+          class="product-badge"
+          aria-label="{{ badge.label }}"
+          style="
+            color: {{ badge.color }};
+            background-color: {{ badge.background_color }};
+          "
+        >
+          {{ badge.label }}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}

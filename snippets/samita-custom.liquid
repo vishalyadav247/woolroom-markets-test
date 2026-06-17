@@ -1,0 +1,24 @@
+<script>
+  window.Samita = window.Samita || {}
+  Samita.ProductLabels = Samita.ProductLabels || {}
+  Samita.ProductLabels.overrideOptions = Samita.ProductLabels.overrideOptions || {}
+  Samita.ProductLabels.overrideOptions.selectors = Samita.ProductLabels.overrideOptions.selectors || {}
+  Samita.ProductLabels.overrideOptions.selectors.product = {
+    imageSelectors: ["[class*=\"featured-image-template\"] img",".product-card__media img"],
+  }
+</script>
+
+<style>
+  html body .samitaPBL-remaining__text__block .samitaPBL-remaining__text__block .samitaPBL-remaining-seconds{
+    display: inline !important;
+  }
+
+  html body .samita_productLabel-content-text > strong {
+    display: inline-flex !important;
+    width: fit-content !important:
+  }
+  {% comment %} html body .samita_productLabel-content-text{
+    display: flex !important;
+    gap: 2px;
+  } {% endcomment %}
+</style>

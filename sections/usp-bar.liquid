@@ -1,0 +1,267 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'slideshow.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'slideshow.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'section-media-banner.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'section-media-banner.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'media-banner.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'media-banner.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'usp-bar.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'usp-bar.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'slideshow.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'slideshow.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'section-media-banner.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'section-media-banner.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'usp-bar.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'usp-bar.css' | asset_url }}"></noscript>
+{% endif %}
+
+{% style %}
+  {%  if section.index <= 1 %}
+    #Slideshow-{{ section.id }} .ratio--viewport-height {
+      height: calc(100vh - var(--ann-secondary-header-height)) !important;
+    }
+    @media(max-width: 989px) {
+      #Slideshow-{{ section.id }} .ratio--mobile-viewport-height {
+      height: calc(100vh - var(--ann-secondary-header-height-mobile) - var(--mobile-search-bar-height)) !important;
+    }
+      #Slideshow-{{ section.id }} {
+        margin-top: var(--mobile-search-bar-height);
+      }
+    }
+  {% else %}
+    #Slideshow-{{ section.id }} .ratio--viewport-height {
+      height: calc(100vh - var(--header-height)) !important;
+    }
+    @media(max-width: 989px) {
+      #Slideshow-{{ section.id }} .ratio--mobile-viewport-height {
+        height: calc(100vh - var(--header-height)) !important;
+      }
+    }
+  {% endif %}
+{% endstyle %}
+
+<slideshow-hero
+  class="slideshow section--margins usp-bar"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --background-color: {{ section.settings.background_color }};
+    {% if section.settings.background_color == blank %}--background-color: transparent;{% endif %}
+  "
+  role="region"
+  id="Slideshow-{{ section.id }}"
+  aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
+  aria-label="{{ section.settings.accessibility_info | escape }}"
+  aria-live="polite"
+  aria-atomic="true"
+  data-carousel="{% if section.blocks.size > 1 %}true{% else %}false{% endif %}"
+  {% if section.blocks.size > 1 %}
+    data-autoplay="true"
+    data-autoplay-delay="{{ section.settings.autoplay_delay }}"
+  {% endif %}
+>
+  <ul class="slideshow__slides usp-bar__slides">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign usp_tag = 'div'
+        if block.settings.url != blank
+          assign usp_tag = 'a'
+        endif
+      -%}
+      <li class="slideshow__slide usp-bar__usp-slide image-banner">
+        <{{ usp_tag }}
+          class="usp-slide__content"
+          {% if usp_tag == 'a' %}
+            href="{{ block.settings.url }}"
+          {% endif %}
+        >
+          {% if block.settings.usp_icon != blank %}
+            {% assign usp_icon_size = block.settings.usp_icon_size | append: 'px' %}
+            {% assign usp_icon_id = block.settings.id | append: '-' | append: forloop.index %}
+            <div class="usp-slide__icon">
+              {% render 'ua_icon',
+                id: usp_icon_id,
+                icon: block.settings.usp_icon,
+                height: usp_icon_size,
+                width: usp_icon_size,
+                img_size: usp_icon_size,
+                svg_color: 'rgb(var(--color-base-dark))',
+                margin: '0px 0px 0px 0px'
+              %}
+            </div>
+          {%- endif -%}
+
+          {% if block.settings.text != blank %}
+            <div class="usp-slide__text">
+              <span
+                {% if usp_tag == 'a' %}
+                  class="animated--underline"
+                {% endif %}
+              >
+                {{ block.settings.text | escape }}
+              </span>
+            </div>
+          {%- endif -%}
+        </{{ usp_tag }}>
+      </li>
+    {%- endfor -%}
+  </ul>
+</slideshow-hero>
+
+{% if section.blocks.size > 1 %}
+  <slideshow-indicators data-target-el="#Slideshow-{{ section.id }}" class="hidden">
+    <ul>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          echo '<li>'
+            echo '<button class="pdp-media-indicators__button" type="button" aria-label="View slide ' | append: forloop.index0 | append: ' in list.">'
+              echo '<span class="visually-hidden">View slide ' | append: forloop.index | append: ' in list.</span>'
+            echo '</button>'
+          echo '</li>'
+        -%}
+      {%- endfor -%}
+    </ul>
+  </slideshow-indicators>
+{% endif %}
+
+{% schema %}
+{
+  "name": "USP Bar",
+  "tag": "section",
+  "class": "section section-usp-bar",
+  "disabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "default": "#ffffff",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "unit": "s",
+      "label": "Auto play delay",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "USP",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "metaobject",
+          "metaobject_type": "icon",
+          "label": "USP Icon",
+          "id": "usp_icon"
+        },
+        {
+          "type": "range",
+          "id": "usp_icon_size",
+          "min": 1,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 24,
+          "label": "USP Icon Size"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "USP Text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "USP link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "USP Bar",
+      "category": "Media and Content",
+      "blocks": [
+        {
+          "type": "usp"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

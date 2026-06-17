@@ -1,0 +1,559 @@
+{%- comment -%}
+  Values:
+      full_width: Cards scroll to the edge of the screen
+      columns_desktop: Number of columns on desktop
+      overflow_desktop: 'exact', 'half', 'quarter' - How much of the next card should show
+      columns_mobile: Number of columns on mobile
+      overflow_mobile: 'exact', 'half', 'quarter' - How much of the next card should show
+{%- endcomment -%}
+
+{%- liquid
+  # This snippet may be rendered from a Carousel section or a Product recommendtaion section
+  # Cards can come from a variety of sources
+  # Injected later by a js fetch for Product recommendations + recently viewed
+  # From collection (Product Recommendations section or Carousel section)
+  # Product blocks added in the customizer (Carousel section)
+  # Content blocks added in the customizer (Carousel section)
+
+  # Determine how many cards to show based on settings in customizer
+  # Get that number of cards in array, skipping feature products that are used on collection pages
+
+  # Calculate --main-width - the width of the central body content
+  # Use --main-width to calculate card widths and feature card width (fixed card on the left)
+
+  # Output slider
+
+  # Feature card enabled
+  assign feature_card_enabled = section.settings.feature_card_enabled
+  if section.settings.feature_image == blank or section.settings.feature_heading == blank
+    # False if no content
+    assign feature_card_enabled = false
+  endif
+
+  # Limit the number of cards to show
+  assign max_cards_to_output = section.settings.products_to_show
+
+  assign columns_desktop_adjusted = columns_desktop
+  # How much of the next card to show on desktop
+  case overflow_desktop
+    when 'quarter'
+      assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.25
+    when 'half'
+      assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.5
+  endcase
+
+  assign columns_mobile_adjusted = columns_mobile
+  # How much of the next card to show on mobile
+  case overflow_mobile
+    when 'quarter'
+      assign columns_mobile_adjusted = columns_mobile_adjusted | plus: 0.25
+    when 'half'
+      assign columns_mobile_adjusted = columns_mobile_adjusted | plus: 0.5
+  endcase
+
+  # Sources for cards - recommendations
+
+  # Expressions around product recommendations and recently viewed checkboxes
+  assign either_unchecked = false
+  if section.settings.show_recommended_tab == false or section.settings.show_recent_tab == false
+    assign either_unchecked = true
+  endif
+  assign both_unchecked = false
+  if section.settings.show_recommended_tab == false and section.settings.show_recent_tab == false
+    assign both_unchecked = true
+  endif
+  assign only_recommendations_checked = false
+  if section.settings.show_recommended_tab == true and section.settings.show_recent_tab == false
+    assign only_recommendations_checked = true
+  endif
+
+  assign on_pdp = false
+  if request.page_type == 'product'
+    assign on_pdp = true
+  endif
+
+  assign only_recommendations_checked_and_not_on_pdp = false
+  if only_recommendations_checked and recommended_collection == blank
+    assign only_recommendations_checked_and_not_on_pdp = true
+  endif
+
+  # Selectively hide parts
+  # Based on what liquid knows
+  # Javascript may then hide more based on whether recently viewed returns nothing
+  assign hide_carousel = false
+  if both_unchecked or only_recommendations_checked_and_not_on_pdp
+    assign hide_carousel = true
+  endif
+
+  assign hide_recommendations_tab = false
+  if either_unchecked or recommended_collection == blank
+    assign hide_recommendations_tab = true
+  endif
+
+  assign hide_recommendations_carousel = false
+  if section.settings.show_recommended_tab == false or recommended_collection == blank
+    assign hide_recommendations_carousel = true
+  endif
+
+  assign hide_recently_tab = false
+  if either_unchecked or recommended_collection == blank
+    assign hide_recently_tab = true
+  endif
+
+  assign hide_recently_carousel = false
+  if section.settings.show_recent_tab == false
+    assign hide_recently_carousel = true
+  endif
+
+  assign recently_is_only_tab = false
+  if hide_recently_carousel == false and hide_recommendations_carousel == true
+    assign recently_is_only_tab = true
+  endif
+
+  # feature_card_enabled
+  # max_cards_to_output
+  # cards
+  # cards_found
+  # card
+  # more_in_collection
+  # show_carousel
+  # full_width
+  # cards_fit_mobile
+  # cards_fit_desktop
+  # columns_desktop_adjusted
+  # overflow_desktop
+  # columns_mobile
+  # overflow_mobile
+  # either_unchecked
+  # both_unchecked
+  # only_recommendations_checked
+  # only_recently_checked
+  # on_pdp
+  # hide_carousel
+  # hide_recommendations_tab
+  # hide_recommendations_carousel
+  # hide_recently_tab
+  # hide_recently_carousel
+-%}
+
+{%- style -%}
+  /* When not full width carousel calculates its width as just 100% of its container */
+  .section-{{ section.id }} {
+    --main-width: 100%;
+  }
+
+
+  .section-{{ section.id }} ul.slider{
+    display: flex;
+  }
+
+
+  {% if full_width or feature_card_enabled %}
+
+    /* Full width carousel is viewport width and has to calculate how much to pad from the left and right to match the page-width */
+    .section-{{ section.id }} {
+      --main-width: calc(100vw - var(--page-padding-mobile) *  2);
+    }
+    @media (min-width:750px) {
+      .section-{{ section.id }} {
+        --main-width: calc(100vw - var(--page-padding-mid) *  2);
+      }
+    }
+    @media (min-width:1200px) {
+      .section-{{ section.id }} {
+        --main-width: calc( 100vw - var(--page-padding-mid) *  2 );
+      }
+    }
+
+  {% endif %}
+
+  /* Mobile */
+  .section-{{ section.id }} {
+    --margin-left: var(--padding-sections-tablet);
+  }
+
+  .section-{{ section.id }} ul.slider li.grid__item {
+    width: 100%;
+    max-width: calc(( var(--main-width) - var(--grid-mobile-horizontal-spacing) * {{ columns_mobile | minus: 1 }} ) / {{ columns_mobile_adjusted }} );
+  }
+
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }} .slider-component--cards-fit-mobile ul.slider {
+      width: var(--main-width-fit);
+    }
+
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .slider-component--cards-fit-mobile ul.slider li.grid__item {
+      max-width: calc(( var(--main-width-fit) - var(--grid-mobile-horizontal-spacing) * {{ columns_mobile | minus: 1 }} ) / {{ columns_mobile }} );
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    /* Tablet */
+    .section-{{ section.id }} {
+      --margin-left: var(--padding-sections-tablet);
+    }
+
+    .section-{{ section.id }} ul.slider li.grid__item {
+      width: 100%;
+      max-width: calc(( var(--main-width) - var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }} ) / {{ columns_tablet_adjusted }} );
+    }
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .slider-component--cards-fit-tablet ul.slider {
+      width: var(--main-width-fit);
+    }
+
+    .section-{{ section.id }} .slider-component--cards-fit-tablet ul.slider li.grid__item {
+      max-width: calc(( var(--main-width-fit) - var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }} ) / {{ columns_tablet }} );
+    }
+
+    /* Feature card - grid column widths  */
+    .section-{{ section.id }} .carousel__feature-wrap {
+      display: grid;
+      grid-template-columns: calc(( var(--main-width) - (var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }})) / {{ columns_tablet_adjusted }}) 1fr;
+    }
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .carousel__feature-wrap.carousel__feature-wrap--cards-fit-tablet {
+      display: grid;
+      grid-template-columns: calc(( var(--main-width) - (var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }})) / {{ columns_tablet }}) 1fr;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    /* Desktop */
+    .section-{{ section.id }} {
+      --margin-left: var(--padding-sections-tablet);
+    }
+
+    .section-{{ section.id }} ul.slider li.grid__item {
+      width: 100%;
+      max-width: calc(( var(--main-width) - var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }} ) / {{ columns_desktop_adjusted }} );
+    }
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .slider-component--cards-fit-desktop ul.slider {
+      width: var(--main-width-fit);
+    }
+
+    .section-{{ section.id }} .slider-component--cards-fit-desktop ul.slider li.grid__item {
+      max-width: calc(( var(--main-width-fit) - var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }} ) / {{ columns_desktop }} );
+    }
+
+    /* Feature card - grid column widths  */
+    .section-{{ section.id }} .carousel__feature-wrap {
+      display: grid;
+      grid-template-columns: calc(( var(--main-width) - (var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }})) / {{ columns_desktop_adjusted }}) 1fr;
+    }
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .carousel__feature-wrap.carousel__feature-wrap--cards-fit-desktop {
+      display: grid;
+      grid-template-columns: calc(( var(--main-width-fit) - (var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }})) / {{ columns_desktop }}) 1fr;
+    }
+  }
+{%- endstyle -%}
+<div
+  class="carousel isolate section-{{ section.id }} {% if hide_carousel %}hidden{% endif %}"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --main-width: calc(100% - var(--margin-left));
+    --main-width-fit: calc(100% - calc(var(--margin-left) * 2));
+  "
+>
+  <div class="collection carousel__container">
+    <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width collection__title--desktop-slider">
+      {%- if section.settings.title != blank -%}
+        <h2 class="title">{{ section.settings.title | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank
+        or section.settings.show_description
+        and section.settings.collection.description != empty
+      -%}
+        <div class="collection__description">
+          {%- if section.settings.show_description -%}
+            {{ section.settings.collection.description }}
+          {%- else -%}
+            {{ section.settings.description -}}
+          {%- endif %}
+        </div>
+      {%- endif -%}
+
+      {% if hide_recommendations_tab == false or hide_recently_tab == false %}
+        <div class="title--tabs">
+          {% if hide_recommendations_tab == false %}
+            <button
+              class="product-recommendations-tab active button button--primary active"
+              onclick="switchView(this,'product-recommendations')"
+            >
+              {{- 'products.product.recommendation_tab' | t -}}
+            </button>
+          {% endif %}
+          {% if hide_recently_tab == false %}
+            <button class="recently-viewed-tab button button--primary" onclick="switchView(this,'recently-viewed')">
+              {{- 'products.product.recently_viewed_tab' | t -}}
+            </button>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if hide_recommendations_tab == false and hide_recently_tab == false %}
+        <script>
+          function switchView(self, view) {
+            const carousel = self.closest('.carousel');
+            const recommendationsTab = carousel.querySelector('.product-recommendations-tab');
+            const recentlyTab = carousel.querySelector('.recently-viewed-tab');
+            const recommendations = carousel.querySelector('product-recommendations');
+            const recently = carousel.querySelector('recently-viewed');
+            const activeTab = carousel.querySelector('.' + view + '-tab');
+            const activeElement = carousel.querySelector(view);
+
+            // Clear active class
+            if (recommendationsTab) {
+              recommendationsTab.classList.remove('active');
+            }
+            if (recentlyTab) {
+              recentlyTab.classList.remove('active');
+            }
+            if (recommendations) {
+              recommendations.classList.remove('active');
+            }
+            if (recently) {
+              recently.classList.remove('active');
+            }
+
+            // Add active classes
+            if (activeTab) {
+              activeTab.classList.add('active');
+            }
+            if (activeElement) {
+              activeElement.classList.add('active');
+            }
+          }
+        </script>
+      {% endif %}
+    </div>
+
+    <div class="slider-buttons-parent">
+      {%- if hide_recommendations_carousel == false or recommendations.performed %}
+        <product-recommendations
+          class="active"
+          data-section_id="shopify-section-{{ section.id }}"
+          data-hide_recently_tab="{{ hide_recently_tab }}"
+          data-product_handle="{{ product.handle }}"
+          data-root-url="{{ routes.root_url }}"
+          data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+          data-base_url="{{ routes.root_url }}"
+          data-max_cards_to_output="{{ max_cards_to_output }}"
+          data-columns_desktop="{{ columns_desktop }}"
+          data-columns_mobile="{{ columns_mobile }}"
+          data-feature_card_enabled="false"
+        >
+          {%- liquid
+            assign has_recomendations = false
+            if recommendations.performed and recommendations.products_count > 0
+              assign recommendations = recommendations
+              assign has_recomendations = true
+            elsif section.settings.recommended_collection != blank and section.settings.recommended_collection.products_count > 0
+              assign recommendations = section.settings.recommended_collection
+              assign has_recomendations = true
+            endif
+          -%}
+          {% if has_recomendations %}
+            {%- liquid
+              # Cards fit on desktop
+              assign cards_fit_desktop = false
+              assign recommendations_products_count = recommendations.products_count
+
+              if recommendations_products_count <= columns_desktop
+                assign cards_fit_desktop = true
+              endif
+
+              # Cards fit on mobile
+              assign cards_fit_mobile = false
+              if recommendations.products_count <= columns_mobile
+                assign cards_fit_mobile = true
+              endif
+            %}
+
+            <slider-component
+              id="recent-slider-parent-{{ section.id }}"
+              data-reset_scroll="true"
+              class="
+                {% if full_width %}slider-component-full-width{% else %}page-width{% endif %}
+                {% if cards_fit_desktop %}slider-component--cards-fit-desktop{% endif %}
+                {% if cards_fit_mobile %}slider-component--cards-fit-mobile{% endif %}
+              "
+            >
+              <ul
+                id="Slider-{{ section.id }}"
+                class="
+                  slider grid product-grid contains-card contains-card--product
+                  {% if settings.card_style == 'standard' %} contains-card--standard{% endif %}
+                  slider slider--desktop slider--tablet
+                "
+                role="list"
+                aria-label="{{ 'general.slider.name' | t }}"
+              >
+                {% for recommendation in recommendations.products %}
+                  {% liquid
+                    assign product_type = recommendation.type | downcase
+                    if product_type contains 'feature'
+                      assign collection_feature = true
+                    endif
+                  %}
+                  {% unless collection_feature == true %}
+                    <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide">
+                      {% render 'card-product',
+                        card_product: recommendation,
+                        section_id: section.id,
+                        context: 'product-card',
+                        class: 'custom-class',
+                        image_ratio: '1/1',
+                        lazy_load: true,
+                        img_sizes: '(min-width: 1200px) 33vw, 100vw',
+                        show_content_border: true,
+                        show_rating: false
+                      %}
+                    </li>
+                  {% endunless %}
+                {% endfor %}
+              </ul>
+
+              <slideshow-indicators
+                data-target-el="#recent-slider-parent-{{ section.id }}"
+                class="slider-buttons"
+                style="--slider-buttons-color: rgb(var(--color-foreground));"
+              >
+                <button
+                  type="button"
+                  class="slider-button slider-button--prev slide-nav"
+                  name="previous"
+                  aria-label="{{ 'general.slider.previous_slide' | t }}"
+                  aria-controls="Slider-{{ section.id }}"
+                >
+                  {% render 'icon-chevron-left', class: 'medium-hide large-up-hide' %}
+                  {% render 'icon-arrow-left', class: 'small-hide' %}
+                  <span class="small-hide">{{ 'general.slider.previous_slide' | t }}</span>
+                </button>
+
+                <ul>
+                  {%- for card in cards limit: max_cards_to_output -%}
+                    {%- liquid
+                      echo '<li>'
+                      echo '<button class="pdp-media-indicators__button" type="button" aria-label="View slide ' | append: forloop.index0 | append: ' in list.">'
+                      echo '<span class="visually-hidden">View slide ' | append: forloop.index | append: ' in list.</span>'
+                      echo '</button>'
+                      echo '</li>'
+                    -%}
+                  {%- endfor -%}
+                  {% if cards == blank %}
+                    {%- for product in recommended_collection.products limit: max_cards_to_output -%}
+                      {%- liquid
+                        echo '<li>'
+                        echo '<button class="pdp-media-indicators__button" type="button" aria-label="View slide ' | append: forloop.index0 | append: ' in list.">'
+                        echo '<span class="visually-hidden">View slide ' | append: forloop.index | append: ' in list.</span>'
+                        echo '</button>'
+                        echo '</li>'
+                      -%}
+                    {%- endfor -%}
+                  {% endif %}
+                </ul>
+
+                <button
+                  type="button"
+                  class="slider-button slider-button--next slide-nav"
+                  name="next"
+                  aria-label="{{ 'general.slider.next_slide' | t }}"
+                  aria-controls="Slider-{{ section.id }}"
+                >
+                  <span class="small-hide">{{ 'general.slider.next_slide' | t }}</span>
+                  {% render 'icon-arrow-right', class: 'small-hide' %}
+                  {% render 'icon-chevron-right', class: 'medium-hide large-up-hide' %}
+                </button>
+              </slideshow-indicators>
+            </slider-component>
+          {% endif %}
+        </product-recommendations>
+      {%- endif %}
+
+      {%- if hide_recently_carousel == false %}
+        {% liquid
+          assign on_product_page = false
+          if request.type == 'product'
+            assign on_product_page = true
+          endif
+        %}
+        <recently-viewed
+          class="recently-viewed{% if recently_is_only_tab %} is-only-tab{% endif %}"
+          data-full_width="{{ full_width }}"
+          data-max_cards_to_output="{{ max_cards_to_output }}"
+          data-sectionid="{{ section.id }}"
+          data-columns_desktop="{{ columns_desktop }}"
+          data-columns_mobile="{{ columns_mobile }}"
+          data-feature_card_enabled="{{ section.settings.feature_card_enabled }}"
+          data-recently_is_only_tab="{{ recently_is_only_tab }}"
+          data-on_product_page="{{ on_product_page }}"
+          data-base-url="{{ routes.root_url }}"
+        ></recently-viewed>
+      {%- endif %}
+    </div>
+
+    {%- if show_view_all and more_in_collection -%}
+      <div class="center collection__view-all">
+        <a
+          href="{{ section.settings.collection.url }}"
+          class="button button--secondary"
+          aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section.settings.collection.title }}"
+        >
+          {{ 'sections.featured_collection.view_all' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  function hide_based_on_recently_viewed( section_id ) {
+    /*
+    # either_unchecked
+    # both_unchecked
+    # only_recommendations_checked
+    # hide_carousel
+    # hide_recommendations_tab
+    # hide_recommendations_carousel
+    # hide_recently_tab
+    # hide_recently_carousel
+    */
+
+    const carousel_section = document.querySelector('#shopify-section-'+section_id+' .carousel');
+    const product_handles_list = localStorage.getItem("shopify_recently_viewed");
+    const recently_viewed_tab = document.querySelector('#shopify-section-'+section_id+' .carousel .recently-viewed-tab');
+    const recently_viewed = document.querySelector('#shopify-section-'+section_id+' .carousel recently-viewed');
+
+    const both_unchecked = {% if both_unchecked %}true{% else %}false{% endif %};
+    const only_recommendations_checked = {% if both_unchecked %}true{% else %}false{% endif %};
+    const on_pdp = {% if on_pdp %}true{% else %}false{% endif %};
+    const hide_recommendations_carousel =  {% if hide_recommendations_carousel %}true{% else %}false{% endif %};
+    const hide_recently_tab = {% if hide_recently_tab %}true{% else %}false{% endif %};
+    const no_recently_viewed = ( !product_handles_list || product_handles_list == "" || product_handles_list == '{{ product.handle }}' );
+
+    const section_type = "product_recommendations";
+    // Hide all?
+    if( section_type == 'product_recommendations' &&
+        ( both_unchecked || ( hide_recommendations_carousel && no_recently_viewed ) ) )
+    {
+      carousel_section.classList.add('hidden');
+    }
+
+    // Hide recently?
+    if( hide_recently_tab == false && no_recently_viewed ) {
+      recently_viewed_tab.classList.add('hidden');
+      recently_viewed.classList.add('hidden');
+    }
+  }
+  hide_based_on_recently_viewed('{{ section.id }}');
+</script>

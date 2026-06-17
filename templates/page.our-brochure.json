@@ -1,0 +1,168 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/sleep-sanctuary-image-1-desktop_b8d3976e-1367-4a29-9917-dbed44d680ad.jpg",
+        "image_mobile": "shopify://shop_images/0102ORGGOTSWASHDUVAS-Duvet-7.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_ThCwnw": {
+      "type": "rich-text",
+      "blocks": {
+        "content_cakXzY": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Welcome to Woolroom's 2024 brochure. Dive into our collection of the finest wool products, crafted to bring unparalleled comfort and style to your home. Discover our full collection of luxurious bedding, cosy throws, and elegant décor pieces, all designed with sustainability in mind.</p><p>Explore and let Woolroom inspire your space with the natural warmth and beauty of wool.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_cakXzY"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_TEdCbq": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div id=\"publitas-embed-w0qb8yb5m2f\"></div><script data-cfasync=\"false\" data-height=\"undefined\" data-publication=\"https://view.publitas.com/woolroom-gymyp6aed_ap/march-2025-lookbook/\" data-publication-aspect-ratio=\"2.838421444527178\" data-publication-title=\"March-2025-Lookbook\" data-responsive=\"true\" data-width=\"undefined\" data-wrapper-id=\"publitas-embed-w0qb8yb5m2f\" publitas-embed src=\"https://view.publitas.com/embed.js\" type=\"text/javascript\"></script>"
+      }
+    },
+    "rich_text_L8B9AG": {
+      "type": "rich-text",
+      "blocks": {
+        "content_mfhFJk": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><strong>Ready for the best sleep of your life?</strong></p><p>Explore our exclusive product collection below and find the perfect wool items to enhance your comfort and style.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_mfhFJk"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_collection_carousel_ykJqma": {
+      "type": "ua_collection_carousel",
+      "name": "Collection Carousel",
+      "settings": {
+        "section_margin_top": "margin-top-none",
+        "section_margin_bottom": "margin-bottom-large",
+        "title": "",
+        "description": "",
+        "collection": "best-sellers",
+        "show_description": false,
+        "products_to_show": 12,
+        "feature_card_enabled": false,
+        "feature_url": "",
+        "feature_heading": "",
+        "feature_copy": "",
+        "feature_copy_color": "light"
+      }
+    },
+    "newsletter_YLAXKj": {
+      "type": "newsletter",
+      "name": "Newsletter Signup",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 0,
+        "layout": "content_layout",
+        "background_color": "#769990",
+        "text_color": "#ffffff",
+        "left_content": "",
+        "newsletter_consent": "By subscribing, you agree to receive marketing emails from us. You can unsubscribe at any time.",
+        "right_content": "",
+        "button_label": "",
+        "button_style": "button button--primary",
+        "button_link": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_ThCwnw",
+    "custom_liquid_TEdCbq",
+    "rich_text_L8B9AG",
+    "ua_collection_carousel_ykJqma",
+    "newsletter_YLAXKj"
+  ]
+}

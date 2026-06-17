@@ -1,0 +1,473 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "image_mobile": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_4NNbx": {
+      "type": "rich-text",
+      "blocks": {
+        "content_truncated_pGdNdP": {
+          "type": "content_truncated",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Experience sleep the way it should be with Woolroom’s extended trials on our bedding bundles, mattresses, and toppers, so you can find the perfect match for your sleep needs.</h2>",
+            "truncate_description_length": 400
+          }
+        }
+      },
+      "block_order": [
+        "content_truncated_pGdNdP"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "expandable_key_features_7e9eEh": {
+      "type": "expandable-key-features",
+      "blocks": {
+        "tab_Ni4fVV": {
+          "type": "tab",
+          "source": "{{ metaobjects.key_feature[\"30-night-sleep-trial\"] }}",
+          "settings": {
+            "icon": "{{ metaobjects.key_feature[\"30-night-sleep-trial\"].icon.value }}",
+            "title": "{{ metaobjects.key_feature[\"30-night-sleep-trial\"].default_title.value }}",
+            "content": "{{ metaobjects.key_feature[\"30-night-sleep-trial\"].long_description | metafield_tag }}",
+            "image": "{{ metaobjects.key_feature[\"30-night-sleep-trial\"].image.value }}",
+            "default_active": false
+          }
+        },
+        "tab_tcUFif": {
+          "type": "tab",
+          "source": "{{ metaobjects.key_feature[\"60-night-sleep-trial\"] }}",
+          "settings": {
+            "icon": "{{ metaobjects.key_feature[\"60-night-sleep-trial\"].icon.value }}",
+            "title": "{{ metaobjects.key_feature[\"60-night-sleep-trial\"].default_title.value }}",
+            "content": "{{ metaobjects.key_feature[\"60-night-sleep-trial\"].long_description | metafield_tag }}",
+            "image": "{{ metaobjects.key_feature[\"60-night-sleep-trial\"].image.value }}",
+            "default_active": false
+          }
+        },
+        "tab_nAADJU": {
+          "type": "tab",
+          "source": "{{ metaobjects.key_feature[\"100-night-sleep-trial\"] }}",
+          "settings": {
+            "icon": "{{ metaobjects.key_feature[\"100-night-sleep-trial\"].icon.value }}",
+            "title": "{{ metaobjects.key_feature[\"100-night-sleep-trial\"].default_title.value }}",
+            "content": "{{ metaobjects.key_feature[\"100-night-sleep-trial\"].long_description | metafield_tag }}",
+            "image": "{{ metaobjects.key_feature[\"100-night-sleep-trial\"].image.value }}",
+            "default_active": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_Ni4fVV",
+        "tab_tcUFif",
+        "tab_nAADJU"
+      ],
+      "name": "Expandable Key Features",
+      "settings": {
+        "background_color": "#ffffff",
+        "text_color": "#262626",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "layout_style_desktop": "full_width",
+        "tab_alignment": "start",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0
+      }
+    },
+    "split_media_content_HmwLD": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_Tr8yxk": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "30 Night Sleep Trial",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_jVTFm9": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We offer a 30 Night Sleep Trial on any individual bedding item, which includes duvets, pillows, mattress protectors, and mattress toppers.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_YDtWzG": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "If, once you've received and used your wool bedding, you're not totally satisfied that it's delivering the benefits of a better night's sleep, we'll honour our 30 Night Sleep Trial and accept a return even if used or washed. You can't say fairer than that!",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_Tr8yxk",
+        "text_jVTFm9",
+        "text_YDtWzG"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/30-night-sleep-trial-uk-updated-1_1.jpg",
+        "image_desktop": "shopify://shop_images/30-night-sleep-trial-uk-updated-1_1.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_qXkkCA": {
+      "type": "rich-text",
+      "blocks": {
+        "content_YK4WB6": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Which products are included in the 30 Night Sleep Trial?</h3><p>To be eligible for a 30 Night Sleep Trial, you must purchase any of the following products:</p><ul><li>Wool duvet (Classic, Deluxe Washable, or Organic Washable)</li><li>Wool pillow (Classic, Deluxe Washable, Organic Washable, or Latex)</li><li>Mattress protector or topper (Deluxe or Organic)</li><li>Woolly Sprung Mattress Topper</li></ul><h3>When does my 30 Night Sleep Trial start?</h3><p>Your 30 Night Sleep Trial is effective from the day your bedding is delivered. Unfortunately, we cannot delay the trial, even if you've not yet slept with your bedding bundle due to other commitments (I.e. holidays, room not yet decorated).</p><h3>Do you offer a free returns service?</h3><p>We offer free returns for UK mainland orders. You will need to initiate the return within 30 days to be entitled to a full refund. Please see our <a href=\"/pages/returns-and-refunds\" target=\"_blank\" title=\"Returns and refunds\">returns policy</a>.</p><h3>Are there any exclusions?</h3><p>Please note that Deluxe Washable pillow protectors, Deluxe Washable outer pillow covers, kids bedding and clearance Items are not included in the 30 Night Sleep Trial.</p><p>30 Night Sleep Trials are only available in mainland UK.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_YK4WB6"
+      ],
+      "disabled": true,
+      "name": "UK - Non Bangor 30 days",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_DdGNDe": {
+      "type": "rich-text",
+      "blocks": {
+        "content_D8mpDn": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Which products are included in the 30 Night Sleep Trial?</h3><p>To be eligible for a 30 Night Sleep Trial, you must purchase any of the following products:</p><ul><li><strong>Wool duvets (Classic, Deluxe Washable, or Organic Washable)</strong><br/><br/>Our standard 30 Night Sleep Trial is <strong>upgraded to a 60-night Bangor Sleep Guarantee</strong> for orders placed between <strong>29th January and 1st October</strong>, backed by <a href=\"https://www.thewoolroom.com/pages/bangor-university-research\" title=\"https://www.thewoolroom.com/pages/bangor-university-research\">independent research from Bangor University</a><br/></li><li>Wool pillow (Classic, Deluxe Washable, Organic Washable, or Latex)</li><li>Mattress protector or topper (Deluxe or Organic)</li><li>Woolly Sprung Mattress Topper</li></ul><h3>When does my 30 Night Sleep Trial start?</h3><p>Your 30 Night Sleep Trial is effective from the day your bedding is delivered. Unfortunately, we cannot delay the trial, even if you've not yet slept with your bedding bundle due to other commitments (I.e. holidays, room not yet decorated).</p><h3>Do you offer a free returns service?</h3><p>We offer free returns for UK mainland orders. You will need to initiate the return within 30 days to be entitled to a full refund. Please see our <a href=\"/pages/returns-and-refunds\" target=\"_blank\" title=\"Returns and refunds\">returns policy</a>.</p><h3>Are there any exclusions?</h3><p>Please note that Deluxe Washable pillow protectors, Deluxe Washable outer pillow covers, kids bedding and clearance Items are not included in the 30 Night Sleep Trial.</p><p>30 Night Sleep Trials are only available in mainland UK.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_D8mpDn"
+      ],
+      "name": "UK - Bangor Sleep Trial",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_8pEhAX": {
+      "type": "split-media-content",
+      "blocks": {
+        "caption_zJJ3Tt": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_BK3NmK": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "60 Night Sleep Trial",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_Jaf7hH": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We offer a 60 Night Sleep Trial on our wool bedding bundles, which are made up of a duvet, two pillows (or one pillow if you're buying a single size bundle), and a mattress protector or topper.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_gdkByc": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "If, once you've received and used your wool bedding bundle, you're not totally satisfied that it's delivering the benefits of a better night's sleep, we'll honour our 60 Night Sleep Trial and accept a return even if used or washed. You can't say fairer than that!",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "caption_zJJ3Tt",
+        "title_BK3NmK",
+        "text_Jaf7hH",
+        "text_gdkByc"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/60-night-sleep-trial-Uk-updated-1_1.jpg",
+        "image_desktop": "shopify://shop_images/60-night-sleep-trial-Uk-updated-1_1.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_yxQnkd": {
+      "type": "rich-text",
+      "blocks": {
+        "content_n4qDwa": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>What is a wool bedding bundle?</h3><p>A wool bedding bundle is comprised of:</p><ul><li>A duvet of your choice (Classic, Deluxe Washable or Organic Washable)</li><li>2x pillows of your choice (Classic, Deluxe Washable or Organic Washable) or 1x pillow for a single size bundle</li><li>A mattress protector or topper of your choice (Deluxe or Organic)</li></ul><h3>When does my 60 Night Sleep Trial start?</h3><p>Your 60 Night Sleep Trial is effective from the day your bedding bundle is delivered. Unfortunately, we cannot delay the trial, even if you've not yet slept with your bedding bundle due to other commitments (I.e. holidays, room not yet decorated).</p><h3>Do you offer a free returns service?</h3><p>We offer free returns for UK mainland orders. You will need to initiate the return within 60 days to be entitled to a full refund. Please see our <a href=\"/pages/returns-and-refunds\" target=\"_blank\" title=\"Returns and refunds\">returns policy</a>.<br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_n4qDwa"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_4hdejT": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_TjjGAd": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "100 Night Sleep Trial",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_CRFffC": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We offer a 100 Night Sleep Trial on any of our mattresses (excluding junior and nursery mattresses) when bought with the same size Woolroom mattress protector.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_yhEmtf": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "If you don't find you're sleeping better with your mattress, we'll take it back and refund you in full (minus the cost of the protector). All we ask is that you use it for a minimum of 60 nights, and that the mattress returns form is completed and sent to customer service prior to returning/exchanging your mattress.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_TjjGAd",
+        "text_CRFffC",
+        "text_yhEmtf"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/100-night-sleep-trial-UK-updated-1_1.jpg",
+        "image_desktop": "shopify://shop_images/100-night-sleep-trial-UK-updated-1_1.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_ftw3px": {
+      "type": "rich-text",
+      "blocks": {
+        "content_d7mnK9": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Why do I need to buy a Woolroom mattress protector?</h3><p>We can only offer a sleep trial for our mattresses when they're purchased alongside one of our Deluxe Washable or Organic Washable mattress protectors. This is so we can guarantee that your all-new natural mattress is being covered with the finest wool, ensuring maximum performance.</p><p>Other bedding types can hinder the performance of your lovely new mattress, so we require the purchase of a Deluxe Washable or Organic Washable mattress Protector alongside your mattress to guarantee that no external factors are impacting its performance.</p><p><strong>(Please note: The mattress protector has to be the same size as the mattress)</strong></p><h3>When does my 100 Night Sleep Trial start?</h3><p>Your 100 Night Sleep Trial will be effective as of the date of delivery and will be valid for 100 nights. Unfortunately, we cannot delay the trial, even if you have not yet slept on it due to other commitments (I.e. holidays, room not yet decorated or other another reason).</p><h3>How do I care for my wool mattress?</h3><p>It is recommended that you rotate and turn your mattress every week for the first 12 weeks of its life. After the initial 12 week period, we would recommend turning your mattress with every season (note: our mattresses can be very heavy. Please seek assistance when turning your mattress).</p><p>Try and air your mattress on a weekly basis. Simply leave your bedlinen turned back for a few hours each time and allow air to circulate around and through the mattress.</p><p>Treat stains and spills immediately by using dry towels. Do not use detergents or chemical cleaners as this may bleach or disintegrate the fabric.</p><p>Never attempt to roll or fold your mattress. It has been designed and constructed for use only in a flat position.</p><h3>Are there any exclusions?</h3><p>Due to their bespoke nature, we are unable to offer our sleep trial on non-standard sized mattresses. The definition of non-standard sized is any size that is not featured in the product listing.</p><p>Please note: 100 Night Sleep Trials are only available for customers within the Mainland UK.</p><h3>Do you offer a free returns service?</h3><p>As standard for all mattress orders, we offer a free collection service for with our partners, Rhenus. Our customer care team will then handle your return from that point onwards to ensure a swift collection is achieved and your money refunded. There are no charges for this collection and your order will be refunded in full minus the cost of your protector.</p><h3>How do I exchange my mattress?</h3><p>To initiate the exchange of your mattress if you qualify for the 100 night trial, please get in contact with our customer service team via email - info@thewoolroom.com</p><p><strong>Please note: You will not receive a new 100 Night Trial on the exchanged mattress</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_d7mnK9"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_4NNbx",
+    "expandable_key_features_7e9eEh",
+    "split_media_content_HmwLD",
+    "rich_text_qXkkCA",
+    "rich_text_DdGNDe",
+    "split_media_content_8pEhAX",
+    "rich_text_yxQnkd",
+    "split_media_content_4hdejT",
+    "rich_text_ftw3px"
+  ]
+}

@@ -1,0 +1,197 @@
+{% doc %}
+  Product card snippet for displaying a product in a card format.
+
+  @param {object} card_product - The product object to be displayed in the card.
+  @param {string} [section_id] - The unique identifier for the section.
+  @param {string} [context] - The context in which the product card is rendered (e.g., 'pdp', 'product-card').
+  @param {string} [class] - Additional classes to apply to the product card.
+  @param {string} [image_ratio] - The aspect ratio of the product image (default: '1/1').
+  @param {boolean} [lazy_load] - Whether to lazy load the product images (default: true).
+  @param {string} [img_sizes] - The sizes attribute for the product image (default: '(min-width: 990px) 50vw, 100vw').
+  @param {boolean} [show_content_border] - Whether to show a border around the product card content (default: false).
+
+  @example
+  {% render 'card-product',
+    card_product: product,
+    section_id: section.id,
+    context: 'product-card',
+    class: 'custom-class',
+    image_ratio: '1/1',
+    lazy_load: false,
+    img_sizes: '(min-width: 1200px) 33vw, 100vw',
+    show_content_border: true
+  %}
+{% enddoc %}
+
+{% liquid
+  assign product = card_product
+  assign card_image = product.featured_image
+  assign random_number = 'now' | date: '%s'
+  assign section_id = section_id | default: random_number
+  assign id = section_id | append: '-product-card-' | append: product.id
+  assign image_ratio = image_ratio | default: '1/1'
+  assign lazy_load = lazy_load | default: true
+  assign img_sizes = img_sizes | default: '(min-width: 990px) 50vw, 100vw'
+  assign context = context | default: ''
+  assign class = class | default: ''
+  assign show_content_border = show_content_border | default: false
+%}
+
+{%- if product and product != empty -%}
+  <div class="js-compare-content">
+    <div class="js-compare-card">
+      <div>
+        <product-card
+          id="{{ id }}"
+          class="product-card compare-card {{ context }} {{ class }} js-product-card"
+          style="--product-card-image-ratio: {{ image_ratio }};"
+          data-product-id="{{ product.id }}"
+        >
+          {% comment %} Product Card Media {% endcomment %}
+          <div class="compare-card__media">
+            <a
+              href="{{ product.url }}?variant={{ variant.id }}"
+              class="full-unstyled-link product-card__media--link"
+              title="{{ product.title }}"
+            >
+              <span class="visually-hidden">{{ product.title }}</span>
+            </a>
+            <div class="compare-card__image">
+              {{
+                card_image
+                | image_url: width: card_image.width
+                | image_tag: loading: 'lazy', sizes: img_sizes, widths: '144, 288, 432, 576, 720, 864'
+              }}
+            </div>
+          </div>
+          {% comment %} Product Card Content {% endcomment %}
+          <div class="product-card__content {% if show_content_border %} product-card__content--border {% endif %}">
+            <h3 class="product-card__title">
+              <a
+                href="{{ product.url }}?variant={{ variant.id }}"
+                class="full-unstyled-link animated--underline"
+                title="{{ product.title }}"
+              >
+                {{- product.title -}}
+              </a>
+            </h3>
+            <div class="product-card__price">
+              <span class="product-card__price--price">{{ product.price | money }}</span>
+              {% if product.selected_or_first_available_variant.compare_at_price
+                  > product.selected_or_first_available_variant.price
+              %}
+                <span class="product-card__price--compare">({{ product.compare_at_price | money }})</span>
+              {% endif %}
+            </div>
+
+            <a
+              href="{{ product.url }}?variant={{ variant.id }}"
+              class="product-card__link full-unstyled-link"
+              title="{{ product.title }}"
+            >
+              {{ 'sections.product-compare.product.view_product' | t }}
+            </a>
+          </div>
+        </product-card>
+      </div>
+
+      <collapsible-content
+        class="collapsible-content type-button"
+        id="collapsible-content-select-bed-size"
+      >
+        <button
+          slot="header"
+          class="collapsible-content__header"
+          aria-expanded="false"
+        >
+          <div>
+            <span class="collapsible-content__title">
+              {{ 'sections.product-compare.product.description' | t }}
+            </span>
+          </div>
+          <span class="collapsible-content__icon">
+            {% render 'icon-chevron-down' %}
+          </span>
+        </button>
+        <div
+          class="collapsible__content"
+          aria-hidden="true"
+        >
+          <div>
+            <div class="collapsible-content__text rte">
+              {{ product.description }}
+            </div>
+          </div>
+        </div>
+      </collapsible-content>
+    </div>
+
+    {%- liquid
+      assign compare_details = product.metafields.compare.comparison_data.value.technical_specifications.value
+      assign warranty_details = product.metafields.compare.comparison_data.value.warranty.value
+    -%}
+    <div class="js-compare-info">
+      {% for i in (1..2) %}
+        {%- liquid
+          if i == 1
+            assign details_list = compare_details
+            assign details_title = 'sections.product-compare.details.title' | t
+          else
+            assign details_list = warranty_details
+            assign details_title = 'sections.product-compare.warranty.title' | t
+          endif
+        -%}
+
+        {%- if details_list -%}
+          <div class="compare-info" data-product-id="{{ product.id }}">
+            <h3 class="compare-info-title">
+              {{ details_title }}
+            </h3>
+            <div class="compare-info__details">
+              {%- for detail in details_list -%}
+                <div class="compare-info__compare-detail">
+                  <div class="compare-title-section">
+                  {%- if detail.description_icon.value != blank -%}
+                      <span class="compare-detail__icon">
+                        {% render 'ua_icon',
+                          icon: detail.description_icon.value,
+                          height: '15px',
+                          width: '15px',
+                          img_size: '15px',
+                          svg_color: '#769990'
+                        %}
+                      </span>
+                    {%- endif -%}
+                  <h4 class="compare-detail__heading">
+                    {{ detail.detail_name }}
+                  </h4>
+                </div>
+                  <div class="compare-detail__description">
+                    <span class="rte">
+                      {{ detail.detail_description | metafield_tag }}
+                    </span>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {% endfor %}
+
+      <div class="compare-reviews">
+        <h3 class="compare-info-title">
+          {{ 'sections.product-compare.reviews.title' | t }}
+        </h3>
+        <div class="compare-info__details">
+          {% if settings.enable_trustpilot %}
+            {% render 'tp-widget--product-mini', product: product, width: '190px', height: '20px', alignment: 'left' %}
+          {% else %}
+            <div style='{{ jm_style }}' class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}' data-auto-install='false'>
+              {{ product.metafields.judgeme.badge }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

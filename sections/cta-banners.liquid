@@ -1,0 +1,371 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'cta-banner.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'cta-banner.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'cta-banner.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'cta-banner.css' | asset_url }}"></noscript>
+{% endif %}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .card {
+    background-color: {{ section.settings.background_color }};
+  }
+
+  #shopify-section-{{ section.id }} .section-title {
+    color: #3f3f3f;
+    text-align: {{ section.settings.section_title_alignment }};
+    margin-bottom: 30px;
+  }
+
+  .content-align--left { text-align: left; }
+  .content-align--center { text-align: center; }
+  .content-align--right { text-align: right; }
+
+  .button-align--left { justify-content: flex-start; }
+  .button-align--center { justify-content: center; }
+  .button-align--right { justify-content: flex-end; }
+
+  .cta-banner-card__button-wrapper {
+    display: flex;
+    margin-top: 1rem;
+  }
+
+  .media-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: {{ section.settings.image_aspect_ratio | remove: '%' }} / 100;
+    overflow: hidden;
+  }
+
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .content-align-mobile--left {
+      text-align: left;
+    }
+    #shopify-section-{{ section.id }} .content-align-mobile--center {
+      text-align: center;
+    }
+    #shopify-section-{{ section.id }} .content-align-mobile--right {
+      text-align: right;
+    }
+
+    #shopify-section-{{ section.id }} .button-align-mobile--left {
+      justify-content: flex-start;
+    }
+    #shopify-section-{{ section.id }} .button-align-mobile--center {
+      justify-content: center;
+    }
+    #shopify-section-{{ section.id }} .button-align-mobile--right {
+      justify-content: flex-end;
+    }
+  }
+
+  {%- unless section.settings.desktop_force_full_width -%}
+    @media screen and (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        max-width: {{ section.settings.desktop_max_width }}px;
+        margin: 0 auto;
+      }
+    }
+  {%- endunless -%}
+{%- endstyle -%}
+
+<div
+  class="cta-banners section--margins"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+  "
+>
+  {%- if section.settings.section_title != blank -%}
+    <h2 class="section-title">{{ section.settings.section_title }}</h2>
+  {%- endif -%}
+
+  <div class="cta-banners-wrapper page-width">
+    {% for block in section.blocks %}
+      {%- liquid
+        assign card_tag = 'div'
+        if block.settings.url != blank
+          assign card_tag = 'a'
+        endif
+      -%}
+      <{{ card_tag }}
+        class="card cta-banner-card content-container content-align--{{ section.settings.content_alignment }} content-align-mobile--{{ section.settings.content_alignment_mobile }}"
+        {% if card_tag == 'a' %}
+          href="{{ block.settings.url }}"
+          title="{{ block.settings.title }}"
+        {% endif %}
+      >
+        {%- if block.settings.image != blank -%}
+          <div class="cta-banner-card__image-wrapper">
+            <div class="media-wrapper">
+              <div class="media">
+                {%- capture sizes -%}
+                  (min-width: 990px) {% if section.blocks.size <= 2 %}710px{% else %}550px{% endif %}, 
+                  (min-width: 750px) {% if section.blocks.size == 1 %}710px{% else %}550px{% endif %}, 
+                  calc(100vw - 30px)
+                {%- endcapture -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 1420
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: sizes,
+                    widths: '275, 550, 710, 1420',
+                    class: 'cta-banner-card__image'
+                }}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="cta-banner-card__info">
+          <div class="cta-banner-card__info__text">
+            {%- if block.settings.title != blank -%}
+              <h2 class="cta-banner-card__title">{{ block.settings.title }}</h2>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="cta-banner-card__description rte">{{ block.settings.text }}</div>
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.button_label != blank -%}
+            <div class="cta-banner-card__button-wrapper button-align--{{ section.settings.button_alignment }} button-align-mobile--{{ section.settings.button_alignment_mobile }}">
+              <button class="cta-banner-card__button button {{ block.settings.button_style }}">
+                {{- block.settings.button_label | escape -}}
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      </{{ card_tag }}>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CTA Banners",
+  "tag": "section",
+  "class": "section section--cta-banners",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Our Featured Banners"
+    },
+    {
+      "type": "select",
+      "id": "section_title_alignment",
+      "label": "Section title alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_mobile",
+      "label": "Content alignment (mobile)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Button alignment (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment_mobile",
+      "label": "Button alignment (mobile)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "default": "100%",
+      "options": [
+        { "value": "100%", "label": "Square (1:1) (default)" },
+        { "value": "75%", "label": "4:3" },
+        { "value": "66.66%", "label": "3:2" },
+        { "value": "60%", "label": "5:3" },
+        { "value": "56.25%", "label": "16:9" },
+        { "value": "40%", "label": "21:9" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "Desktop: Content Width",
+      "min": 600,
+      "max": 1920,
+      "step": 20,
+      "unit": "px",
+      "default": 820
+    },
+    {
+      "type": "checkbox",
+      "id": "desktop_force_full_width",
+      "label": "Desktop: Force full width",
+      "default": false,
+      "info": "Will override the above setting"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "default": "#FBFAF8",
+      "label": "Background color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "CTA Banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "Title text",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Description text.</p>",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "options": [
+            { "value": "button button--primary", "label": "Primary Default", "group": "Default" },
+            { "value": "button button--secondary button--solid", "label": "Secondary Default", "group": "Default" },
+            { "value": "button button--outline", "label": "Outline", "group": "Outline" },
+            { "value": "button button--outline button--secondary", "label": "Outline Secondary", "group": "Outline" },
+            { "value": "button button--primary button--large", "label": "Primary Large", "group": "Large" },
+            { "value": "button button--secondary button--large", "label": "Secondary Large", "group": "Large" },
+            { "value": "button-link", "label": "Link Default", "group": "Link" },
+            { "value": "button-link button-link--small", "label": "Link Small", "group": "Link" },
+            { "value": "button-link button-link--medium", "label": "Link Medium", "group": "Link" },
+            { "value": "button-link button-link--large", "label": "Link Large", "group": "Link" }
+          ],
+          "default": "button button--outline button--secondary",
+          "label": "Button Style",
+          "visible_if": "{{ block.settings.button_label != blank }}"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Card url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Banners",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}

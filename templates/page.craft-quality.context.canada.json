@@ -1,0 +1,40 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.craft-quality.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "split_media_content_kxJUU": {
+      "settings": {
+        "image_mobile": "shopify://shop_images/split-factory-image-us_1.jpg",
+        "image_desktop": "shopify://shop_images/split-factory-image-us_1.jpg"
+      },
+      "blocks": {
+        "multiline_richtext_dQ4xNe": {
+          "settings": {
+            "text": "<p>Our wool bedding is made by the finest bedding factories in the world. Using years of expert knowledge to create the highest quality bedding products.</p><p>Our bed linen is expertly woven in the renowned Guimaraes region of northern Portugal, by the world's leading craftspeople and individually piece dyed.</p><p>Our mattresses are hand-crafted in South Carolina, USA in a traditionally British way by craftspeople with decades of experience in working with natural fibers.</p><p>We work closely with the family run factories who provide a kind working environment, competitive pay and regular breaks for their workers.<br/></p>"
+          }
+        }
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_yG3iFm",
+    "rich_text_qaDd6",
+    "split_media_content_kxJUU",
+    "split_media_content_PgGdJ",
+    "rich_text_npbLx",
+    "split_media_content_6BMUa",
+    "split_media_content_KmENX"
+  ]
+}

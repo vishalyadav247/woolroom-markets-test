@@ -1,0 +1,52 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.partner-with-us.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "custom_liquid_FE3wWx": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_BDk6JU": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_HeMNWA": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "faqs_PxwNiU": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "faqs_R3FMXU": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_zyUDWK": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "custom_liquid_FQCz4G": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

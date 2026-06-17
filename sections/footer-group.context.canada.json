@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "footer-group.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "custom_liquid_eVNTHE": {
+      "disabled": false,
+      "settings": {
+        "custom_liquid": "<div class=\"klaviyo-form-XSZTyY\"></div>\n<div class=\"klaviyo-form-XGhswP\"></div>"
+      },
+      "blocks": {}
+    },
+    "footer": {
+      "custom_css": [
+        ".footer__additional-logo img {height: auto !important; max-width: 100%; display: block;}"
+      ],
+      "settings": {
+        "content": "<p>Woolroom Canada, 1250 Rene Levesque Blvd, West 20th Floor, Montreal, QC, H3B 4W8</p>",
+        "additional_logo": "shopify://shop_images/WR-QA-2021-small-w.webp",
+        "menu": "footer-menu-ca-1",
+        "additional_menu": "footer-bottom-links-ca",
+        "social_icons": [
+          "instagram-ca",
+          "youtube-ca",
+          "facebook-ca"
+        ]
+      },
+      "blocks": {}
+    }
+  }
+}

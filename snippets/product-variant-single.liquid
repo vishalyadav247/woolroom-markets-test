@@ -1,0 +1,46 @@
+{%- liquid
+    assign variants_available_arr = product.variants | map: 'available'
+    assign variants_option1_arr = product.variants | map: 'option1'
+    assign variants_option2_arr = product.variants | map: 'option2'
+    assign variants_option3_arr = product.variants | map: 'option3'
+    assign product_form_id = 'product-form-' | append: section.id
+-%}
+  
+{%- for option in product.options_with_values -%}
+      {%- for value in option.values -%}
+        {% unless value contains 'Default Title' %}
+            <div class="select">
+          {%- liquid
+            assign option_disabled = true
+            for option1_name in variants_option1_arr
+              case option.position
+                when 1
+                  if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                    assign option_disabled = false
+                  endif
+                when 2
+                  if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                    assign option_disabled = false
+                  endif
+                when 3
+                  if option1_name == product.selected_or_first_available_variant.option1 and variants_option2_arr[forloop.index0] == product.selected_or_first_available_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                    assign option_disabled = false
+                  endif
+              endcase
+            endfor
+          -%}
+          <span
+              value="{{ value | escape }}"
+              data-value="{{ value }}"
+              selected="selected"
+          >
+              {% if option_disabled -%}
+              {{- 'products.product.value_unavailable' | t: option_value: value -}}
+              {%- else -%}
+              {{- value -}}
+              {%- endif %}
+          </span>
+        </div>
+        {% endunless %}
+      {% endfor %}
+{% endfor %}

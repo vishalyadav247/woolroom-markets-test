@@ -1,0 +1,202 @@
+{% liquid
+  echo 'component-cart.css' | asset_url | stylesheet_tag
+  echo 'component-cart-items.css' | asset_url | stylesheet_tag
+  echo 'component-totals.css' | asset_url | stylesheet_tag
+  echo 'component-price.css' | asset_url | stylesheet_tag
+  echo 'component-discounts.css' | asset_url | stylesheet_tag
+  echo 'component-loading-overlay.css' | asset_url | stylesheet_tag
+%}
+
+<link href="{{ 'template-cart-page.css' | asset_url }}" rel="stylesheet" fetchpriority="high">
+
+{%- style -%}
+  #template-cart product-card .jdgm-prev-badge__text {
+    visibility: visible !important;
+  }
+
+  #template-cart{
+    overflow-x: hidden;
+  }
+
+  #template-cart .header__icon--cart{
+    pointer-events: none;
+    cursor: default;
+  }
+
+  #template-cart .message-drawer,
+  #template-cart .complementary-products__container,
+  #template-cart crossell-product-recommendations,
+  #template-cart upsell-product-recommendations{
+    display: none;
+  }
+
+  #MainContent cart-drawer.drawer{
+    position: unset;
+    z-index: unset;
+    left: unset;
+    right: unset;
+    width: 100%;
+    top: 0;
+    visibility: visible;
+    height: auto;
+    display: block;
+    justify-content: unset;
+  }
+
+  #MainContent .cart-drawer__overlay:empty{
+    display: none;
+  }
+
+  #MainContent cart-drawer.drawer .drawer__inner,  
+  #MainContent cart-drawer.is-empty .drawer__inner {
+      height: 100%;
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
+      border: 0;
+      transform: unset;
+  }
+
+  #MainContent cart-drawer.drawer .drawer__close{
+    display: none;
+  }
+
+
+  #template-cart .cart-drawer .cart-items thead tr{
+    display: flex;
+    margin-bottom: 0;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+
+  #template-cart .cart-drawer .cart-items thead th#CartDrawer-ColumnTotal{
+    width: 50%;
+  }
+
+  #template-cart .cart-drawer{
+    padding: 0;
+  }
+
+  #template-cart .cart-item__price-wrapper{
+    display: block;
+    width:100%;
+  }
+
+  #template-cart .cart-drawer .cart-items td{
+    justify-content: flex-start;
+  }
+
+  @media screen and (min-width: 750px) {
+    #template-cart .drawer__footer{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+
+    #template-cart .cart-drawer .cart-items td,
+    #template-cart .cart-drawer .cart-items thead tr th{
+      order: 1;
+    }
+
+    #template-cart .cart-drawer .cart-items thead th#CartDrawer-ColumnProduct{
+      width:100%;
+    }
+
+    #template-cart .cart-drawer .cart-items thead th#CartDrawer-ColumnQuantity{
+      width: 20%;
+      padding-left: 0;
+      padding-bottom: var(--space-3);
+    }
+
+    #template-cart .cart-drawer .cart-items thead th#CartDrawer-ColumnTotal{
+      order:4;
+      width: 10%;
+    }
+
+    #template-cart .cart-drawer .cart-item__image{
+      width:100%;
+    }
+
+
+    #template-cart .cart-drawer .cart-items .cart-item__quantity{
+      grid-row: 1 / 2;
+    }
+
+    #template-cart .cart-drawer .cart-item__media{
+      /* width:20%; */
+    }
+
+    #template-cart .cart-drawer .cart-item__details{
+      /* width:inherit; */
+    }
+
+   
+
+    #template-cart .cart-drawer .cart-items td.cart-item__totals{
+      order: 4;
+      /* width:20%; */
+    }
+
+    #template-cart .cart-drawer .cart-items td {
+      padding-top: var(--space-4);
+    }
+
+  }
+
+  @media screen and (min-width: 990px) {
+    #template-cart .cart-drawer .cart-items thead th#CartDrawer-ColumnQuantity .visually-hidden{
+      position: relative!important;
+      overflow: visible;
+      width: unset;
+      height: unset;
+      margin: inherit;
+      padding: inherit;
+      border: 0;
+      clip: unset;
+    }
+  }
+
+  #template-cart cart-drawer-items.is-empty + .drawer__footer{
+    display:none;
+  }
+
+  #template-cart .drawer__footer{
+    border-top:none;
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: var(--padding-sections-mobile);
+    padding-bottom: var(--padding-sections-mobile);
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: var(--padding-sections-desktop);
+      padding-bottom: var(--padding-sections-desktop);
+    }
+  }
+{%- endstyle -%}
+
+<div id="MainCart" class="page-width section-{{ section.id }}-padding">
+  <div class="main-cart__inner">
+    {%- render 'ua_cart-drawer', is_cart_page: true -%}
+  </div>
+</div>
+
+{% comment %} Circumvents error when loading cart items in liquid {% endcomment %}
+<script defer>
+  document.addEventListener('DOMContentLoaded', function() {
+    const cartItems = document.querySelector('#MainCart cart-drawer');
+    if (cartItems) cartItems.initialLoad();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart-items.name",
+  "settings": [
+  ]
+}
+{% endschema %}

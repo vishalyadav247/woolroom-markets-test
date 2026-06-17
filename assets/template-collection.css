@@ -1,0 +1,113 @@
+@media screen and (max-width: 749px) {
+  .collection .grid__item:only-child {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .collection .slider.slider--tablet {
+    margin-bottom: var(--space-3);
+  }
+}
+
+.collection .loading-overlay {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+  width: 100%;
+  padding: 0 var(--padding-sections-mobile);
+  opacity: 0.7;
+}
+
+@media screen and (min-width: 750px) {
+  .collection .loading-overlay {
+    padding-left: var(--padding-sections-desktop);
+    padding-right: var(--padding-sections-desktop);
+  }
+}
+
+.collection.loading .loading-overlay {
+  display: block;
+}
+
+.collection--empty .title-wrapper {
+  margin-top: var(--space-20);
+  margin-bottom: calc(var(--space-20) + var(--space-10));
+}
+
+@media screen and (max-width: 989px) {
+  .collection .slider--tablet.product-grid {
+    scroll-padding-left: var(--space-3);
+  }
+}
+
+.collection__description > * {
+  margin: 0;
+}
+
+.collection__title.title-wrapper {
+  margin-bottom: var(--space-9);
+}
+
+.collection__title .title:not(:only-child) {
+  margin-bottom: var(--space-2);
+}
+
+@media screen and (max-width: 749px) {
+  .collection__title .collection__description > * {
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: center;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .collection__title--desktop-slider .title {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-size-2xl);
+  }
+
+  .collection__title.title-wrapper--self-padded-tablet-down {
+    padding: 0 var(--padding-sections-desktop);
+  }
+
+  .collection slider-component:not(.page-width-desktop) {
+    padding: 0;
+  }
+
+  .collection--full-width slider-component:not(.slider-component-desktop) {
+    padding: 0 var(--padding-sections-mobile);
+    max-width: none;
+  }
+}
+
+.collection__view-all a:not(.link) {
+  margin-top: var(--space-2);
+}
+
+.product-grid .product-card__content {
+  border: var(--space-pixel) solid rgb(var(--color-clay-stroke));
+  border-top: none;
+}
+
+/* Split collection template */
+.split-collection {
+  padding-bottom: var(--space-24);
+}
+
+.split-collection__heading {
+  padding-top: var(--space-24);
+  margin-bottom: var(--space-24);
+}
+
+.split-collection + .split-collection .split-collection__heading {
+  border-top: var(--space-pixel) solid rgb(var(--color-clay-stroke));
+}
+
+.split-collection__title,
+.split-collection__description {
+  max-width: 80rem;
+}

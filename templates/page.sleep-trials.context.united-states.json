@@ -1,0 +1,746 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.sleep-trials.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_XYP8B": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_BqtEJ": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Here at Woolroom we know the importance of a good night's sleep. The average person spends more than a third of their lives (26 years!) in bed. With that in mind, can you afford not to be entirely comfortable and well rested?</p><p>Wool is a fantastic fiber that can enhance your sleep immeasurably. This is achieved largely because of its incredible ability to regulate your temperature - naturally.</p><p>In addition to this, wool promotes an environment so dry <em>(because it can desorb moisture back into the environment)</em>that dust-mites simply will not inhabit it - great if you suffer from a dust mite allergy <em>(a staggering 20% of us will in our lifetime!)</em>, eczema or asthma.</p><h2>Guaranteed Better Sleep or Your Money Back on Selected Lines</h2><p>We're so confident that our wool bedding can enhance your sleep that we give...</p><ul><li><strong>30 Night Sleep Trial</strong> on any individual bedding item which includes the following; comforters, pillows, mattress protectors and mattress pads*<br/></li><li><strong>60 Night Sleep Trial</strong> on bedding bundles which consist of the following; comforter, pillow(s) and a mattress protector or pad<br/></li><li><strong>100 Night Sleep Trial</strong> on the Classic, Deluxe, Luxury or Hybrid Latex Wooly Mattress, or Wooly/Latex Mattress Topper when purchased with a Deluxe or Organic Washable Wool Mattress Protector<br/><br/><br/><em>*exclusions may apply. Full list of products can be found below.</em></li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "content_BqtEJ"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "split_media_content_dUXj4": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1000,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Night-Sweats-Comforters_1.jpg",
+        "image_desktop": "shopify://shop_images/Night-Sweats-Comforters_1.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "caption_DKLfU9": {
+          "type": "caption",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_tGgktr": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "30 Night Sleep Trial",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_qm7NTa": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We guarantee that with wool bedding from Woolroom you’ll enjoy the benefits of a better night’s sleep from day one. Why?",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_6nfgKx": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Because we know that using wool in bedding, compared to other materials like feather, down or synthetic, gives much greater sleep benefits. The combined benefits of wools natural built-in temperature regulation, moisture control and hypoallergenic properties gives us the confidence to guarantee you’ll sleep better than with your existing bedding solution - full stop.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_h89dm6": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "While one individual product will certainly help, the ultimate and always advised solution is the full bedding set. This will improve your quality of sleep by up to 25% and provide you with the very best temperature regulation properties by cocooning yourself in wool.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_rhdBiq": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_DKLfU9",
+        "title_tGgktr",
+        "text_qm7NTa",
+        "text_6nfgKx",
+        "text_h89dm6",
+        "button_rhdBiq"
+      ],
+      "name": "Split Media content"
+    },
+    "rich_text_PgkJC": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_BKHghg": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>If, once you've received and used your wool bedding, you're not totally satisfied that it's delivering the benefits of a better night's sleep we'll honor our 30 Night Sleep Trial and accept a return even if used or washed. Our customers' satisfaction is our number one priority!<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_BKHghg"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "faqs_ehHYT": {
+      "type": "faqs",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": true,
+        "desktop_max_width": 820,
+        "header-7811a532c5272bac6beeae78cb6ff5ab": null,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#3f3f3f",
+        "header-4fcc7bb4a85152ae0dd4e75cdd686fdf": null,
+        "title": "30 Night Sleep Trial FAQs",
+        "description": "",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "header-fac315c3a16e7df6b38894b76fc33b3d": null,
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      },
+      "blocks": {
+        "faq_jybtE": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "Which products are included in the 30 Night Sleep Trial?",
+            "content": "<p>To be eligible for a 30 Night Sleep Trial, you must purchase any of the following products:</p><ul><li>Wool Comforter (Classic, Deluxe or Organic Washable) </li><li>Wool Pillow (Classic, Deluxe or Organic Washable)</li><li>Mattress Protector or Pad (Deluxe or Organic)</li></ul><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": true
+          }
+        },
+        "faq_6BM3R": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "When does my 30 Night Sleep Trial start?",
+            "content": "<p>Your 30 Night Sleep Trial is effective from the day your bedding is delivered. Unfortunately, we cannot delay the trial. Even if you have not slept with your bedding due to other commitments (i.e. vacations, room not decorated yet, moving or relocating). </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_cfrcR": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "Do you offer a returns service?",
+            "content": "<p>We offer returns for all orders as standard using UPS. You will need to follow the process as outlined in our Returns section to request a return. Our customer care team will then handle your return from that point onwards to ensure a swift return is completed.</p>",
+            "button_text": "Returns and Refunds Procedure",
+            "button_url": "https://www.thewoolroom.com/en-us/pages/returns-and-refunds",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_Di7bn": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "Are there any exclusions?",
+            "content": "<p>Please note that all kids bedding, clearance items, Deluxe Pillow Protectors, Organic Outer Pillow Covers, Deluxe Outer Pillow Covers and extra wool filling are not included in the 30 Night Sleep Trial. 30 Night Sleep Trials are only available in mainland US and Canada. Please note that bed linen is not eligible for a sleep trial.</p>",
+            "button_text": "Read More",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_jybtE",
+        "faq_6BM3R",
+        "faq_cfrcR",
+        "faq_Di7bn"
+      ],
+      "name": "FAQs"
+    },
+    "split_media_content_nBLFm": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1000,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/us-60-night-sleep-trial_1.jpg",
+        "image_desktop": "shopify://shop_images/us-60-night-sleep-trial_1.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "caption_HxdVEm": {
+          "type": "caption",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_ajVxtp": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "60 Night Sleep Trial",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_RYLQt3": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "At Woolroom, we offer a longer, 60 night sleep trial for our wool bedding bundles.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_LijwWr": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Buying a bedding bundle (instead of individual bedding items) is the easiest, healthiest, and most cost-effective way to transform your bed. Each bundle includes customizable wool bedding layers that work together to naturally regulate temperature, wick moisture, and create the perfect sleep environment.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_7nh3Pz": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "If, once you've received your wool bedding bundle or set, you're not totally satisfied, we'll honor our 60 Night Sleep Trial. Better sleep or your money back!",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "button_fjWUNK": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_HxdVEm",
+        "title_ajVxtp",
+        "text_RYLQt3",
+        "text_LijwWr",
+        "text_7nh3Pz",
+        "button_fjWUNK"
+      ],
+      "name": "Split Media content"
+    },
+    "rich_text_NHKi3": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_HPbJbx": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>If, once you've received your wool bedding bundle or set, you're not totally satisfied, we'll honor our 60 Night Sleep Trial. Better sleep or your money back!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_HPbJbx"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "faqs_6yTYd": {
+      "type": "faqs",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": true,
+        "desktop_max_width": 820,
+        "header-3f9fe56b71ef01222e2f44ba451382f6": null,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#3f3f3f",
+        "header-4cdaa21d12b36d187869b2ba0b3f46f0": null,
+        "title": "60 Night Sleep Trial FAQs",
+        "description": "",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "header-301a84d3901655ecd1e1288f30acb571": null,
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      },
+      "blocks": {
+        "faq_wYxHD3": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "What is included in a wool bedding bundle?",
+            "content": "<p>A wool bedding bundle is comprised of:</p><ul><li>A duvet of your choice (Classic, Deluxe Washable or Organic Washable)</li><li>2x pillows of your choice (Classic, Deluxe Washable or Organic Washable) or 1x pillow for a single size bundle</li><li>A mattress protector or topper of your choice (Deluxe or Organic)</li></ul>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": true
+          }
+        },
+        "faq_tr4Vhn": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "When does my 60 Night Sleep Trial start?",
+            "content": "<p>Your 60 Night Sleep Trial is effective from the day your bedding is delivered. Unfortunately, we cannot delay the trial. Even if you have not slept with your bedding due to other commitments (i.e. vacations, room not decorated yet, moving or relocating). </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_WKPBQf": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "Do you offer returns service?",
+            "content": "<p>We offer returns for all orders as standard using UPS. You will need to follow the process as outlined in our Returns section to request a return. Our customer care team will then handle your return from that point onwards to ensure a swift return is completed.</p>",
+            "button_text": "Returns and Refunds Procedure",
+            "button_url": "https://www.thewoolroom.com/en-us/pages/returns-and-refunds",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_wYxHD3",
+        "faq_tr4Vhn",
+        "faq_WKPBQf"
+      ],
+      "name": "FAQs"
+    },
+    "split_media_content_XHaiV": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1000,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/night-sweats-Mattresses_1.jpg",
+        "image_desktop": "shopify://shop_images/night-sweats-Mattresses_1.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "caption_NRyBLY": {
+          "type": "caption",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_PyaAbK": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "100 Night Sleep Trial",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_W8UfLe": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We offer an extensive collection of Mattresses and Toppers to the US market and will be offering a 100 night sleep trial, meaning you can take the risk out of your purchase.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_hgwnin": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "The trial is designed to be risk free and straightforward, giving you plenty of time to try our products with the reassurance that you will be refunded if you're still not happy.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_3yAbYc": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "If you buy either the Classic, Deluxe, Luxury or Hybrid Latex Wooly Mattress or Wooly/Latex Mattress Topper and don't find that you sleep considerably better after a 100 night period, we'll have the the mattress or topper collected and refund to you in full (minus cost of the protector).",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_R3GbDg": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_NRyBLY",
+        "title_PyaAbK",
+        "text_W8UfLe",
+        "text_hgwnin",
+        "text_3yAbYc",
+        "button_R3GbDg"
+      ],
+      "name": "Split Media content"
+    },
+    "rich_text_zG6iT": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_8CALMN": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>It's important to note, however, that this trial is only valid when you purchase and use one of our Deluxe or Organic Washable Wool Mattress Protectors (this must have been purchased in tandem with your mattress/topper to be eligible).</p><p><a href=\"https://www.thewoolroom.com/en-us/pages/terms-and-conditions\" target=\"_blank\" title=\"https://www.thewoolroom.com/en-us/pages/terms-and-conditions\"><span style=\"text-decoration:underline\"><strong>Full terms and conditions can be found here &gt;</strong></span></a></p><p>*Please note: There is a minimum trial period of 60 nights. This is so that it gives your new mattress the opportunity to adjust to you and for the natural materials to settle down. This length of time gives you and your mattress the opportunity to fall in love and mould into the surface layers. For this reason we adhere to this length of time.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_8CALMN"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "faqs_gQVqx": {
+      "type": "faqs",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": true,
+        "desktop_max_width": 820,
+        "header-a3fed34896a7f2fa3541c350172d2c4d": null,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#3f3f3f",
+        "header-0c5161b3b9a3c6aa34f2de0dc785a61d": null,
+        "title": "100 Night Sleep Trial FAQs",
+        "description": "",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "header-0a5230546cad23df40ad7087d3605928": null,
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      },
+      "blocks": {
+        "faq_4xNr3g": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "Why do I need to Buy One of Your Wool Mattress Protectors?",
+            "content": "<p>We can only provide your trial for the Classic, Deluxe, Luxury or Hybrid Latex Wooly Mattress, or Wooly/Latex Mattress Topper when purchased alongside one of our Deluxe or Organic Washable Wool Mattress protectors because this way we can guarantee that your all-new natural mattress is being covered with the finest level of wool - this will ensure you get maximum performance from your new bed. <br/><br/>Other bedding types can hinder the performance of your lovely new mattress so to guarantee that no external factors are impacting its performance we require the purchase of a Deluxe or Organic Washable Wool Mattress Protector alongside your mattress or topper.</p><p></p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": true
+          }
+        },
+        "faq_xTzYMN": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "When does my 100 Night Sleep Trial start?",
+            "content": "<p>Your 100 Night Sleep Trial is effective from the day your bedding is delivered. Unfortunately, we cannot delay the trial. Even if you have not slept with your bedding due to other commitments (i.e. vacations, room not decorated yet, moving or relocating). </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_3GNXVx": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "Do you offer free returns service?",
+            "content": "<p>If you don't find your Classic, Deluxe or Luxury Wooly Mattress, or Wooly Mattress Topper to be the most comfortable product you've ever slept on and wish to send it back then we fully understand. As standard for all Mattress orders we offer a free collection service for with our partners, LoadUp. Our Wooly Mattress Toppers will need to be returned via FedEx. <br/><br/>To arrange your collection you will need to follow the process outlined in our Returns section to request a return. Our customer care team will then handle your return from that point onwards to ensure a swift collection is achieved and your money refunded. There are no charges for this collection your order will be refunded in full minus the cost of your protector.</p><p>Please note: 100 night sleep trials are only available for customers within the Mainland US.</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_HjanMJ": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "Are there any exclusions?",
+            "content": "<p>Due to their bespoke nature, we are unable to offer our sleep trial on non-standard sized mattresses. The definition of non-standard sized is any size that is not featured in the product listing.</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_4xNr3g",
+        "faq_xTzYMN",
+        "faq_3GNXVx",
+        "faq_HjanMJ"
+      ],
+      "name": "FAQs"
+    },
+    "ua_product_carousel_RtVAC": {
+      "type": "ua_product_carousel",
+      "disabled": false,
+      "settings": {
+        "header-3d2fb8cbae4bc0fe56091809ac8c77c3": null,
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 30,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 25,
+        "header-de798e539160bd02cb791ad8de677229": null,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Discover your perfect sleep sanctuary with wool bedding",
+        "description": "",
+        "header-c0ab130436caa929afef45521f2d3106": null,
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "header-1bcf8ee39e84a2a4e36e86ed539af39f": null,
+        "products": [
+          "deluxe-washable-wool-waterproof-mattress-protector",
+          "deluxe-wool-mattress-pad",
+          "luxury-wooly-mattress",
+          "deluxe-wool-mattress-topper",
+          "deluxe-washable-wool-pillow",
+          "deluxe-washable-bedding-set-light",
+          "deluxe-washable-wool-pillow-us",
+          "deluxe-washable-wool-pillow-kingsize"
+        ],
+        "collection": "",
+        "products_to_show": 8
+      },
+      "blocks": {},
+      "block_order": [],
+      "name": "Product Carousel"
+    },
+    "category_hero_banner_zRMTGJ": {
+      "settings": {
+        "alignment_desktop": "center"
+      },
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_XYP8B",
+    "split_media_content_dUXj4",
+    "rich_text_PgkJC",
+    "faqs_ehHYT",
+    "split_media_content_nBLFm",
+    "rich_text_NHKi3",
+    "faqs_6yTYd",
+    "split_media_content_XHaiV",
+    "rich_text_zG6iT",
+    "faqs_gQVqx",
+    "ua_product_carousel_RtVAC"
+  ]
+}

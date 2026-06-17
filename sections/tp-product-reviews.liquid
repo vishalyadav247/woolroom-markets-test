@@ -1,0 +1,72 @@
+<div
+  class="js-tp-product-reviews tp-product-reviews section--margins page-width"
+  id="pdp-product-reviews"
+  data-trustpilot-section="{{- section.id -}}"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+  "
+>
+  {% render 'tp-widget--product-reviews', product: product %}
+</div>
+
+{% schema %}
+{
+  "name": "TP Product Reviews",
+  "tag": "section",
+  "class": "section section--tp-product-reviews",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "TP Product Reviews",
+      "category": "Other"
+    }
+  ]
+}
+{% endschema %}

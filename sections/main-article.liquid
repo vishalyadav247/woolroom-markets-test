@@ -1,0 +1,516 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'section-blog-post.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'section-blog-post.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+{% else %}
+  <link
+    href="{{ 'section-blog-post.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="section-blog-post" href="{{ 'section-blog-post.css' | asset_url }}"></noscript>
+{% endif %}
+
+<style>
+  .blog-split-content {
+    display: flex;
+    align-items: center;
+    background-color: #f4e6d9;
+    flex-direction: row; /* Default: image on the right */
+    margin: 40px 0px;
+  }
+
+  .blog-split-content__image,
+  .blog-split-content__text {
+    width: 50%;
+  }
+
+  .blog-split-content__text {
+    padding: 40px;
+  }
+
+  .blog-split-content__text p {
+    font-size: 14px;
+  }
+
+  .blog-split-content__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0px;
+  }
+
+  /* Mobile: stack with image first */
+  @media (max-width: 989px) {
+    .blog-split-content {
+      flex-direction: column;
+    }
+
+    .blog-split-content__image,
+    .blog-split-content__text {
+      width: 100%;
+    }
+
+    .blog-split-content__image {
+      order: -1; /* Put image first */
+      padding-bottom: 0;
+    }
+  }
+
+  .blog-split-content__image,
+  .blog-split-content__text {
+    width: 50%;
+  }
+
+  .blog-split-content__image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 0px !important;
+    object-fit: cover;
+  }
+
+  /* Reverse direction: image on right (default desktop) */
+  .blog-split-content--reverse {
+    flex-direction: row-reverse;
+  }
+
+  /* Responsive stack: image first on mobile */
+  @media (max-width: 989px) {
+    .blog-split-content {
+      flex-direction: column;
+    }
+
+    .blog-split-content--reverse {
+      flex-direction: column;
+    }
+
+    .blog-split-content__image,
+    .blog-split-content__text {
+      width: 100%;
+      padding: 0;
+    }
+
+    .blog-split-content__image {
+      padding-bottom: 20px;
+    }
+  }
+
+  @media (max-width: 989px) {
+    .blog-split-content {
+      flex-direction: column;
+    }
+
+    .blog-split-content__image,
+    .blog-split-content__text {
+      width: 100% !important;
+      padding-right: 0;
+    }
+
+    .blog-split-content__text {
+      padding: 0px 10px 30px !important;
+    }
+  }
+
+  .article-template ul:not(.slider),
+  .article-template ol {
+    list-style-position: outside;
+    padding-left: 18px;
+  }
+
+  .article-template .rte slideshow-indicators ul {
+    padding: 0;
+  }
+
+  .article-template > .article-product-carousel {
+    --slider-space: var(--space-12);
+  }
+
+  .article-template > .article-product-carousel .collection__title {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 var(--slider-space);
+  }
+
+  .article-template > .article-product-carousel .slider.slider--desktop .slider__slide:first-child {
+    margin-left: var(--slider-space);
+    scroll-margin-left: var(--slider-space);
+  }
+  .article-template > .article-product-carousel .slider.slider--desktop .slider__slide {
+    scroll-margin-left: var(--slider-space);
+  }
+  @media screen and (min-width: 750px) {    
+    .article-template > .article-product-carousel {
+      --slider-space: var(--padding-sections-tablet);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .article-template > .article-product-carousel {
+      --slider-space: var(--padding-sections-desktop);
+    }
+  }
+</style>
+
+{%- liquid
+  assign blog_carousel_entries = blank
+  assign blog_carousel_count = 0
+  if article.metafields.custom.blog_carousels != blank
+    assign blog_carousel_entries = article.metafields.custom.blog_carousels.value
+    if blog_carousel_entries != blank
+      assign blog_carousel_count = blog_carousel_entries.size
+    endif
+  endif
+-%}
+
+<article class="article-template">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when '@app' -%}
+        <div class="page-width page-width--narrow">
+          {% render block %}
+        </div>
+      {%- when 'featured_image' -%}
+        {%- if article.image -%}
+          <div class="article-template__hero-container" {{ block.shopify_attributes }}>
+            <div
+              class="article-template__hero-{{ block.settings.image_height }} media"
+              itemprop="image"
+              {% if block.settings.image_height == 'adapt' and article.image %}
+                style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"
+              {% endif %}
+            >
+              <img
+                srcset="
+                  {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
+                  {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
+                  {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
+                  {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
+                  {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
+                  {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
+                  {{ article.image | image_url }} {{ article.image.width }}w
+                "
+                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
+                src="{{ article.image | image_url: width: 1100 }}"
+                loading="eager"
+                fetchpriority="high"
+                width="{{ article.image.width }}"
+                height="{{ article.image.height }}"
+                alt="{{ article.image.alt | escape }}"
+              >
+            </div>
+          </div>
+        {%- endif -%}
+
+      {%- when 'title' -%}
+        <header class="page-width page-width--narrow" {{ block.shopify_attributes }}>
+          <h1 class="article-template__title" itemprop="headline">{{ article.title | escape }}</h1>
+          {%- if block.settings.blog_show_date -%}
+            <span class="circle-divider caption-with-letter-spacing" itemprop="dateCreated pubdate datePublished">
+              {{- article.published_at | time_tag: format: 'date' -}}
+            </span>
+          {%- endif -%}
+          {%- if block.settings.blog_show_author -%}
+            <span class="caption-with-letter-spacing">
+              <span itemprop="name">{{ article.author }}</span>
+            </span>
+          {%- endif -%}
+        </header>
+
+      {%- when 'content' -%}
+        <div
+          class="article-template__content section--margins page-width page-width--narrow rte"
+          itemprop="articleBody"
+          style="
+            --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+            --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+            --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+            --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+            --background-color: {{ section.settings.background_color }};
+            --max-width: {{ section.settings.desktop_max_width }}px;
+            --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+            --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+          "
+          {{ block.shopify_attributes }}
+        >
+          {{ article.content }}
+        </div>
+
+      {%- when 'share' -%}
+        <div class="article-template__social-sharing page-width page-width--narrow" {{ block.shopify_attributes }}>
+          {% assign share_url = request.origin | append: article.url %}
+          {% render 'share-button', block: block, share_link: share_url %}
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+
+  {% if blog_carousel_count > 0 and blog_carousel_entries != blank %}
+    {% for blog_carousel in blog_carousel_entries %}
+      {% render 'article-blog-product-carousel',
+        carousel: blog_carousel,
+        section_id: section.id,
+        index: forloop.index %}
+    {% endfor %}
+  {% endif %}
+</article>
+
+{% if blog_carousel_count > 0 %}
+  <script>
+    (function() {
+      function relocateArticleCarousels(scope) {
+        if (!scope || !scope.querySelectorAll) {
+          return;
+        }
+
+        const sliderPlaceholders = Array.prototype.slice.call(scope.querySelectorAll('[data-slider]'));
+        const articleCarousels = Array.prototype.slice.call(scope.querySelectorAll('.article-product-carousel[data-slider-reference]'));
+
+        if (!sliderPlaceholders.length || !articleCarousels.length) {
+          return;
+        }
+
+        const carouselsByReference = articleCarousels.reduce(function(map, carousel) {
+          var key = carousel.getAttribute('data-slider-reference');
+          if (key) {
+            if (!map[key]) {
+              map[key] = [];
+            }
+            map[key].push(carousel);
+          }
+          return map;
+        }, {});
+
+        sliderPlaceholders.forEach(function(placeholder) {
+          const key = placeholder.getAttribute('data-slider');
+          const matches = key && carouselsByReference[key];
+          if (!matches || !matches.length) {
+            return;
+          }
+
+          const matchedCarousel = matches.shift();
+          placeholder.parentNode.insertBefore(matchedCarousel, placeholder);
+          placeholder.parentNode.removeChild(placeholder);
+        });
+
+        // Notify slideshow-indicators that carousels have been relocated
+        window.dispatchEvent(new Event('carousel-relocated'));
+
+        // Manually reset to first slide after relocation
+        const sliders = document.querySelectorAll('.article-product-carousel .slider');
+
+        const resetSlider = (slider) => {
+          slider.style.scrollBehavior = 'auto';
+          slider.scrollLeft = 0;
+          slider.style.scrollBehavior = '';
+        };
+
+        requestAnimationFrame(function() {
+          sliders.forEach(resetSlider);
+        });
+
+        setTimeout(() => {
+          sliders.forEach(resetSlider);
+        }, 3000);
+      }
+
+      function handlePlacementEvent(event) {
+        const target = event && event.target ? event.target : document;
+        let templates = [];
+
+        if (target.classList && target.classList.contains('article-template')) {
+          templates = [target];
+        } else if (target.querySelectorAll) {
+          templates = Array.prototype.slice.call(target.querySelectorAll('.article-template'));
+        }
+
+        if (!templates.length) {
+          return;
+        }
+
+        templates.forEach(relocateArticleCarousels);
+      }
+
+      handlePlacementEvent();
+    })();
+  </script>
+{% endif %}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "articleBody": {{ article.content | strip_html | json }},
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ request.origin | append: page.url | json }}
+    },
+    "headline": {{ article.title | json }},
+    {% if article.excerpt != blank %}
+      "description": {{ article.excerpt | strip_html | json }},
+    {% endif %}
+    {% if article.image %}
+      "image": [
+        {{ article | image_url: width: 1920 | prepend: "https:" | json }}
+      ],
+    {% endif %}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "author": {
+      "@type": "Person",
+      "name": {{ article.author | json }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-article.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "t:sections.split-media-content.desktop_max_width.label",
+      "min": 600,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Foreground Color",
+      "default": "#3f3f3f"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "featured_image",
+      "name": "t:sections.main-article.blocks.featured_image.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "image_height",
+          "options": [
+            {
+              "value": "adapt",
+              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__1.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__2.label"
+            }
+          ],
+          "default": "adapt",
+          "label": "t:sections.main-article.blocks.featured_image.settings.image_height.label",
+          "info": "t:sections.main-article.blocks.featured_image.settings.image_height.info"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main-article.blocks.title.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "blog_show_date",
+          "default": true,
+          "label": "t:sections.main-article.blocks.title.settings.blog_show_date.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "blog_show_author",
+          "default": false,
+          "label": "t:sections.main-article.blocks.title.settings.blog_show_author.label"
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "t:sections.main-article.blocks.content.name",
+      "limit": 1
+    },
+    {
+      "type": "share",
+      "name": "t:sections.main-article.blocks.share.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "share_label",
+          "label": "t:sections.main-article.blocks.share.settings.text.label",
+          "default": "Share"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-article.blocks.share.settings.featured_image_info.content"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-article.blocks.share.settings.title_info.content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

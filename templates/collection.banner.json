@@ -1,0 +1,153 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "category_hero_banner_Q9FMRH": {
+      "type": "category-hero-banner",
+      "settings": {
+        "layout": "40",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 25,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 25,
+        "title": "{{ collection.title }}",
+        "description": "{{ collection.description }}<p>{{ collection.metafields.custom.sami_label_banner.value }}</p>",
+        "truncate_description": true,
+        "truncate_description_length": 1000,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "image_desktop": "{{ collection.image }}",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "quick_category_links_k6F3Xt": {
+      "type": "quick-category-links",
+      "name": "Quick Category Links",
+      "settings": {
+        "collections": "{{ collection.metafields.custom.quick_links_row.value }}",
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "link_type": "image",
+        "border_top": true,
+        "border_bottom": true,
+        "border_color": "#ffffff"
+      }
+    },
+    "main_collection_product_grid_split_NmKxtK": {
+      "type": "main-collection-product-grid-split",
+      "name": "Collection Grid Split",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "split_collections_market": "{{ collection.metafields.custom.split_collection_list_uk.value }}",
+        "split_collections": []
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 44,
+        "products_per_page": 300
+      }
+    },
+    "rich_text_CnLtk7": {
+      "type": "rich-text",
+      "blocks": {
+        "content_JUEJFM": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "{{ collection.metafields.custom.bottom_seo_content | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "content_JUEJFM"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "faqs_gRjUEr": {
+      "type": "faqs",
+      "blocks": {
+        "faq_wVtpQC": {
+          "type": "faq",
+          "repeater": "{{ collection.metafields.custom.faq_uk.value }}",
+          "settings": {
+            "title": "{{ block.repeater.title.value }}",
+            "content": "{{ block.repeater.content | metafield_tag }}",
+            "button_text": "{{ block.repeater.button_text.value }}",
+            "button_url": "{{ block.repeater.button_url.value }}",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_wVtpQC"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": true,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#e3d3c1",
+        "title": "{{ collection.title }}- FAQs",
+        "description": "<p>Here you can add your FAQ content.</p>",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    }
+  },
+  "order": [
+    "category_hero_banner_Q9FMRH",
+    "quick_category_links_k6F3Xt",
+    "main_collection_product_grid_split_NmKxtK",
+    "product-grid",
+    "rich_text_CnLtk7",
+    "faqs_gRjUEr"
+  ]
+}

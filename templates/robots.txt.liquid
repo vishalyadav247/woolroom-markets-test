@@ -1,0 +1,26 @@
+{% for group in robots.default_groups %}
+  {{- group.user_agent -}}
+
+  {% for rule in group.rules %}
+    {{- rule -}}
+  {% endfor %}
+
+  {%- if group.user_agent.value == '*' or group.user_agent.value == 'adsbot-google' -%}
+    {{ 'Disallow: /?variant=*' }}
+    {{ 'Disallow: /*phcursor=' }}    
+    {{ 'Disallow: /*.atom' }}
+  {%- endif -%}
+
+  {%- if group.user_agent.value == '*' -%}
+    {{ 'Disallow: /*/cart' }}
+    {{ 'Disallow: /*/carts' }}
+    {{ 'Disallow: /*/checkouts' }}
+    {{ 'Disallow: /*/checkout' }}
+    {{ 'Disallow: /*/search' }}
+    
+  {%- endif -%}
+
+  {%- if group.sitemap != blank -%}
+    {{ group.sitemap }}
+  {%- endif -%}
+{% endfor %}

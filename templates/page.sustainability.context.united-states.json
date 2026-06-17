@@ -1,0 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.sustainability.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "cta_banners_xek34k": {
+      "blocks": {
+        "banner_cqh3ad": {
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-wool-comforters.jpg",
+            "button_label": "Shop Wool Comforters",
+            "url": "shopify://collections/wool-comforters"
+          }
+        }
+      },
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_6BABLF",
+    "split_media_content_UWWpyN",
+    "split_media_content_tjChxQ",
+    "rich_text_MtncJU",
+    "cta_banners_xek34k",
+    "rich_text_RXqDd6"
+  ]
+}

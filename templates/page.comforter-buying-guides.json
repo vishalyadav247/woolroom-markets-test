@@ -1,0 +1,309 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/comforter-buying-guide-hero.jpg",
+        "image_mobile": "shopify://shop_images/comforter-buying-guide-hero.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_HmQnkJ": {
+      "type": "rich-text",
+      "blocks": {
+        "content_ciCJiz": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Wondering how to choose a comforter? With so many options out there, making the <br/>right choice isn’t easy - and it all depends on what you’re looking for. At Woolroom, we offer a variety of <a href=\"/collections/wool-comforters\" target=\"_blank\" title=\"Wool Comforters\"><span style=\"text-decoration:underline\"><strong>natural wool comforters</strong></span></a> that promise to provide a luxuriously comfortable and restful night’s sleep.<br/></p><p>So if you’ve already decided that your bedding is the answer to achieving a healthy, happy sleep, but you’re still not sure which comforter is best for you, we’re here to help.<br/></p><p>So, what is the best comforter? Have a look at our comforter buying guide below for advice on everything from lightweight comforters to the world’s first washable, organic comforters.</p><h2>Comforter Buying Guide: Why Wool?</h2><p>At Woolroom, we’re proud to be the first – and only – bedding company offering <a href=\"/pages/wool-id\" target=\"_blank\" title=\"Wool ID® - Traceable Wool Program\"><span style=\"text-decoration:underline\"><strong>traceable wool</strong></span></a>. Ethically sourced from flocks of happy sheep around the green pastures of Britain, the wool used in our bedding can be traced right back to the farm it came from. Because of this, our wool comforters have a variety of qualities that benefit your health, comfort and wellbeing, including:</p><ul><li>They’re made from biodegradable, sustainable and renewable materials.</li><li>They offer long life durability.</li><li>They’re naturally flame retardant.</li><li>They’re temperature regulating.</li><li>They’re made with 100% British wool.</li><li>They’re naturally hypoallergenic.</li><li>They’re delivered straight to your door in environmentally friendly packaging.</li></ul><p>If you’re settled on a wool comforter but need more advice on which one suits you best, our comforter buying guide will tell you everything you need to know about the types of comforters available at Woolroom.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_ciCJiz"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_hVxcWw": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_CwVb7b": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "How To Choose A Comforter From Woolroom",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_p7p4Ri": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "Our selection of Classic, Deluxe and Organic Washable comforters are perfect for tailoring to everyone’s specific sleep needs – so whatever you’re looking for in a comforter, you’ll find it at Woolroom.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_CwVb7b",
+        "text_p7p4Ri"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/comforter-Buying-Guide.jpg",
+        "image_desktop": "shopify://shop_images/comforter-Buying-Guide.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_B7LBJb": {
+      "type": "rich-text",
+      "blocks": {
+        "content_LTPPzw": {
+          "type": "content",
+          "name": "Rich text",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Classic Wool Comforter</h2><p>Made from 100% British wool, our high-quality Classic comforters are perfect for a natural sleep. Encased in a 200 thread count cotton outer and with a range of thickness levels to choose from, our light, medium and warm Classic comforters retain all the benefits of wool at an affordable price point.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_LTPPzw"
+      ],
+      "name": "Classic Wool Comforter",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_mbG9YA": {
+      "type": "rich-text",
+      "blocks": {
+        "content_wKJiUP": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Looking for something with a few more features? Continue with our comforter buying guide and find out more about our machine washable Deluxe comforters below.</p><h2>Deluxe Washable Wool Comforter</h2><p>So, can you wash a comforter made from wool? With our Deluxe collection, you can! Offering full traceability and genuine machine washability, this comforter collection is truly unique. While the wool used in our Deluxe comforters has always been sustainable, renewable, biodegradable <br/>and machine washable, it’s now fully traceable too. So when you invest in one of our Deluxe wool comforters, you’re not only investing in your health, but the environment too.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_wKJiUP"
+      ],
+      "name": "Deluxe Washable Wool Comforter",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_N6txt4": {
+      "type": "rich-text",
+      "blocks": {
+        "content_BCFCEG": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Searching for something with an added slice of comfort? Find out more about our traceable, Organic Washable range below.</p><h2>Organic Washable Wool Comforter</h2><p>For a lavishly cozy comforter that’s truly organic, take a look at our world’s first Organic Washable comforter collection. Made with British traceable wool fibers, 100% organic cotton fabric and fully machine washable, these comforters are guaranteed to give you a sleep worth dreaming about. With GOTS certification, our Organic Washable comforter collection is the ultimate solution to clean sleep, leaving you feeling healthy, happy and fresh night after night.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_BCFCEG"
+      ],
+      "name": "Organic Washable Wool Comforter",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_jYAzhc": {
+      "type": "rich-text",
+      "blocks": {
+        "content_JfwAdb": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Still not made up your mind about which comforter is best for you? Our comforter buying guide continues below with some extra insights on finding the perfect comforter.</p><h2>Which Comforter Is The Warmest?</h2><p>Wondering which comforter is the warmest? If you like to feel cozy and extra warm while you sleep, our medium and warm comforters are perfect for you. <br/>But if you want to go the extra mile and tailor your warmth to the changing temperatures, our <a href=\"/collections/wool-comforters-all-seasons\" target=\"_blank\" title=\"All Season Comforter\"><span style=\"text-decoration:underline\"><strong>all-season wool comforters</strong></span></a> are made up of two separate comforters that can easily detach and re-attach to work in your favor. But, whichever weight you choose, wool naturally controls your body temperature as you sleep, creating a cloud of warmth in the colder months and a cool layer of breathability when the weather starts to heat up.</p><h2>Can You Wash A Comforter?</h2><p>The short answer is…yes! Our <a href=\"/collections/organic-washable-bedding-bundles\" target=\"_blank\" title=\"Organic Washable Bedding Bundles\"><span style=\"text-decoration:underline\"><strong>Deluxe and Organic Washable wool comforters</strong></span></a> are completely washable. But how does it work? You might be thinking that it’s impossible to make a wool product machine washable without some form of treatment – and that’s why it’s taken us over a decade to perfect a collection of washable comforters that promise quality and performs flawlessly.</p><p>At Woolroom, we bathe our wool in a chlorine solution which smooths out the natural barbs you find in wool. The wool is then rinsed twice to remove any residual chlorine, leaving you with less than you’d find in a glass of tap water! This process ensures that the wool’s natural qualities aren’t affected, and your bedding contains no nasty chemicals. This process is only carried out on our Deluxe collection. Our Organic Washable collection uses a <br/>GOTS certified process combining oxygen, natural minerals and water to bathe the wool fibers in to ensure they are suitable for washing. This process is completely organic and a world's first.</p><h2>What Is The Best Comforter For Allergies?</h2><p>Experiencing allergy flare ups at night? Luckily, all of our <a href=\"/collections/wool-comforters\" target=\"_blank\" title=\"Wool Comforters\"><span style=\"text-decoration:underline\"><strong>wool comforters</strong></span></a> are naturally hypoallergenic, working hard to keep those pesky symptoms at bay. So whether you suffer from hay fever, a dust mite allergy, eczema or anything else that leads to disrupted sleep, our natural wool <br/>comforters are here to keep you sleeping peacefully.</p><h2>What Is The Best comforter For Me?</h2><p>Ready to introduce a natural, breathable comforter to your sleep? Take a look at our <a href=\"/collections/wool-comforters\" target=\"_blank\" title=\"Wool Comforters\"><span style=\"text-decoration:underline\"><strong>wool comforter collection</strong></span></a> for an eco-friendly sleep that simply can’t be beaten.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_JfwAdb"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_NMxNcH": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Discover our Wool Comforters",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [],
+        "collection": "wool-comforters",
+        "products_to_show": 8
+      }
+    },
+    "rich_text_tNBQw8": {
+      "type": "rich-text",
+      "blocks": {
+        "content_VRLVjG": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Looking For More Buying Guides?</h2><p>Check out a selection of other buying guides via the link below.</p><p><a href=\"/pages/buying-guides\" title=\"Buying Guides\">Back To All Buying Guides</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_VRLVjG"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_HmQnkJ",
+    "split_media_content_hVxcWw",
+    "rich_text_B7LBJb",
+    "rich_text_mbG9YA",
+    "rich_text_N6txt4",
+    "rich_text_jYAzhc",
+    "ua_product_carousel_NMxNcH",
+    "rich_text_tNBQw8"
+  ]
+}

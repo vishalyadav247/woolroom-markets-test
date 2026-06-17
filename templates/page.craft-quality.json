@@ -1,0 +1,355 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_yG3iFm": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/craft-quality-Hero-US_1.jpg",
+        "image_mobile": "shopify://shop_images/craft-quality-Hero-US_1.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_qaDd6": {
+      "type": "rich-text",
+      "blocks": {
+        "content_DX7wtg": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>We're all about partnerships - with farmers, craftspeople, and you. We believe in investing in the best, ensuring that these invaluable trades continue to thrive for years to come.</h2>"
+          }
+        },
+        "content_QEk93q": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Craftsmanship and quality are all about the little things, the attention to detail, the dedication that goes into every stitch and seam. When something is crafted with care and precision, it's not just a mattress or a comforter — it's a work of art that brings joy and satisfaction every time you use it.</p><p>And the best part: quality craftsmanship means durability. It means your favorite pieces last longer, reducing waste and making a positive impact on our planet. We're extremely proud of the quality of our products and the difference they make in your life, night after night.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_DX7wtg",
+        "content_QEk93q"
+      ],
+      "name": "All About Partnerships",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_kxJUU": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_LDNcY3": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Finest Factories",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_dQ4xNe": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<p>Our wool bedding is made by the finest bedding factories in the world. Using years of expert knowledge to create the highest quality bedding products.</p><p>Our bed linen is expertly woven in the renowned Guimaraes region of northern Portugal, by the world's leading craftspeople and individually piece dyed.</p><p>Our mattresses are manufactured right here in the UK by skilled craftsmen.</p><p>We work closely with the family run factories who provide a kind working environment, competitive pay and regular breaks for their workers.<br/><br/></p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_LDNcY3",
+        "multiline_richtext_dQ4xNe"
+      ],
+      "name": "Finest Factories",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/split-factory-image_1.jpg",
+        "image_desktop": "shopify://shop_images/split-factory-image_1.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_npbLx": {
+      "type": "rich-text",
+      "blocks": {
+        "content_CqprxN": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Infusing your sleep with over 150 years of expertise.</h2>"
+          }
+        },
+        "content_8LHcV7": {
+          "type": "content",
+          "name": "Infusing",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Craftsmanship and quality are all about the little things, the attention to detail, the dedication that goes into every stitch and seam. When something is crafted with care and precision, it's not just a mattress or a comforter — it's a work of art that brings joy and satisfaction every time you use it.</p><p>And the best part: quality craftsmanship means durability. It means your favorite pieces last longer, reducing waste and making a positive impact on our planet. We're extremely proud of the quality of our products and the difference they make in your life, night after night.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_CqprxN",
+        "content_8LHcV7"
+      ],
+      "name": "Infusing",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_PgGdJ": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_UaRVkR": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "From Sheep to Sleep",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_neWVV6": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<p>Our<a href=\"/pages/wool-id\" target=\"_blank\" title=\"Wool ID® - Traceable Wool Program\"> Wool ID®</a> program provides traceability and transparency on where the wool in our products come from.<br/><br/>Every one of our products comes with a unique QR code which tells you more about the people, the places - and the sheep - that helped to bring you a good night’s sleep.<br/><br/>Knowing the origin of where our wool came from allows us to hand select the best quality and correct type of wool for each individual product. This includes paying a premium for our wool to help support the industry’s survival.<br/><br/>We work closely with the farmers as well as British Wool and adhere to the 5 Freedoms outlined by the UK Animal Welfare act 2006.<br/><br/><br/></p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_UaRVkR",
+        "multiline_richtext_neWVV6"
+      ],
+      "name": "From Sheep to Sleep",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/sheep-to-sleep_1.jpg",
+        "image_desktop": "shopify://shop_images/sheep-to-sleep_1.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_6BMUa": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_N3m84m": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "The right breed, for the right need",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_RMFEVA": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>We hand select the most appropriate wool for its use.<br/><br/>The length of the fiber (staple length) and the thickness (micron) are critical when making the perfect bedding or mattress.<br/><br/>Our bedding uses a shorter staple length but needs a thicker (but not too coarse) micron to ensure good bulk and insulation. Our mattresses use a slightly longer staple length and a coarser wool with a good crimp (spring).<br/><br/>By using the right British wool, which incidentally is the best wool type in the world for sleep products, will increase resistance, comfort and longevity of life.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_N3m84m",
+        "multiline_richtext_RMFEVA"
+      ],
+      "name": "The right breed",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/wool-pinch_1.jpg",
+        "image_desktop": "shopify://shop_images/wool-pinch_1.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_KmENX": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_B6bh3T": {
+          "type": "title",
+          "name": "Title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "It’s all in the details.",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_8pAQcy": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>Luxury can be found in each small detail of our bedding. Each have been carefully and thoughtfully considered to ensure comfort and quality.<br/><br/>Tab-free zippers on all our pillows mean they lie flat and there is no risk of sleeping on something uncomfortable.<br/><br/>We have expertly quilted our duvets, toppers, protectors and pillows to ensure there is even distribution of wool and no migration of fillings over time.<br/><br/>All our mattresses are handcrafted. We hand-tuft each mattress to ensure no movement of fillings.<br/><br/>Our washable bedding is a world first. We are the only truly washable wool bedding and have dedicated years of research into <a href=\"/pages/the-home-of-machine-washability\" target=\"_blank\" title=\"The Home of Machine Washability\">the process of washability.</a> Washable bedding is where clean sleep meets practicality.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_B6bh3T",
+        "multiline_richtext_8pAQcy"
+      ],
+      "name": "It’s all in the details.",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/triple-image-us_1.jpg",
+        "image_desktop": "shopify://shop_images/triple-image-us_1.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_yG3iFm",
+    "rich_text_qaDd6",
+    "split_media_content_kxJUU",
+    "rich_text_npbLx",
+    "split_media_content_PgGdJ",
+    "split_media_content_6BMUa",
+    "split_media_content_KmENX"
+  ]
+}

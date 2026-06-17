@@ -1,0 +1,238 @@
+{% comment %}
+  Renders product variant options
+
+  Accepts:
+  - product: {Object} product object.
+  - option: {Object} current product_option object.
+  - block: {Object} block object.
+  - picker_type: {String} type of picker to dispay
+
+
+  Usage:
+  {% render 'product-variant-options',
+    product: product,
+    option: option,
+    block: block
+    picker_type: picker_type
+  %}
+{% endcomment %}
+{%- liquid
+  assign product_form_id = 'product-form-' | append: section.id
+-%}
+
+{%- for value in option.values -%}
+  {%- liquid
+    assign swatch_focal_point = null
+    if value.swatch.image
+      assign image_url = value.swatch.image | image_url: width: 50
+      assign swatch_value = 'url(' | append: image_url | append: ')'
+      assign swatch_focal_point = value.swatch.image.presentation.focal_point
+    elsif value.swatch.color
+      assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+    else
+      assign swatch_value = null
+    endif
+
+    assign option_disabled = true
+    if value.available
+      assign option_disabled = false
+    endif
+
+    if has_bundle_items
+      assign bundle_items_array = null | sort
+      assign bundle_single_items = value.variant.metafields.custom.bundle_items.value
+      assign bundle_double_items = value.variant.metafields.custom.bundle_items_double.value
+      assign bundle_quad_items = value.variant.metafields.custom.bundle_items_quadruple.value
+
+      for item in bundle_single_items
+        assign bundle_item = item | sort
+        assign bundle_items_array = bundle_items_array | concat: bundle_item
+      endfor
+      for item in bundle_double_items
+        for i in (1..2)
+          assign bundle_item = item | sort
+          assign bundle_items_array = bundle_items_array | concat: bundle_item
+        endfor
+      endfor
+      for item in bundle_quad_items
+        for i in (1..4)
+          assign bundle_item = item | sort
+          assign bundle_items_array = bundle_items_array | concat: bundle_item
+        endfor
+      endfor
+    endif
+  -%}
+
+  {%- capture input_id -%}
+    {{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}
+  {%- endcapture -%}
+
+  {% if has_bundle_items %}
+    {% assign bundle_save_amount = 0 %}
+    {% assign bundle_discount_value = 0 %}
+    {% assign bundle_original_price = 0 %}
+    {%- capture price -%}
+      {% liquid
+        assign shop_bundle_discounts = shop.metafields.woolroom_app.bundles_setup.value.bundles
+        assign bundle_discount_name = product.metafields.custom.bundle_discount_name_new
+        assign bundle_discount_value = 0
+        for discount in shop_bundle_discounts
+          if discount.bundleName == bundle_discount_name
+            assign bundle_discount_value = discount.bundleDiscountPercentage | times: 1.00 | divided_by: 100
+            break
+          endif
+        endfor
+
+        assign bundle_price = 0
+        for bundle_item in bundle_items_array
+          assign bundle_item_price = bundle_item.compare_at_price | money_without_currency | replace: ",", ""
+          if bundle_item_price == blank or bundle_item_price == 0 or bundle_item.compare_at_price <= bundle_item.price
+            assign bundle_item_price = bundle_item.price | money_without_currency
+          endif
+
+          assign bundle_original_price = bundle_original_price | plus: bundle_item_price | round: 2
+          if bundle_discount_value > 0
+            assign bundle_item_save_amount = bundle_item_price | times: bundle_discount_value
+            assign bundle_item_price = bundle_item_price | minus: bundle_item_save_amount
+            assign bundle_price = bundle_price | plus: bundle_item_price | round: 2
+          else
+            assign bundle_price = bundle_price | plus: bundle_item_price | round: 2
+          endif
+        endfor
+
+        if bundle_discount_value > 0
+          echo bundle_price | times: 100 | money
+          assign bundle_save_amount = bundle_original_price | minus: bundle_price | round: 2 | times: 100
+        else
+          echo bundle_price | times: 100 | money
+        endif
+      %}
+    {%- endcapture -%}
+  {% else %}
+    {%- capture price -%}
+      {{ value.variant.price | money }}
+    {%- endcapture -%}
+  {% endif %}
+
+  {% if has_bundle_items %}
+    {% liquid
+      capture save_price
+        echo bundle_save_amount | money
+      endcapture
+    %}
+  {% else %}
+    {%- capture save_price -%}
+      {% liquid
+        assign variant_price = value.variant.price
+        assign variant_compare_at_price = value.variant.compare_at_price
+        echo variant_compare_at_price | minus: variant_price | money
+      %}
+    {%- endcapture -%}
+  {% endif %}
+
+  {%- capture input_name -%}
+    {{ option.name }}-{{ option.position }}
+  {%- endcapture -%}
+
+  {%- capture input_dataset -%}
+    data-product-url="{{ value.product_url }}"
+    data-option-value-id="{{ value.id }}"
+  {%- endcapture -%}
+  {%- capture label_unavailable -%}
+    <span class="visually-hidden label-unavailable">
+      {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
+    </span>
+  {%- endcapture -%}
+  {%- if picker_type == 'swatch' -%}
+    {%- capture help_text -%}
+      <span class="swatch_name" data-value="{{ value }}" class="js-option-value">{{ value | escape }}</span>
+      {{ label_unavailable }}
+    {%- endcapture -%}
+    {%
+      render 'swatch-input',
+      id: input_id,
+      name: input_name,
+      value: value | escape,
+      swatch: value.swatch,
+      product_form_id: product_form_id,
+      checked: value.selected,
+      visually_disabled: option_disabled,
+      shape: block.settings.swatch_shape,
+      help_text: help_text,
+      additional_props: input_dataset
+    %}
+  {%- elsif picker_type == 'button' -%}
+    <input
+      type="radio"
+      id="{{ input_id }}"
+      name="{{ input_name }}"
+      value="{{ value | escape }}"
+      form="{{ product_form_id }}"
+      {% if value.selected %}
+        class="input-checked"
+      {% endif %}
+      {% if value.selected %}
+        checked
+      {% endif %}
+      {% if option_disabled %}
+        class="disabled"
+      {% endif %}
+      {{ input_dataset }}
+    >
+    <label for="{{ input_id }}">
+      <div class="label-circle"></div>
+      <div class="label-text">
+        <div class="label-text__name">
+          <span data-value="{{ value }}" class="js-option-value">
+            {%- assign label_text = value -%}
+            {%- if hide_size == true -%}
+              {%- assign label_text = label_text | split: ' (' | first | split: ' -' | first -%}
+            {%- endif -%}
+            {{- label_text -}}
+          </span>
+          <span>{{- label_unavailable -}}</span>
+        </div>
+        <div class="label-text__price">
+          <span class="label-text__price--price">{{- price -}}</span>
+
+          {% if has_bundle_items and bundle_discount_value > 0 %}
+            <span class="label-text__price--compare-price"
+              >You save {{ ' ' }}
+              {{- save_price -}}
+            </span>
+          {% elsif variant_compare_at_price > variant_price %}
+            <span class="label-text__price--compare-price"
+              >You save {{ ' ' }}
+              {{- save_price -}}
+            </span>
+          {% endif %}
+        </div>
+      </div>
+    </label>
+  {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}
+    <option
+      id="{{ input_id }}"
+      value="{{ value | escape }}"
+      {% if value.selected %}
+        selected="selected"
+      {% endif %}
+      {% if swatch_value and picker_type == 'swatch_dropdown' %}
+        data-option-swatch-value="{{ swatch_value }}"
+        {% if swatch_focal_point %}
+          data-option-swatch-focal-point="{{ swatch_focal_point }}"
+        {% endif %}
+      {% endif %}
+      {{ input_dataset }}
+    >
+      {% if option_disabled -%}
+        {{- 'products.product.value_unavailable' | t: option_value: value -}}
+      {%- else -%}
+        {{- value -}}
+      {%- endif %}
+    </option>
+  {%- endif -%}
+
+  <script type="application/json" data-resource="{{ input_id }}">
+    {{ value.variant | json }}
+  </script>
+{%- endfor -%}

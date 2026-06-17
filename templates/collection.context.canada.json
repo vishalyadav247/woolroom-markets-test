@@ -1,0 +1,49 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "collection.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "category_hero_banner_Q9FMRH": {
+      "settings": {
+        "description": "{{ collection.description }}<p>{{ collection.metafields.custom.sami_label_banner_ca.value }}</p>"
+      },
+      "blocks": {}
+    },
+    "quick_category_links_k6F3Xt": {
+      "settings": {
+        "collections": "{{ collection.metafields.custom.quick_links_ca.value }}"
+      },
+      "blocks": {}
+    },
+    "main_collection_product_grid_split_NmKxtK": {
+      "settings": {
+        "split_collections_market": "{{ collection.metafields.custom.split_collection_list_ca.value }}"
+      },
+      "blocks": {}
+    },
+    "faqs_gRjUEr": {
+      "settings": {},
+      "blocks": {
+        "faq_wVtpQC": {
+          "repeater": "{{ collection.metafields.custom.faq_ca.value }}",
+          "settings": {
+            "title": "{{ block.repeater.title.value }}",
+            "content": "{{ block.repeater.content | metafield_tag }}",
+            "button_text": "{{ block.repeater.button_text.value }}",
+            "button_url": "{{ block.repeater.button_url.value }}"
+          }
+        }
+      }
+    }
+  }
+}

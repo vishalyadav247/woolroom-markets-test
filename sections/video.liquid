@@ -1,0 +1,389 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'video-section.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'video-section.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-deferred-media.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-deferred-media.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+{% else %}
+  <link
+    href="{{ 'video-section.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'video-section.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-deferred-media.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-deferred-media.css' | asset_url }}"></noscript>
+{% endif %}
+
+{%- liquid
+  assign video_desktop = section.settings.video
+  assign video_mobile = section.settings.video_mobile
+
+  if video_desktop == null
+    assign video_id = section.settings.video_url.id
+    assign video_alt = section.settings.description
+    assign alt = 'sections.video.load_video' | t: description: video_alt | escape
+    assign poster = section.settings.cover_image
+  endif
+-%}
+
+{%- capture sizes -%}
+  {% if section.settings.full_width -%}
+    100vw
+  {%- else -%}
+    (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px)
+    calc(100vw - 10rem), 100vw
+  {%- endif %}
+{%- endcapture -%}
+
+{% comment %}
+  inverse, background-1, accent-1
+{% endcomment %}
+
+<div
+  class="video-section section--colors section--margins{% if section.settings.background_color != "#ffffff" %} section--margins-padding{% endif %}{% if section.settings.mobile_hide %} small-hide{% endif %}"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --background-color: {{ section.settings.background_color }};
+    --max-width: {{ section.settings.desktop_max_width }}px;
+    --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --text-align-desktop: {{ section.settings.alignment_desktop }};
+    --text-align-mobile: {{ section.settings.alignment_mobile }};
+  "
+>
+  <div
+    class="
+      video-component video-section isolate{% unless section.settings.full_width %} page-width{% endunless %}{% if section.settings.enable_max_width %} section--max-width{% endif %}
+      {{ section.settings.section_margin_top }}
+      {{ section.settings.section_margin_bottom }}
+    "
+  >
+    <div
+      {% if section.settings.full_width %}
+        class="page-width"
+      {% endif %}
+    >
+      {%- unless section.settings.heading == blank -%}
+        <div class="title-wrapper title-wrapper--no-top-margin">
+          <h2 class="title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+        </div>
+      {%- endunless -%}
+    </div>
+
+    {%- if section.settings.video == null and section.settings.video_url != null -%}
+      <noscript>
+        <div
+          class="video-section__media"
+          {% if poster != null %}
+            style="--ratio-percent: {{ 1 | divided_by: poster.aspect_ratio | times: 100 }}%;"
+          {% endif %}
+        >
+          {%- if section.settings.video == null and section.settings.video_url != null -%}
+            <a
+              href="{{ section.settings.video_url }}"
+              class="video-section__poster media media--transparent{% if poster == null %} video-section__placeholder{% endif %}"
+            >
+              {%- if poster != null -%}
+                {{
+                  poster
+                  | image_url: width: 3840
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: sizes,
+                    widths: '375, 750, 1100, 1500, 1780, 2000, 3000, 3840',
+                    alt: alt
+                }}
+              {%- else -%}
+                {{ 'collection-2' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+              {%- endif -%}
+            </a>
+          {%- endif -%}
+        </div>
+      </noscript>
+      <deferred-media
+        class="video-section__media deferred-media no-js-hidden global-media-settings{% if section.settings.full_width %} global-media-settings--full-width{% endif %}{% if fix_ratio %} media-fit-cover{% endif %}"
+        data-media-id="{{ video_id }}"
+        {% if poster != null %}
+          style="--ratio-percent: {{ 1 | divided_by: poster.aspect_ratio | times: 100 }}%;"
+        {% endif %}
+      >
+        <button
+          id="Deferred-Poster-Modal-{{ video_id }}"
+          class="video-section__poster media deferred-media__poster media--landscape"
+          type="button"
+          aria-label="{{ alt }}"
+        >
+          {%- if poster != null -%}
+            {{
+              poster
+              | image_url: width: 3840
+              | image_tag:
+                loading: 'lazy',
+                sizes: sizes,
+                widths: '375, 750, 1100, 1500, 1780, 2000, 3000, 3840',
+                alt: alt
+            }}
+          {%- else -%}
+            {{ 'collection-2' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+          {%- endif -%}
+          <span class="deferred-media__poster-button motion-reduce">
+            {%- render 'icon-play' -%}
+          </span>
+        </button>
+        <template>
+          {%- liquid
+            assign loop = ''
+            if section.settings.enable_video_looping
+              assign loop = '&loop=1&playlist=' | append: video_id
+            endif
+          -%}
+          {%- if section.settings.video_url.type == 'youtube' -%}
+            <iframe
+              src="https://www.youtube.com/embed/{{ video_id }}?enablejsapi=1&autoplay=1{{ loop }}"
+              class="js-youtube"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              title="{{ section.settings.description | escape }}"
+            ></iframe>
+          {%- else -%}
+            <iframe
+              src="https://player.vimeo.com/video/{{ video_id }}?autoplay=1{{ loop }}"
+              class="js-vimeo"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              title="{{ section.settings.description | escape }}"
+            ></iframe>
+          {%- endif -%}
+        </template>
+      </deferred-media>
+    {% else %}
+      <div class="global-media-settings {% if section.settings.full_width %} global-media-settings--full-width{% endif %} {% if video_desktop != null %} video-section{% endif %}{% if section.settings.fix_video_ratio == false %} relative--desktop{% endif %}{% if section.settings.fix_video_ratio_mobile == false %} relative--mobile{% endif %}">
+        <div class="media">
+          {% if video_desktop != null %}
+            {% render 'ua_video-loader',
+              desktop_class: 'banner--desktop',
+              mobile_class: 'banner--mobile',
+              video_desktop: video_desktop,
+              video_mobile: video_mobile,
+              enable_video_looping: section.settings.enable_video_looping,
+              show_video_controls: section.settings.show_video_controls,
+              fix_video_ratio: section.settings.fix_video_ratio,
+              fix_video_ratio_mobile: section.settings.fix_video_ratio_mobile,
+              use_desktop_as_mobile: section.settings.use_desktop_as_mobile,
+              autoplay_video: section.settings.autoplay_video
+            %}
+          {% endif %}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.video.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Video",
+      "label": "t:sections.video.settings.heading.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_hide",
+      "label": "Hide on Mobile",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_max_width",
+      "label": "Limit page width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "Desktop: Content Width",
+      "min": 600,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 820,
+      "visible_if": "{{ section.settings.enable_max_width }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "label": "t:sections.video.settings.enable_video_looping.label",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:sections.video.settings.header__1.content"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video - Desktop"
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Video - Mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_video_controls",
+      "label": "Show video controls",
+      "info": "Adds browser native controls to the video",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_video",
+      "label": "Autoplay video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "use_desktop_as_mobile",
+      "label": "Desktop as Mobile",
+      "info": "Use the desktop video as mobile if none selected",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "fix_video_ratio",
+      "label": "Adjust video ratio - desktop",
+      "info": "If video is not correct aspect ratio to the wrapper, set this to force 100% height.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "fix_video_ratio_mobile",
+      "label": "Adjust video ratio - Mobile",
+      "info": "If video is not correct aspect ratio to the wrapper, set this to force 100% height.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:sections.video.settings.header__2.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.video.settings.paragraph.content"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "label": "t:sections.video.settings.video_url.label",
+      "info": "t:sections.video.settings.video_url.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "t:sections.video.settings.cover_image.label"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "t:sections.video.settings.description.label",
+      "info": "t:sections.video.settings.description.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.video.settings.header__3.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.video.settings.full_width.label",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video.presets.name",
+      "category": "Media and Content"
+    }
+  ]
+}
+{% endschema %}

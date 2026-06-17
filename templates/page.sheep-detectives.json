@@ -1,0 +1,357 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_8r6hBc": {
+      "type": "media-banner",
+      "blocks": {
+        "image_fLnfQi": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/Sheep_Detectives_Test.png",
+            "image_desktop": "shopify://shop_images/Sheep_Detectives_Test.png",
+            "image_overlay_opacity": 0,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "",
+            "sub_title": "",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        },
+        "video_ziErax": {
+          "type": "video",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "video_description": "",
+            "image_overlay_opacity": 0,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "Video",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque iaculis tempus bibendum. Sed vel suscipit urna, a placerat libero. Ut quis enim eu nunc accumsan commodo ut pulvinar sapien.",
+            "sub_title": "Sub Title",
+            "button_1_label": "Button label",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_fLnfQi",
+        "video_ziErax"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-34-57",
+        "desktop_image_ratio": "ratio--17-7"
+      }
+    },
+    "rich_text_NhJa9t": {
+      "type": "rich-text",
+      "blocks": {
+        "content_3jcbJe": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Think you've got what it takes to crack the case? </h2><p>Hunt down the three hidden clues on our website, count the sheep on each one, and submit your totals in the form below. Good luck — we're counting on you!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_3jcbJe"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ss_masonry_grid_e9fitU": {
+      "type": "ss-masonry-grid",
+      "blocks": {
+        "custom_dyxnEA": {
+          "type": "custom",
+          "settings": {
+            "column_width": 3,
+            "row_width": 1,
+            "title": "",
+            "text": "",
+            "button": "",
+            "button_url": "",
+            "bg_type": "image",
+            "image": "shopify://shop_images/sheep.png",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        },
+        "custom_9x9Cph": {
+          "type": "custom",
+          "settings": {
+            "column_width": 1,
+            "row_width": 1,
+            "title": "",
+            "text": "",
+            "button": "",
+            "button_url": "",
+            "bg_type": "image",
+            "image": "shopify://shop_images/sheep_test.png",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "custom_dyxnEA",
+        "custom_9x9Cph"
+      ],
+      "name": "SS - Masonry Grid",
+      "settings": {
+        "heading": "",
+        "heading_custom": false,
+        "heading_font": "josefin_sans_n4",
+        "heading_size": 40,
+        "heading_size_mobile": 30,
+        "heading_height": 150,
+        "heading_align": "center",
+        "heading_align_mobile": "center",
+        "items_gap": 20,
+        "items_gap_mobile": 20,
+        "items_mt": 16,
+        "row_height": 300,
+        "row_height_mobile": 200,
+        "block_padding_vertical": 20,
+        "block_padding_vertical_mobile": 20,
+        "block_padding_horizontal": 16,
+        "block_padding_horizontal_mobile": 16,
+        "block_radius": 8,
+        "block_border_thickness": 1,
+        "block_overlay": 0.2,
+        "content_padding_vertical": 20,
+        "content_padding_vertical_mobile": 10,
+        "content_padding_horizontal": 40,
+        "content_padding_horizontal_mobile": 10,
+        "content_radius": 8,
+        "content_border_thickness": 1,
+        "content_bg_opacity": 0.4,
+        "block_align": "center",
+        "block_align_mobile": "center",
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 24,
+        "title_size_mobile": 20,
+        "title_height": 120,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 24,
+        "text_size_mobile": 20,
+        "text_height": 100,
+        "text_mt": 16,
+        "price_custom": false,
+        "price_font": "josefin_sans_n4",
+        "price_size": 24,
+        "price_size_mobile": 20,
+        "price_height": 100,
+        "price_mt": 16,
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 16,
+        "button_size_mobile": 14,
+        "button_height": 100,
+        "button_mt": 16,
+        "button_padding_vertical": 16,
+        "button_padding_horizontal": 24,
+        "button_radius": 8,
+        "button_border_thickness": 0,
+        "block_bg_color": "#FFFFFF",
+        "block_border_color": "rgba(0,0,0,0)",
+        "content_bg_color": "rgba(0,0,0,0)",
+        "content_border_color": "rgba(0,0,0,0)",
+        "title_color": "#FFFFFF",
+        "text_color": "#FFFFFF",
+        "price_color": "#FFFFFF",
+        "button_color": "#FFFFFF",
+        "button_hover_color": "#FFFFFF",
+        "button_bg_color": "#000000",
+        "button_bg_hover_color": "#000000",
+        "button_border_color": "#000000",
+        "button_border_hover_color": "#000000",
+        "heading_color": "#000000",
+        "background_color": "#FFFFFF",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 160,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "177503762739650d39": {
+      "type": "apps",
+      "settings": {}
+    },
+    "ss_video_image_text_4_LRaHNN": {
+      "type": "ss-video-image-text-4",
+      "blocks": {
+        "heading_HFz8xw": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Watch the Trailer</h2>",
+            "heading_custom": false,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 42,
+            "heading_size_mobile": 36,
+            "heading_height": 130,
+            "heading_mt": 10,
+            "heading_mt_mobile": 10,
+            "heading_color": "#000000"
+          }
+        },
+        "text_UJBRkW": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pair text with an image or a video to give customers insight into your brand. Tell a story, explain a product detail, or describe a new promotion.</p>",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 16,
+            "text_size_mobile": 16,
+            "text_height": 150,
+            "text_mt": 16,
+            "text_mt_mobile": 16,
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "heading_HFz8xw",
+        "text_UJBRkW"
+      ],
+      "name": "SS - Video & image with text #4",
+      "settings": {
+        "layout_gap": 60,
+        "layout_gap_mobile": 32,
+        "media_type_left": "none",
+        "video_url_left": "https://www.youtube.com/watch?v=pyZI5oM6hWk",
+        "use_controls_left": false,
+        "hide_on_mobile_left": false,
+        "media_type_right": "video",
+        "video_url_right": "https://www.youtube.com/watch?v=pyZI5oM6hWk",
+        "use_controls_right": false,
+        "hide_on_mobile_right": false,
+        "media_radius": 0,
+        "media_border_thickness": 0,
+        "media_ratio": "landscape",
+        "media_ratio_mobile": "landscape",
+        "content_align": "center",
+        "content_align_mobile": "center",
+        "buttons_gap": 10,
+        "buttons_gap_mobile": 10,
+        "buttons_mt": 40,
+        "buttons_mt_mobile": 28,
+        "media_border_color": "#000000",
+        "background_color": "#f1ede5",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 1600,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_8r6hBc",
+    "rich_text_NhJa9t",
+    "ss_masonry_grid_e9fitU",
+    "177503762739650d39",
+    "ss_video_image_text_4_LRaHNN"
+  ]
+}

@@ -1,0 +1,500 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1755012039962c464c": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "17550116512ed1fa2b": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_DgP7dG": {
+      "type": "media-banner",
+      "blocks": {
+        "image_GwnCCa": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:top h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/thumbnail_Summer-Sale-Landing-Hero-Desktop.webp",
+            "image_desktop": "shopify://shop_images/thumbnail_Summer-Sale-Landing-Hero-Desktop.webp",
+            "image_overlay_opacity": 0,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "",
+            "heading": "",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "",
+            "sub_title": "",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_GwnCCa"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-16-9",
+        "desktop_image_ratio": "ratio--6-1"
+      }
+    },
+    "ua_category_carousel_cqj44C": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_HtA7Yk": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-Lightweight-Duvets.jpg",
+            "title": "Wool Duvets - Save 25%",
+            "description": "Stay cool year-round with our 100% natural wool duvets. Expertly crafted to regulate temperature, they ensure the perfect sleep environment, whatever the season.",
+            "link_label": "Shop Duvets",
+            "url": "shopify://collections/wool-duvets",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#262626"
+          }
+        },
+        "category_Ny98qi": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-wool-pillows.jpg",
+            "title": "Wool Pillows - Save 25%",
+            "description": "Enjoy restful nights with our wool-filled pillows, expertly designed to offer breathable, adjustable support for your head, neck, and shoulders, ensuring maximum comfort.",
+            "link_label": "Shop Pillows",
+            "url": "shopify://collections/wool-pillows",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_agww8g": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/0104DELWASHEXTRADEEPPROTECTOR-Protector-4.jpg",
+            "title": "Mattress Protectors - Save 25%",
+            "description": "Shield your bedding with our wool mattress protectors. Super breathable, moisture-wicking, and hypoallergenic, they keep your sleep environment clean and fresh.",
+            "link_label": "Shop Protectors",
+            "url": "shopify://collections/wool-mattress-protectors",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_xMNDjh": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/0105DELWASHTOPPER-Topper-4.jpg",
+            "title": "Mattress Toppers - Save up to 40%",
+            "description": "Transform your mattress with our wool mattress toppers. Naturally temperature-regulating and hypoallergenic, they add an extra layer of comfort and luxury.",
+            "link_label": "Shop Toppers",
+            "url": "shopify://collections/wool-mattress-toppers",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_dgdVjQ": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Bedding-Bundle-Meganav.jpg",
+            "title": "Bedding Bundles - Save an extra 10%",
+            "description": "Discover luxurious bedding bundles, crafted from 100% British wool for the perfect balance of comfort and breathability. Bundles come with a 60 Night Sleep Trial.",
+            "link_label": "Shop Bundles",
+            "url": "shopify://collections/wool-bedding-bundles",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "category_HtA7Yk",
+        "category_Ny98qi",
+        "category_agww8g",
+        "category_xMNDjh",
+        "category_dgdVjQ"
+      ],
+      "name": "Category Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Cool Bedding Offers",
+        "description": "<p>Keep your cool with lightweight, breathable duvets, plush pillows, comfy toppers, and protective layers – all at brilliant prices for a fresher, more restful season.</p>",
+        "button_text": "",
+        "button_style": "button",
+        "button_link": "",
+        "items_to_show": 5,
+        "whole_card_link": true
+      }
+    },
+    "ua_category_carousel_wMfhxz": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_QPKU8r": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-super-king-mattresses.jpg",
+            "title": "Wool Mattresses - Save up to 40%",
+            "description": "Enjoy a better night’s sleep with our 100% natural, breathable, and chemical-free mattresses. Comfort and peace of mind, guaranteed.",
+            "link_label": "Shop Mattresses",
+            "url": "shopify://collections/wool-mattresses",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_DCf7JV": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/0202KINGSTONOTTOLG_6.jpg",
+            "title": "Upholstered Divans - Save 30%",
+            "description": "Handcrafted with natural materials, our wool beds offer unmatched support. Sleep better with sustainable design.",
+            "link_label": "Shop Beds",
+            "url": "shopify://collections/wool-mattresses-beds-frames-and-divans",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_VHDR6n": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/0202CHARTWELLDIVLG_2.jpg",
+            "title": "Upholstered Bedsteads - Save 30%",
+            "description": "Handcrafted with natural materials, our upholstered bedsteads combine timeless style with sustainable design. Enjoy exceptional comfort.",
+            "link_label": "Shop Bedsteads",
+            "url": "shopify://collections/wool-mattresses-beds-frames-and-divans",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_jWEniL": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Hand-crafted_in_the_United_Kingdom_Goddards.jpg",
+            "title": "Headboards - Save 30%",
+            "description": "Handcrafted with natural materials, our headboards bring timeless style and sustainable design to your bedroom.",
+            "link_label": "Shop Headboards",
+            "url": "shopify://collections/wool-mattresses-beds-wool-headboards",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "category_QPKU8r",
+        "category_DCf7JV",
+        "category_VHDR6n",
+        "category_jWEniL"
+      ],
+      "name": "Category Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Mattress, Bed and Headboard Offers",
+        "description": "<p>Sleep cooler and more comfortably with naturally breathable mattresses and beautifully crafted beds – all at brilliant prices for a fresher, more restful season.</p>",
+        "button_text": "",
+        "button_style": "button",
+        "button_link": "",
+        "items_to_show": 8,
+        "whole_card_link": true
+      }
+    },
+    "ua_category_carousel_APtLUc": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_9XPHbK": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US-ultimate-arinta-bundle-white-1.jpg",
+            "title": "Organic Cotton Linen - Save up to 30%",
+            "description": "Handcrafted from GOTS-certified organic cotton, the Arinta bed linen offers breathable comfort and timeless style.",
+            "link_label": "Shop Arinta",
+            "url": "shopify://collections/bed-linen-organic-cotton",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_zqgdji": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US_0107MARLINENFITSHEETROSE_2.jpg",
+            "title": "Flax & Cotton Linen - Save up to 30%",
+            "description": "Made from our signature blend of flax and organic cotton, Mariana bed linen delivers year-round comfort and relaxed elegance.",
+            "link_label": "Shop Mariana",
+            "url": "shopify://collections/mariana-flax-cotton-blend-collection",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_BiqNLY": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US_0401HBSHETBERRY.jpg",
+            "title": "Wool Throws - Save 20%",
+            "description": "Beautifully woven from natural materials, our throws bring effortless style, cosy warmth, and a sustainable touch to your sofa or bed.",
+            "link_label": "Shop Wool Throws",
+            "url": "shopify://collections/wool-accessories-blankets-throws",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_8bGX6k": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US_0108CHIANTIWIDERED_2.jpg",
+            "title": "Bed Blankets - Save 20%",
+            "description": "Crafted from the finest natural fibres, our bed blankets add breathable warmth, timeless style, and sustainable comfort to your sleep space.",
+            "link_label": "Shop Bed Blankets",
+            "url": "shopify://collections/wool-accessories-bed-blankets",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "category_9XPHbK",
+        "category_zqgdji",
+        "category_BiqNLY",
+        "category_8bGX6k"
+      ],
+      "name": "Category Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Complete Your Sleep Sanctuary",
+        "description": "<p>Add the perfect finishing touches to your bedroom with our beautiful collection of accessories.</p>",
+        "button_text": "",
+        "button_style": "button",
+        "button_link": "",
+        "items_to_show": 8,
+        "whole_card_link": true
+      }
+    },
+    "ss_feature_1_nfPwaA": {
+      "type": "ss-feature-1",
+      "blocks": {
+        "image_RjxhEz": {
+          "type": "image",
+          "settings": {
+            "feature_title": "Sleep Trials",
+            "feature_text": "<p>Many of our products are backed by our 30, 60 and 100 Night Sleep Trials.</p><p><a href=\"https://www.thewoolroom.com/about-us/sleep-trial/\" target=\"_blank\">Find out more about our sleep trials</a></p>",
+            "feature_image": "shopify://shop_images/sleep-trials-generic-UK.png",
+            "feature_url": "https://section.store/",
+            "hide_image": false
+          }
+        },
+        "image_M3Yd98": {
+          "type": "image",
+          "settings": {
+            "feature_title": "Price-match guarantee",
+            "feature_text": "<p>Safe money when ordering with us</p>",
+            "feature_url": "",
+            "hide_image": false
+          }
+        },
+        "image_fXJY4t": {
+          "type": "image",
+          "settings": {
+            "feature_title": "Hassle-free exchange",
+            "feature_text": "<p>Receive a slip for exchanges</p>",
+            "feature_url": "",
+            "hide_image": false
+          }
+        },
+        "image_4WXTA8": {
+          "type": "image",
+          "settings": {
+            "feature_title": "5.0 Google Reviews",
+            "feature_text": "<p>Customer satisfaction #1 priority</p>",
+            "feature_url": "",
+            "hide_image": false
+          }
+        }
+      },
+      "block_order": [
+        "image_RjxhEz",
+        "image_M3Yd98",
+        "image_fXJY4t",
+        "image_4WXTA8"
+      ],
+      "disabled": true,
+      "name": "SS - Feature #1",
+      "settings": {
+        "feature_row": 4,
+        "feature_row_mobile": 1,
+        "feature_gap": 20,
+        "feature_gap_mobile": 20,
+        "feature_padding_horizontal": 0,
+        "feature_padding_vertical": 0,
+        "feature_radius": 16,
+        "feature_border_thickness": 0,
+        "feature_shadow": false,
+        "feature_heading_custom": false,
+        "feature_heading_font": "josefin_sans_n4",
+        "feature_heading_size": 14,
+        "feature_heading_size_mobile": 12,
+        "feature_heading_height": 130,
+        "feature_heading_mt": 8,
+        "feature_text_custom": false,
+        "feature_text_font": "josefin_sans_n4",
+        "feature_text_size": 12,
+        "feature_text_size_mobile": 12,
+        "feature_text_height": 130,
+        "feature_text_mt": 4,
+        "feature_icon_size": 42,
+        "feature_icon_size_mobile": 42,
+        "feature_bg": "#ffffff",
+        "feature_border_color": "#000000",
+        "feature_shadow_color": "#000000",
+        "feature_heading_color": "#000000",
+        "feature_text_color": "#000000",
+        "feature_icon_color": "#000000",
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 16,
+        "padding_bottom": 16,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 120,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "key_features_bNx3zL": {
+      "type": "key-features",
+      "blocks": {
+        "key_feature_Dn7iCC": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "30-night-sleep-trial",
+            "title": "Sleep Trials",
+            "short_description": "Many of our products are backed by our 30, 60 and 100 Night Sleep Trials",
+            "long_description": "<p><a href=\"/pages/sleep-trials\" title=\"Sleep Trials\">Find out more about our sleep trials</a></p>"
+          }
+        },
+        "key_feature_jFV74x": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "delivery",
+            "title": "Free Delivery & Returns",
+            "short_description": "We offer a free next day* delivery service on all bedding items if ordered before 2pm",
+            "long_description": "<p>Please find more information on our delivery <a href=\"https://www.thewoolroom.com/delivery-information/\" target=\"_blank\"><span style=\"text-decoration:underline\"><strong>here</strong></span></a>.</p>"
+          }
+        },
+        "key_feature_xUJD9w": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "customer-service",
+            "title": "Get In Touch",
+            "short_description": "Whether you have questions about our products or need personalised advice, our dedicated customer service team is ready to assist.",
+            "long_description": "<p>We’re committed to ensuring you find the perfect sleep solution. Get in touch</p>"
+          }
+        }
+      },
+      "block_order": [
+        "key_feature_Dn7iCC",
+        "key_feature_jFV74x",
+        "key_feature_xUJD9w"
+      ],
+      "name": "Key Features",
+      "settings": {
+        "title": "",
+        "bg_color": "#ffffff",
+        "fg_color": "#3f3f3f",
+        "margin_top_mobile": 24,
+        "margin_bottom_mobile": 24,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "margin_top_desktop": 48,
+        "margin_bottom_desktop": 48,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "columns_desktop": 3
+      }
+    },
+    "ua_product_carousel_jinP8j": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Summer Sale: Limited Time Savings for a Better Night’s Sleep!",
+        "description": "<p>Enjoy fresh savings on our natural wool bedding, designed for breathable comfort, perfect temperature regulation, and a restful night’s sleep.</p>",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": "{{ metaobjects.product_carrousels[\"uk-summer-sale\"].list.value }}",
+        "collection": "",
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": [
+    "1755012039962c464c",
+    "17550116512ed1fa2b",
+    "main",
+    "media_banner_DgP7dG",
+    "ua_category_carousel_cqj44C",
+    "ua_category_carousel_wMfhxz",
+    "ua_category_carousel_APtLUc",
+    "ss_feature_1_nfPwaA",
+    "key_features_bNx3zL",
+    "ua_product_carousel_jinP8j"
+  ]
+}

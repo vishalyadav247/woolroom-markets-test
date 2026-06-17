@@ -1,0 +1,330 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_qxYjNc": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/size-guide-hero-desktop.jpg",
+        "image_mobile": "shopify://shop_images/size-guide-hero-desktop.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 8,
+        "image_overlay_color": "#3f3f3f",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_DHUPf3": {
+      "type": "rich-text",
+      "blocks": {
+        "content_3zVfWD": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Woolroom Size Guides</h2><p>Ready to harness the benefits of wool bedding for a better night’s sleep? <br/>We’ve put together this bedding and mattress size guide to help you find the perfect fit for your bed.</p><p>Looking for EU or international size bedding? Selected Woolroom products are available in EU, US and International sizes. Take a look below to see which products are available in your preferred size.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_3zVfWD"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_EXP8PM": {
+      "type": "rich-text",
+      "blocks": {
+        "content_gh6pnH": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Mattress Sizing Guide:</h2>"
+          }
+        }
+      },
+      "block_order": [
+        "content_gh6pnH"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_99b9dR": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <thead>\n        <tr>\n            <th>Mattress Size (UK)</th>\n            <th>Dimensions (CM)</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Single</td>\n            <td>W90 x L190</td>\n        </tr>\n        <tr>\n            <td>Small Double</td>\n            <td>W120 x L190</td>\n        </tr>\n        <tr>\n            <td>Double</td>\n            <td>W135 x L190</td>\n        </tr>\n        <tr>\n            <td>King</td>\n            <td>W150 x L200</td>\n        </tr>\n        <tr>\n            <td>Super King</td>\n            <td>W180 x L200</td>\n        </tr>\n        <tr>\n            <td>Emperor</td>\n            <td>W200 x L200</td>\n        </tr>\n        <tr>\n            <td>Euro Double</td>\n            <td>W140 x L200</td>\n        </tr>\n        <tr>\n            <td>Euro King</td>\n            <td>W160 x L200</td>\n        </tr>\n    </tbody>\n</table>"
+      }
+    },
+    "rich_text_YwcrdU": {
+      "type": "rich-text",
+      "blocks": {
+        "content_Ny4Vfq": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We also offer a range of children’s wool mattresses. Please refer to the below chart for sizes…</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_Ny4Vfq"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_fNRjar": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <thead>\n        <tr>\n            <th>Mattress Size (UK)</th>\n            <th>Dimensions (CM)</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Crib Mattress</td>\n            <td>W38 x L89</td>\n        </tr>\n        <tr>\n            <td>Cot Mattress</td>\n            <td>W60 x L120</td>\n        </tr>\n        <tr>\n            <td>Cot Bed</td>\n            <td>W70 x L140</td>\n        </tr>\n    </tbody>\n</table>"
+      }
+    },
+    "rich_text_kLpNRK": {
+      "type": "rich-text",
+      "blocks": {
+        "content_AKiG8a": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>With our Artisan Collection and Kids Mattresses, we can make bespoke sizes tailored to your specific requirements. Simply call us on 01780 461217 and our team of experts will be able to help.</p><h2>Duvet Size Guide:</h2><p>A duvet is a very personal choice – a number of our customers like to oversize their duvets, whereas most simply match their duvet to their bed size. Our wool duvets are available in standard UK sizes. Use the duvet size guide below to choose the right one for you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_AKiG8a"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_WMXWNL": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <thead>\n        <tr>\n            <th>Duvet Size (UK)</th>\n            <th>Dimensions (CM)</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Single</td>\n            <td>W137 x L200</td>\n        </tr>\n        <tr>\n            <td>Double</td>\n            <td>W200 x L200</td>\n        </tr>\n        <tr>\n            <td>King</td>\n            <td>W225 x L220</td>\n        </tr>\n        <tr>\n            <td>Super King</td>\n            <td>W260 x L220</td>\n        </tr>\n        <tr>\n            <td>Emperor</td>\n            <td>W290 x L235</td>\n        </tr>\n    </tbody>\n</table>"
+      }
+    },
+    "rich_text_aqz4kw": {
+      "type": "rich-text",
+      "blocks": {
+        "content_FFGJ8a": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Mattress Topper and Protector Size Guide:</h2><p>We would always recommend covering your mattress with a layer of wool. This will allow even your existing mattress to breathe and will help you keep cool when it’s hot, and warm when it’s not. Not only does it <br/>regulate your body temperature, it’ll also protect your mattress and keep it in tip top condition for longer. See below table for mattress topper sizes.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_FFGJ8a"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_NcWNjA": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <thead>\n        <tr>\n            <th>Mattress Topper/Protector Size (UK)</th>\n            <th>Dimensions (CM)</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Single</td>\n            <td>W90 x L190</td>\n        </tr>\n        <tr>\n            <td>Small Double</td>\n            <td>W120 x L190</td>\n        </tr>\n        <tr>\n            <td>Double</td>\n            <td>W135 x L190</td>\n        </tr>\n        <tr>\n            <td>King</td>\n            <td>W150 x L200</td>\n        </tr>\n        <tr>\n            <td>Super King</td>\n            <td>W180 x L200</td>\n        </tr>\n        <tr>\n            <td>Emperor</td>\n            <td>W200 x L200</td>\n        </tr>\n        <tr>\n            <td>Euro Double</td>\n            <td>W140 x L200</td>\n        </tr>\n        <tr>\n            <td>Euro King</td>\n            <td>W160 x L200</td>\n        </tr>\n    </tbody>\n</table>"
+      }
+    },
+    "rich_text_nNNYqb": {
+      "type": "rich-text",
+      "blocks": {
+        "content_zmBKXq": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Wool Pillow Size Guide:</h2><p>Whether you’re purchasing our Classic wool pillows, adjustable Deluxe wool pillows or one of our luxurious Organic Washable pillows, there are two sizes available. See the below chart for exact standard pillow sizes, so you can choose the best fit for your bed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_zmBKXq"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_HRFDxT": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <thead>\n        <tr>\n            <th>Pillow Size (UK)</th>\n            <th>Dimensions (CM)</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Cot/Travel Pillow</td>\n            <td>W40 x L60</td>\n        </tr>\n        <tr>\n            <td>Standard Pillow</td>\n            <td>W48 x L74</td>\n        </tr>\n        <tr>\n            <td>King Size Pillow</td>\n            <td>W48 x L90</td>\n        </tr>\n        <tr>\n            <td>V-Pillow</td>\n            <td>75 x 75 x 28</td>\n        </tr>\n        <tr>\n            <td>Body Pillow</td>\n            <td>W137 x L50</td>\n        </tr>\n        <tr>\n            <td>EU Square</td>\n            <td>W60 x L60</td>\n        </tr>\n    </tbody>\n</table>"
+      }
+    },
+    "rich_text_WyX9Nm": {
+      "type": "rich-text",
+      "blocks": {
+        "content_PWHW4F": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Should these size guides not tell you what you need to know, don’t hesitate to give us a call on 01780 461 217 for more information</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_PWHW4F"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_qxYjNc",
+    "rich_text_DHUPf3",
+    "rich_text_EXP8PM",
+    "custom_liquid_99b9dR",
+    "rich_text_YwcrdU",
+    "custom_liquid_fNRjar",
+    "rich_text_kLpNRK",
+    "custom_liquid_WMXWNL",
+    "rich_text_aqz4kw",
+    "custom_liquid_NcWNjA",
+    "rich_text_nNNYqb",
+    "custom_liquid_HRFDxT",
+    "rich_text_WyX9Nm"
+  ]
+}

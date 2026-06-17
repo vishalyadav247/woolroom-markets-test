@@ -1,0 +1,144 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.about-us.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "category_hero_banner_qCzygw": {
+      "type": "category-hero-banner",
+      "disabled": false,
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#3c4043",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "header-cd801b21828242dcff78d1581ca2b254": null,
+        "title": "About Woolroom",
+        "description": "<p>Since 2008, Woolroom has been setting the standard for sleep enhancing bedding, mattresses and home accessories. It's been one long, exciting journey. Get to know us and what makes us strive for perfection.</p>",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "header-3d65ff5db1355ef27415dac1f978746b": null,
+        "image_desktop": "shopify://shop_images/About-US-new-hero-banner-desktop.jpg",
+        "image_mobile": "shopify://shop_images/About-US-new-hero-banner-mobile.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-3-1",
+        "media_aspect_ratio": "ratio--3-1",
+        "image_overlay_opacity": 30,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      },
+      "blocks": {},
+      "block_order": [],
+      "name": "Category Hero Banner"
+    },
+    "rich_text_GhR9t": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_KVBtM": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Scientifically Proven to Promote Better Sleep</h3><p>From day one, we wanted everything we do to be backed by science. So we teamed up with leading researchers across the world to test whether our bedding and products really can live up to their claims. In short, they did and no other fiber type can match the performance of wool.</p><p><a href=\"https://www.thewoolroom.com/us/clean-sleep-article\" target=\"_blank\"><span style=\"text-decoration:underline\"><em><strong>Read More in our Clean Sleep Report</strong></em></span></a></p><h3>Only the Highest-Quality Materials, Period</h3><p>We source premium raw materials, like pure European flax for our linen collection, and 100% Organic Percale cotton for our crisp, hotel style sheets. Each material is meticulously sourced from the very best locations across the world to deliver high-quality performance for many years to come.</p><p><a href=\"https://www.thewoolroom.com/us/our-certifications-us/\" target=\"_blank\"><span style=\"text-decoration:underline\">Learn About our Certifications</span></a></p><h3></h3><h3>Crafted with Love by the World’s Best</h3><p>From expert European craftspeople to fourth-generation American mattress makers – our partners bring our home essentials to life with care, sophistication and high-quality.</p><p><a href=\"https://www.thewoolroom.com/us/wool-mattress-collection/\" target=\"_blank\"><span style=\"text-decoration:underline\">Get to Know our Handcrafted Collection</span></a></p><h3><br/>From Sheep to Sleep with Full Traceability</h3><p>We source only the finest quality fully traceable wool from British farms that follow the highest animal welfare standards in the world. At every stage we’re committed to fairness and sustainability ensuring our ethically sourced wool is bought from suppliers that guarantee their wool is from healthy, happy animals. If it isn’t we simply won’t buy it.</p><p><a href=\"https://www.thewoolroom.com/us/wool-id/\" target=\"_blank\"><span style=\"text-decoration:underline\">Learn More about our Wool ID Program</span></a></p><h3><br/>Leaders in Innovation and Design</h3><p>Over the past few years, Woolroom has significantly advanced in innovation and design, positioning itself as a leader in sustainable and health-focused bedding. Initiatives like truly machine washable wool bedding, our Wool ID® traceable wool program, the world’s first GOTS certified washable organic bedding range and our micro-coil and wool mattress topper. Woolroom's recent innovations are revolutionizing the bedding industry.</p><p><a href=\"https://www.thewoolroom.com/us/learning-center/\" target=\"_blank\"><span style=\"text-decoration:underline\">Learn more on our Learning Center</span></a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_KVBtM"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "rich_text_M3CCY": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_EDHhW": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Your Home of Better Sleep, Naturally</h2><p>A good night’s sleep isn’t just nice to have, it’s essential to better health and wellbeing. By helping you to sleep better, wool bedding is proven to improve your mood, enhance your concentration levels throughout the day and support good overall health and happiness.</p><p>Here at Woolroom, that’s what we stand for: we’re your sleep environment experts. Our 100% British wool products are scientifically proven to help you sleep better, naturally and more sustainably.</p><p>Whether your sleep is being adversely affected by temperature, allergies or asthma - or even if you’re simply not sleeping as well as you could do - we’re dedicated to finding a solution that’s right for you.</p><p>From pillows and mattress toppers to mattresses, comforters and more, we help you to create a fully tailored environment that fits your needs perfectly. Start your journey to a healthier, improved sleep today.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_EDHhW"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "rich_text_UVQeCD": {
+      "settings": {},
+      "blocks": {
+        "content_7Wg3PR": {
+          "disabled": false,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "content_7Wg3PR"
+      ]
+    },
+    "split_media_content_hnGjMn": {
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_cttwEP": {
+          "disabled": false,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "multiline_richtext_cttwEP"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_qCzygw",
+    "rich_text_UVQeCD",
+    "split_media_content_hnGjMn",
+    "rich_text_K4D3hT",
+    "media_banner_XH3Qq",
+    "rich_text_GhR9t",
+    "split_media_content_JnKam",
+    "featured_articles_nmMwm",
+    "rich_text_M3CCY"
+  ]
+}

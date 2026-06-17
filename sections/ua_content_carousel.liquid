@@ -1,0 +1,267 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'component-card.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-price.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'ua_carousel.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'ua_carousel.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-slider.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-slider.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'template-collection.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'component-card.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-price.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'ua_carousel.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'ua_carousel.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-slider.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-slider.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'template-collection.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}"></noscript>
+{% endif %}
+
+{% render 'ua_carousel',
+  section_type: 'carousel',
+  full_width: false,
+  columns_desktop: 4,
+  overflow_desktop: 'exact',
+  columns_mobile: 2,
+  overflow_mobile: 'exact',
+  show_secondary_image: false,
+  enable_quick_add: settings.enable_quick_add,
+  show_view_all: false,
+  products_to_show: section.settings.products_to_show,
+  feature_card_enabled: section.settings.feature_card_enabled,
+  feature_url: section.settings.feature_url,
+  feature_image: section.settings.feature_image,
+  feature_heading: section.settings.feature_heading,
+  feature_copy_color: section.settings.feature_copy_color,
+  section_description: section.settings.description,
+  show_description: section.settings.show_description
+%}
+
+{% schema %}
+{
+  "name": "Content Carousel",
+  "tag": "section",
+  "class": "section section--carousel",
+  "blocks": [
+    {
+      "type": "product_block",
+      "name": "t:sections.carousel.blocks.product_block.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.carousel.blocks.product_block.settings.product.label"
+        }
+      ]
+    },
+    {
+      "type": "content_block",
+      "name": "t:sections.carousel.blocks.content_block.name",
+      "settings": [
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:sections.carousel.blocks.content_block.settings.url.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.carousel.blocks.content_block.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.carousel.blocks.content_block.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "copy",
+          "label": "t:sections.carousel.blocks.content_block.settings.copy.label"
+        },
+        {
+          "type": "select",
+          "id": "copy_color",
+          "label": "t:sections.carousel.blocks.content_block.settings.copy_color.label",
+          "options": [
+            {
+              "value": "light",
+              "label": "t:sections.carousel.blocks.content_block.settings.copy_color.options__1.label"
+            },
+            {
+              "value": "dark",
+              "label": "t:sections.carousel.blocks.content_block.settings.copy_color.options__2.label"
+            }
+          ],
+          "default": "dark"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "section_margin_top",
+      "options": [
+        {
+          "value": "margin-top-none",
+          "label": "t:settings_schema.global.settings.section_padding_top.options__1.label"
+        },
+        {
+          "value": "margin-top-small",
+          "label": "t:settings_schema.global.settings.section_padding_top.options__2.label"
+        },
+        {
+          "value": "margin-top-large",
+          "label": "t:settings_schema.global.settings.section_padding_top.options__4.label"
+        }
+      ],
+      "default": "margin-top-none",
+      "label": "t:settings_schema.global.settings.section_padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "section_margin_bottom",
+      "options": [
+        {
+          "value": "margin-bottom-none",
+          "label": "t:settings_schema.global.settings.section_padding_bottom.options__1.label"
+        },
+        {
+          "value": "margin-bottom-small",
+          "label": "t:settings_schema.global.settings.section_padding_bottom.options__2.label"
+        },
+        {
+          "value": "margin-bottom-large",
+          "label": "t:settings_schema.global.settings.section_padding_bottom.options__4.label"
+        }
+      ],
+      "default": "margin-bottom-large",
+      "label": "t:settings_schema.global.settings.section_padding_bottom.label"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Featured products",
+      "label": "t:sections.carousel.settings.title.label"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.carousel.settings.description.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8,
+      "label": "Items to Show"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.carousel.settings.header_featured.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.carousel.settings.paragraph_featured.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_card_enabled",
+      "default": false,
+      "label": "t:sections.carousel.settings.feature_card_enabled.label"
+    },
+    {
+      "type": "url",
+      "id": "feature_url",
+      "label": "t:sections.carousel.settings.feature_url.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image",
+      "label": "t:sections.carousel.settings.feature_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image_mobile",
+      "label": "t:sections.carousel.settings.feature_image_mobile.label"
+    },
+    {
+      "type": "text",
+      "id": "feature_heading",
+      "label": "t:sections.carousel.settings.feature_heading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "feature_copy",
+      "label": "t:sections.carousel.settings.feature_copy.label"
+    },
+    {
+      "type": "select",
+      "id": "feature_copy_color",
+      "label": "t:sections.carousel.settings.feature_copy_color.label",
+      "options": [
+        {
+          "value": "light",
+          "label": "t:sections.carousel.settings.feature_copy_color.options__1.label"
+        },
+        {
+          "value": "dark",
+          "label": "t:sections.carousel.settings.feature_copy_color.options__2.label"
+        }
+      ],
+      "default": "light"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Content Carousel",
+      "category": "Carousels"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,413 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "Organic Sleep Without Compromise",
+        "description": "<p>Introducing the world's first organic, washable wool bedding collection</p>",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/truly-machine-washable.jpg",
+        "image_mobile": "shopify://shop_images/truly-machine-washable.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--64-27",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_a4bBH8": {
+      "type": "rich-text",
+      "blocks": {
+        "content_pfdebR": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We are delighted to launch a truly machine washable wool bedding collection that meets the strictest of organic certifications and criteria set out by GOTS. This collection is a world's first and now provides the customer with the practicalities of washing whilst still having the choice of the most natural products available on the market.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_pfdebR"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "faqs_kQEHma": {
+      "type": "faqs",
+      "blocks": {
+        "faq_XGiJH6": {
+          "type": "faq",
+          "settings": {
+            "title": "What does \"organic\" really mean?",
+            "content": "<p>Organic wool is a holistic system of farming that produces high quality materials using methods that benefit people, planet and animals too. There are a strict set of requirements that need to be met before the term \"organic\" can be used. Certification bodies will ensure that all steps to organic farming are met before providing an accreditation.</p><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_T8n4Gf": {
+          "type": "faq",
+          "settings": {
+            "title": "What are the requirements for wool to be classed as organic?",
+            "content": "<p>Organic wool comes from sheep that are reared, fed, sheltered and transported under strict organic standards, which prioritise their welfare and wellbeing. Cruel practices are prohibited and animal stress is minimised. Organic farmers take a preventative approach to disease, so animals are not routinely treated with antibiotics, wormers or pesticides. If any farmer were to break these stipulations then their organic license would be removed and the wool could not be sold as organic.</p><p>To be classed as organic they must adhere to the following:</p><ul><li>Reared on organic feed and grazed on organic pastures for two years</li><li>Free to pursue their natural behaviour with plenty of space outside and a truly free range life.</li><li>Treatment of the sheep is strictly prohibited unless absolutely necessary.</li><li>Minimal processing of the fibre</li></ul>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_z3GfwV": {
+          "type": "faq",
+          "settings": {
+            "title": "Who are GOTS®? Why is this certification important?",
+            "content": "<p>The Global Organic Textile Standard (GOTS) is recognised as the world's leading processing standard for textiles made from organic fibres. It defines high-level environmental criteria along the entire organic textiles supply chain and requires compliance with social criteria as well.</p><p>GOTS are required to audit our complete supply chain from start to finish to ensure that we meet all the criteria to be organically certified. Woolroom successfully passed these standards and as a result our Organic Washable collection of bedding can hold the GOTS logo for organic certification. When looking to buy organic products, always look out for this logo as well as the certification number. You can check this on the GOTS database for reassurance that what you are buying is genuinely organic. There are a lot of false claims out there which is why we provide you with our license number on each product that is certified.</p><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_eFhV73": {
+          "type": "faq",
+          "settings": {
+            "title": "What are the benefits of organic wool?",
+            "content": "<p>Naturally hypoallergenic - Organic wool is softer - you can literally feel the difference. A waxy material called lanolin which protects wool fibres in nature can cause skin irritation in some, but it is largely removed in the scouring process of wool preparation.</p><p>Regulates body temperature and improves sleep quality - Wool bedding helps greatly by efficiently absorbing this moisture from your skin and then allowing it to evaporate rapidly due to the unique transportation properties of its fibres.</p><p>Ensures better animal welfare - GOTS certified wool (audited by the Soil Association) ensures that the sheep are treated with care for their wellbeing throughout their life and that sheep shearing is conducted in a painless manner. Organic sheep are only fed organic feed and graze on organic land, where they are free to roam with ample outdoor space, leading a completely free-range life.</p><p>Using organic wool is better for the environment - GOTS certification ensures strict environmental criteria are met both in the farming (e.g. no chemical pesticide use) and processing stages (no toxic chemicals in water run-off). Finally, at the end of its life an organic wool duvet or pillow can be recycled or it can be composted where it will decompose and return to nature causing no environmental contamination.</p><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_EniVr7": {
+          "type": "faq",
+          "settings": {
+            "title": "How does your wool treatment process meet organic criteria?",
+            "content": "<p>To make wool machine washable it requires a treatment. Without this treatment, a wool product simply won't withstand the rigorous process of a washing machine.</p><p>To counter the \"difficult to care for\" conceptions of wool we now offer two bedding collections that are genuinely machine washable allowing the wool fibres to come out of this process undamaged. Our Deluxe collection has been washable for years after undergoing a chlorine treatment to the fiber, but now there is a certified organic method...</p><p>The wool is bathed in a big tank filled with pure water and natural minerals. Oxygen is then blown through the tank mixing the solution together allowing the fibers to absorb this solution. As a result, the fibers become bendy and springy which makes them more malleable when agitated. Once washed, due to the new properties of the wool this prevents shrinkage and felting when machine washed. This process meets the strict criteria of GOTS to ensure the fibre still holds organic certification after processing.</p><p>Woolroom are the only provider in the world of a truly machine washable organic wool bedding collection that meets the strictest of standards set by the world's leading organic certifiers - GOTS.</p><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_XGiJH6",
+        "faq_T8n4Gf",
+        "faq_z3GfwV",
+        "faq_eFhV73",
+        "faq_EniVr7"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#e3d3c1",
+        "title": "",
+        "description": "",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    },
+    "split_media_content_DmqAeY": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_GJUiXf": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Organic Wool and Cotton",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_V6c8jL": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<p>Our organic washable collection only uses the finest quality wool and cotton. We are experts in wool, and hand-select the most appropriate wool for its use. Staple length (the length of the fibre) and micron (the thickness of the fibre) are critical when making the perfect bedding. </p><p>Our bedding requires a shorter staple length but needs a thicker (but not too coarse) micron to ensure good bulk and insulation. This level of detail ensures you receive the very best products that will perform night after night.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_GJUiXf",
+        "multiline_richtext_V6c8jL"
+      ],
+      "name": "Organic Wool and Cotton",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Ultimate-Sleep-Solution-organic-split-block.jpg",
+        "image_desktop": "shopify://shop_images/Ultimate-Sleep-Solution-organic-split-block.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_7Aqcj8": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_RW4Eze": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Truly Machine Washable",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_zQRxaV": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<p>Creating a truly machine washable collection of wool bedding isn't easy. It took Woolroom more than 12 years to develop the perfect process, we went to the nth degree so you can confidently wash your wool bedding time and time again without fear of felting or shrinking. </p><p>We are so confident in the product that we do not need to use any synthetic layers (which diminish the ability to regulate temperature) to hold the wool in place.</p><p>The development of the world’s first organically certified wool bedding collection provides you with the most natural products that you can still machine wash with the comforting knowledge that GOTS have approved this process and product. </p><p>There is now no compromise needed for you to have organic wool bedding that is machine washable.<br/><br/></p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_RW4Eze",
+        "multiline_richtext_zQRxaV"
+      ],
+      "name": "Truly Machine Washable",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Collection-Thumb-wool-care.jpg",
+        "image_desktop": "shopify://shop_images/Collection-Thumb-wool-care.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_Ar7FMj": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_KF6Aya": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Traceability – Wool ID Program",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_hMBQUp": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<p>We have developed our own traceability programme tracking its wool from the finest UK farms through to the finished product, as well as every stage of the manufacturing process. This ensures that there is no blending or mixing in of poorer fibre types or qualities ensuring that every product uses the perfect wool type to ensure the perfect product arrives in your home.</p><p>All Wool ID farms are farm assured and independently audited to ensure the highest standards of care and animal husbandry.Find out more about the <a href=\"/pages/5-freedoms\" title=\"5 Freedoms\">5 Freedoms</a> which all Wool ID farms adhere to.<br/></p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_KF6Aya",
+        "multiline_richtext_hMBQUp"
+      ],
+      "name": "Traceability – Wool ID Program",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/wool-ID-gallery-image-7.jpg",
+        "image_desktop": "shopify://shop_images/wool-ID-gallery-image-7.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_tPG37A": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_87yiiX": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "GOTS Certification",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_hwJMzk": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<p>The Global Organic Textile Standard (GOTS) is recognized as the world's leading processing standard for textiles made from organic fibers. It defines high-level environmental criteria along the entire organic textiles supply chain and requires compliance with social criteria as well.</p><p>Organic wool comes from sheep that are reared, fed, sheltered and transported to strict organic standards, which prioritize their welfare and wellbeing. Cruel practices are prohibited and animal stress is minimized. Organic farmers take a preventative approach to disease, so animals are not routinely treated with antibiotics, wormers or pesticides.</p><p>Our Organic Washable collection can be verified by the license number DK30548 (Soil Association).</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_87yiiX",
+        "multiline_richtext_hwJMzk"
+      ],
+      "name": "GOTS Certification",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/GOTS_Certified_Organic_Traceable_British_Wool_Pads.jpg",
+        "image_desktop": "shopify://shop_images/GOTS_Certified_Organic_Traceable_British_Wool_Pads.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "ua_product_recommendations_TKPkM3": {
+      "type": "ua_product_recommendations",
+      "name": "Product Recommendations",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#FBFAF8",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop our Best Sellers",
+        "hide_title": true,
+        "description": "",
+        "show_recommended_tab": true,
+        "recommended_collection": "best-sellers",
+        "show_recent_tab": true,
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_a4bBH8",
+    "faqs_kQEHma",
+    "split_media_content_DmqAeY",
+    "split_media_content_7Aqcj8",
+    "split_media_content_Ar7FMj",
+    "split_media_content_tPG37A",
+    "ua_product_recommendations_TKPkM3"
+  ]
+}

@@ -1,0 +1,82 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.our-showrooms.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_rQbEV": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#000000",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      },
+      "blocks": {
+        "content_HcXet": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h1>Our Showrooms</h1>"
+          }
+        }
+      },
+      "block_order": [
+        "content_HcXet"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "rich_text_W3VrQ": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#000000",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      },
+      "blocks": {
+        "content_AzwFT": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We currently don't have any stores in the United States. </p><p>We do hope to open some soon so please keep checking for any updates on this.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_AzwFT"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_rQbEV",
+    "rich_text_W3VrQ"
+  ]
+}

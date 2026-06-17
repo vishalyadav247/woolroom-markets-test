@@ -1,0 +1,48 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.wash-your-bedding.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_pNGeLA": {
+      "settings": {
+        "foreground_color": "#3f3f3f"
+      },
+      "blocks": {
+        "content_VemjYf": {
+          "settings": {
+            "content": "<p><strong>How is Woolrooms wool machine washable?</strong></p><p>Woolroom Deluxe and Organic washable wool bedding collections go through a special \"Superwash\" process. During the Superwash process, our Deluxe Washable collection is treated with an aqueous chlorine solution and the Organic Collection uses a recently launched GOTS certified mineral solution to remove the tiny scales on the surface of the wool fiber that normally cause it to felt and shrink. Once the process is complete the trace of the solution is less than you find in drinking water, ensuring you a clean and chemical free sleep environment.</p><p><strong>The benefits of Superwash for wool are more than just making the wool washable.</strong></p><ol><li>Softness: Superwash wool often feels softer and smoother than untreated wool because the process removes the tiny scales on the surface of the fiber that can cause itching and irritation.</li><li>Durability: Superwash wool is less prone to pilling, fading, and shrinking than untreated wool, making it more durable.</li><li>Eco friendly: Superwash wool biodegrades three times faster than untreated wool.</li></ol><p><strong>So why does non-washable wool shrink? </strong></p><p>Heat, water, and agitation during the washing process can cause the keratin proteins in wool to change and where the scales on the fibers will interlock and bind closer together and this leads to felting, and shrinking of the wool. This is why a cool water, gentle wool wash cycle or hand wash, using a wool friendly detergent which is enzyme free is recommended to avoid excessive agitation of the wool fibers. Excessive agitation can also be caused by setting the washing machine spin too higher speed or using too vigorous a wash . It the friction created between the wool fibers as the drum rotates, that causes the wool's fibers to rub against each other and become entangled. </p><p><strong>Always read the label </strong></p><p>If a wool product has not gone through a Superwash or our new Organic process then it simply cannot be machine washed. No ifs or buts. To avoid your product shrinking always read the label and follow the care instructions provided with your individual product or ask the manufacturer if the wool has been through the Superwash process.</p>"
+          }
+        }
+      }
+    },
+    "rich_text_6CyRMq": {
+      "settings": {
+        "foreground_color": "#3f3f3f"
+      },
+      "blocks": {}
+    },
+    "ss_feature_1_DQqpL3": {
+      "settings": {
+        "feature_heading_color": "#3f3f3f",
+        "feature_icon_color": "#3f3f3f"
+      },
+      "blocks": {}
+    },
+    "ua_product_carousel_iGcyaG": {
+      "settings": {
+        "foreground_color": "#3f3f3f"
+      },
+      "blocks": {}
+    }
+  }
+}

@@ -1,0 +1,320 @@
+{% comment %}
+  Renders cart drawer
+
+  Usage:
+  {% render 'ua_cart-drawer' %}
+{% endcomment %}
+
+<style>
+  {% unless template == 'cart' %}
+    .drawer {
+      visibility: hidden;
+    }
+  {% endunless %}
+  {% if settings.hide_upsells_in_cart %}
+    .cart-item.upsell-item {
+      display: none;
+    }
+  {% endif %}
+</style>
+
+{% liquid
+  # The minicart spans 4 columns of the full 12 col grid
+  # To adjust this, you can change the value of cart_grid, updating the media, details, totals and quantity col values
+  # The Maincart on desktop spans the full 12 columns and alters the grid accordingly
+
+  # cart_type = vertical/slide-left
+  assign cart_type = 'slide-left'
+
+  assign cart_wrapper_grid = 'grid--4-col grid--tablet-12-col grid--desktop-12-col'
+
+  if section.location == 'static'
+    assign cart_grid = 'grid--1-col grid--column-start-1 grid--desktop-column-start-1 grid--colspan-4 grid--tablet-colspan-5 grid--desktop-colspan-5'
+    assign cart_item_grid = 'grid--4-col'
+    assign cart_media = 'grid--column-start-1 grid--colspan-1'
+    assign cart_details = 'grid--column-start-2 grid--colspan-3'
+    assign cart_totals = 'grid--column-start-4 grid--colspan-1'
+    assign cart_quantity = 'grid--column-start-2 grid--colspan-3'
+  elsif section.location == 'template'
+    assign cart_grid = 'grid--1-col grid--column-start-1 grid--desktop-column-start-1 grid--colspan-6 grid--desktop-colspan-12'
+    assign cart_item_grid = 'grid--4-col grid--desktop-12-col'
+    assign cart_media = 'grid--column-start-1 grid--colspan-1 grid--desktop-colspan-2'
+    assign cart_details = 'grid--column-start-2 grid--desktop-column-start-3 grid--colspan-2 grid--tablet-colspan-1 grid--desktop-colspan-6'
+    assign cart_totals = 'grid--column-start-4 grid--desktop-column-start-12 grid--colspan-1'
+    assign cart_quantity = 'grid--column-start-2 grid--tablet-column-start-3 grid--desktop-column-start-10 grid--colspan-3 grid--tablet-colspan-1 grid--desktop-colspan-2'
+  endif
+%}
+
+<cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}" data-breakpoint="all">
+  <div id="CartDrawer" class="cart-drawer grid {{ cart_wrapper_grid }} grid--align-right">
+    <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
+    <div
+      class="drawer__inner grid grid--1-col grid--column-start-1 grid--desktop-column-start-1 grid--colspan-4 grid--tablet-colspan-5 grid--desktop-colspan-5 grid--align-left {{ cart_type }}"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'sections.cart.title' | t }}"
+      tabindex="-1"
+    >
+      {%- if cart == empty -%}
+        <div class="drawer__inner-empty">
+          <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
+            <div class="cart-drawer__empty-content">
+              <p class="h2 cart__empty-text">{{ 'sections.cart.empty' | t }}</p>
+              <button
+                class="drawer__close"
+                type="button"
+                onclick="this.closest('cart-drawer').close()"
+                aria-label="{{ 'accessibility.close' | t }}"
+              >
+                {% render 'icon-close' %}
+              </button>
+              <a href="{{ routes.all_products_collection_url }}" class="button">
+                {{ 'general.continue_shopping' | t }}
+              </a>
+
+              {%- if shop.customer_accounts_enabled and customer == null -%}
+                <p class="cart__login-title h3">{{ 'sections.cart.login.title' | t }}</p>
+                <p class="cart__login-paragraph">
+                  {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}
+                </p>
+              {%- endif -%}
+            </div>
+          </div>
+          {%- if settings.cart_drawer_collection != blank -%}
+            <div class="cart-drawer__collection">
+              {% render 'card-collection', card_collection: settings.cart_drawer_collection, columns: 1 %}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- unless cart == empty -%}
+        <div class="drawer__cart-page-header">
+          <h2>{{ 'sections.cart.cart_page_title' | t: count: cart.item_count }}</h2>
+        </div>
+      {% endunless %}
+      {%- unless cart == empty -%}
+        <div class="drawer__header">
+          <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+          <button
+            class="drawer__close"
+            type="button"
+            onclick="this.closest('cart-drawer').close()"
+            aria-label="{{ 'accessibility.close' | t }}"
+          >
+            {% render 'icon-close' %}
+          </button>
+        </div>
+      {% endunless %}
+
+      <div class="cart-card">
+        {% render 'ua_free-shipping', context: 'amount' %}
+      </div>
+
+      {% unless is_cart_page %}
+        <cart-drawer-items
+          {% if cart == empty %}
+            class=" is-empty"
+          {% endif %}
+        >
+          <form
+            action="{{ routes.cart_url }}"
+            id="CartDrawer-Form"
+            class="cart__contents cart-drawer__form"
+            method="post"
+          >
+            <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
+              {%- if cart != empty -%}
+                <div class="drawer__cart-items-wrapper">
+                  <div class="cart-items">
+                    {%- for item in cart.items -%}
+                      {% liquid
+                        assign is_bundle = false
+                        # check if item has property "_bundle_parts" meaning its a bundle item
+                        for property in item.properties
+                          if property.first == '_bundle_parts' and property.last != blank
+                            assign is_bundle = true
+                          endif
+                        endfor
+                        # check if item has property "_upsell_unique_id"
+                        assign is_upsell = false
+                        for property in item.properties
+                          if property.first == '_upsell_unique_id'
+                            assign is_upsell = true
+                            break
+                          endif
+                        endfor
+                      %}
+                      {%- render 'card-product--cart',
+                        item: item,
+                        is_upsell: is_upsell,
+                        card_product: item.variant.product,
+                        image_ratio: '1/1'
+                      -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+              <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
+              <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
+                {{ 'accessibility.loading' | t }}
+              </p>
+            </div>
+            <div id="CartDrawer-CartErrors" role="alert"></div>
+          </form>
+
+          {% comment %}
+            {%- unless cart == empty -%}
+              {%- if settings.show_upsell_giftwrap and settings.upsell_giftwrap != null -%}
+                {% render 'ua_cart-giftbox',
+                  block_heading: settings.upsell_giftwrap_heading,
+                  enable_quick_add: settings.enable_quick_add
+                %}
+              {%- endif -%}
+
+              {%- if settings.show_crossells -%}
+                {%- assign crosssell_collection = settings.fallback_collection | default: 'upsells' -%}
+                {% render 'ua_cart-upsells',
+                  fallback_collection: crosssell_collection,
+                  useComplimentary: true,
+                  product_list_limit: settings.upsell_limit,
+                  block_heading: settings.recommended_products_heading,
+                  block_type: 'crossell',
+                  make_collapsible_row: false,
+                  enable_quick_add: settings.enable_quick_add
+                %}
+              {%- endif -%}
+
+              {%- if settings.show_upsells -%}
+                {%- assign upsell_collection = settings.fallback_collection | default: 'upsells' -%}
+                {% render 'ua_cart-upsells',
+                  fallback_collection: upsell_collection,
+                  useComplimentary: false,
+                  product_list_limit: settings.upsell_limit,
+                  block_heading: settings.upsell_products_heading,
+                  block_type: 'upsell',
+                  make_collapsible_row: false,
+                  enable_quick_add: settings.enable_quick_add
+                %}
+              {%- endif -%}
+            {%- endunless -%}
+          {% endcomment %}
+        </cart-drawer-items>
+      {% endunless %}
+
+      <div class="drawer__footer">
+        {%- if settings.show_cart_note -%}
+          <details id="Details-CartDrawer">
+            <summary>
+              <span class="summary__title">
+                {{ 'sections.cart.note' | t }}
+                {% render 'icon-caret' %}
+              </span>
+            </summary>
+            <cart-note class="cart__note field">
+              <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
+              <textarea
+                id="CartDrawer-Note"
+                class="text-area text-area--resize-vertical field__input"
+                name="note"
+                placeholder="{{ 'sections.cart.note' | t }}"
+              >{{ cart.note }}</textarea>
+            </cart-note>
+          </details>
+        {%- endif -%}
+
+        <!-- Start blocks -->
+        <!-- Subtotals -->
+        <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+          <div class="totals" role="status">
+            <p class="h2 totals__subtotal">{{ 'sections.cart.subtotal' | t }}</p>
+            <p class="totals__subtotal-value">{{ cart.total_price | money }}</p>
+          </div>
+
+          <div>
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                {%- for discount in cart.cart_level_discount_applications -%}
+                  <li class="discounts__discount discounts__discount--end">
+                    {%- render 'icon-discount' -%}
+                    {{ discount.title }}
+                    (-{{ discount.total_allocated_amount | money }})
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+
+          <small class="tax-note rte">
+            {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+              {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+            {%- elsif cart.taxes_included -%}
+              {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+            {%- elsif shop.shipping_policy.body != blank -%}
+              {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+            {%- else -%}
+              {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+            {%- endif -%}
+          </small>
+        </div>
+
+        <!-- CTAs -->
+        <div class="cart__ctas" {{ block.shopify_attributes }}>
+          <noscript>
+            <button type="submit" class="cart__update-button button button--secondary" form="CartDrawer-Form">
+              {{ 'sections.cart.update' | t }}
+            </button>
+          </noscript>
+          <a
+            id="CartDrawer-Cart"
+            href="{{ routes.cart_url }}"
+            class="cart__cart-button button"
+            {% if cart == empty %}
+              disabled
+            {% endif %}
+          >
+            {{ 'sections.cart.view_cart' | t }}
+          </a>
+
+          <button
+            type="submit"
+            id="CartDrawer-Checkout"
+            class="cart__checkout-button button button--cta"
+            name="checkout"
+            form="CartDrawer-Form"
+            {% if cart == empty %}
+              disabled
+            {% endif %}
+          >
+            {% render 'icon-cart' %}
+            <span>{{ 'sections.cart.checkout' | t }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- unless is_cart_drawer or cart.item_count == 0 -%}
+    {%- render 'ua_cart-page-summary' -%}
+  {%- endunless -%}
+</cart-drawer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function isIE() {
+      const ua = window.navigator.userAgent;
+      const msie = ua.indexOf('MSIE ');
+      const trident = ua.indexOf('Trident/');
+
+      return msie > 0 || trident > 0;
+    }
+
+    if (!isIE()) return;
+    const cartSubmitInput = document.createElement('input');
+    cartSubmitInput.setAttribute('name', 'checkout');
+    cartSubmitInput.setAttribute('type', 'hidden');
+    document.querySelector('#cart').appendChild(cartSubmitInput);
+    document.querySelector('#checkout').addEventListener('click', function (event) {
+      document.querySelector('#cart').submit();
+    });
+  });
+</script>

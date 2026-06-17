@@ -1,0 +1,73 @@
+{% comment %}
+  Renders a set of links for paginated results. Must be used within paginate tags.
+
+  Usage:
+  {% paginate results by 2 %}
+    {% render 'ua_pagination', paginate: paginate, anchor: '#yourID', mode: 'load-button', loaded_products_total: loaded_products_total, total_products_count: total_products_count %}
+  {% endpaginate %}
+
+  Accepts:
+  - paginate: {Object}
+  - anchor: {String} (optional) This can be added so that on page reload it takes you to wherever you've placed your anchor tag.
+{% endcomment %}
+
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+
+{%- if paginate.parts.size > 0 -%}
+  <div class="pagination-wrapper">
+    {% if mode == 'load-button' %}
+      <script src="{{ 'ua_pagination.js' | asset_url }}" defer="defer"></script>
+      <loading-button automatic-loading="false">
+        <button class="button button--full-width button--outline" data-loaded-products-total="{{ loaded_products_total }}" data-total-results-count="{{ total_products_count }}">
+          <span>{{ 'sections.collection_template.load_more' | t }}</span>
+          <div class="loading-overlay__spinner hidden">
+            <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+              <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+            </svg>
+          </div>
+        </button>
+        <div class="result-count">{{ 'sections.collection_template.results_count_html' | t: loaded_products_total: loaded_products_total, total_products_count: total_products_count }}</div>
+        <progress-bar class="progress-bar"></progress-bar>
+      </loading-button>
+    {% endif %}
+
+    <nav id="pagination" class="pagination {% if mode == 'load-button' %}hidden{% endif %}" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+      <ul class="pagination__list list-unstyled" role="list">
+      {%- if paginate.previous or paginate.next -%}
+        <li>
+          <a href="{{ paginate.previous.url }}{{ anchor }}" class="pagination__item pagination__item--prev pagination__item-arrow link motion-reduce
+            {% unless paginate.previous %} disabled{% endunless %}
+            " aria-label="{{ 'general.pagination.previous' | t }}">
+            {%- render 'icon-arrow-left' -%}
+            <span class="small-hide">{{ 'general.pagination.previous' | t }}</span>
+          </a>
+        </li>
+      {%- endif -%}
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}{{ anchor }}" class="pagination__item link" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</a>
+          {%- else -%}
+            {%- if part.title == paginate.current_page -%}
+              <span class="pagination__item pagination__item--current" aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</span>
+            {%- else -%}
+              <span class="pagination__item">{{ part.title }}</span>
+            {%- endif -%}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if paginate.previous or paginate.next -%}
+        <li>
+          <a href="{{ paginate.next.url }}{{ anchor }}" class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce
+            {% unless paginate.next %} disabled{% endunless %}
+            "
+            aria-label="{{ 'general.pagination.next' | t }}">
+            <span class="small-hide">{{ 'general.pagination.next' | t }}</span>
+            {%- render 'icon-arrow-right' -%}
+          </a>
+        </li>
+      {%- endif -%}
+      </ul>
+    </nav>
+  </div>
+{%- endif -%}

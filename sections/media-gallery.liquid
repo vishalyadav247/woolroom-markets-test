@@ -1,0 +1,392 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'section-media-gallery.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'section-media-gallery.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'section-media-gallery.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'section-media-gallery.css' | asset_url }}"></noscript>
+{% endif %}
+
+<script src="{{ 'media-gallery-modal.js' | asset_url }}" defer="defer"></script>
+
+<media-gallery-grid
+  class="media-gallery section--margins"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --background-color: {{ section.settings.background_color }};
+    --max-width: {{ section.settings.desktop_max_width }}px;
+    --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+  "
+>
+  <div class="media-gallery__content page-width{% if section.settings.limit_width %} section--max-width{% endif %}">
+    {% if section.settings.title != blank or section.settings.description != blank %}
+      <div class="media-gallery__header-wrapper">
+        <div class="media-gallery__header {{ section.settings.alignment_mobile }} text--desktop-{{ section.settings.alignment_desktop }}">
+          {% if section.settings.title != blank %}
+            <h2 class="media-gallery__title">
+              {{ section.settings.title }}
+            </h2>
+          {% endif %}
+          {%- if section.settings.description != blank -%}
+            <p class="media-gallery__description">
+              {{ section.settings.description }}
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    {% endif %}
+
+    <ul class="media-gallery__main-gallery list-unstyled page-width grid--4-col">
+      {%- for block in section.blocks -%}
+        <li
+          class="
+            media-gallery__block media-gallery__block--{{ block.type }} grid-item js-media-block
+            grid--colspan-{{ block.settings.collumn_span }}
+            grid--rowspan-{{ block.settings.collumn_span }}
+            {% if forloop.first %}active{% endif %}
+          "
+          data-media-id="{{ block.id }}"
+        >
+          <gallery-button
+            data-media-id="{{ block.id }}"
+            class="deferred-media__poster js-modal-button"
+            type="button"
+            data-gallery-id="ProductModal-{{ section.id }}"
+          >
+            <div class="media-gallery__media-container media ratio--4-3{% if block.settings.collumn_span > 1 %} media-gallery__media-container--large{% endif %}">
+              {%- case block.type -%}
+                {%- when 'image' -%}
+                  {% assign image = block.settings.image %}
+                {%- when 'video' -%}
+                  {% assign image = block.settings.video.preview_image %}
+              {%- endcase -%}
+              <img
+                srcset="
+                  {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                  {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                  {%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}
+                  {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
+                  {%- if image.width >= 1070 -%}{{ image | image_url: width: 1070 }} 1070w,{%- endif -%}
+                  {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                  {{ image | image_url }} {{ image.width }}w
+                "
+                src="{{ image | image_url: width: 750 }}"
+                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+                alt=""
+                width="{{ image.width }}"
+                height="{{ image.height }}"
+              >
+            </div>
+            {% if block.type == 'video' %}
+              <div class="media-gallery__play-icon">
+                {%- render 'icon-play' -%}
+              </div>
+            {% endif %}
+          </gallery-button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <ul class="media-gallery__thumbs-list list-unstyled medium-hide large-up-hide">
+    {%- for block in section.blocks -%}
+      <li class="media-gallery__tumbnail-item">
+        <button data-media-id="{{ block.id }}" class="media-gallery__thumb js-thumb-button">
+          <div class="media-gallery__media-container media ratio--4-3">
+            {%- case block.type -%}
+              {%- when 'image' -%}
+                {% assign image = block.settings.image %}
+              {%- when 'video' -%}
+                {% assign image = block.settings.video.preview_image %}
+            {%- endcase -%}
+            <img
+              srcset="
+                {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                {%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}
+                {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
+                {%- if image.width >= 1070 -%}{{ image | image_url: width: 1070 }} 1070w,{%- endif -%}
+                {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                {{ image | image_url }} {{ image.width }}w
+              "
+              src="{{ image | image_url: width: 750 }}"
+              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+              alt=""
+              width="{{ image.width }}"
+              height="{{ image.height }}"
+            >
+          </div>
+        </button>
+      </li>
+    {%- endfor -%}
+  </ul>
+</media-gallery-grid>
+
+<media-gallery-modal
+  id="ProductModal-{{ section.id }}"
+  class="media-gallery-modal media-modal"
+  style="--color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};"
+>
+  <div
+    class="media-gallery-modal__dialog"
+    role="dialog"
+    aria-label="{{ 'products.modal.label' | t }}"
+    aria-modal="true"
+    tabindex="-1"
+    data-ajax-content="pdp-gallery-modal"
+  >
+    <button
+      id="ModalClose-{{ section.id }}"
+      type="button"
+      class="media-gallery-modal__toggle large-up-hide"
+      aria-label="{{ 'accessibility.close' | t }}"
+    >
+      {% render 'icon-close' %}
+    </button>
+
+    <div
+      class="media-gallery-modal__content"
+      role="document"
+      aria-label="{{ 'products.modal.label' | t }}"
+      tabindex="0"
+    >
+      {%- liquid
+        if product.selected_or_first_available_variant.featured_media != null
+          assign media = product.selected_or_first_available_variant.featured_media
+          render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: section.settings.hide_variants
+        endif
+      -%}
+
+      {%- for block in section.blocks -%}
+        <div class="media-gallery__block media-gallery__block--{{ block.type }}" data-media-id="{{ block.id }}">
+          {%- case block.type -%}
+            {%- when 'image' -%}
+              {% assign image = block.settings.image %}
+              <img
+                srcset="
+                  {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                  {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                  {%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}
+                  {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
+                  {%- if image.width >= 1070 -%}{{ image | image_url: width: 1070 }} 1070w,{%- endif -%}
+                  {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                  {{ image | image_url }} {{ image.width }}w
+                "
+                src="{{ image | image_url: width: 750 }}"
+                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+                alt=""
+                width="{{ image.width }}"
+                height="{{ image.height }}"
+                loading="lazy"
+              >
+            {%- when 'video' -%}
+              {% render 'ua_video-loader',
+                video_desktop: block.settings.video,
+                enable_video_looping: true,
+                show_video_controls: false,
+                use_desktop_as_mobile: false,
+                autoplay_video: true
+              %}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</media-gallery-modal>
+
+{% schema %}
+{
+  "name": "Media Gallery",
+  "tag": "section",
+  "class": "section section--media-gallery",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "checkbox",
+      "id": "limit_width",
+      "label": "Desktop: Limit Content Width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "Desktop: Content Width",
+      "min": 600,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 820,
+      "visible_if": "{{ section.settings.limit_width == true }}"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#BCAE9B"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Media Gallery"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Explore our collection of images and videos."
+    },
+    {
+      "type": "select",
+      "id": "alignment_desktop",
+      "label": "Desktop: Text Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "alignment_mobile",
+      "label": "Mobile: Text Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "info": "This text will be used for accessibility purposes."
+        },
+        {
+          "type": "range",
+          "id": "collumn_span",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "unit": "col",
+          "default": 1,
+          "label": "Desktop: Column Span"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "video_description",
+          "label": "Video Description",
+          "info": "This text will be used for accessibility purposes."
+        },
+        {
+          "type": "range",
+          "id": "collumn_span",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "unit": "col",
+          "default": 1,
+          "label": "Desktop: Column Span"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media Gallery",
+      "category": "Media and Content"
+    }
+  ]
+}
+{% endschema %}

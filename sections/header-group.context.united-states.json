@@ -1,0 +1,148 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "mobile-menu": {
+      "custom_css": [
+        ".mobilemenu ul.menu-drawer__menu.has-submenu.list-menu.list-unstyled > li.menu-drawer__list-item.menu-drawer__list-item--link:first-child > a.menu-drawer__menu-item {/* why: isolate Black Friday link only */ color: #ffffff !important; background-color: #ba2f2a; display: flex; align-items: center; padding: var(--space-8) 0;}"
+      ],
+      "settings": {
+        "menu": "main-menu-us-mobile",
+        "submenu": "secondary-menu-us"
+      },
+      "blocks": {}
+    },
+    "announcement-bar": {
+      "disabled": true,
+      "custom_css": [
+        "p {margin: 0px;}"
+      ],
+      "settings": {
+        "announcement_bg": "#994744",
+        "font_weight": "--font-weight-bold",
+        "announcement_bar_link": "",
+        "link_title_text": "Link to Black Friday Landing Page",
+        "index_only": false
+      },
+      "blocks": {
+        "announcement_E3tQM": {
+          "type": "announcement",
+          "disabled": false,
+          "settings": {
+            "text_mobile": "<p>HOLIDAY SALE - SAVE UP TO 40% OFF</p>",
+            "text_desktop": "<p>HOLIDAY SALE - SAVE UP TO 40% OFF</p>"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_E3tQM"
+      ]
+    },
+    "custom_liquid_TRCJX4": {
+      "disabled": false,
+      "settings": {
+        "custom_liquid": "{% assign announcement = shop.metaobjects.announcement_bar[\"announcement-bar-us\"] %}\n{{ announcement.sami_labels_code }}"
+      },
+      "blocks": {}
+    },
+    "header-secondary-menu": {
+      "settings": {
+        "secondary_menu": "secondary-menu-us"
+      },
+      "blocks": {}
+    },
+    "ua_header": {
+      "settings": {
+        "menu": "main-menu-us"
+      },
+      "blocks": {
+        "layout_0_UhDTCj": {
+          "settings": {
+            "imageLink1Heading": "",
+            "button_1_label": "",
+            "imageLink1LinkUrl": "",
+            "imageLink1Image": null
+          }
+        },
+        "layout_0_37VhG": {
+          "type": "layout-0",
+          "disabled": false,
+          "settings": {
+            "paragraph-b197418d53c8f8f74dab43ecc4324cb9": null,
+            "title": "Wool Mattresses",
+            "header-fd7eb8e5b15a1b9d878be90b64f97da7": null,
+            "imageLink1Heading": "Build your own Bedding",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Button label",
+            "imageLink1LinkUrl": "shopify://collections/all",
+            "imageLink1Image": null,
+            "image_alt": ""
+          }
+        },
+        "layout_0_L8xkr": {
+          "type": "layout-0",
+          "disabled": false,
+          "settings": {
+            "paragraph-f12289606482a382a078758bbaacf44b": null,
+            "title": "Bed Sheets",
+            "header-923caf66c6af067826a914018a626f04": null,
+            "imageLink1Heading": "Build your own Bedding",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Button label",
+            "imageLink1LinkUrl": "shopify://collections/all",
+            "imageLink1Image": null,
+            "image_alt": ""
+          }
+        },
+        "layout_0_pynAF": {
+          "type": "layout-0",
+          "disabled": false,
+          "settings": {
+            "paragraph-62a96324189f0d3937f67dce179e6dd5": null,
+            "title": "Wool Blankets & Throws",
+            "header-99aa7e6255358913028956d6a4993f0a": null,
+            "imageLink1Heading": "Build your own Bedding",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Button label",
+            "imageLink1LinkUrl": "shopify://collections/all",
+            "imageLink1Image": null,
+            "image_alt": ""
+          }
+        },
+        "layout_0_EpVLC": {
+          "type": "layout-0",
+          "disabled": false,
+          "settings": {
+            "paragraph-4c5f2e9ddfcc1ed9169f995cccd398be": null,
+            "title": "Sale",
+            "header-1f0060bc9c93d62d5603161f91245ef2": null,
+            "imageLink1Heading": "Build your own Bedding",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Button label",
+            "imageLink1LinkUrl": "shopify://collections/all",
+            "imageLink1Image": null,
+            "image_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "layout_0_UhDTCj",
+        "layout_0_37VhG",
+        "layout_0_L8xkr",
+        "layout_0_pynAF",
+        "layout_0_EpVLC"
+      ]
+    }
+  }
+}

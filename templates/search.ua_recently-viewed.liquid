@@ -1,0 +1,91 @@
+{%- layout none -%}
+{%- assign products_v_array = search.terms | split: ',' -%}
+{%- if products_v_array.size > 0 -%}
+  {% assign random_number = 'now' | date: '%N' | modulo: diff | plus: min %}
+
+  <slider-component id="recent-slider-parent-{{ random_number }}" data-reset_scroll="true" class="">
+    <ul
+      id="Slider-{{ random_number }}"
+      class="
+        slider grid product-grid contains-card contains-card--product
+        slider slider--desktop slider--tablet
+      "
+      role="list"
+      aria-label="{{ 'general.slider.name' | t }}"
+    >
+      {% assign cards_count = 0 %}
+      {% for product_handle in products_v_array %}
+        {%- assign product_h = product_handle | strip | lstrip -%}
+        {%- assign recent_product = all_products[product_h] -%}
+        {% liquid
+          assign product_type = recent_product.type | downcase
+          if product_type contains 'feature'
+            assign collection_feature = true
+          endif
+        %}
+        {% unless collection_feature == true or recent_product.title == blank %}
+          {% assign cards_count = cards_count | plus: 1 %}
+          {% assign id = 'recent_prod_' | append: recent_product.id | append: '_' | append: forloop.index %}
+          <li
+            id="Slide-{{ random_number }}-{{ forloop.index }}"
+            class="grid__item grid--colspan-2 grid--tablet-colspan-3 slider__slide"
+          >
+            {% render 'card-product',
+              card_product: recent_product,
+              section_id: id,
+              context: 'product-card',
+              class: 'custom-class',
+              image_ratio: '1/1',
+              lazy_load: false,
+              img_sizes: '(min-width: 1200px) 33vw, 100vw',
+              show_content_border: true,
+              show_rating: false
+            %}
+          </li>
+        {% endunless %}
+      {% endfor %}
+    </ul>
+
+    <slideshow-indicators
+      data-target-el="#recent-slider-parent-{{ random_number }}"
+      class="slider-buttons"
+      style="--slider-buttons-color: rgb(var(--color-foreground));"
+    >
+      <button
+        type="button"
+        class="slider-button slider-button--prev slide-nav"
+        name="previous"
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        {% render 'icon-chevron-left', class: 'medium-hide large-up-hide' %}
+        {% render 'icon-arrow-left', class: 'small-hide' %}
+        <span class="small-hide">{{ 'general.slider.previous_slide' | t }}</span>
+      </button>
+
+      <ul>
+        {%- for product_handle in products_v_array -%}
+          {%- liquid
+            echo '<li>'
+            echo '<button class="pdp-media-indicators__button" type="button" aria-label="View slide ' | append: forloop.index0 | append: ' in list.">'
+            echo '<span class="visually-hidden">View slide ' | append: forloop.index | append: ' in list.</span>'
+            echo '</button>'
+            echo '</li>'
+          -%}
+        {%- endfor -%}
+      </ul>
+
+      <button
+        type="button"
+        class="slider-button slider-button--next slide-nav"
+        name="next"
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+        aria-controls="Slider-{{ section.id }}"
+      >
+        <span class="small-hide">{{ 'general.slider.next_slide' | t }}</span>
+        {% render 'icon-arrow-right', class: 'small-hide' %}
+        {% render 'icon-chevron-right', class: 'medium-hide large-up-hide' %}
+      </button>
+    </slideshow-indicators>
+  </slider-component>
+{%- endif -%}

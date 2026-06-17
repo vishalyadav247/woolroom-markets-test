@@ -1,0 +1,63 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.partner-with-us.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_HeMNWA": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_BDk6JU": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "custom_liquid_FE3wWx": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "custom_liquid_FQCz4G": {
+      "disabled": false,
+      "custom_css": [
+        ".klaviyo-form.klaviyo-form.klaviyo-form{margin:auto;}"
+      ],
+      "settings": {
+        "page_width": false
+      },
+      "blocks": {}
+    },
+    "faqs_PxwNiU": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "faqs_R3FMXU": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_zyUDWK": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "content_qGD794": {
+          "settings": {
+            "content": "<h2>Media & Journalists</h2><p>Publish content about us and our products through the press.</p><p><strong>About You:</strong></p><p>You are a professional journalist, editor, or content contributor at a magazine, newspaper, lifestyle website, or shared network. You have a unique voice, ethical and editorial standards, objectivity, value journalistic independence, and serve a defined audience.</p><p><strong>What’s Included: </strong></p><p>We provide access to resources, content, background information, and complimentary products, as needed — as well as access to key team members for interviews — to facilitate your editorial product or features. Our mission is to support you and liaise with partners and stakeholders to facilitate your assignment.</p><p><strong>How to get started:</strong></p><p>Please contact <a href=\"mailto:media@thewoolroom.com\"><span style=\"text-decoration:underline\"><strong>media@thewoolroom.com</strong></span></a> for all press or media inquiries.</p><p><br/><br/></p><h2>Wholesale Partnership</h2><p>Share your passion with your clients, prospective customers and a wider following.</p><p><strong>About You:</strong></p><p>You are an active and registered trade professional or wholesaler. Types of Trade Professionals under this program include interior designers, design professionals, architects, and developers. We would love to know what type of projects you are working on – whether residential or commercial - and naturally, we would love to hear about any sustainability projects (LEED, Green Globes, or other sustainability metrics). Ideally, you also share our passion for green living, health, wellness, responsible business practices, and environmentalism.</p><p><strong>What’s Included:</strong></p><p>We provide product discounts, and you share our products and our mission with your clients. We also offer dedicated account services tailored to your specific needs.</p><p><strong>How to get started:</strong></p><p>Complete our application form. Once approved into our wholesale program, you will be shared your discounted prices along with an order form to complete your order. </p><p>Visit our <a href=\"/pages/wholesale\" target=\"_blank\" title=\"Wholesale\"><span style=\"text-decoration:underline\"><strong>wholesale page</strong></span></a> for more information about this offering.</p>"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,843 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#3f3f3f",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/BLOG_INLINE_IMAGE_1366X768_32.png",
+        "image_mobile": "shopify://shop_images/BLOG_INLINE_IMAGE_1366X768_32.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 55,
+        "image_overlay_color": "#3f3f3f",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_36JGHk": {
+      "type": "rich-text",
+      "blocks": {
+        "content_TVVt8U": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 24,
+            "content": "<h2>The Ultimate Pillow Buying Guide: Your Path to Better Sleep</h2><p>It’s well known that we spend a third of our lives with our heads resting on a pillow. Yet, it’s often the most overlooked component of a healthy sleep environment. A pillow isn’t just a soft place to lay your head after a long, hard day – it’s a vital orthopaedic tool.</p><h2>The Science of Sleep Quality</h2><p>Think of your pillow as the bridge between your head and your mattress. If that ‘bridge’ is wobbly, the rest of your sleep will be, too. A great pillow has two main jobs to do while you’re snoozing in dreamland.</p>"
+          }
+        },
+        "content_FGqf8C": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><strong>1. Spinal Alignment – Keeping Your Body in Neural </strong><br/><br/>Your neck is home to a complex system of muscles and nerves. When you sleep, those muscles want to completely relax, but they can only do that if your neck is perfectly straight.</p>"
+          }
+        },
+        "custom_liquid_ddNcp4": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Science_of_Sleep_Quality.jpg?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Science_of_Sleep_Quality.jpg?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Science_of_Sleep_Quality.jpg?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Science_of_Sleep_Quality.jpg?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Science_of_Sleep_Quality.jpg?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Person sleeping comfortably while hugging a quilted pillow and duvet\"\n>"
+          }
+        },
+        "content_dKbtg6": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<ul><li><strong>The ‘Too High’ Problem:</strong> If your pillow is too thick, it pushes your chin toward your chest. It’s like walking around all day looking at your feet - eventually, your neck is going to protest with a tension headache.</li><li><strong>The ‘Too Low’ Problem:</strong> If your pillow is too flat, your head tilts backward. This stretches the front of your neck and can actually make it harder to breathe clearly, leading to more restless tossing and turning.</li><li><strong>The ‘Just Right’ Feel:</strong> When your pillow is the perfect height, your spine is in a straight, neutral line. Your muscles finally get the ‘all-clear’ to relax, which is the key to waking up without that morning stiffness.</li></ul>"
+          }
+        },
+        "image_KEgNY9": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 16,
+            "image_desktop": "shopify://shop_images/Body_Pillow_Lifestyle.png",
+            "image_mobile": "shopify://shop_images/Body_Pillow_Lifestyle.png"
+          }
+        },
+        "content_8aPKnP": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><strong>2. Thermal Regulation – Managing Your ‘Personal Climate’</strong></p><p>Did you know your head is like a radiator? It’s the primary way your body dumps heat to help you fall into a deep sleep.</p><ul><li><strong>The Heat Trap: </strong>Many modern pillows (especially those made of foam or polyester) act like a thermal flask. They trap the heat your head is trying to release.  When you get too hot, your brain nudges you out of deep, <a href=\"/blogs/learning/how-to-fix-sleep-schedules\" target=\"_blank\" title=\"How to Fix Sleep Schedules\"><strong>regenerative REM sleep</strong></a> just enough to make you move or flip the pillow. You might not even remember doing it, but it ruins the quality of your rest.</li><li><strong>The Humidity Factor: </strong>We all lose a little moisture through our skin at night. If your pillow can’t ‘breathe,’ that moisture stays trapped against your skin, making you feel clammy and overheated.</li><li><strong>The Natural Solution: </strong>This is where natural fibres like wool really shine. They don't just sit there - they actively move heat and moisture away from your face. It keeps you at a steady, comfortable temperature all night, so you stay in those deep, restorative sleep stages longer.</li></ul>"
+          }
+        },
+        "image_7DHz4E": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 16,
+            "image_desktop": "shopify://shop_images/Pillow_Wool.png",
+            "image_mobile": "shopify://shop_images/Pillow_Wool.png"
+          }
+        }
+      },
+      "block_order": [
+        "content_TVVt8U",
+        "content_FGqf8C",
+        "custom_liquid_ddNcp4",
+        "content_dKbtg6",
+        "image_KEgNY9",
+        "content_8aPKnP",
+        "image_7DHz4E"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_jnRy6B": {
+      "type": "rich-text",
+      "blocks": {
+        "content_YQnhcg": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What are the Different Types of Pillows?</h2><p>Understanding the pillow shapes available and what’s inside of them are you first steps to a better night’s sleep.<br/><br/>The most common pillow shapes are standard, V-shaped and body.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_YQnhcg"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_76rMcX": {
+      "type": "ua_product_carousel",
+      "disabled": true,
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "deluxe-v-shaped-washable-wool-pillow",
+          "washable-wool-body-pillow",
+          "deluxe-washable-wool-pillow-us"
+        ],
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "cta_banners_rLqFJh": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_7WVJ3K": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Pillow-standard-pillow-icon_aeb7f282-3672-432c-98e3-9e3039dd6556.png",
+            "title": "",
+            "text": "<p>The <a href=\"/products/organic-washable-wool-pillow-us\" title=\"Organic Washable Wool Pillow\"><strong>standard pillow</strong></a> is a classic rectangle and usually measures 50 x 75cm (our standard size is 48 x 74cm, while our king size variant is 48 x 90cm). It's the all-rounder that many of us use to drift off into blissful sleep each night.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        },
+        "banner_VbetLr": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Pillow-V-pillow-icon_9c17283c-b5f8-4072-a28d-c027fdf1100e.png",
+            "title": "",
+            "text": "<p>The <a href=\"/products/organic-v-shaped-washable-wool-pillow\" title=\"Organic V-Shaped Washable Wool Pillow\"><strong>V-shaped pillow</strong></a> features an ergonomic ‘orthopaedic’ shape designed to support your neck, back and shoulders. It’s ideal for nursing or sitting up in bed. Pregnant women often find them ideal for extra relief and comforting back support.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        },
+        "banner_ckCfqz": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Pilliow-Body-pillow-icon_222a5c7b-ce3b-4567-898c-54b20d037b20.png",
+            "title": "",
+            "text": "<p>The <a href=\"/products/washable-wool-body-pillow\" title=\"Washable Wool Body Pillow\"><strong>body pillow</strong></a> is longer than a standard pillow. It’s often tubular in its shape which makes it ideal for supporting the hips and spine – particularly for side sleepers.  Its extra length also makes it perfect for hugging or full-body support while sleeping.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_7WVJ3K",
+        "banner_VbetLr",
+        "banner_ckCfqz"
+      ],
+      "custom_css": [
+        ".cta-banner-card .media img {background: white; overflow: visible !important;}",
+        ".media {width: 40%; margin: auto; overflow: visible !important;}"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_title": "",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "100%",
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 1200,
+        "desktop_force_full_width": false,
+        "background_color": "#ffffff"
+      }
+    },
+    "rich_text_A7rM3R": {
+      "type": "rich-text",
+      "blocks": {
+        "content_wGkGVq": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What are Pillows Usually Filled With?</h2><p>You’ll find them filled with:</p><ul><li><strong>Synthetics</strong>: cheaper pillows tend to be filled with polyester, which tends to trap heat and flattens quickly.</li><li><strong>Feather/Down</strong>: very soft and very squishy, it often lacks the structural support needed for good neck alignment.</li><li><strong>Natural latex</strong>: buoyant and springy, natural latex offers excellent pressure relief without the ‘sinking’ feeling of foam.</li><li><strong>Wool</strong>: nature’s miracle material, it regulates temperature, wicks moisture and offers adjustable support – thanks to its crimped construction, it doesn’t lose its spring.</li></ul>"
+          }
+        },
+        "custom_liquid_ebhR6r": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Pillow_Filling.jpg?v=1769592381?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Pillow_Filling.jpg?v=1769592381?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Science_of_Sleep_Quality.jpg?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Science_of_Sleep_Quality.jpg?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Pillow_Filling.jpg?v=1769592381?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"The science of sleep quality\"\n>"
+          }
+        }
+      },
+      "block_order": [
+        "content_wGkGVq",
+        "custom_liquid_ebhR6r"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_9zCLJe": {
+      "type": "rich-text",
+      "blocks": {
+        "content_ajhJCA": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What Do You Need To Consider When Buying a Pillow?</h2><ul><li><strong>Sleeping Position</strong>: Your sleeping position is one of the key factors, as this determines how much support you’ll need and where you’ll need it.</li><li><strong>Neck and Back Pain</strong>: If you wake up with aches, you need a material with ‘push-back.’ Unlike down, which collapses when you lie down, materials like wool and natural latex are resilient. They hold their shape throughout the night, so your muscles don't have to do the work.</li><li><strong>Night Sweats and Hot Flashes</strong>: If you find yourself flipping to the ‘cool side’ of the pillow, avoid synthetics. Wool’s ability to manage humidity means it can keep you significantly cooler and drier than polyester or foam.</li><li><strong>Allergies and Sensitive Skin</strong>: Stuffy noses and itchy eyes are often caused by dust mites. These microscopic pests thrive in the damp environment of synthetic pillows. Choosing a breathable, dry material like wool makes your pillow an inhospitable environment for them.</li><li><strong>Pregnancy and Joint Support</strong>: When your body is changing, a standard pillow might not be enough. This is where specialised support, like a Body Pillow or V-Shaped pillow, can help distribute weight and take the pressure off your hips and lower back.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "content_ajhJCA"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_3KDK8d": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_hRLKBm": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "heading_tag": "h2",
+            "text": "Which Pillow is Best for Your Sleeping Position?",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_FbcMV6": {
+          "type": "text",
+          "settings": {
+            "padding_top": 18,
+            "padding_bottom": 0,
+            "text": "Your sleeping position dictates the ‘loft’ (height) and support level your body needs.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_hRLKBm",
+        "text_FbcMV6"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/pillow-Buying-Guide.jpg",
+        "image_desktop": "shopify://shop_images/pillow-Buying-Guide.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_3EtRex": {
+      "type": "rich-text",
+      "blocks": {
+        "image_aGRQLH": {
+          "type": "image",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 16,
+            "image_desktop": "shopify://shop_images/Side_Sleepers_Corrections_1.png"
+          }
+        },
+        "content_RhHMkh": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What’s the Best Pillow for Side Sleepers?</h2><p>Side sleepers have the largest gap to fill between their ear and the mattress.</p><ul><li><strong>The Need</strong>: A high-loft, supportive pillow that prevents the head from dipping down toward the shoulder.</li><li><strong>Woolroom’s Recommended Solution</strong>: Because our Deluxe and Organic Washable pillows are adjustable, side sleepers can keep the wool at full capacity for maximum height and firm support.</li></ul><p>The <a href=\"/products/natural-latex-washable-wool-pillow-standard\" target=\"_blank\" title=\"Natural Latex Washable Wool Pillow\"><strong>Natural Latex Pillow</strong></a> is ideal for side sleepers who want a ‘no sink’ experience. The buoyant latex core provides instant, high-level support that holds its height all night.<br/><br/>We’d also recommended the <a href=\"/products/washable-wool-body-pillow\" target=\"_blank\" title=\"Washable Wool Body Pillow\"><strong>Washable Wool Body Pillow</strong></a>. Hugging the body pillow and placing it between your knees keeps your hips square, which prevents lower back pain and keeps you entire spin aligned – from top to bottom.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "image_aGRQLH",
+        "content_RhHMkh"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_WU9nPY": {
+      "type": "rich-text",
+      "blocks": {
+        "image_dG7adk": {
+          "type": "image",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 16,
+            "image_desktop": "shopify://shop_images/Back_Sleepers_Corrections_1.png"
+          }
+        },
+        "content_xbRTwi": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What’s the Best Pillow for Back Sleepers?</h2><h3></h3><p>Back sleepers need their head to be cradled without being pushed too far forward.</p><ul><li><strong>The Need</strong>: Medium loft and medium support to maintain the natural \"S\" curve of the spine.</li><li><strong>Woolroom’s Recommended Solution</strong>: Our standard <a href=\"/products/classic-wool-pillow\" target=\"_blank\" title=\"/products/classic-wool-pillow\"><strong>Classic Pillow</strong> </a>is arguably our best match for the ‘average’ back sleeper. Its fixed fill is designed to provide that perfect middle-ground height that supports the neck without over-extending it.</li></ul><p>The <strong>V-shaped options</strong> from our <a href=\"/products/deluxe-v-shaped-washable-wool-pillow\" target=\"_blank\" title=\"/products/deluxe-v-shaped-washable-wool-pillow\"><strong>Deluxe</strong></a> and <a href=\"https://www.thewoolroom.com/products/organic-v-shaped-washable-wool-pillow\" target=\"_blank\" title=\"https://www.thewoolroom.com/products/organic-v-shaped-washable-wool-pillow\"><strong>Organic Washable</strong></a> ranges are also great. Many back sleepers find the ‘wings’ of the V-shape provide excellent lateral support, preventing the head from rolling to the side during the night.<br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "image_dG7adk",
+        "content_xbRTwi"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_H6mkMB": {
+      "type": "rich-text",
+      "blocks": {
+        "image_KDehdm": {
+          "type": "image",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 16,
+            "image_desktop": "shopify://shop_images/Front_Sleepers_Corrections.png"
+          }
+        },
+        "content_3HMGU9": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What’s the Best Pillow for Front Sleepers?</h2><p></p><p>Front sleepers are most at risk of neck strain because their head is turned to the side.</p><ul><li><strong>The Need</strong>: A very low-profile, soft pillow to keep the neck as flat as possible.</li><li><strong>Woolroom’s Recommended Solution</strong>: Our adjustable <a href=\"/products/deluxe-washable-wool-pillow\" title=\"/products/deluxe-washable-wool-pillow\"><strong>Deluxe</strong></a> and <a href=\"/products/organic-washable-wool-pillow\" title=\"/products/organic-washable-wool-pillow\"><strong>Organic Washable</strong></a> standard pillow ranges are perfect here - you can remove a significant amount of the natural British wool filling to create a slim, breathable base.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "image_KDehdm",
+        "content_3HMGU9"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_pizwwd": {
+      "type": "rich-text",
+      "blocks": {
+        "content_H7RyNK": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>What’s If You Need Specialist Support?</h3><p>What if a traditional pillow shape isn’t enough? Sometimes, your sleep quality is impacted by more than just your sleep position. That’s where our specialist pillows come in:</p><ul><li><strong>For Pregnancy and Hip Pain</strong>: Our <a href=\"https://www.thewoolroom.com/products/washable-wool-body-pillow\" target=\"_blank\" title=\"https://www.thewoolroom.com/products/washable-wool-body-pillow\"><strong>Body Pillow</strong></a> provides full-length support. It acts as a comfortable buffer that supports the weight of a growing bump and keeps the hips properly aligned. This makes it a favourite for expectant mothers.</li><li><strong>For Nursing and Sitting Up</strong>: The V-Shaped Pillow is designed to nest the sleeper. Whether you’re nursing, recovering from an injury, or simply love reading in bed, it provides targeted support to your neck and shoulders that a rectangular pillow can’t match.</li><li><strong>For Maximum Pressure Relief</strong>: Do you suffer from chronic neck pain? The <a href=\"/products/natural-latex-pillow-with-wool-cover\" title=\"Natural Latex Pillow with Wool Cover\"><strong>Natural Latex Pillow</strong></a> is our recommendation. It offers the pressure-relieving benefits of foam but with the breathability of wool, ensuring you don’t wake up with a stiff neck or a hot head.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "content_H7RyNK"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_4wp9eG": {
+      "type": "rich-text",
+      "blocks": {
+        "content_TLBUpP": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Quick Guide: Finding the Right Pillow for You</h3><h3></h3><h3></h3>"
+          }
+        },
+        "custom_liquid_qDLcdJ": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<div class=\"responsive-table\"><table>\n  <thead>\n    <tr>\n      <th>Sleeping Position / Need</th>\n      <th>Your Primary Requirement</th>\n      <th>Woolroom’s Recommended Solution</th>\n      <th>Specialist Alternatives</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Side Sleepers</td>\n      <td><strong>High Loft:</strong> To fill the gap between your ear and shoulder.</td>\n      <td><strong>Deluxe or Organic Washable</strong> (kept at full capacity)</td>\n      <td><strong>Natural Latex</strong> (no-sink support) or <strong>Body Pillow</strong> (hip alignment)</td>\n    </tr>\n    <tr>\n      <td>Back Sleepers</td>\n      <td><strong>Medium Loft:</strong> To maintain the natural 'S' curve of your spine.</td>\n      <td><strong>Standard Classic</strong> (perfect fixed-fill height)</td>\n      <td><strong>V-Shaped Pillow</strong> (prevents head rolling)</td>\n    </tr>\n    <tr>\n      <td>Front Sleepers</td>\n      <td><strong>Low Loft:</strong> A slim profile to prevent neck strain.</td>\n      <td><strong>Deluxe or Organic Washable</strong> (with wool removed)</td>\n      <td>N/A (low loft is essential)</td>\n    </tr>\n    <tr>\n      <td>Pregnancy / Hip Pain</td>\n      <td><strong>Full-Body Alignment:</strong> To support the bump and square the hips.</td>\n      <td><strong>Washable Wool Body Pillow</strong></td>\n      <td><strong>V-Shaped Pillow</strong> (for back support)</td>\n    </tr>\n    <tr>\n      <td>Nursing / Sitting Up</td>\n      <td><strong>Targeted Cradling:</strong> Support for the neck, back, and shoulders.</td>\n      <td><strong>V-Shaped Wool Pillow</strong></td>\n      <td><strong>Body Pillow</strong> (as a bolster)</td>\n    </tr>\n    <tr>\n      <td>Chronic Neck Pain</td>\n      <td><strong>Pressure Relief:</strong> Support that won't lose its shape or overheat.</td>\n      <td><strong>Natural Latex Pillow</strong></td>\n      <td><strong>Deluxe Washable</strong> (adjustable to your pain points)</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+          }
+        }
+      },
+      "block_order": [
+        "content_TLBUpP",
+        "custom_liquid_qDLcdJ"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "key_features_rPK8Mz": {
+      "type": "key-features",
+      "blocks": {
+        "key_feature_D6tPRt": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "temperature-light-sage",
+            "title": "Wool Regulates Body Temperature",
+            "short_description": "When you lay your head down, wool gets to work in making sure your temperature is consistent. It’s the only fibre that can absorb moisture and release it into the air – ideal if you struggle with <a href=\"/blogs/learning/night-sweats-and-sleep\" title=\"Night Sweats and Sleep\"><strong>night sweats or hot flashes</strong></a><strong>.</strong>",
+            "long_description": ""
+          }
+        },
+        "key_feature_FVTjX9": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "hypoallergenic-light-sage",
+            "title": "Wool is Naturally Hypoallergenic",
+            "short_description": "Dust mites and mould thrive in hot and damp conditions. When it releases the moisture it absorbs from your head as you sleep, it creates a hostile environment that stops allergens and irritants from growing. Our wool pillows have been given the <a href=\"https://www.allergyuk.org/our-services/allergyuk-products/woolroom-bedding/\" title=\"https://www.allergyuk.org/our-services/allergyuk-products/woolroom-bedding/\"><strong>Allergy UK Seal of Approval</strong></a> too.",
+            "long_description": ""
+          }
+        },
+        "key_feature_WwfmKy": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "mattress-crafting",
+            "title": "Wool is Super Strong",
+            "short_description": "Wool’s fibres are naturally crimped. This means they act like a tiny spring. You can sleep on a pillow filled with natural wool night after night, year after year. Unlike a synthetic or feather and down pillow, it won’t lose its loft after a couple of months. In a world of fast homewares, our products are made to last.",
+            "long_description": ""
+          }
+        },
+        "key_feature_G9zTqD": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "sustainable",
+            "title": "Wool is Sustainable",
+            "short_description": "We only use 100% British wool (the best kind!). It’s sourced from sheep raised on a diet of water, grass, sunshine and fresh air, at ethical farms that meet the <a href=\"/pages/5-freedoms\" title=\"5 Freedoms\"><strong>Five Freedoms</strong></a> outlined the Animal Welfare Act 2006. With our pioneering <a href=\"/pages/wool-id\" title=\"Wool ID® - Traceable Wool Program\"><strong>Wool ID</strong></a>® programme, you can trace the wool in your pillow back to the farm it came from.",
+            "long_description": ""
+          }
+        },
+        "key_feature_JWCHir": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "30-night-moon-sage",
+            "title": "Try Wool, Risk-Free",
+            "short_description": "Wool will change the way you sleep for the better, but don’t take our word for it. With our <a href=\"/pages/sleep-trials\" title=\"Sleep Trials\"><strong>30 Night Sleep Trials</strong></a>, you can try one of our wool pillows – if you don’t love it, you can return it for a full refund. No questions asked.",
+            "long_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "key_feature_D6tPRt",
+        "key_feature_FVTjX9",
+        "key_feature_WwfmKy",
+        "key_feature_G9zTqD",
+        "key_feature_JWCHir"
+      ],
+      "custom_css": [
+        "a {color: #3f3f3f;}"
+      ],
+      "name": "Key Features",
+      "settings": {
+        "title": "Why Should I Buy a Wool Pillow from Woolroom?",
+        "bg_color": "#ffffff",
+        "fg_color": "#3f3f3f",
+        "margin_top_mobile": 24,
+        "margin_bottom_mobile": 24,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "margin_top_desktop": 48,
+        "margin_bottom_desktop": 48,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "columns_desktop": 3
+      }
+    },
+    "rich_text_6Tk7Bp": {
+      "type": "rich-text",
+      "blocks": {
+        "content_7LznLT": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Wool vs Feather and Down vs Synthetic Pillow Fillings</h2>"
+          }
+        },
+        "custom_liquid_FggAga": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<div class=\"responsive-table\"  >\n<table>\n  <thead>\n    <tr>\n      <th>Feature</th>\n      <th>British Wool</th>\n      <th>Feather &amp; Down</th>\n      <th>Synthetics (Polyester)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Temperature Control</td>\n      <td>Superior (Active)</td>\n      <td>Poor (Insulates)</td>\n      <td>Poor (Traps Heat)</td>\n    </tr>\n    <tr>\n      <td>Support Feel</td>\n      <td>Resilient / Springy</td>\n      <td>Sinks / Collapses</td>\n      <td>Flattens over time</td>\n    </tr>\n    <tr>\n      <td>Allergy Friendly</td>\n      <td>Yes (Naturally)</td>\n      <td>No (Attracts Mites)</td>\n      <td>No</td>\n    </tr>\n    <tr>\n      <td>Sustainability</td>\n      <td>100% Biodegradable – decomposes in 6–12 months</td>\n      <td>100% Biodegradable – decomposes in 1–5 years</td>\n      <td>No – plastic-based; takes between 200 and 500 years to decompose</td>\n    </tr>\n    <tr>\n      <td>Typical Pillow Lifespan</td>\n      <td>3–5+ Years</td>\n      <td>1–3 Years</td>\n      <td>6–12 Months</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+          }
+        },
+        "content_kFDNyX": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><strong>Find your perfect partner for a better, healthier nights’ sleep. Shop our full range of wool pillows today!</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_7LznLT",
+        "custom_liquid_FggAga",
+        "content_kFDNyX"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "faqs_7PCp4Q": {
+      "type": "faqs",
+      "blocks": {
+        "faq_aJrAfN": {
+          "type": "faq",
+          "settings": {
+            "title": "How Long Do Wool Pillows Last?",
+            "content": "<p>We consider high-quality wool pillows to be an investment – in a healthier nights’ sleep. Our pillows maintain their supportive properties for between 3 to 5 years. When compared to cheap synthetic pillows, which quickly lose their loft and usually only provide optimum loft and comfort for six to 12 months, there’s only one winner. </p><p></p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_7KrARX": {
+          "type": "faq",
+          "settings": {
+            "title": "How Many Pillows Should You Sleep With?",
+            "content": "<p>Ideally, you should sleep with one primary pillow for your head. The goal is to keep your spine in a straight, neutral line. Stacking two pillows under your head often pushes it too high, which can lead to neck strain and tension headaches.</p><p>However, most sleepers find that a one-pillow rule for the head doesn't mean a single-pillow bed. To achieve the best night's sleep, we recommend:</p><ul><li> <strong>Secondary Support:</strong> Side sleepers can benefit from a second pillow (like a <strong>Body Pillow</strong>) placed between the knees to align the hips and reduce lower back pressure.</li><li> <strong>The ‘Hotel Look’:</strong> For a plush, styled finish, many people choose four pillows for their bed - using two for aesthetic height while awake, and one high-quality wool pillow for support while sleeping.</li></ul>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_eH8dDV": {
+          "type": "faq",
+          "settings": {
+            "title": "How Do You Clean Wool Pillows?",
+            "content": "<p>The beauty of wool being able to absorb and release moisture is that it doesn’t really need to be washed frequently. You can freshen your pillow by airing it outdoors for a few hours.<br/><br/>Our <strong>Deluxe </strong>and <strong>Organic Washable</strong> pillows are machine washable. Simply use a wool-specific detergent (like our <a href=\"/products/wool-duvet-wash-250ml\" target=\"_blank\" title=\"Wool Duvet Wash 250ml\"><strong>Wool Duvet Wash</strong></a>) on a ‘delicate’ or ‘wool’ cycle. This will brighten the case and freshen up the wool inside. </p><p></p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_kxHiqk": {
+          "type": "faq",
+          "settings": {
+            "title": "Are Wool Pillows Comfortable?",
+            "content": "<p>Yes! The best way to describe the feeling is supportive rather than squishy. So, instead of your head sinking through to your mattress, you’ll feel a gentle, springy lift that keeps you neck aligned all night. It means you wakeup feeling refreshed rather than achy. </p><p></p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_jkQzQT": {
+          "type": "faq",
+          "settings": {
+            "title": "How Do You Fluff a Wool Pillow?",
+            "content": "<p>To keep your pillow at its best, give it a firm plump from the sides each morning. Our <a href=\"/products/deluxe-washable-wool-pillow\" title=\"Deluxe Washable Wool Pillow\">Deluxe</a> and <a href=\"/products/organic-washable-wool-pillow-us\" title=\"Organic Washable Wool Pillow\">Organic Washable</a> pillows are adjustable. You can unzip the case and gently tease the wool to restore its original loft and airiness. If you need more or less loft, you can remove or add more wool as you see fit.</p><p></p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_MGkAGr": {
+          "type": "faq",
+          "settings": {
+            "title": "Do Wool Pillows Go Flat?",
+            "content": "<p>Wool, as an all-natural fibre, settles slightly after the first few weeks of use, as the fibres nest together. The natural construction of wool means it’ll spring right back. Synthetic fillings, such as polyester, however, clump, which causes them to flatten over time.</p><p> </p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_aJrAfN",
+        "faq_7KrARX",
+        "faq_eH8dDV",
+        "faq_kxHiqk",
+        "faq_jkQzQT",
+        "faq_MGkAGr"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#e3d3c1",
+        "title": "FAQs",
+        "description": "",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    },
+    "ua_product_carousel_mHXmBE": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop Our Wool Pillow Collection",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [],
+        "collection": "wool-pillows",
+        "products_to_show": 12
+      }
+    },
+    "rich_text_YqfpYe": {
+      "type": "rich-text",
+      "blocks": {
+        "content_FQX9Ee": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Looking For More Buying Guides?</h2><p>Check out a selection of other buying guides via the link below.</p><p><a href=\"/pages/buying-guides\" title=\"Buying Guides\">View All Buying Guides</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_FQX9Ee"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_36JGHk",
+    "rich_text_jnRy6B",
+    "ua_product_carousel_76rMcX",
+    "cta_banners_rLqFJh",
+    "rich_text_A7rM3R",
+    "rich_text_9zCLJe",
+    "split_media_content_3KDK8d",
+    "rich_text_3EtRex",
+    "rich_text_WU9nPY",
+    "rich_text_H6mkMB",
+    "rich_text_pizwwd",
+    "rich_text_4wp9eG",
+    "key_features_rPK8Mz",
+    "rich_text_6Tk7Bp",
+    "faqs_7PCp4Q",
+    "ua_product_carousel_mHXmBE",
+    "rich_text_YqfpYe"
+  ]
+}

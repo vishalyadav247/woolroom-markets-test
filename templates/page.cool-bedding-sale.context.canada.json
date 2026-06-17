@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.cool-bedding-sale.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "rich_text_PxnrKb": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "main": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "media_banner_pKgGP4": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_BjqpCF": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "ua_product_carousel_8AL4hD": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_QURBt8": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "featured_articles_RpQ7fM": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "cta_banners_xtNeYa": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "split_media_content_tC7jMg": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "split_media_content_HDLEDQ": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "split_media_content_E3gm7W": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_pKgGP4",
+    "rich_text_BjqpCF",
+    "ua_product_carousel_8AL4hD",
+    "rich_text_QURBt8",
+    "featured_articles_RpQ7fM",
+    "cta_banners_xtNeYa",
+    "split_media_content_tC7jMg",
+    "split_media_content_HDLEDQ",
+    "split_media_content_E3gm7W",
+    "rich_text_PxnrKb"
+  ]
+}

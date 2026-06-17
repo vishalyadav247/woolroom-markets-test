@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.careers.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_tRWaEF": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_VGbAdw": {
+      "settings": {},
+      "blocks": {
+        "content_6HzzpJ": {
+          "settings": {
+            "content": "<p>Want to jump out of bed and make a difference to the world? Here at Woolroom we strive to improve peoples lives through better sleep, and help the planet by using natural, sustainable fibers. We do the right thing, and don't cut corners.</p>"
+          }
+        }
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_VGbAdw",
+    "rich_text_tRWaEF"
+  ]
+}

@@ -1,0 +1,433 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'section-faqs.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'section-faqs.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'section-faqs.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'section-faqs.css' | asset_url }}"></noscript>
+{% endif %}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="faqs section--colors section--margins{% if section.settings.background_color != "#ffffff" %} section--margins-padding{% endif %}"
+    style="
+      --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+      --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+      --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+      --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+      --background-color: {{ section.settings.background_color }};
+      --max-width: {{ section.settings.desktop_max_width }}px;
+      --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --color-border:{{ section.settings.seperator_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --text-align-desktop: {{ section.settings.alignment_desktop }};
+      --text-align-mobile: {{ section.settings.alignment_mobile }};
+    "
+  >
+    <div class="faqs__content page-width{% if section.settings.enable_max_width %} section--max-width{% endif %}">
+      {%- if section.settings.title != blank or section.settings.description != blank -%}
+        <div class="faqs__heading-wrapper text--desktop-{{ section.settings.alignment_desktop }} {{ section.settings.alignment_mobile }}">
+          {%- if section.settings.title != blank -%}
+            <h2 class="faqs__title">
+              {{ section.settings.title | escape }}
+            </h2>
+          {%- endif -%}
+
+          {%- if section.settings.description != blank -%}
+            <div class="faqs__description rte">
+              {{ section.settings.description }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.enable_accordion -%}
+        <collapsible-accordions>
+      {%- endif -%}
+
+      {%- for faq in section.blocks -%}
+        {%- liquid
+          assign faq_title = faq.title
+          assign faq_content = faq.content
+          assign faq_button_text = faq.button_text
+          assign faq_button_url = faq.button_url
+
+          if faq.settings
+            assign faq_title = faq.settings.title
+            assign faq_content = faq.settings.content
+            assign faq_button_text = faq.settings.button_text
+            assign faq_button_url = faq.settings.button_url
+          endif
+        -%}
+
+        <collapsible-content
+          class="collapsible-content type-button"
+          id="collapsible-content-select-bed-size"
+        >
+          <button
+            slot="header"
+            class="collapsible-content__header"
+            aria-expanded="{% if faq.settings.open_by_default or section.settings.first_open_by_default and forloop.first %}true{% else %}false{% endif %}"
+          >
+            <h3 class="collapsible-content__title" style="font-family: var(--font-body-family);">
+              {{ faq_title | escape }}
+            </h3>
+            <span class="collapsible-content__icon">
+              {% render 'icon-minus' %}
+              {% render 'icon-plus' %}
+            </span>
+          </button>
+          <div
+            class="collapsible__content"
+            aria-hidden="{% if faq.settings.open_by_default %}false{% else %}true{% endif %}"
+          >
+            <div>
+              <div class="collapsible-content__text rte">
+                {%- if faq_content.value -%}
+                  {{ faq_content | metafield_tag }}
+                {%- else -%}
+                  {{ faq_content }}
+                {%- endif -%}
+              </div>
+              {% if faq_button_text != blank %}
+                {%- liquid
+                  if faq_button_url contains shop.domain
+                    assign faq_button_url = faq_button_url | split: shop.domain | last
+                  elsif faq_button_url contains shop.secure_url
+                    assign faq_button_url = faq_button_url | split: shop.secure_url | last
+                  endif
+
+                  if faq_button_url contains '/'
+                    unless faq_button_url contains '.'
+                      unless faq_button_url contains routes.root_url
+                        assign faq_button_url = routes.root_url | append: button_link
+                      endunless
+                    endunless
+                  endif
+                -%}
+                <a
+                  href="{{ faq_button_url }}"
+                  class="
+                    collapsible-content__cta-button
+                    {% unless faq.settings.button_style.size > 0 %}
+                      {{ section.settings.button_style }}
+                    {% else %}
+                      {{ faq.settings.button_style }}
+                    {% endunless %}
+                  "
+                  {% if faq.button_link == blank %}
+                    disabled
+                  {% endif %}
+                >
+                  {{ faq_button_text }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </collapsible-content>
+      {%- endfor -%}
+
+      {%- if section.settings.enable_accordion -%}
+        </collapsible-accordions>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for faq in section.blocks -%}
+          {%- liquid
+            assign faq_title = faq.title
+            assign faq_content = faq.content
+            assign faq_button_text = faq.button_text
+            assign faq_button_url = faq.button_url
+
+            if faq.settings
+              assign faq_title = faq.settings.title
+              assign faq_content = faq.settings.content
+              assign faq_button_text = faq.settings.button_text
+              assign faq_button_url = faq.settings.button_url
+            endif
+          -%}
+          {
+            "@type": "Question",
+            "name": "{{ faq_title | strip_html | escape }}",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              {%- if faq_content.value -%}
+                "text": "{{ faq_content | metafield_tag | strip_html | escape }}"
+              {%- else -%}
+                "text": "{{ faq_content | strip_html | escape }}"
+              {%- endif -%}
+            }
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {% endfor %}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQs",
+  "tag": "section",
+  "class": "section section--faqs",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_max_width",
+      "label": "Limit page width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "Desktop: Content Width",
+      "min": 600,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 820,
+      "visible_if": "{{ section.settings.enable_max_width }}"
+    },
+    {
+      "type": "header",
+      "content": "Section Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Text Color",
+      "default": "#3f3f3f"
+    },
+    {
+      "type": "color",
+      "id": "seperator_color",
+      "label": "FAQ seperator Color",
+      "default": "#E3D3C1"
+    },
+    {
+      "type": "header",
+      "content": "Section Copy"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "FAQs"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Here you can add your FAQ content.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment_desktop",
+      "label": "Desktop: Heading Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "alignment_mobile",
+      "label": "Mobile: Heading Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "FAQ Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_open_by_default",
+      "label": "Open first FAQ by default",
+      "default": true,
+      "info": "If enabled, the first FAQ will be open by default when the page loads."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_accordion",
+      "label": "Enable Accordions",
+      "default": true,
+      "info": "Display as accordions (one FAQ will be open at a time)."
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:settings_schema.global.settings.button_style.options__1.label"
+        },
+        {
+          "value": "button button--secondary",
+          "label": "t:settings_schema.global.settings.button_style.options__2.label"
+        },
+        {
+          "value": "button button--outline",
+          "label": "t:settings_schema.global.settings.button_style.options__3.label"
+        },
+        {
+          "value": "button button--outline button--secondary",
+          "label": "t:settings_schema.global.settings.button_style.options__4.label"
+        }
+      ],
+      "default": "button",
+      "label": "t:settings_schema.global.settings.button_style.label",
+      "info": "Applies to FAQ buttons without a block-level style set."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Faq",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Frequently Asked Questions"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Read More"
+        },
+        {
+          "type": "text",
+          "id": "button_url",
+          "label": "Button Link",
+          "default": "#"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "options": [
+            {
+              "value": "",
+              "label": "t:settings_schema.global.settings.button_style.options__0.label"
+            },
+            {
+              "value": "button",
+              "label": "t:settings_schema.global.settings.button_style.options__1.label"
+            },
+            {
+              "value": "button button--secondary",
+              "label": "t:settings_schema.global.settings.button_style.options__2.label"
+            },
+            {
+              "value": "button button--outline",
+              "label": "t:settings_schema.global.settings.button_style.options__3.label"
+            },
+            {
+              "value": "button button--outline button--secondary",
+              "label": "t:settings_schema.global.settings.button_style.options__4.label"
+            }
+          ],
+          "default": "",
+          "label": "t:settings_schema.global.settings.button_style.label",
+          "info": "Uses section settig if set to 'inherit'.",
+          "visible_if": "{{ block.settings.button_text != blank }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false,
+          "info": "If enabled, this FAQ will be open by default when the page loads."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQs",
+      "category": "Media and Content"
+    }
+  ]
+}
+{% endschema %}

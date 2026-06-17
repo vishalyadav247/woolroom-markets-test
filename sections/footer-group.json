@@ -1,0 +1,99 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "custom_liquid_g9kTfw": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 25,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 33,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<!-- TrustBox widget - Carousel --> <div class=\"trustpilot-widget\" data-locale=\"en-GB\" data-template-id=\"53aa8912dec7e10d38f59f36\" data-businessunit-id=\"59b869070000ff0005ab0598\" data-style-height=\"140px\" data-style-width=\"100%\" data-token=\"dc9e6fdd-375c-4edd-9305-0768f43f99d6\" data-stars=\"3,4,5\" data-review-languages=\"en\">   <a href=\"https://uk.trustpilot.com/review/thewoolroom.com\" target=\"_blank\" rel=\"noopener\">Trustpilot</a> </div> <!-- End TrustBox widget -->"
+      }
+    },
+    "custom_liquid_96wEGF": {
+      "type": "custom-liquid",
+      "name": "UK Sign Up",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#769990",
+        "custom_liquid": "<div class=\"klaviyo-form-YdM7La\"></div>\n<div class=\"klaviyo-form-TTWQUQ\"></div>\n<div class=\"klaviyo-form-S5L77W\"></div>\n<div class=\"klaviyo-form-SrS65Y\"></div>"
+      }
+    },
+    "custom_liquid_Q7WVeN": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "US Sign Up",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#769990",
+        "custom_liquid": "<div class=\"klaviyo-form-Uf2DZp\"></div>"
+      }
+    },
+    "custom_liquid_eVNTHE": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "CA Sign Up",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#769990",
+        "custom_liquid": "<div class=\"klaviyo-form-XSZTyY\"></div>"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "custom_css": [
+        ".footer__additional-logo img {height: auto !important; width: 250px !important; max-width: 100%; display: block;}"
+      ],
+      "settings": {
+        "background_color": "#3c4043",
+        "foreground_color": "#ffffff",
+        "content": "<p>Woolroom Ltd., 33-35 Pillings Road, Oakham, Rutland, United Kingdom, LE15 6QF</p>",
+        "additional_logo": "shopify://shop_images/Footer-Accreditations-larger.png",
+        "menu": "footer",
+        "additional_menu": "footer-bottom-links-row",
+        "show_social_icons": true,
+        "social_icons": [
+          "facebook-uk",
+          "youtube-uk",
+          "instagram-uk"
+        ],
+        "show_payment_icons": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_g9kTfw",
+    "custom_liquid_96wEGF",
+    "custom_liquid_Q7WVeN",
+    "custom_liquid_eVNTHE",
+    "footer"
+  ]
+}

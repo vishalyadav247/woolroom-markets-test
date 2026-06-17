@@ -1,0 +1,117 @@
+.quick-category-links {
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  margin-top: var(--margin-top-mobile);
+  margin-bottom: var(--margin-bottom-mobile);
+  display: flex;
+}
+
+@media screen and (min-width: 750px) {
+  .quick-category-links {
+    margin-top: var(--margin-top-desktop);
+    margin-bottom: var(--margin-bottom-desktop);
+  }
+}
+
+.quick-category-links--border-top {
+  border-top: var(--space-pixel) solid rgb(var(--border-color));
+}
+
+.quick-category-links--border-bottom {
+  border-bottom: var(--space-pixel) solid rgb(var(--border-color));
+}
+
+.quick-category-links-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: var(--space-24);
+  overflow: auto;
+  padding: var(--space-12) 0;
+}
+
+.quick-category-links--image .quick-category-links-wrapper {
+  gap: var(--space-28);
+}
+
+.quick-category-links--button .quick-category-links-wrapper {
+  gap: var(--space-16);
+}
+
+.quick-category-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  align-items: center;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.quick-category-link:first-child {
+  margin-left: var(--space-12);
+}
+
+.quick-category-link:last-child {
+  margin-right: var(--space-12);
+}
+
+.quick-category-link__image {
+  width: 113px;
+  height: 113px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.quick-category-link__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quick-category-link--image .quick-category-link__text {
+  font-weight: var(--font-weight-medium);
+}
+
+.quick-category-link__text.button {
+  border-radius: 2px;
+}
+
+.quick-category-link__text.button:not(:hover) {
+  background-color: rgb(var(--color-clay-light));
+  border: var(--space-pixel) solid rgba(var(--color-custom-divider), 1);
+}
+
+.quick-category-link__text.button-link {
+  text-decoration: none;
+  border-bottom: var(--space-pixel) solid rgba(var(--color-custom-divider), 1);
+  padding: var(--space-1) 0;
+}
+
+.quick-category-link__text span {
+  white-space: nowrap;
+}
+
+/* Prevents changes to spacing when text is bold on hover */
+.quick-category-links:not(.quick-category-links--button) .quick-category-link__text {
+  position: relative;
+}
+
+.quick-category-links:not(.quick-category-links--button) .quick-category-link__text span {
+  display: block;
+  text-align: center;
+  max-width: 125px;
+  min-width: 125px;
+  white-space: normal;
+}
+
+.quick-category-links:not(.quick-category-links--button) .quick-category-link__text span:first-child {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.quick-category-links:not(.quick-category-links--button) .quick-category-link__text--bold-space {
+  font-weight: var(--font-weight-semi-bold);
+  opacity: 0;
+}

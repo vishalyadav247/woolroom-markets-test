@@ -1,0 +1,38 @@
+{% liquid
+  assign product_variant = product.selected_or_first_available_variant
+  assign is_variant_available = product_variant.available
+  assign show_lead_text = false
+  assign hide_when_available = true
+  assign class = ''
+
+  assign lead_text = product_variant.metafields.custom.lead_text
+
+  if lead_text != blank
+    assign show_lead_text = true
+  endif
+
+  if show_lead_text
+    if hide_when_available
+      if is_variant_available == false
+        assign class = 'show'
+      else
+        assign class = 'hidden'
+      endif
+    else
+      assign class = 'show'
+    endif
+  else
+    assign class = 'hidden'
+  endif
+%}
+
+<div
+  id="Lead-Text-{{ section_id }}"
+  class="
+    pdp-lead-text
+    {{ class }}
+  "
+  style="color: {{  text_color }}; background-color: {{ background_color }};"
+>
+  <p class="lead-text">{{ lead_text }}</p>
+</div>

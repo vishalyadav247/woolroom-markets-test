@@ -1,0 +1,209 @@
+{% comment %}
+    Renders a product feature
+  
+    Accepts:
+    - card_feature: {Object} Product Liquid object (optional)
+    - media_aspect_ratio: {String} Size of the product image card. Values are "square" and "portrait". Default is "square" (optional)
+    - show_secondary_image: {Boolean} Show the secondary image on hover. Default: false (optional)
+    - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
+    - section_id: {String} The ID of the section that contains this card.
+  
+    Usage:
+    {% render 'card-feature' %}
+  {% endcomment %}
+
+
+  {%- if card_feature and card_feature != empty -%}
+
+    {%- liquid
+        assign ratio = 1
+        if card_feature.featured_media and media_aspect_ratio == 'adapt'
+          assign ratio = card_feature.featured_media.aspect_ratio
+        endif
+        assign collection_feature_link = card_feature.metafields.custom.collection_feature_link
+    -%}
+
+    <feature-card class="card-wrapper product-card-wrapper product-feature">
+
+        {% if collection_feature_link != null and card_feature.featured_media.media_type != 'model' %}
+        <a href="{{ collection_feature_link }}" title="Link to feature">
+        {% endif %}
+
+        <div class="card">
+            <div class="card__inner">
+
+                {% if feature_type contains 'media' %}
+
+                    {%- if card_feature.featured_media -%}
+                        <div class="card__media">
+                            <div class="media media--transparent media--hover-effect">
+
+                                {%- if card_feature.featured_media.media_type == 'video' -%}
+                                    {% render 'ua_video-loader', 
+                                        desktop_class: 'banner--desktop', 
+                                        mobile_class: 'banner--mobile',
+                                        video_desktop: card_feature.featured_media, 
+                                        video_mobile: '', 
+                                        enable_video_looping: true, 
+                                        show_video_controls: false, 
+                                        fix_video_ratio: true,
+                                        fix_video_ratio_mobile: true,
+                                        use_desktop_as_mobile: true,
+                                        autoplay_video: true
+                                    %}
+                                {% elsif card_feature.featured_media.media_type == 'model'%}
+                                    {{ card_feature.featured_media | model_viewer_tag: image_size: "2048x", toggleable: true, interaction-policy: 'allow-when-focused' }}
+                                {% elsif card_feature.featured_media.media_type == 'image' %}
+                                    <img
+                                    srcset="
+                                        {%- if card_feature.featured_media.width >= 165 -%}{{ card_feature.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 360 -%}{{ card_feature.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 533 -%}{{ card_feature.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 720 -%}{{ card_feature.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 940 -%}{{ card_feature.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 1066 -%}{{ card_feature.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                        {{ card_feature.featured_media | image_url }} {{ card_feature.featured_media.width }}w
+                                    "
+                                    src="{{ card_feature.featured_media | image_url: width: 533 }}"
+                                    sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                    alt="{{ card_feature.featured_media.alt | escape }}"
+                                    class="motion-reduce"
+                                    {% unless lazy_load == false %}
+                                        loading="lazy"
+                                    {% endunless %}
+                                    width="{{ card_feature.featured_media.width }}"
+                                    height="{{ card_feature.featured_media.height }}"
+                                    >
+                                    {%- if card_feature.media[1] != null and card_feature.media[1].media_type == 'image' and show_secondary_image -%}
+                                    <img
+                                        srcset="
+                                        {%- if card_feature.media[1].width >= 165 -%}{{ card_feature.media[1] | image_url: width: 165 }} 165w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 360 -%}{{ card_feature.media[1] | image_url: width: 360 }} 360w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 533 -%}{{ card_feature.media[1] | image_url: width: 533 }} 533w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 720 -%}{{ card_feature.media[1] | image_url: width: 720 }} 720w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 940 -%}{{ card_feature.media[1] | image_url: width: 940 }} 940w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 1066 -%}{{ card_feature.media[1] | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                        {{ card_feature.media[1] | image_url }} {{ card_feature.media[1].width }}w
+                                        "
+                                        src="{{ card_feature.media[1] | image_url: width: 533 }}"
+                                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                        alt=""
+                                        class="motion-reduce"
+                                        loading="lazy"
+                                        width="{{ card_feature.media[1].width }}"
+                                        height="{{ card_feature.media[1].height }}"
+                                    >
+                                    {%- endif -%}
+
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    {%- endif -%}
+            
+                {% elsif feature_type contains 'text' %}
+                    <div class="card__content feature-text">
+                        <div class="card__information">
+                            <div class="card__heading h3 full">
+                                {{ card_feature.description }}
+                            </div>
+                            <div class="card__heading h4 truncated">
+                                {{ card_feature.description | truncate: 100, "..." }}
+                            </div>
+                        </div>
+                    </div>
+                {% elsif feature_type contains 'mixed' %}
+
+                    <div class="feature-mixed">
+
+                        <div class="card__content{% if card_feature.featured_media.media_type == 'model' or card_feature.featured_media.media_type == 'video' %} no-pointer{% endif %}">
+                            <div class="card__information">
+                                <div class="card__heading h3 full">
+                                    {{ card_feature.description }}
+                                </div>
+                                <div class="card__heading h4 truncated">
+                                    {{ card_feature.description | truncate: 100, "..." }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card__media">
+                            <div class="media media--transparent media--hover-effect">
+
+                                {%- if card_feature.featured_media.media_type == 'video' -%}
+                                    {% render 'ua_video-loader', 
+                                        desktop_class: 'banner--desktop', 
+                                        mobile_class: 'banner--mobile',
+                                        video_desktop: card_feature.featured_media, 
+                                        video_mobile: '', 
+                                        enable_video_looping: true, 
+                                        show_video_controls: false, 
+                                        fix_video_ratio: true,
+                                        fix_video_ratio_mobile: true,
+                                        use_desktop_as_mobile: true,
+                                        autoplay_video: true
+                                    %}
+                                {% elsif card_feature.featured_media.media_type == 'model'%}
+                                    {{ card_feature.featured_media | model_viewer_tag: image_size: "2048x", toggleable: true, interaction-policy: 'allow-when-focused' }}
+                                {% elsif card_feature.featured_media.media_type == 'image' %}
+                                    <img
+                                    srcset="
+                                        {%- if card_feature.featured_media.width >= 165 -%}{{ card_feature.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 360 -%}{{ card_feature.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 533 -%}{{ card_feature.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 720 -%}{{ card_feature.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 940 -%}{{ card_feature.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
+                                        {%- if card_feature.featured_media.width >= 1066 -%}{{ card_feature.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                        {{ card_feature.featured_media | image_url }} {{ card_feature.featured_media.width }}w
+                                    "
+                                    src="{{ card_feature.featured_media | image_url: width: 533 }}"
+                                    sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                    alt="{{ card_feature.featured_media.alt | escape }}"
+                                    class="motion-reduce"
+                                    {% unless lazy_load == false %}
+                                        loading="lazy"
+                                    {% endunless %}
+                                    width="{{ card_feature.featured_media.width }}"
+                                    height="{{ card_feature.featured_media.height }}"
+                                    >
+                                    {%- if card_feature.media[1] != null and card_feature.media[1].media_type == 'image' and show_secondary_image -%}
+                                    <img
+                                        srcset="
+                                        {%- if card_feature.media[1].width >= 165 -%}{{ card_feature.media[1] | image_url: width: 165 }} 165w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 360 -%}{{ card_feature.media[1] | image_url: width: 360 }} 360w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 533 -%}{{ card_feature.media[1] | image_url: width: 533 }} 533w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 720 -%}{{ card_feature.media[1] | image_url: width: 720 }} 720w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 940 -%}{{ card_feature.media[1] | image_url: width: 940 }} 940w,{%- endif -%}
+                                        {%- if card_feature.media[1].width >= 1066 -%}{{ card_feature.media[1] | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                        {{ card_feature.media[1] | image_url }} {{ card_feature.media[1].width }}w
+                                        "
+                                        src="{{ card_feature.media[1] | image_url: width: 533 }}"
+                                        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                        alt=""
+                                        class="motion-reduce"
+                                        loading="lazy"
+                                        width="{{ card_feature.media[1].width }}"
+                                        height="{{ card_feature.media[1].height }}"
+                                    >
+                                    {%- endif -%}
+
+                                {% endif %}
+
+                            </div>
+                        </div>
+
+    
+                    </div>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+        {% if collection_feature_link != null and card_feature.featured_media.media_type != 'model' %}
+        </a>
+        {% endif %}
+
+    </feature-card>
+  {%- endif -%}
+  

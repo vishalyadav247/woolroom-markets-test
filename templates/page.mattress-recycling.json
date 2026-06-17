@@ -1,0 +1,338 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_6D34qB": {
+      "type": "media-banner",
+      "blocks": {
+        "image_jgCU4x": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/Holcombe-Mattress-4.jpg",
+            "image_desktop": "shopify://shop_images/Holcombe-Mattress-4.jpg",
+            "image_overlay_opacity": 60,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "From Sleep to Sustainability",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "At Woolroom, every mattress we collect is given a new purpose. Through our trusted recycling partners, 100% of mattresses are diverted from landfill.",
+            "sub_title": "Mattress Recycling",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_jgCU4x"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-4-5",
+        "desktop_image_ratio": "ratio--6-1"
+      }
+    },
+    "rich_text_LUpLMk": {
+      "type": "rich-text",
+      "blocks": {
+        "content_fFC9Xr": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>At Woolroom, sustainability runs through everything we do, right down to how we handle your old mattress. </p><p>Through our trusted partnership with TFR Group, we’re proud to ensure that <strong>100%</strong> of returned mattresses are diverted from landfill, giving every material a second life. </p><p>More than<strong> 92%</strong> of each mattress is carefully recycled and reused within UK manufacturing, helping to create new products such as carpet underlay, insulation, and automotive fillings. With four dedicated recycling facilities across the UK, our process is designed to minimise waste, reduce carbon impact, and protect the environment. </p><p>It’s all part of our ongoing commitment to a truly circular approach to sleep, where comfort and conscience go hand in hand.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_fFC9Xr"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 30,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 30,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_mYXwJw": {
+      "type": "split-media-content",
+      "blocks": {
+        "multiline_richtext_gURRg6": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<p>At Woolroom, sustainability runs through everything we do, right down to how we handle your old mattress. </p><p>Through our trusted partnership with TFR Group, we’re proud to ensure that <strong>100%</strong> of returned mattresses are diverted from landfill, giving every material a second life. </p><p>More than<strong> 92%</strong> of each mattress is carefully recycled and reused within UK manufacturing, helping to create new products such as carpet underlay, insulation, and automotive fillings. With four dedicated recycling facilities across the UK, our process is designed to minimise waste, reduce carbon impact, and protect the environment. </p><p>It’s all part of our ongoing commitment to a truly circular approach to sleep, where comfort and conscience go hand in hand.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "multiline_richtext_gURRg6"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/3_MILLION_2.png",
+        "image_desktop": "shopify://shop_images/3_MILLION_2.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--2-1",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "rich_text_jEQN7P": {
+      "type": "rich-text",
+      "blocks": {
+        "content_mMytff": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>At Woolroom, we believe that sustainability doesn’t stop once you’ve found your perfect night’s sleep, it continues long after. </p><p>Every year, millions of mattresses end up in landfill, but through our recycling programme, we’re helping to change that. By giving valuable materials a second life, we’re supporting a truly circular approach to living, where nothing goes to waste. </p><p>This not only reduces our collective environmental footprint but also helps lower carbon emissions and promotes responsible production across the industry. Most importantly, it reflects the values that define Woolroom: creating products that deliver better sleep while building a better world for generations to come.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_mMytff"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "key_features_fCQ4FH": {
+      "type": "key-features",
+      "blocks": {
+        "key_feature_3W8PJK": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "one",
+            "title": "Careful Collection & Disassembly",
+            "short_description": "When your old mattress is returned to us, it’s carefully collected by our delivery partners and taken to one of our specialist recycling facilities. Each mattress is handled responsibly and prepared for its next stage in the recycling journey, ensuring nothing goes to waste.",
+            "long_description": ""
+          }
+        },
+        "key_feature_iMjHyU": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "two",
+            "title": "Sanitisation & Quality Control",
+            "short_description": "Each mattress is put through a detailed inspection and waste acceptance process before being dismantled by hand into up to 19 separate components. Every material is sanitised, sorted, and processed to ensure maximum recovery and reuse.",
+            "long_description": ""
+          }
+        },
+        "key_feature_VnARhc": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "three",
+            "title": "Circular by Design",
+            "short_description": "Following circular economy principles, over 16,000 mattresses are recycled each week. Usable materials such as springs, foam & fibres are given a second life. The components are used to manufacture new products in a range of industries.",
+            "long_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "key_feature_3W8PJK",
+        "key_feature_iMjHyU",
+        "key_feature_VnARhc"
+      ],
+      "custom_css": [
+        ".key-features__list__item__content {text-align: center;}",
+        ".key-features__list__item__icon {margin: auto !important; margin-bottom: 20px !important;}",
+        ".key-features__list__item {display: block; /* reset any inline or flex styles */}",
+        "#ua-icon-key-features-icon-3 {display: block; margin: 0 auto 1rem auto; /* center icon, add space below */}",
+        "#ua-icon-key-features-icon-3 img.icon__image {width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: contain;}"
+      ],
+      "name": "Key Features",
+      "settings": {
+        "title": "How Our Mattress Recycling Works",
+        "bg_color": "#ffffff",
+        "fg_color": "#3f3f3f",
+        "margin_top_mobile": 30,
+        "margin_bottom_mobile": 24,
+        "padding_top_mobile": 19,
+        "padding_bottom_mobile": 30,
+        "margin_top_desktop": 48,
+        "margin_bottom_desktop": 48,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 31,
+        "columns_desktop": 3
+      }
+    },
+    "split_media_content_E7Tacx": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_taNrBH": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Sleep Naturally. Recycle Responsibly.",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_LnmcYp": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 8,
+            "text": "<p>Every Woolroom mattress comes with the option to have your old mattress collected and recycled. It’s part of our promise to make sustainable sleep effortless.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_PmFwPF": {
+          "type": "button",
+          "settings": {
+            "button_text": "Shop Mattresses",
+            "button_style": "button button--primary",
+            "button_url": "shopify://collections/wool-mattresses",
+            "full_width_mobile": true
+          }
+        },
+        "button_fAtBcz": {
+          "type": "button",
+          "settings": {
+            "button_text": "Book Recycling Collection",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/removal-recycle-service-for-beds-and-mattresses",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_taNrBH",
+        "multiline_richtext_LnmcYp",
+        "button_PmFwPF",
+        "button_fAtBcz"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/holcombe-woman.jpg",
+        "image_desktop": "shopify://shop_images/holcombe-woman.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--1",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "ua_article_carousel_yUgzY3": {
+      "type": "ua_article_carousel",
+      "name": "Article Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Mattress Blogs",
+        "description": "",
+        "button_text": "Learn More",
+        "link_to_blog": false,
+        "button_style": "button",
+        "button_link": "shopify://pages/wool-id",
+        "articles": "wool-i-ds",
+        "blog": "",
+        "article_tag": "",
+        "show_related_articles": false,
+        "items_to_show": 9
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_6D34qB",
+    "rich_text_LUpLMk",
+    "split_media_content_mYXwJw",
+    "rich_text_jEQN7P",
+    "key_features_fCQ4FH",
+    "split_media_content_E7Tacx",
+    "ua_article_carousel_yUgzY3"
+  ]
+}

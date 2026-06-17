@@ -1,0 +1,78 @@
+<div class="klaviyo-modal-page-overlay"></div>
+<klaviyo-modal
+  data-product-id=""
+  data-klaviyo-bis-email-subscriptions-list-id="{{ settings.klaviyo_bis_email_subscriptions_list_id }}"
+  data-klaviyo-public-api-key="{{ settings.klaviyo_public_api_key }}"
+  data-product-variant-id=""
+>
+  <div class="klaviyo-modal-wrapper">
+    <div class="klaviyo-modal-close">
+      {% render 'icon-close' %}
+    </div>
+    <div class="step-form">
+      <p class="modal-title">{{ 'general.klaviyo_bis.klaviyo_modal_title' | t }}</p>
+      <p class="modal-message">{{ 'general.klaviyo_bis.klaviyo_modal_message' | t }}</p>
+      <p class="product-title"></p>
+      <div class="form">
+        <div class="field">
+          <input
+            class="klaviyo-subscriber-email field__input"
+            id="klaviyo_email"
+            type="email"
+            placeholder="{{ 'general.klaviyo_bis.klaviyo_email_input_placeholder' | t }}"
+          >
+          <label class="field__label" for="klaviyo_email">
+            {{ 'general.klaviyo_bis.klaviyo_email_input_label' | t }}
+          </label>
+          <span class="field-error hidden"></span>
+        </div>
+        <div class="field hidden">
+          <input
+            class="klaviyo-subscriber-phone-number field__input"
+            id="klaviyo_email"
+            type="tel"
+            pattern=""
+            placeholder="{{ 'general.klaviyo_bis.klaviyo_phone_input_placeholder' | t }}"
+          >
+          <label class="field__label" for="klaviyo_email">
+            {{ 'general.klaviyo_bis.klaviyo_phone_input_label' | t }}
+          </label>
+          <span class="field-error phone-number-error hidden"></span>
+        </div>
+        <p class="modal-sms-consent hidden">{{ 'general.klaviyo_bis.klaviyo_modal_sms_consent' | t }}</p>
+        <div class="form-checkbox bis-email-consent">
+          <input
+            id="email-subscription-consent"
+            type="checkbox"
+            class="email_subscription_consent"
+            name="email-subscription-consent"
+          >
+          <label class="checkbox" for="email-subscription-consent">
+            {% render 'icon-checkbox' %}
+            <span>{{ 'general.klaviyo_bis.klaviyo_modal_mailing_list' | t }}</span>
+          </label>
+        </div>
+        <button class="klaviyo-subscribe-button button button--primary button--full-width" type="button">
+          <span>{{ 'general.klaviyo_bis.klaviyo_modal_submit' | t }}</span>
+          <div class="loading-overlay__spinner hidden">
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              class="spinner"
+              viewBox="0 0 66 66"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+            </svg>
+          </div>
+        </button>
+      </div>
+      <div class="step-success hidden">
+        {{ 'general.klaviyo_bis.klaviyo_modal_success_message' | t -}}
+        <span class="klaviyo-modal-close-text">{{ 'general.klaviyo_bis.klaviyo_modal_close' | t }}</span>
+      </div>
+      <div class="step-error hidden">{{ 'general.klaviyo_bis.klaviyo_modal_error_message' | t }}</div>
+      <p class="modal-disclaimer">{{ 'general.klaviyo_bis.klaviyo_modal_disclaimer' | t }}</p>
+    </div>
+  </div>
+</klaviyo-modal>

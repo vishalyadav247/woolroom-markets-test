@@ -1,0 +1,420 @@
+<!doctype html>
+<html
+  class="no-js"
+  lang="{{ request.locale.iso_code }}"
+  style=""
+>
+  <head>
+    <!-- Begin GTM code -->
+    {% render 'gtm-by-market' %}
+    <!-- End GTM code -->
+    <!-- Begin Data Layer Clean URLs -->
+    {% render 'data-layer' %}
+    <!-- End Data Layer Clean URLs -->
+    {% liquid
+      if request.page_type == 'page'
+        assign markets = page.metafields.custom.markets.value
+      endif
+
+      assign markets_size = 0
+      assign limit_to_specific_markets = false
+      assign hide_content = false
+      assign current_market_handle = localization.market.handle
+
+      if markets != blank
+        for market in markets
+          assign markets_size = markets_size | plus: 1
+        endfor
+
+        if markets_size > 0
+          assign hide_content = true
+          assign limit_to_specific_markets = true
+
+          assign first_matching_market = markets | find: 'market_handle', current_market_handle
+
+          if first_matching_market != blank
+            assign hide_content = false
+          endif
+        endif
+      endif
+
+      if limit_to_specific_markets and hide_content
+        assign hide_page = true
+      else
+        assign hide_page = false
+      endif
+    %}
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    {% if hide_page %}
+      <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+
+    {%- if request.page_type == 'blog' -%}
+      {%- comment -%}
+        Canonical URL — ensure &view=filtered uses the correct delimiter on paginated/tagged blog pages.
+        Prevents "?page=2?view=filtered".
+      {%- endcomment -%}
+
+      {%- assign _canonical = canonical_url -%}
+      {%- assign _is_tag_page = request.path contains '/tagged/' and request.path != '/blogs/learning' -%}
+
+      {%- if _is_tag_page -%}
+        {%- unless _canonical contains 'view=' -%}
+          {%- if _canonical contains '?' -%}
+            {%- assign _canonical = _canonical | append: '&view=filtered' -%}
+          {%- else -%}
+            {%- assign _canonical = _canonical | append: '?view=filtered' -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+
+      <link rel="canonical" href="{{ _canonical }}">
+    {%- else -%}
+      {%- # theme-check-disable RemoteAsset -%}
+      <link rel="canonical" href="{%- render 'normalised-canonical-url' -%}">
+      {%- # theme-check-enable RemoteAsset -%}
+    {%- endif -%}
+
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {% comment %} Cookie Bot Code Start {% endcomment %}
+    <script
+      id="Cookiebot"
+      src="https://consent.cookiebot.com/uc.js"
+      data-cbid="{{ settings.cookie_bot_cbid }}"
+      type="text/javascript"
+      defer
+    ></script>
+    {% comment %} Cookie Bot Code End {% endcomment %}
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    <!-- Hreflang tags -->
+    {% assign origin_parts = request.origin | split: '/' %}
+    {% assign domain_only = origin_parts | slice: 0, 3 | join: '/' %}
+    {% assign clean_path = request.path | replace: routes.root_url, '/' | replace: '//', '/' %}
+
+    {% if settings.use_default_hreflang %}
+      {% if request.path == '/' %}
+        <link rel="alternate" hreflang="x-default" href="{{ domain_only }}/{{ settings.default_hreflang }}" />  {# 🔧 CHANGED #}
+      {% else %}
+        <link rel="alternate" hreflang="x-default" href="{{ domain_only }}/{{ settings.default_hreflang }}{{ clean_path }}" />
+      {% endif %}
+    {% else %}
+      {% if request.path == '/' %}
+        <link rel="alternate" hreflang="x-default" href="{{ domain_only }}" />
+      {% else %}
+        <link rel="alternate" hreflang="x-default" href="{{ domain_only }}{{ clean_path }}" />
+      {% endif %}
+    {% endif %}
+
+    {%- liquid
+      assign locale_paths = settings.locale_paths | split: ','
+      if [request.page_type].metafields.custom.hreflang_override != blank
+        assign redirect_overrides = [request.page_type].metafields.custom.hreflang_override.value
+      endif
+    -%}
+
+    {% for locale_path in locale_paths %}
+      {% liquid
+        assign clean_path = request.path | replace: routes.root_url, '/' | replace: '//', '/'
+
+        assign is_homepage = false
+        if request.path == '/'
+          assign is_homepage = true
+        endif
+
+        if is_homepage
+          assign hreflang_url = request.origin | append: '/' | append: locale_path
+        else
+          assign hreflang_url = request.origin | append: '/' | append: locale_path | append: clean_path
+        endif
+
+        if redirect_overrides != blank
+          assign country_code = locale_path | split: '-' | last | downcase
+          for item in redirect_overrides
+            assign item_locale = item | split: '|' | first | downcase
+            assign item_locale = item_locale | split: '-' | last
+            assign item_url = item | split: '|' | last
+
+            if item_locale == country_code
+              assign hreflang_url = request.origin | append: '/' | append: locale_path | append: item_url
+            endif
+          endfor
+        endif
+      %}
+
+      {% if locale_path != settings.default_hreflang or settings.use_default_hreflang != true %}
+        <link rel="alternate" hreflang="{{ locale_path }}" href="{{ hreflang_url | downcase }}">
+      {% endif %}
+    {% endfor %}
+    <!-- Hreflang tags end -->
+
+    {% liquid
+      render 'meta-tags'
+      render 'ua_design-system'
+      echo 'base.css' | asset_url | stylesheet_tag
+      echo 'additional.css' | asset_url | stylesheet_tag
+      echo 'search-modal.css' | asset_url | stylesheet_tag
+      echo 'component-slider.css' | asset_url | stylesheet_tag
+      echo 'component-card.css' | asset_url | stylesheet_tag
+      echo 'component-article-card.css' | asset_url | stylesheet_tag
+      echo 'component-slideshow.css' | asset_url | stylesheet_tag
+      echo 'component-predictive-search.css' | asset_url | stylesheet_tag
+    %}
+
+    {% if settings.enable_quick_add %}
+      <link
+        href="{{ 'quick-add.css' | asset_url }}"
+        rel="preload"
+        as="style"
+        onload="this.rel='stylesheet'"
+        fetchpriority="low"
+      >
+      <noscript><link rel="stylesheet" href="{{ 'quick-add.css' | asset_url }}"></noscript>
+    {% endif %}
+
+    <script src="{{ 'constants.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'pubsub.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'global.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'global-components.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'drawer.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'cart.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'klaviyo-back-in-stock.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    {% if settings.enable_gnatta_chat %}
+      <!-- Gnatta Chat Button Page Code START -->
+      <script
+        defer
+        type="text/javascript"
+        src="https://chat.system.gnatta.com/api/client-code/N2ZkZGMzZWYtY2Q0NC00OGRhLWIyNWMtZDNjNzQzMWMzNDBkfGQ3ZGMyNjM3LWYyYjItNGQ4Zi1hNzFjLTYxMTRiZjUwZmQ5OQ=="
+      ></script>
+      <!-- Gnatta Chat Code Button Page END -->
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {% comment %} Cookie Bot Code Start {% endcomment %}
+    {% render 'cookie-bot-consent' %}
+    {% comment %} Cookie Bot Code End {% endcomment %}
+
+    {% if settings.enable_trustpilot %}
+      <!-- TrustBox script -->
+      <script
+        defer
+        type="text/javascript"
+        src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+        async
+      ></script>
+      <!-- End TrustBox script -->
+    {% else %}
+      <script>jdgm = window.jdgm || {};
+        jdgm.SHOP_DOMAIN = 'the-woolroom.myshopify.com';
+        jdgm.PLATFORM = 'shopify';
+        jdgm.PUBLIC_TOKEN = 'udPo4jtJ3qEfK5Gp_l8An7SQNaE';
+      </script>
+      <script data-cfasync='false' type='text/javascript' async src='https://cdnwidget.judge.me/widget_preloader.js'></script>
+    {% endif %}
+  </head>
+
+  <body id="template-{{ template | handleize }}">
+    <script>
+  (function(){
+    var t = document.getElementById('gtm-noscript');
+    if (t) document.body.insertAdjacentHTML('afterbegin', t.innerHTML);
+  })();
+</script>
+
+    <main-content class="mobile-menu-page">
+      <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+        {{ 'accessibility.skip_to_text' | t }}
+      </a>
+
+      {% sections 'header-group' %}
+
+      <main id="MainContent" class="page-width--full content-for-layout focus-none" role="main" tabindex="-1">
+        {% if hide_page %}
+          {% render 'page_hidden_content' %}
+        {% else %}
+          {{ content_for_layout }}
+        {% endif %}
+      </main>
+      {% comment %}
+    {% if product.handle contains 'organic-washable-3-in-1-wool-duvet-all-season' %}
+      <div class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="15092228030849" data-product-title="Organic Washable 3-in-1 Wool Duvet - All Season"></div>
+    {% endif %}
+    {% if product.handle contains 'organic-washable-wool-duvet-light' %}
+      <div class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="15092228096385" data-product-title="Organic Washable Wool Duvet - Light"></div>
+    {% endif %}
+    {% if product.handle contains 'organic-washable-wool-duvet-medium' %}
+      <div class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="15092228129153" data-product-title="Organic Washable Wool Duvet - Medium"></div>
+    {% endif %}
+    {% if product.handle contains 'organic-washable-wool-duvet-warm' %}
+      <div class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="15092228161921" data-product-title="Organic Washable Wool Duvet - Warm"></div>
+    {% endif %}
+     {% endcomment %}
+      {% sections 'footer-group' %}
+
+      <ul hidden>
+        <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+        <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
+      </ul>
+
+      {% liquid
+        if template != 'cart'
+          section 'cart-drawer'
+        endif
+      %}
+    </main-content>
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        cart_url: '{{ routes.cart_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}',
+      };
+
+      window.cartStrings = {
+        error: `{{ 'sections.cart.cart_error' | t }}`,
+        quantityError: `{{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' }}`,
+      };
+
+      window.variantStrings = {
+        addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+        addToCartPreorder: `{{ 'products.product.add_to_cart_preorder' | t }}`,
+        soldOut: `{{ 'products.product.sold_out' | t }}`,
+        unavailable: `{{ 'products.product.unavailable' | t }}`,
+        unavailable_with_option: `{{ 'products.product.value_unavailable' | t: option_value: '[value]' }}`,
+      };
+
+      window.accessibilityStrings = {
+        imageAvailable: `{{ 'products.product.media.image_available' | t: index: '[index]' }}`,
+        shareSuccess: `{{ 'general.share.success_message' | t }}`,
+        pauseSlideshow: `{{ 'sections.slideshow.pause_slideshow' | t }}`,
+        playSlideshow: `{{ 'sections.slideshow.play_slideshow' | t }}`,
+      };
+
+      {% if settings.enable_trustpilot %}
+        window.tpk = '{{ settings.trustpilot_business_unit_id }}';
+      {% endif %}
+    </script>
+
+    {% if settings.free_shipping_enabled %}
+      <script src="{{ 'ua_progress-bar.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+      <script src="{{ 'ua_free-shipping.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    {% endif %}
+
+    <script src="{{ 'ua_product-card.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'slideshow-indicators.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'collapsible-content.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'carousel-indicators.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+    <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
+
+    {% if settings.enable_trustpilot %}
+      <script src="{{ 'tp-widget-portal.js' | asset_url }}" defer="defer"></script>
+    {% endif %}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+
+    {%- if request.design_mode -%}
+      <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {% unless samita-custom contains 'Liquid error'   %}
+      {% render 'samita-custom' %}
+    {% endunless %}
+    {% render 'klaviyo-bis-modal' %}
+
+      <script>
+  </script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    let lastPreviewBadgeId = null;
+    let lastReviewWidgetId = null;
+    const initialPreviewBadge = document.querySelector(".jdgm-preview-badge");
+    if (initialPreviewBadge) {
+      lastPreviewBadgeId = initialPreviewBadge.dataset.id || null;
+    }
+    const initialReviewsWidget = document.querySelector("#judgeme_product_reviews");
+    if (initialReviewsWidget) {
+      lastReviewWidgetId = initialReviewsWidget.dataset.id || null;
+    }
+    document.body.addEventListener("change", function (e) {
+      const target = e.target;
+      if (
+        target.matches(
+          'input[type="radio"][name^="Duvet"], input[type="radio"][data-option-value-id]'
+        )
+      ) {
+        setTimeout(() => {
+          const previewBadge = document.querySelector(".jdgm-preview-badge");
+          const reviewsWidget = document.querySelector("#judgeme_product_reviews");
+          if (!previewBadge) {
+            console.warn(".jdgm-preview-badge not found on the page.");
+            return;
+          }
+          if (!reviewsWidget) {
+            console.warn("#judgeme_product_reviews not found on the page.");
+            return;
+          }
+          const newPreviewBadgeId = previewBadge.dataset.id || null;
+          const oldPreviewBadgeId = lastPreviewBadgeId;
+          const oldReviewWidgetId = reviewsWidget.dataset.id || null;
+          reviewsWidget.dataset.id = newPreviewBadgeId;
+          const newReviewWidgetId = reviewsWidget.dataset.id || null;
+          lastPreviewBadgeId = newPreviewBadgeId;
+          lastReviewWidgetId = newReviewWidgetId;
+          setTimeout(() => {
+            console.log("Reloading Judge.me cache server…");
+            if (window.jdgmCacheServer?.reloadAll) {
+              if (!window.jdgmCacheServer._reloadAllWrapped) {
+                window.jdgmCacheServer._reloadAllWrapped = true;
+                const originalReloadAll = window.jdgmCacheServer.reloadAll;
+                window.jdgmCacheServer.reloadAll = function() {
+                  console.log('Calling original reloadAll...');
+                  originalReloadAll.call(this);
+                  setTimeout(function() {
+                    console.log('Setting data-not-scroll-to flag...');
+                     document.querySelectorAll('.jdgm-review-widget, .jdgm-widget, .jdgm-rev-widg').forEach(function(el) {
+    el.setAttribute('data-not-scroll-to', 'true');
+  });
+                  }, 300);
+                };
+              }
+              window.jdgmCacheServer.reloadAll();
+            } else {
+              console.warn("jdgmCacheServer.reloadAll() not found.");
+            }
+          }, 550);
+        }, 1500);
+      }
+    });
+  });
+</script>
+
+
+  </body>
+</html>

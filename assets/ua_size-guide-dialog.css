@@ -1,0 +1,142 @@
+/* General dialog styles */
+dialog {
+  width: calc(100% - var(--space-8));
+  max-width: 60rem;
+  margin: auto;
+  border: none;
+  padding: 0;
+}
+
+dialog::backdrop {
+  /*background-color: rgba(var(--color-base-dark), 0.4);*/
+  background-color: rgba(0, 0, 0, 0.32);
+  color: rgb(var(--color-base-dark));
+  -webkit-overflow-scrolling: touch;
+}
+
+dialog::-webkit-scrollbar {
+  display: none;
+}
+
+.dialog-content {
+  position: relative;
+  padding: 0 var(--space-8) var(--space-16) var(--space-8);
+}
+
+.dialog-close-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: auto;
+  background: white;
+  overflow: auto;
+}
+.dialog-close {
+  float: right;
+  border: 0;
+  padding: var(--space-8);
+  color: rgb(0, 0, 0);
+  background: white;
+  width: var(--space-24);
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+}
+
+.dialog-close svg {
+  width: 100%;
+}
+
+.dialog-close::before,
+.dialog-close::after {
+  content: none;
+}
+
+/* Size guide specific styles */
+dialog#size-guide-dialog {
+  margin: auto;
+}
+
+#size-guide-dialog h2 {
+  display: inline-block;
+  margin-bottom: 0;
+}
+
+#size-guide-dialog .dialog-switch-group:first-child h2 {
+  margin-top: 0;
+}
+
+/* Toggle units / gender */
+/* Hide all */
+#size-guide-dialog table.size-guide-gender-womens,
+#size-guide-dialog table.size-guide-gender-mens,
+#size-guide-dialog table.size-guide-units-cm,
+#size-guide-dialog table.size-guide-units-inches {
+  display: none;
+}
+
+/* Show if gender and unit checked */
+/* Womens cm */
+#size-guide-dialog input[value="womens"]:checked ~ input[value="centimeters"]:checked ~ .size-guide-content table.size-guide-units-cm.size-guide-gender-womens {
+  display: block;
+}
+/* Womens inches */
+#size-guide-dialog input[value="womens"]:checked ~ input[value="inches"]:checked ~ .size-guide-content table.size-guide-units-inches.size-guide-gender-womens {
+  display: block;
+}
+/* Mens cm */
+#size-guide-dialog input[value="mens"]:checked ~ input[value="centimeters"]:checked ~ .size-guide-content table.size-guide-units-cm.size-guide-gender-mens {
+  display: block;
+}
+/* Mens inches */
+#size-guide-dialog input[value="mens"]:checked ~ input[value="inches"]:checked ~ .size-guide-content table.size-guide-units-inches.size-guide-gender-mens {
+  display: block;
+}
+
+/* If units switch is removed */
+#size-guide-dialog .dialog-switch-group:not(.show-unit-switch) input[value="womens"]:checked ~ .size-guide-content table.size-guide-gender-womens {
+  display: block;
+}
+
+#size-guide-dialog .dialog-switch-group:not(.show-unit-switch) input[value="mens"]:checked ~ .size-guide-content table.size-guide-gender-mens {
+  display: block;
+}
+
+/* If gender switch is removed */
+#size-guide-dialog .dialog-switch-group:not(.show-gender-switch) input[value="centimeters"]:checked ~ .size-guide-content table.size-guide-units-cm {
+  display: block;
+}
+
+#size-guide-dialog .dialog-switch-group:not(.show-gender-switch) input[value="inches"]:checked ~ .size-guide-content table.size-guide-units-inches {
+  display: block;
+}
+
+/* Content overflow */
+.size-guide-content {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: var(--space-8);
+}
+
+/* Size guide table style */
+.size-guide-content table {
+  border-collapse: collapse;
+}
+
+.size-guide-content table th {
+  text-align: left;
+}
+
+.size-guide-content table tr {
+  height: var(--space-20);
+}
+
+.size-guide-content table td {
+  min-width: 100px;
+  padding: var(--space-2);
+}
+
+.size-guide-content table th,
+.size-guide-content table td {
+  border-bottom: 1px solid #eee;
+}

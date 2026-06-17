@@ -1,0 +1,69 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_jXHFrA": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "50",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--2-1",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "custom_liquid_NTNXJB": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 50,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<!-- TrustBox widget - Grid -->\n<div class=\"trustpilot-widget\" data-businessunit-id=\"59b869070000ff0005ab0598\" data-locale=\"en-GB\" data-stars=\"4,5\" data-style-height=\"800px\" data-style-width=\"100%\" data-template-id=\"539adbd6dec7e10e686debee\" data-theme=\"light\"><a href=\"https://uk.trustpilot.com/review/thewoolroom.com\" rel=\"noopener\" target=\"_blank\">Trustpilot</a></div>\n<!-- End TrustBox widget -->"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_jXHFrA",
+    "custom_liquid_NTNXJB"
+  ]
+}

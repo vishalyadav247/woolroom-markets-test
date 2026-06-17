@@ -1,0 +1,332 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "disabled": true,
+      "settings": {}
+    },
+    "category_hero_banner_e7pcTe": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "50",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "404",
+        "description": "",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--2-1",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_VcwMaM": {
+      "type": "rich-text",
+      "blocks": {
+        "content_zxQKVf": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h1>Well… this page has wandered off</h1><p>The page you’re looking for doesn’t exist. But don’t worry, nothing here is lost to the elements. Our wool bedding, mattresses and sleep essentials are all still right where they should be.</p>"
+          }
+        },
+        "buttons_9F3nYL": {
+          "type": "buttons",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 24,
+            "button_text": "Back to Home",
+            "button_url": "https://www.woolroom.com",
+            "button_style": "button",
+            "button_icon_1": "",
+            "button_text_2": "Shop Bedding",
+            "button_url_2": "shopify://collections/wool-bedding",
+            "button_style_2": "button",
+            "button_icon_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_zxQKVf",
+        "buttons_9F3nYL"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_category_carousel_TEGeEB": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_6xe73B": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-comforter-queen.jpg",
+            "title": "Duvets",
+            "description": "The Ultimate Sleep Sanctuary — Chemical-Free, Hypoallergenic",
+            "link_label": "Shop Duvets",
+            "url": "shopify://collections/wool-duvets",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_RbURYT": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/HP-collection-tile-pillow.jpg",
+            "title": "Pillows",
+            "description": "Lay your head on luxury with our traceable wool pillows today",
+            "link_label": "Shop Pillows",
+            "url": "shopify://collections/wool-pillows",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_PEQiqP": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-toppers-_-protectors.jpg",
+            "title": "Mattress Toppers",
+            "description": "Soften your sleep space with temperature-regulating wool mattress toppers",
+            "link_label": "Shop Mattress Toppers",
+            "url": "shopify://collections/wool-mattress-toppers",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_GGUtwH": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-queen-size-protector.jpg",
+            "title": "Mattress Protectors",
+            "description": "Protect your sleep, naturally - without compromising comfort",
+            "link_label": "Shop Mattress Protectors",
+            "url": "shopify://collections/wool-mattress-protectors",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_EzGa9h": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-divans.jpg",
+            "title": "Mattresses",
+            "description": "Handcrafted wool mattresses for healthier, deeper night's sleep",
+            "link_label": "Shop Mattresses",
+            "url": "shopify://collections/wool-mattresses",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_hy8riy": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-Natural-Bed-Sheets.jpg",
+            "title": "Bed Linen",
+            "description": "Beautifully soft, all natural bed linen, designed to style your sleep",
+            "link_label": "Shop Linen",
+            "url": "shopify://collections/bed-linen",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "category_6xe73B",
+        "category_RbURYT",
+        "category_PEQiqP",
+        "category_GGUtwH",
+        "category_EzGa9h",
+        "category_hy8riy"
+      ],
+      "disabled": true,
+      "name": "Category Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Featured Categories",
+        "description": "",
+        "button_text": "",
+        "button_style": "button",
+        "button_link": "",
+        "items_to_show": 8,
+        "whole_card_link": true
+      }
+    },
+    "ua_category_carousel_rtgwmk": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_46qQMQ": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US-Organic-comforter-light-2.jpg",
+            "title": "Comforters",
+            "description": "",
+            "link_label": "Shop Comforters",
+            "url": "shopify://collections/wool-comforters",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#3f3f3f"
+          }
+        },
+        "category_q7iDG6": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US-Pillow-Collection-Tile-2.jpg",
+            "title": "Pillows",
+            "description": "",
+            "link_label": "Shop Pillows",
+            "url": "shopify://collections/wool-pillows",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#3f3f3f"
+          }
+        },
+        "category_VgtXKE": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US-Mattress-Collection-Tile.jpg",
+            "title": "Mattresses",
+            "description": "",
+            "link_label": "Shop Mattresses",
+            "url": "shopify://collections/wool-mattresses",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#3f3f3f"
+          }
+        },
+        "category_xjckVQ": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Latex-Topper-2.jpg",
+            "title": "Mattress Toppers",
+            "description": "",
+            "link_label": "Shop Mattress Toppers",
+            "url": "shopify://collections/wool-mattress-toppers",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#3f3f3f"
+          }
+        },
+        "category_gtKfCN": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US-organic-wool-protector-image-2.jpg",
+            "title": "Mattress Protectors",
+            "description": "",
+            "link_label": "Shop Mattress Protectors",
+            "url": "shopify://collections/wool-mattress-protectors",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#3f3f3f"
+          }
+        },
+        "category_hrpBw7": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US-Sheet-Collection-Tile.jpg",
+            "title": "Bed Sheets",
+            "description": "",
+            "link_label": "Shop Bed Sheets",
+            "url": "shopify://collections/bed-linen",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#3f3f3f"
+          }
+        },
+        "category_xWmYBU": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US_0401WBLANKETGREYLAMB.jpg",
+            "title": "Blankets & Throws",
+            "description": "",
+            "link_label": "Shop Blankets & Throws",
+            "url": "shopify://collections/wool-accessories-blankets-throws",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "category_46qQMQ",
+        "category_q7iDG6",
+        "category_VgtXKE",
+        "category_xjckVQ",
+        "category_gtKfCN",
+        "category_hrpBw7",
+        "category_xWmYBU"
+      ],
+      "disabled": true,
+      "name": "Category Carousel - US",
+      "settings": {
+        "section_margin_top_desktop": 15,
+        "section_margin_bottom_desktop": 15,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Summer Sleep Essentials",
+        "description": "<p>Sleep products designed to beat the heat, enhance sleep quality and revitalize your health and well-being.</p>",
+        "button_text": "Shop All Categories",
+        "button_style": "button button--outline",
+        "button_link": "shopify://collections/best-sellers",
+        "items_to_show": 8,
+        "whole_card_link": true
+      }
+    },
+    "ua_product_carousel_E7nPxA": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Our Best Sellers",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [],
+        "collection": "best-sellers",
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_e7pcTe",
+    "rich_text_VcwMaM",
+    "ua_category_carousel_TEGeEB",
+    "ua_category_carousel_rtgwmk",
+    "ua_product_carousel_E7nPxA"
+  ]
+}

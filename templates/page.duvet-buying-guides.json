@@ -1,0 +1,251 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/comforter-buying-guide-hero.jpg",
+        "image_mobile": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_YbnNFA": {
+      "type": "rich-text",
+      "blocks": {
+        "content_ReE3fV": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Choosing the right duvet tog can be tricky. A cosy duvet is essential for a comfortable bed, but not all are alike. If you're tired of thin duvets or overheating from thick ones, our duvet buying guide is here to help.<br/><br/>Discover the luxurious benefits of our premium duvet fillings, their expert craftsmanship, and our tog rating system. Let us guide you in finding the perfect duvet to suit your comfort and elevate your sleep experience.</p><h2>Our Duvet Fillings and Benefits</h2><p>At Woolroom, your sleep comfort and the well-being of our sheep are our top priorities. We take sustainability seriously, which is why we've introduced our <a href=\"/pages/wool-id\" title=\"Wool ID® - Traceable Wool Program\">Wool ID® Programme</a>, ensuring complete traceability throughout our product range. All our wool comes from British farmers, ensuring that our hypoallergenic duvets are entirely free from chemicals and synthetics, making them a perfect choice for those with allergies. Our duvets are designed to enhance your sleep, they deliver up to <a href=\"/pages/the-clean-sleep-report\" title=\"The Clean Sleep Report\">25% deeper, more restorative rest</a>.<br/><br/>If you're new to wool, here are some of its benefits:<br/><strong>Naturally absorbent</strong>: Wool can absorb up to 30% of its weight without feeling heavy or damp, far surpassing cotton, which begins to feel damp after just 15%. Its breathable fibresdraw moisture away from your body, releasing it into the air for a fresher, drier sleep.<br/><strong>Mildew and mould resistant</strong>: Wool's unique ability to repel moisture prevents the growth of mildew and mould. Its fibres allow moisture to pass through without trapping it, ensuring a clean and healthy sleep environment.<br/><strong>Naturally clean</strong>: Wool naturally resists static, dirt, and dust, making it easy to clean as particles sit on the surface. Its fibres feature overlapping scales, much like bird feathers, allowing dirt to be brushed off easily and stains to lift effortlessly.<br/><strong>Fire-retardant</strong>: Wool’s natural flame-resistant properties provide a higher level of safety, without the need for chemical treatments. Unlike synthetic fibres that easily ignite and burn quickly, wool offers peace of mind.<br/><br/><a href=\"/blogs/learning/why-wool\" title=\"Why Wool?\">To find out more about the benefits of wool, click here &gt;</a><br/></p><h2>Our duvet construction</h2><p>Discover our three luxurious duvet collections, each crafted with unique construction to enhance your sleep experience. All are thoughtfully designed to ensure the perfect night's rest, every night. Simply choose the one that best complements your lifestyle.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_ReE3fV"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_zAYrBR": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Our Wool Duvet Collection",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "classic-wool-duvet",
+          "deluxe-washable-wool-duvet",
+          "organic-washable-wool-duvet-1"
+        ],
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "rich_text_YxQAKh": {
+      "type": "rich-text",
+      "blocks": {
+        "content_9fbHyW": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Duvet Tog Guide</h2><p><strong>Duvet tog meaning</strong><br/>A duvet tog measures thermal resistance, indicating how well the filling protects against heat. The higher the tog, the warmer and fluffier the duvet. While many seek the highest tog for comfort, it's not always the best choice. Finding the right tog depends on your personal sleeping preferences and circumstances. <br/><br/><strong>Duvet tog ratings explained</strong><br/>Understanding duvet tog ratings is key to finding the right level of warmth and comfort for each season. Here's a quick guide to help you choose the best tog for your needs:<br/><strong>1-4.5 tog</strong>: Ideal for warm summer nights. <br/><strong>7-10.5 tog</strong>: Perfect for the transitional seasons of spring and autumn. <br/><strong>12-15 tog</strong>: Designed to keep you cosy during cold winter nights. <br/><strong>10.5 tog</strong>: A versatile all-season option that provides year-round comfort.<br/><br/>If you're sensitive to temperature changes, you might prefer switching duvets as the seasons shift. However, for those who want simplicity, a 10.5 tog is a reliable all-rounder. <br/><br/>The thickness and warmth of your duvet play a crucial role in the quality of your sleep, which is why there is a diverse range of duvet togs available. To simplify this process, below is an infographic to detail how each of our collections matches up to the different tog ratings.<br/></p><h2>Woolroom duvet tog ratings explained</h2><p>In our duvet tog guide, you won’t find fixed tog ratings for our products. This is because wool's natural ability to regulate temperature - keeping you cool in summer and warm in winter - means its insulation varies with temperature. <br/><br/>Instead of a single rating, we provide an approximate tog range, ensuring your wool duvet adapts to your body's needs and maintains a comfortable sleep environment year-round.</p><h2>What duvet tog for summer?</h2><p>For summer, a duvet with a tog rating of 1-4.5 is ideal. These lighter duvets provide just enough warmth while still keeping you cool and comfortable during warmer nights.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_9fbHyW"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_zjzYpn": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Our Summer Wool Duvet Collection",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "classic-wool-duvet-light",
+          "deluxe-washable-wool-duvet-light",
+          "organic-washable-wool-duvet-light"
+        ],
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "rich_text_rdUVqj": {
+      "type": "rich-text",
+      "blocks": {
+        "content_FDffHY": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What duvet tog for winter?</h2><p>For winter, opt for a duvet with a tog rating between 12 and 15. These higher togs provide the warmth and cosiness needed for colder nights.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_FDffHY"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_hhizAr": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Our Winter Wool Duvet Collection",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "classic-wool-duvet-warm",
+          "deluxe-washable-wool-duvet-warm",
+          "organic-washable-wool-duvet-warm"
+        ],
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "rich_text_dfPTcV": {
+      "type": "rich-text",
+      "blocks": {
+        "content_QV4HPA": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What factors affect what tog you need?</h2><p><strong>Sharing a Bed</strong>: For couples, it’s important to account for the additional warmth generated by another person. Wool duvets are perfect for this, as they adjust to different body temperatures, providing comfort for both partners. Additionally, selecting a larger duvet size ensures ample coverage and enhances overall comfort.<br/><strong>For a Warm House</strong>: In modern, well-insulated homes, a lighter duvet often suffices. A 4.5 tog duvet is ideal for year-round comfort, while a 9.0 tog duvet offers extra warmth for winter. Wool duvets effectively regulate temperature without causing overheating, and our Light duvet options provide warmth without heaviness. <br/><strong>For a Cold House</strong>: If your home is old or draughty, opt for a heavier tog, such as 13.5, to stay warm. Our duvetswith a Warm weighting optionprovide extra cosiness, so you can say goodnight to those chilly evenings and early morning sniffles. <br/><br/>To discover the perfect duvet for your needs, explore our full range of <a href=\"/collections/wool-duvets\" title=\"Wool Duvets\">wool-filled duvets</a> and <a href=\"/collections/wool-pillows\" title=\"Wool Pillows\">pillows</a> online—the key to a happier, healthier sleep. <br/><br/>With every Woolroom duvet purchase, enjoy our <a href=\"/pages/sleep-trials\" title=\"Sleep Trials\">30-Night Sleep Trial</a>. If you're not completely satisfied with your new wool duvet or pillow, we'll refund your money.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_QV4HPA"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_YbnNFA",
+    "ua_product_carousel_zAYrBR",
+    "rich_text_YxQAKh",
+    "ua_product_carousel_zjzYpn",
+    "rich_text_rdUVqj",
+    "ua_product_carousel_hhizAr",
+    "rich_text_dfPTcV"
+  ]
+}

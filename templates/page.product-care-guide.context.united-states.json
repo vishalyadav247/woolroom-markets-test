@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "united-states"
+  },
+  "parent": "page.product-care-guide.json",
+  "sections": {
+    "quick_category_links_UbnFVe": {
+      "settings": {},
+      "blocks": {
+        "quick_link_mMaQjP": {
+          "settings": {
+            "text": "Comforter Care",
+            "url": "shopify://blogs/learning/how-to-wash-a-wool-comforter"
+          }
+        }
+      }
+    },
+    "key_features_wLBmDR": {
+      "settings": {},
+      "blocks": {
+        "key_feature_JNhwEQ": {
+          "settings": {
+            "short_description": "The natural protective layer on wool fibers helps <strong>repel moisture and dirt</strong> on contact. As a result, spills are less likely to be absorbed and become permanent stains."
+          }
+        },
+        "key_feature_RtHLCB": {
+          "settings": {
+            "short_description": "Thanks to its natural <strong>odor-resistant</strong> properties, wool clothing doesn’t need to be washed as often. Fewer washes help <strong>save time, water, and energy</strong>, lowering everyday household costs."
+          }
+        },
+        "key_feature_i3yf36": {
+          "settings": {
+            "short_description": "Wool fibers have a natural spring-like structure that allows them to flex and recover after movement. This gives wool bedding and garments <strong>built-in wrinkle resistance</strong> and long-lasting <strong>shape retention</strong>."
+          }
+        }
+      }
+    },
+    "rich_text_kHfWJi": {
+      "settings": {},
+      "blocks": {
+        "content_zD8pJU": {
+          "settings": {
+            "content": "<h2>Wool Care Guides</h2><p>Clear, expert advice on caring for your <strong>wool bedding</strong> — so it stays fresh and comfortable. Wool is naturally low-maintenance and designed for modern living.</p><h2>Start Here: Caring for Wool Is Simpler Than You Think</h2><p>It has unique natural properties that make it easy to care for when you know what to do.</p><ul><li>Naturally regulates temperature and moisture</li><li>Resists odors, bacteria, and dust mites</li><li>Requires far less washing than synthetic bedding</li></ul><p>New to wool care? Start with our general principles before diving into product‑specific guidance.<br/><br/><a href=\"https://www.thewoolroom.com/blogs/learning/wool-care-maintenance\" target=\"_blank\">Read our general wool care principles</a></p>"
+          }
+        }
+      }
+    },
+    "ss_masonry_grid_4NPWUB": {
+      "settings": {},
+      "blocks": {
+        "custom_3hDnFt": {
+          "settings": {
+            "title": "<h3>Comforters</h3>",
+            "text": "<p>Nervous about washing wool comforters? Don't be. It couldn't be simpler once you follow our guide on how to wash a wool comforter in three easy steps.</p>",
+            "button": "Read the Wool Comforter Care Guide",
+            "button_url": "shopify://blogs/learning/how-to-wash-a-wool-comforter"
+          }
+        },
+        "custom_drWzYq": {
+          "settings": {
+            "text": "<p>Read our guide on how to learn more about how to clean woolen blankets and other helpful tips for keeping your blanket looking and feeling fresh.</p>"
+          }
+        }
+      }
+    }
+  }
+}

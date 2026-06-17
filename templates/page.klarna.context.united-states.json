@@ -1,0 +1,49 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.klarna.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "newsletter_XCEhG": {
+      "type": "newsletter",
+      "disabled": false,
+      "settings": {
+        "header-945be7a3ae41e64e8e019fb89893ddb5": null,
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 0,
+        "header-ec1603602f175084663dccbb49e2630f": null,
+        "layout": "content_layout",
+        "header-bee694cc3a0546b13df042208e3dccd2": null,
+        "background_color": "#769990",
+        "text_color": "#ffffff",
+        "header-6ae3c71f91bbb638f56d5c94e84c4868": null,
+        "left_content": "",
+        "newsletter_consent": "By subscribing, you agree to receive marketing emails from us. You can unsubscribe at any time.",
+        "image": null,
+        "right_content": "",
+        "button_label": "",
+        "button_style": "button button--primary",
+        "button_link": ""
+      },
+      "blocks": {},
+      "block_order": [],
+      "name": "Newsletter Signup"
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "newsletter_XCEhG"
+  ]
+}

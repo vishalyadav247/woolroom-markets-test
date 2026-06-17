@@ -1,0 +1,50 @@
+{% liquid
+  assign variant = product.selected_or_first_available_variant
+  assign stock_rule = variant.metafields.custom.stock_rule | default: 'Standard' | downcase
+  assign message = 'In Stock'
+  assign always_in_stock_market_msg = localization.market.metafields.custom.always_in_stock_rule_message | default: 'In Stock'
+  assign show_stock_messaging = true
+
+  assign variant_available = variant.available
+  assign variant_inventory_policy = variant.inventory_policy
+
+  assign inventory_quantity = variant.inventory_quantity
+
+  assign preorder_message_key = product.selected_or_first_available_variant.metafields.custom.preorder_line_item_message.value.key
+ 
+  if stock_rule == 'standard'
+    assign message = 'In Stock'
+    if variant_available == false
+      assign show_stock_messaging = false
+    endif
+  elsif stock_rule == 'always in stock'
+    assign message = always_in_stock_market_msg
+  elsif stock_rule == 'always out of stock'
+    assign show_stock_messaging = false
+  endif
+
+  if inventory_quantity >= 0
+    assign show_stock_messaging = true
+  endif
+
+  if variant_available == false and variant_inventory_policy == 'continue'
+    assign show_stock_messaging = false
+  endif
+
+  if preorder_message_key == "Preorder" and inventory_quantity <= 0 and variant_inventory_policy == 'continue'
+    assign message = 'Preorder'
+    assign show_stock_messaging = true
+  endif
+
+  if variant.product.metafields.custom.made_to_order or variant.metafields.custom.made_to_order
+    assign message = 'products.product.made_to_order' | t
+    assign show_stock_messaging = true
+  endif
+%}
+
+{% if show_stock_messaging %}
+  <div class="pdp-stock-msg">
+    {% render 'icon-green-tick' %}
+    <span>{{ message }}</span>
+  </div>
+{% endif %}

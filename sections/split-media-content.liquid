@@ -1,0 +1,1082 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'split-media-content.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'split-media-content.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'split-media-content.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'split-media-content.css' | asset_url }}"></noscript>
+{% endif %}
+
+{%- liquid
+  assign section_classes = section.settings.desktop_content_ratio
+  if section.settings.media_position_mobile == 'bottom'
+    assign section_classes = section_classes | append: ' split-media-content--reverse-mobile'
+  endif
+  if section.settings.media_position_desktop == 'right'
+    assign section_classes = section_classes | append: ' split-media-content--reverse-desktop'
+  endif
+  if section.settings.media_overlay_opacity > 0
+    assign section_classes = section_classes | append: ' split-media-content--has-overlay'
+  endif
+  if section.settings.limit_section_width == true
+    assign section_classes = section_classes | append: ' split-media-content--limit-width'
+  endif
+
+  assign use_desktop_as_mobile = false
+  if section.settings.video_desktop != null and section.settings.video_mobile == null
+    assign use_desktop_as_mobile = true
+  endif
+
+  assign section_has_buttons = false
+
+  if section.settings.image_mobile == blank and section.settings.video_mobile == blank
+    assign section_classes = section_classes | append: ' split-media-content--no-media-mobile'
+  endif
+  if section.settings.image_desktop == blank and section.settings.video_desktop == blank
+    assign section_classes = section_classes | append: ' split-media-content--no-media-desktop'
+  endif
+-%}
+
+{% if section.settings.video_desktop == blank and section.settings.image_desktop == blank %}
+  {% if request.design_mode %}
+    <div
+      style="padding: 20px; background-color: #f8f8f8; border: 1px solid #ccc; border-radius: 5px; margin: 20px auto; max-width: 600px; display: flex; flex-direction: column; align-items: center;"
+    >
+      <h2 style="text-align: center;">Split Media Content Section</h2>
+      <p style="text-align: center;">Hidden if desktop image or desktop video fields (or dynamic fields) are empty</p>
+      <p style="text-align: center;">This message is only visible in Theme editor</p>
+    </div>
+  {% endif %}
+{% else %}
+  <div
+    id="split-media-content-{{ section.id }}"
+    class="split-media-content {{ section_classes }} section--margins{% if section.settings.margin_or_padding == "padding" %} section--margins-padding{% endif %}"
+    style="
+      --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+      --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+      --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+      --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+      --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --max-width: {{ section.settings.desktop_max_width }}px;
+    "
+  >
+    <div class="split-media-content__container{% if section.settings.limit_width %} section--max-width{% endif %}{% if section.settings.page_width %} page-width{% endif %}">
+      <div
+        class="
+          split-media-content__media-wrapper
+          {% if section.settings.image_mobile == blank and section.settings.video_mobile == blank %}small-hide{% endif %}
+          {% if section.settings.image_desktop == blank and section.settings.video_desktop == blank %}medium-hide large-up-hide{% endif %}
+        "
+      >
+        <div class="split-media-content__media {{ section.settings.media_aspect_ratio }} {{ section.settings.media_aspect_ratio_mobile }}">
+          {% if section.settings.video_desktop != null %}
+            {% render 'ua_video-loader',
+              desktop_class: 'hide-mobile',
+              mobile_class: 'desktop--hidden hide-tablet',
+              video_desktop: section.settings.video_desktop,
+              video_mobile: section.settings.video_mobile,
+              enable_video_looping: section.settings.enable_video_looping,
+              show_video_controls: section.settings.show_video_controls,
+              fix_video_ratio: section.settings.fix_video_ratio,
+              fix_video_ratio_mobile: section.settings.fix_video_ratio_mobile,
+              use_desktop_as_mobile: use_desktop_as_mobile,
+              autoplay_video: section.settings.autoplay_video
+            %}
+          {% endif %}
+
+          {% for index in (1..2) %}
+            {% liquid
+              assign is_mobile = true
+              assign image_property_name = 'image_mobile'
+              assign image_class = 'desktop--hidden hide-tablet'
+              if index == 2
+                assign is_mobile = false
+                assign image_property_name = 'image_desktop'
+                assign image_class = 'hide-mobile'
+              endif
+
+              assign image = section.settings[image_property_name]
+
+              assign fetchpriority = 'low'
+              assign lazyload = 'lazy'
+              if section.index <= 2
+                assign lazyload = 'eager'
+                assign fetchpriority = 'high'
+              endif
+
+              if image == blank
+                continue
+              endif
+            %}
+
+            {% if is_mobile %}
+              {% assign img_width = 535 %}
+              {% assign img_widths = '165, 360, 535' %}
+            {% else %}
+              {% assign img_width = 1070 %}
+              {% assign img_widths = '535, 750, 1070' %}
+            {% endif %}
+            {{
+              image
+              | image_url: width: img_width
+              | image_tag: loading: lazyload, widths: img_widths, class: image_class, fetchpriority: fetchpriority
+            }}
+          {% endfor %}
+        </div>
+
+        {%- if section.settings.media_overlay_opacity > 0 -%}
+          <div
+            class="split-media-content__overlay"
+            style="
+              background-color: {{ section.settings.media_overlay_color }};
+              opacity: {{ section.settings.media_overlay_opacity | divided_by: 100 }};
+            "
+          ></div>
+        {%- endif -%}
+
+        {%- # Hotspots -%}
+        {%- assign hotspots = section.blocks | where: 'type', 'hotspot' -%}
+
+        {%- if hotspots.size > 0 -%}
+          <div class="hotspots__container">
+            <div class="hotspots">
+              {%- liquid
+                for hotspot in hotspots
+                  assign hotspot_id = section.id | append: '-hotspot-' | append: forloop.index0
+                  render 'hotspot', hotspot: hotspot, id: hotspot_id, hotspot_type: hotspot.settings.hotspot_type, index: forloop.index
+                endfor
+              -%}
+            </div>
+          </div>
+
+          {%- # theme-check-disable ParserBlockingScript, RemoteAsset -%}
+          <script src="https://unpkg.com/@popperjs/core@2"></script>
+          <script src="https://unpkg.com/tippy.js@6"></script>
+          {%- # theme-check-enable ParserBlockingScript, RemoteAsset -%}
+        {%- endif -%}
+      </div>
+
+      <div
+        class="split-media-content__content-wrapper section--colors {{ section.settings.content_alignment }}"
+        style="--align: {{ section.settings.content_alignment }};"
+      >
+        <div class="split-media-content__text-wrapper">
+          {%- for block in section.blocks -%}
+            {% case block.type %}
+              {%- when 'media' -%}
+                {%- continue -%}
+              {%- when 'caption' -%}
+                <p
+                  class="split-media-content__caption caption"
+                  style="
+                    --padding-top: {{ block.settings.padding_top }}px;
+                    --padding-bottom: {{ block.settings.padding_bottom }}px;
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.caption | escape }}
+                </p>
+              {%- when 'title' -%}
+                <{{ block.settings.heading_tag }}
+                  class="split-media-content__title"
+                  style="
+                    --padding-top: {{ block.settings.padding_top }}px;
+                    --padding-bottom: {{ block.settings.padding_bottom }}px;
+                    --color: {{ block.settings.text_color }};
+                    --font-size: var({{ block.settings.text_size }});
+                    --font-family: var({{ block.settings.font_family }});
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.text }}
+                </{{ block.settings.heading_tag }}>
+              {%- when 'text' -%}
+                <div
+                  class="
+                    p split-media-content__text
+                    {{ block.settings.text_size }}
+                  "
+                  style="
+                    --padding-top: {{ block.settings.padding_top }}px;
+                    --padding-bottom: {{ block.settings.padding_bottom }}px;
+                    --color: {{ block.settings.text_color }};
+                    --font-family: var({{ block.settings.font_family }});
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.text }}
+                </div>
+
+              {%- when 'multiline_richtext' -%}
+                <div
+                  class="
+                    p split-media-content__text
+                    {{ block.settings.text_size }}
+                  "
+                  style="
+                    --padding-top: {{ block.settings.padding_top }}px;
+                    --padding-bottom: {{ block.settings.padding_bottom }}px;
+                    --color: {{ block.settings.text_color }};
+                    --font-family: var({{ block.settings.font_family }});
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {{ block.settings.text }}
+                </div>
+
+              {%- when 'button' -%}
+                {% assign section_has_buttons = true %}
+            {%- endcase -%}
+          {%- endfor -%}
+
+          {%- for block in hotspots -%}
+            {%- if block.settings.hotspot_type == 'side-info' -%}
+              <div
+                class="split-media-content__hotspot-info"
+                style="
+                  --padding-top: {{ block.settings.padding_top }}px;
+                  --padding-bottom: {{ block.settings.padding_bottom }}px;
+                "
+                {{ block.shopify_attributes }}
+              >
+                <div class="hotspot-info__label">
+                  <span>{{ forloop.index }}</span>
+                </div>
+                <div class="hotspot-info__content">
+                  <h3 class="hotspot-info__title">{{ block.settings.label }}</h3>
+                  <div class="hotspot-info__text rte">
+                    {{ block.settings.content_text }}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if section_has_buttons == true -%}
+          <div class="split-media-content__buttons">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'button' and block.settings.button_text != blank -%}
+                {% comment %}
+                 SD-4755:: If the button URL is a full URL, we need to parse it to get the path.
+                 prepend the root_url if it exists. This is to ensure that the button works correctly on stores with a
+                 subdirectory (e.g. /en-us, /en-gb, etc.).
+                {% endcomment %}
+                {%- liquid
+                  if block.settings.button_url contains 'https'
+                    assign parsed_button_url = block.settings.button_url | replace_first: 'https://', '' | split: '/' | slice: 1, 1000 | join: '/' | prepend: '/'
+                    if routes.root_url != '/'
+                      assign parsed_button_url = parsed_button_url | prepend: routes.root_url
+                    endif
+                  else
+                    assign parsed_button_url = block.settings.button_url
+                  endif
+                -%}
+                <a
+                  {% if block.settings.button_url == blank %}
+                    role="link" aria-disabled="true"
+                  {% else %}
+                    href="{{ parsed_button_url }}"
+                  {% endif %}
+                  class="{{ block.settings.button_style }}{% if block.settings.full_width_mobile == true %} button--full-width-mobile{% endif %}"
+                >
+                  {{- block.settings.button_text | escape -}}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Split Media content",
+  "tag": "section",
+  "class": "section section-split-media-content",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "margin_or_padding",
+      "label": "Margin or Padding",
+      "options": [
+        {
+          "value": "margin",
+          "label": "Margin"
+        },
+        {
+          "value": "padding",
+          "label": "Padding"
+        }
+      ],
+      "default": "margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "Desktop: Spacing Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "Desktop: Spacing Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "Mobile: Spacing Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 50,
+      "label": "Mobile: Spacing Bottom"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "default": "#F1EDE5",
+      "label": "Background Colour"
+    },
+    {
+      "type": "checkbox",
+      "id": "page_width",
+      "label": "Page Width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "limit_section_width",
+      "label": "t:sections.split-media-content.limit_section_width.label",
+      "info": "t:sections.split-media-content.limit_section_width.info",
+      "default": false,
+      "visible_if": "{{ section.settings.page_width == false }}"
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "t:sections.split-media-content.desktop_max_width.label",
+      "min": 800,
+      "max": 1500,
+      "step": 50,
+      "unit": "px",
+      "default": 1200,
+      "visible_if": "{{ section.settings.limit_section_width == true and section.settings.page_width == false }}"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_ratio",
+      "label": "Desktop: Content Ratio",
+      "options": [
+        {
+          "value": "split-media-content--ratio-50-50",
+          "label": "50/50"
+        },
+        {
+          "value": "split-media-content--ratio-40-60",
+          "label": "40/60"
+        }
+      ],
+      "default": "split-media-content--ratio-50-50"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile: Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop: Image"
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Mobile: Video"
+    },
+    {
+      "type": "video",
+      "id": "video_desktop",
+      "label": "Desktop: Video"
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio_mobile",
+      "label": "Mobile: Media Aspect Ratio",
+      "options": [
+        {
+          "value": "ratio--mobile-none",
+          "label": "Auto"
+        },
+        {
+          "value": "ratio--mobile-1",
+          "label": "1 / 1"
+        },
+        {
+          "value": "ratio--mobile-2-1",
+          "label": "2 / 1"
+        },
+        {
+          "value": "ratio--mobile-3-1",
+          "label": "3 / 1"
+        },
+        {
+          "value": "ratio--mobile-6-1",
+          "label": "6 / 1"
+        },
+        {
+          "value": "ratio--mobile-16-9",
+          "label": "16 / 9"
+        },
+        {
+          "value": "ratio--mobile-64-27",
+          "label": "64 / 27"
+        },
+        {
+          "value": "ratio--mobile-34-57",
+          "label": "34 / 57"
+        },
+        {
+          "value": "ratio--mobile-59-45",
+          "label": "59 / 45"
+        },
+        {
+          "value": "ratio--mobile-80-106",
+          "label": "80 / 106"
+        },
+        {
+          "value": "ratio--mobile-33-43",
+          "label": "330 / 430"
+        },
+        {
+          "value": "ratio--mobile-446-335",
+          "label": "446 / 335"
+        },
+        {
+          "value": "ratio--mobile-457-610",
+          "label": "457 / 610"
+        }
+      ],
+      "default": "ratio--mobile-none"
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio",
+      "label": "Desktop: Media Aspect Ratio",
+      "info": "Media height will not appear shorter than the section text content.",
+      "options": [
+        {
+          "value": "ratio--none",
+          "label": "Auto"
+        },
+        {
+          "value": "ratio--1",
+          "label": "1 / 1"
+        },
+        {
+          "value": "ratio--2-1",
+          "label": "2 / 1"
+        },
+        {
+          "value": "ratio--3-1",
+          "label": "3 / 1"
+        },
+        {
+          "value": "ratio--6-1",
+          "label": "6 / 1"
+        },
+        {
+          "value": "ratio--16-9",
+          "label": "16 / 9"
+        },
+        {
+          "value": "ratio--64-27",
+          "label": "64 / 27"
+        },
+        {
+          "value": "ratio--34-57",
+          "label": "34 / 57"
+        },
+        {
+          "value": "ratio--59-45",
+          "label": "59 / 45"
+        },
+        {
+          "value": "ratio--80-106",
+          "label": "80 / 106"
+        },
+        {
+          "value": "ratio--33-43",
+          "label": "330 / 430"
+        },
+        {
+          "value": "ratio--446-335",
+          "label": "446 / 335"
+        },
+        {
+          "value": "ratio--457-610",
+          "label": "457 / 610"
+        }
+      ],
+      "default": "ratio--none"
+    },
+    {
+      "type": "select",
+      "id": "media_position_mobile",
+      "label": "Mobile: Media Position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "media_position_desktop",
+      "label": "Desktop: Media Position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "media_overlay_opacity",
+      "label": "Media Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "color",
+      "id": "media_overlay_color",
+      "label": "Media Overlay Colour",
+      "default": "#000000",
+      "visible_if": "{{ section.settings.media_overlay_opacity > 0 }}"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "caption",
+      "name": "t:sections.image-with-text.blocks.caption.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 32,
+          "step": 8,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "default": "Add a tagline",
+          "label": "t:sections.image-with-text.blocks.caption.settings.text.label"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "settings": [
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 32,
+          "step": 8,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading Tag",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" },
+            { "value": "h4", "label": "H4" },
+            { "value": "h5", "label": "H5" },
+            { "value": "h6", "label": "H6" }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Add a title"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "--text-size-xl",
+              "label": "t:sections.all.text_size.options__1.label"
+            },
+            {
+              "value": "--text-size-2xl",
+              "label": "t:sections.all.text_size.options__2.label"
+            },
+            {
+              "value": "--text-size-3xl",
+              "label": "t:sections.all.text_size.options__3.label"
+            },
+            {
+              "value": "--text-size-4xl",
+              "label": "t:sections.all.text_size.options__4.label"
+            }
+          ],
+          "default": "--text-size-2xl",
+          "label": "t:sections.all.text_size.label"
+        },
+        {
+          "type": "select",
+          "id": "font_family",
+          "label": "Font Family",
+          "options": [
+            {
+              "value": "--font-body-family",
+              "label": "Body Font"
+            },
+            {
+              "value": "--font-heading-family",
+              "label": "Heading Font"
+            }
+          ],
+          "default": "--font-heading-family"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Colour",
+          "default": "#3f3f3f"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 32,
+          "step": 8,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Add a description"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "",
+              "label": "t:sections.all.text_size.options__1.label"
+            },
+            {
+              "value": "xl-text",
+              "label": "t:sections.all.text_size.options__2.label"
+            },
+            {
+              "value": "xxl-text",
+              "label": "t:sections.all.text_size.options__3.label"
+            }
+          ],
+          "default": "",
+          "label": "t:sections.all.text_size.label"
+        },
+        {
+          "type": "select",
+          "id": "font_family",
+          "label": "Font Family",
+          "options": [
+            {
+              "value": "--font-body-family",
+              "label": "Body Font"
+            },
+            {
+              "value": "--font-heading-family",
+              "label": "Heading Font"
+            }
+          ],
+          "default": "--font-body-family"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Colour",
+          "default": "#3f3f3f"
+        }
+      ]
+    },
+    {
+      "type": "multiline_richtext",
+      "name": "Rich Text",
+      "settings": [
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 32,
+          "step": 8,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "",
+              "label": "t:sections.all.text_size.options__1.label"
+            },
+            {
+              "value": "xl-text",
+              "label": "t:sections.all.text_size.options__2.label"
+            },
+            {
+              "value": "xxl-text",
+              "label": "t:sections.all.text_size.options__3.label"
+            }
+          ],
+          "default": "",
+          "label": "t:sections.all.text_size.label"
+        },
+        {
+          "type": "select",
+          "id": "font_family",
+          "label": "Font Family",
+          "options": [
+            {
+              "value": "--font-body-family",
+              "label": "Body Font"
+            },
+            {
+              "value": "--font-heading-family",
+              "label": "Heading Font"
+            }
+          ],
+          "default": "--font-body-family"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Colour",
+          "default": "#3f3f3f"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Learn more"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "options": [
+            {
+              "value": "button button--primary",
+              "label": "Primary Default",
+              "group": "Default"
+            },
+            {
+              "value": "button button--secondary",
+              "label": "Secondary Default",
+              "group": "Default"
+            },
+            {
+              "value": "button button--primary button--large",
+              "label": "Primary Large",
+              "group": "Large"
+            },
+            {
+              "value": "button button--secondary button--large",
+              "label": "Secondary Large",
+              "group": "Large"
+            },
+            {
+              "value": "button-link",
+              "label": "Link Default",
+              "group": "Link"
+            },
+            {
+              "value": "button-link button-link--small",
+              "label": "Link Small",
+              "group": "Link"
+            },
+            {
+              "value": "button-link button-link--medium",
+              "label": "Link Medium",
+              "group": "Link"
+            },
+            {
+              "value": "button-link button-link--large",
+              "label": "Link Large",
+              "group": "Link"
+            }
+          ],
+          "default": "button button--primary",
+          "label": "Button style"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "full_width_mobile",
+          "label": "Mobile Full Width",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        {
+          "type": "select",
+          "id": "hotspot_type",
+          "label": "Hotspot Type",
+          "default": "tooltip",
+          "options": [
+            {
+              "value": "tooltip",
+              "label": "Tooltip"
+            },
+            {
+              "value": "side-info",
+              "label": "Side Info"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "visible_if": "{{ block.settings.hotspot_type == 'side-info' }}"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 32,
+          "step": 8,
+          "unit": "px",
+          "default": 32,
+          "visible_if": "{{ block.settings.hotspot_type == 'side-info' }}"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "label": "Icon",
+          "id": "icon",
+          "type": "metaobject",
+          "metaobject_type": "icon"
+        },
+        {
+          "label": "Label",
+          "id": "label",
+          "type": "text"
+        },
+        {
+          "label": "Content type",
+          "id": "content_type",
+          "type": "text",
+          "default": "text",
+          "info": "One of 'text' or 'product'",
+          "visible_if": "{{ block.settings.hotspot_type == 'tooltip' }}"
+        },
+        {
+          "label": "Text content",
+          "id": "content_text",
+          "type": "richtext"
+        },
+        {
+          "label": "Product content",
+          "id": "content_product",
+          "type": "product"
+        },
+        {
+          "type": "header",
+          "content": "Positioning"
+        },
+        {
+          "label": "Vertical position",
+          "id": "position_y",
+          "type": "text",
+          "default": "50"
+        },
+        {
+          "label": "Horizontal position",
+          "id": "position_x",
+          "type": "text",
+          "default": "50"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Media content",
+      "category": "Media and Content",
+      "blocks": [
+        {
+          "type": "caption"
+        },
+        {
+          "type": "title"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

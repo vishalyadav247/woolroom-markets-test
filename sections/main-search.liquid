@@ -1,0 +1,629 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'template-collection.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-card.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-price.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-search.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  {% comment %}
+    <link rel="preload" href="{{ 'ua_collection-layout-grid-toggle.css' | asset_url }}" as="style" fetchpriority="high">
+    <link rel="stylesheet" href="{{ 'ua_collection-layout-grid-toggle.css' | asset_url }}" type="text/css" fetchpriority="high">
+  {% endcomment %}
+
+  {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+    <link rel="preload" href="{{ 'component-facets.css' | asset_url }}" as="style" fetchpriority="high">
+    <link rel="stylesheet" href="{{ 'component-facets.css' | asset_url }}" type="text/css" fetchpriority="high">
+  {%- endif -%}
+{% else %}
+  <link
+    href="{{ 'template-collection.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-card.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-price.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-search.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}"></noscript>
+
+  {% comment %}
+    <link href="{{ 'ua_collection-layout-grid-toggle.css' | asset_url }}" rel="preload" as="style" onload="this.rel='stylesheet'" fetchpriority="low">
+    <noscript><link rel="stylesheet" href="{{ 'ua_collection-layout-grid-toggle.css' | asset_url }}"></noscript>
+  {% endcomment %}
+
+  {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+    <link
+      href="{{ 'component-facets.css' | asset_url }}"
+      rel="preload"
+      as="style"
+      onload="this.rel='stylesheet'"
+      fetchpriority="low"
+    >
+    <noscript><link rel="stylesheet" href="{{ 'component-facets.css' | asset_url }}"></noscript>
+  {%- endif -%}
+{% endif %}
+
+{%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+  <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<script src="{{ 'main-search.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  .template-search__header {
+    margin-bottom: var(--space-6);
+  }
+
+  .template-search__search {
+    margin: 0 auto var(--space-7);
+    max-width: var(--layout-max-width-narrow);
+  }
+
+  .template-search__search .search {
+    margin-top: var(--space-6);
+  }
+
+  .template-search--empty {
+    padding-bottom: calc(var(--space-20) + var(--space-16));
+  }
+
+  @media screen and (min-width: 750px) {
+    .template-search__header {
+      margin-bottom: var(--space-10);
+    }
+  }
+
+  .search__button .icon {
+    height: var(--space-9);
+    width: var(--space-9);
+  }
+</style>
+
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign terms = search.terms | escape
+  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  assign items_per_page = section.settings.items_per_page
+
+  if search.types.size == 1
+    assign search_type = search.types.first
+  endif
+
+  assign is_article_search = false
+  if search_type == 'article'
+    assign is_article_search = true
+    assign items_per_page = section.settings.items_per_page_articles
+  endif
+
+  assign manual_blog = false
+  if blog == blank
+    assign manual_blog = true
+    assign blog = blogs.news
+    assign blog_tags_list = blog.all_tags | join: '|' | downcase | replace: ' ', '-' | replace: '&', '%26' | split: '|'
+    assign search_split = search.terms | split: ' '
+    assign search_tags = ''
+
+    for tag in search_split
+      if blog_tags_list contains tag
+        assign search_tags = search_tags | append: tag | append: ','
+      endif
+    endfor
+    assign search_tags = search_tags | remove_last: ',' | split: ','
+  endif
+
+  assign title_search_value = search.terms | escape
+  for search_tag in search_tags
+    assign title_search_value = title_search_value | replace: search_tag, '' | strip
+  endfor
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% paginate search.results by items_per_page %}
+  {% liquid
+    assign search_products_count = search.products_count
+    assign search_all_products_count = search.all_products_count
+
+    for item in search.results
+      if item.object_type == 'product'
+        assign product_type = item.type | downcase
+        if product_type contains 'feature'
+          assign search_products_count = search_products_count | minus: 1
+          assign search_all_products_count = search_all_products_count | minus: 1
+        endif
+      endif
+    endfor
+
+    assign enable_sorting = section.settings.enable_sorting
+    if is_article_search == true
+      assign enable_sorting = false
+    endif
+
+    if blog == blank
+      assign blog = blogs.news
+    endif
+  %}
+
+  <div
+    class="template-search section--margins{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %}{% if is_article_search %} template-search--articles{% endif %}"
+    style="
+      --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+      --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+      --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+      --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    "
+  >
+    {%- render 'breadcrumbs', class: 'template-search__mobile-breadcrumbs medium-hide large-up-hide' -%}
+    <div class="template-search__header page-width">
+      {%- render 'breadcrumbs', class: 'small-hide' -%}
+      <h1 class="template-search__heading">
+        {%- if search.performed -%}
+          <span class="medium-hide large-up-hide">
+            {{- 'templates.search.search_for' | t: terms: title_search_value -}}
+          </span>
+          <span class="small-hide">
+            {{- 'templates.search.terms_title_html' | t: terms: title_search_value, count: search.results.size -}}
+          </span>
+        {%- else -%}
+          {{- 'general.search.search' | t -}}
+        {%- endif -%}
+      </h1>
+
+      {%- if search.performed -%}
+        {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
+          {%- if search.results_count > 0 -%}
+            <p role="status">
+              {{
+                'templates.search.results_with_count_and_term'
+                | t: terms: title_search_value, count: search.results_count
+              }}
+            </p>
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+    </div>
+
+    <search-tabs class="search-tabs page-width">
+      <button
+        class="search-tabs__tab js-search-tab button--link{% if search_type == 'product' %} active{% endif %}"
+        data-type="product"
+      >
+        {{ 'templates.search.products' | t }}
+      </button>
+      <button
+        class="search-tabs__tab js-search-tab button--link{% if search_type == 'page' %} active{% endif %}"
+        data-type="page"
+      >
+        {{ 'templates.search.pages' | t }}
+      </button>
+      <button
+        class="search-tabs__tab js-search-tab button--link{% if search_type == 'article' %} active{% endif %}"
+        data-type="article"
+      >
+        {{ 'templates.search.articles' | t }}
+      </button>
+    </search-tabs>
+
+    {%- if search.results_count == 0 and search.filters == empty -%}
+      <div class="template-search__no-results page-width">
+        <div class="center">
+          <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if search.performed -%}
+      {%- if section.settings.enable_sorting
+        and section.settings.filter_type == 'vertical'
+        and search.filters != empty
+      -%}
+        <facet-filters-form class="facets facets-vertical-sort page-width small-hide no-js-hidden">
+          <form class="facets-vertical-form" id="FacetSortForm">
+            <div class="facet-filters sorting caption">
+              <div class="facet-filters__field">
+                <h2 class="facet-filters__label caption-large text-body">
+                  <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+                </h2>
+                <div class="select">
+                  {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+                  <select
+                    name="sort_by"
+                    class="facet-filters__sort select__select caption-large"
+                    id="SortBy"
+                    aria-describedby="a11y-refresh-page-message"
+                  >
+                    {%- for option in search.sort_options -%}
+                      <option
+                        value="{{ option.value | escape }}"
+                        {% if option.value == sort_by %}
+                          selected="selected"
+                        {% endif %}
+                      >
+                        {{ option.name | escape }}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                  {% render 'icon-caret' %}
+                </div>
+              </div>
+              <noscript>
+                <button type="submit" class="facets__button-no-js button button--secondary">
+                  {{ 'products.facets.sort_button' | t }}
+                </button>
+              </noscript>
+            </div>
+
+            <div class="product-count-vertical light" role="status">
+              <p class="product-count__text text-body">
+                <span id="ProductCountDesktop">
+                  {%- if search.results_count -%}
+                    {{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+                  {%- elsif search_products_count == search_all_products_count -%}
+                    {{ 'products.facets.product_count_simple' | t: count: search_products_count }}
+                  {%- else -%}
+                    {{
+                      'products.facets.product_count'
+                      | t: product_count: search_products_count, count: search_all_products_count
+                    }}
+                  {%- endif -%}
+                </span>
+              </p>
+              <div class="loading-overlay__spinner">
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  class="spinner"
+                  viewBox="0 0 66 66"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                </svg>
+              </div>
+            </div>
+          </form>
+        </facet-filters-form>
+      {%- endif -%}
+      <div
+        {% if section.settings.filter_type == 'vertical' %}
+          class="facets-vertical page-width"
+        {% endif %}
+      >
+        {%- if search.filters != empty or is_article_search == true -%}
+          {%- if section.settings.enable_filtering or enable_sorting -%}
+            <aside
+              aria-labelledby="verticalTitle"
+              class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="main-search-filters"
+              data-id="{{ section.id }}"
+            >
+              {% render 'facets',
+                results: search,
+                enable_filtering: section.settings.enable_filtering,
+                enable_blog_filtering: is_article_search,
+                enable_sorting: enable_sorting,
+                filter_type: section.settings.filter_type,
+                paginate: paginate,
+                enable_article_search: is_article_search,
+                is_article_filter: is_article_search
+              %}
+            </aside>
+          {%- endif -%}
+        {%- endif -%}
+        <div class="product-grid-container" id="ProductGridContainer">
+          {%- if search.results.size == 0 and search.filters != empty -%}
+            <div
+              class="template-search__results collection collection--empty{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="product-grid"
+              data-id="{{ section.id }}"
+            >
+              <div class="loading-overlay"></div>
+              <div class="title-wrapper center">
+                <h2 class="title title--primary">
+                  {{ 'sections.collection_template.empty' | t -}}
+                  <br>
+                  {{
+                    'sections.collection_template.use_fewer_filters_html'
+                    | t: link: search_url, class: 'underlined-link link'
+                  }}
+                </h2>
+              </div>
+            </div>
+          {%- else -%}
+            <div
+              class="template-search__results collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+              id="product-grid"
+              data-id="{{ section.id }}"
+            >
+              <div class="loading-overlay"></div>
+              <ul
+                class="grid product-grid grid product-grid grid--tablet-2-col grid--desktop-3-col{% unless is_article_search %} grid--large-4-col{% endunless %}"
+                role="list"
+              >
+                {%- for item in search.results -%}
+                  {% assign lazy_load = false %}
+                  {%- if forloop.index > 2 -%}
+                    {%- assign lazy_load = true -%}
+                  {%- endif -%}
+
+                  {%- case item.object_type -%}
+                    {%- when 'product' -%}
+                      {% liquid
+                        assign collection_feature = false
+                        assign product_type = item.type | downcase
+                        if product_type contains 'feature'
+                          assign collection_feature = true
+                        endif
+                      %}
+                      {% unless collection_feature == true %}
+                        <li class="grid__item">
+                          {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
+                          {% render 'card-product',
+                            card_product: item,
+                            media_aspect_ratio: settings.product_card_image_ratio,
+                            show_secondary_image: section.settings.show_secondary_image,
+                            show_vendor: section.settings.show_vendor,
+                            show_rating: false,
+                            lazy_load: lazy_load
+                          %}
+                        </li>
+                      {% endunless %}
+                    {%- when 'article' -%}
+                      <li class="grid__item">
+                        {% render 'article-card',
+                          card_article: item,
+                          show_image: true,
+                          show_date: section.settings.article_show_date,
+                          show_author: section.settings.article_show_author,
+                          show_badge: true,
+                          media_aspect_ratio: 1,
+                          lazy_load: lazy_load
+                        %}
+                      </li>
+                    {%- when 'page' -%}
+                      <li class="grid__item">
+                        <div class="article-card-wrapper card-wrapper underline-links-hover">
+                          <div
+                            class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
+                            style="--ratio-percent: 100%;"
+                          >
+                            <div class="card__content">
+                              <div class="card__information">
+                                <h3 class="card__heading">
+                                  <a href="{{ item.url }}" class="full-unstyled-link">
+                                    {{ item.title | truncate: 50 | escape }}
+                                  </a>
+                                </h3>
+                              </div>
+                              <div class="card__badge {{ settings.badge_position }}">
+                                <span class="badge color-background-1">{{ 'templates.search.page' | t }}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                  {%- endcase -%}
+                {%- endfor -%}
+              </ul>
+              {%- if paginate.pages > 1 -%}
+                {% render 'ua_pagination', paginate: paginate %}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "t:sections.main-search.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 28,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "items_per_page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 16,
+      "label": "Results per page"
+    },
+    {
+      "type": "range",
+      "id": "items_per_page_articles",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 15,
+      "label": "Results per page (articles)"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-search.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.main-search.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.main-search.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.main-search.settings.show_rating.label",
+      "info": "t:sections.main-search.settings.show_rating.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
+        },
+        {
+          "value": "vertical",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
+        }
+      ],
+      "default": "horizontal",
+      "label": "t:sections.main-collection-product-grid.settings.filter_type.label",
+      "info": "t:sections.main-collection-product-grid.settings.filter_type.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-search.settings.header__2.content",
+      "info": "t:sections.main-search.settings.header__2.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_date",
+      "default": true,
+      "label": "t:sections.main-search.settings.article_show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_show_author",
+      "default": false,
+      "label": "t:sections.main-search.settings.article_show_author.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-search.settings.header_mobile.content"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "t:sections.main-search.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.main-search.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.main-search.settings.columns_mobile.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    }
+  ]
+}
+{% endschema %}

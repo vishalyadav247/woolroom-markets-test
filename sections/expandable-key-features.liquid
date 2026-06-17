@@ -1,0 +1,343 @@
+{%- liquid
+  assign tabs = section.blocks | where: 'type', 'tab'
+
+  # Default to the first tab as active
+  assign default_active_tab = 0
+
+  # Boolean to check if any of the blocks contain an image
+  assign has_image = false
+
+  # Find the first tab with default_active set to true and use that if set
+  for tab in tabs
+    if tab.settings.image
+      assign has_image = true
+    endif
+
+    if tab.settings.default_active
+      assign default_active_tab = forloop.index0
+      break
+    endif
+  endfor
+-%}
+
+{%- style -%}
+  #{{- section.id -}} {
+    margin-top: {{- section.settings.margin_top_mobile | default: 0 -}}px;
+    margin-bottom: {{- section.settings.margin_bottom_mobile | default: 0 -}}px;
+
+    padding-top: {{- section.settings.padding_top_mobile -}}px;
+    padding-bottom: {{- section.settings.padding_bottom_mobile -}}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #{{- section.id -}} {
+      margin-top: {{- section.settings.margin_top_desktop | default: 0 -}}px;
+      margin-bottom: {{- section.settings.margin_bottom_desktop | default: 0 -}}px;
+      padding-top: {{- section.settings.padding_top_desktop -}}px;
+      padding-bottom: {{- section.settings.padding_bottom_desktop -}}px;
+      {%- if section.settings.layout_style_desktop == 'two_thirds' -%}
+        max-width: 66.6667%;
+        margin-left: auto;
+        margin-right: auto;
+      {%- endif -%}
+    }
+
+    #{{ section.id }} ul {
+      justify-content: {{- section.settings.tab_alignment -}};
+    }
+  }
+{%- endstyle -%}
+
+{%- if tabs.size > 0 -%}
+  {{- 'expandable-key-features.css' | asset_url | stylesheet_tag -}}
+
+  <expandable-key-features
+    id="{{- section.id -}}"
+    class="
+      expandable-key-features
+      grid
+      grid--12-col
+      section--colors
+    "
+    data-has-image="{{- has_image -}}"
+    style="
+      --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --color-foreground:{{ section.settings.text_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    "
+  >
+    <div
+      class="
+        expandable-key-features__container
+        page-width
+        rte
+        grid--colspan-12
+        grid--tablet-colspan-12
+        grid--desktop-colspan-12
+      "
+    >
+      <ul>
+        {%- for tab in tabs -%}
+          {%- if tab.settings.title and tab.settings.content -%}
+            {%- liquid
+              assign is_active_tab = false
+
+              if tab.id == tabs[default_active_tab].id
+                assign is_active_tab = true
+              endif
+            -%}
+
+            <li
+              class="
+                expandable-key-features__tab
+                {% if is_active_tab %}
+                  active
+                {% endif %}
+              "
+            >
+              <header>
+                {%-
+                  render 'ua_icon',
+                  id: 'expandable-key-features__tab__icon-' | append: forloop.index0
+                  icon: tab.settings.icon,
+                  class: 'expandable-key-features__tab__icon',
+                  width: '60px',
+                  height: '60px',
+                  img_size: 60,
+                -%}
+                <h3>{{- tab.settings.title | escape -}}</h3>
+                <button class="expandable-key-features__toggle" type="button">
+                  {%- liquid
+                    render 'icon-plus'
+                    render 'icon-minus'
+                  -%}
+                </button>
+              </header>
+
+              <div class="expandable-key-features__content__wrapper">
+                <div class="expandable-key-features__content">
+                  <div class="expandable-key-features__content__rich-text">
+                    {{- tab.settings.content -}}
+                  </div>
+
+                  {%- if tab.settings.image -%}
+                    <img
+                      src="{{- tab.settings.image | image_url -}}"
+                      alt="{{- tab.settings.title | escape -}}"
+                      class="expandable-key-features__image"
+                    >
+                  {%- endif -%}
+                </div>
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </expandable-key-features>
+
+  <script src="{{- 'expandable-key-features.js' | asset_url -}}" defer></script>
+{%- endif -%}
+
+{%- schema -%}
+{
+  "name": "Expandable Key Features",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colour Settings"
+    },
+    {
+      "label": "Background colour",
+      "id": "background_color",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "label": "Text colour",
+      "id": "text_color",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "label": "Margin top",
+      "id": "margin_top_mobile",
+      "type": "range",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "label": "Margin bottom",
+      "id": "margin_bottom_mobile",
+      "type": "range",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "label": "Padding Top",
+      "id": "padding_top_mobile",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "info": "This setting should be left as 0, unless the section has a solid background color that does not match its surrounding sections"
+    },
+    {
+      "label": "Padding Bottom",
+      "id": "padding_bottom_mobile",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "info": "This setting should be left as 0, unless the section has a solid background color that does not match its surrounding sections"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Settings"
+    },
+    {
+      "label": "Layout style",
+      "id": "layout_style_desktop",
+      "type": "select",
+      "default": "full_width",
+      "options": [
+        {
+          "value": "full_width",
+          "label": "Full Width"
+        },
+        {
+          "value": "two_thirds",
+          "label": "Two Thirds"
+        }
+      ]
+    },
+
+    {
+      "label": "Tab alignment",
+      "id": "tab_alignment",
+      "type": "select",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        },
+        {
+          "value": "space-between",
+          "label": "Space between"
+        },
+        {
+          "value": "space-around",
+          "label": "Space around"
+        },
+        {
+          "value": "space-evenly",
+          "label": "Space evenly"
+        }
+      ]
+    },
+    {
+      "label": "Margin top",
+      "id": "margin_top_desktop",
+      "type": "range",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "label": "Margin bottom",
+      "id": "margin_bottom_desktop",
+      "type": "range",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "label": "Padding Top",
+      "id": "padding_top_desktop",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "info": "This setting should be left as 0, unless the section has a solid background color that does not match its surrounding sections"
+    },
+    {
+      "label": "Padding Bottom",
+      "id": "padding_bottom_desktop",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "info": "This setting should be left as 0, unless the section has a solid background color that does not match its surrounding sections"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Key Feature",
+      "settings": [
+        {
+          "label": "Icon",
+          "id": "icon",
+          "type": "metaobject",
+          "metaobject_type": "icon"
+        },
+        {
+          "label": "Title",
+          "id": "title",
+          "type": "text",
+          "default": "Details"
+        },
+        {
+          "label": "Content",
+          "id": "content",
+          "type": "richtext",
+          "default": "<p>Enter your details here.</p>"
+        },
+        {
+          "label": "Image (optional)",
+          "id": "image",
+          "type": "image_picker"
+        },
+        {
+          "label": "Default to active",
+          "id": "default_active",
+          "type": "checkbox",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Expandable Key Features",
+      "category": "Media and Content"
+    }
+  ]
+}
+{%- endschema -%}

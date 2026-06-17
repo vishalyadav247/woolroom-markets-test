@@ -1,0 +1,10 @@
+<div class="footer__payment">
+  <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+  <ul class="list list-payment {% if payment_icons_alignment_desktop and payment_icons_alignment_touch %} list-payment--desktop-{{ payment_icons_alignment_desktop }} list-payment--touch-{{ payment_icons_alignment_touch }} {% endif %}" role="list">
+    {%- for type in shop.enabled_payment_types -%}
+      <li class="list-payment__item">
+        {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>

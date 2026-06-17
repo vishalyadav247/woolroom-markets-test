@@ -1,0 +1,10 @@
+<ul class="footer__list-social list-unstyled list-social {% if socials_alignment_desktop and socials_alignment_touch %} list-social--desktop-{{ socials_alignment_desktop }} list-social--touch-{{ socials_alignment_touch }} {% endif %}">
+  {%- for social_icon in section.settings.social_icons -%}
+    <li class="list-social__item">
+      <a href="{{ social_icon.url.value }}" class="link list-social__link">
+        {%- render 'ua_icon', icon: social_icon.icon.value -%}
+        <span class="visually-hidden">{{ social_icon.name }}</span>
+      </a>
+    </li>
+  {%- endfor -%}
+</ul>

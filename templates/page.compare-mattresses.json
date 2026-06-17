@@ -1,0 +1,446 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/US_Deluxe_Mattress_Cropped.png",
+        "image_mobile": "shopify://shop_images/US_Classic_Mattress_Cropped_2_8643abe1-094a-41e8-8e71-4fac46ba6780.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_fif38F": {
+      "type": "rich-text",
+      "blocks": {
+        "content_YyKjeL": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 0,
+            "content": "<p>Choosing the right mattress can make all the difference to your sleep. Use our wool mattress comparison tool to explore the key differences between our natural mattresses, including firmness, support and materials. Each Woolroom mattress is crafted from breathable wool to help regulate temperature and improve sleep quality. Whether you prefer a firmer feel or a softer, more cushioned surface, this guide will help you find the best wool mattress for your needs.</p><h2><br/><br/>Which Wool Mattress Is Right for You?</h2>"
+          }
+        }
+      },
+      "block_order": [
+        "content_YyKjeL"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "product_compare_pqMKf6": {
+      "type": "product-compare",
+      "name": "Product Compare",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "border_color": "#e3d3c1",
+        "title": "",
+        "copy": "",
+        "truncate_description_length": 500,
+        "default_product": "{{ metaobjects.compare_products[\"mattresses-uk\"].default.value }}",
+        "product_list": "{{ metaobjects.compare_products[\"mattresses-uk\"].comparison_list.value }}"
+      }
+    },
+    "usp_bar_L76Az7": {
+      "type": "usp-bar",
+      "blocks": {
+        "usp_C6pixP": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "sleep-trial",
+            "usp_icon_size": 24,
+            "text": "100 Night Sleep Trial",
+            "url": "shopify://pages/sleep-trials"
+          }
+        },
+        "usp_aWxeiU": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "truck",
+            "usp_icon_size": 24,
+            "text": "Free Shipping & Returns*",
+            "url": "shopify://pages/delivery-information"
+          }
+        },
+        "usp_giwWq6": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "hand-crafted",
+            "usp_icon_size": 24,
+            "text": "Handcrafted in the US",
+            "url": "shopify://pages/craft-and-quality"
+          }
+        }
+      },
+      "block_order": [
+        "usp_C6pixP",
+        "usp_aWxeiU",
+        "usp_giwWq6"
+      ],
+      "custom_css": [],
+      "name": "USP Bar",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "autoplay_delay": 5
+      }
+    },
+    "split_media_content_L7kjrL": {
+      "type": "split-media-content",
+      "blocks": {
+        "caption_hmLxFJ": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_V3Wrra": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "How to Choose the Right Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_n9yBYd": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "When buying a wool mattress, there are several factors to consider to ensure comfort, longevity, and health benefits. The natural benefits of wool ensure you’ll sleep cool when it’s warm, and warm when it’s cool. Plus, the hypoallergenic properties are great for allergy sufferers.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_DHPXi9": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Find out what else you should know about choosing the right mattress for you, your partner, pet or kids. Everyone deserves the best night's sleep!",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_mQW963": {
+          "type": "button",
+          "settings": {
+            "button_text": "Mattress Buying Guide",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/mattress-buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_hmLxFJ",
+        "title_V3Wrra",
+        "text_n9yBYd",
+        "text_DHPXi9",
+        "button_mQW963"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/US_Deluxe_Mattress_Cropped_2.png",
+        "image_desktop": "shopify://shop_images/US_Deluxe_Mattress_Cropped_2.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "split_media_content_pyLHH4": {
+      "type": "split-media-content",
+      "blocks": {
+        "caption_nRYtge": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_FRdLNi": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Build Your Best Sleep Environment",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_DimyPq": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Great sleep doesn’t start and end with your mattress. Our natural wool duvets and breathable bed linens are designed to work in harmony with your mattress, helping regulate temperature and create a consistently comfortable sleep environment. Pairing your mattress with the right bedding completes your sleep setup for a deeper, more restorative nights sleep.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_JjD9QV": {
+          "type": "button",
+          "settings": {
+            "button_text": "All Buying Guides",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_nRYtge",
+        "title_FRdLNi",
+        "text_DimyPq",
+        "button_JjD9QV"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/0107ARINTASETCUSTOM_4.jpg",
+        "image_desktop": "shopify://shop_images/0107ARINTASETCUSTOM_4.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "ua_product_carousel_N6hjwA": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Woolroom's Bestselling Products",
+        "description": "<p>The perfect bedding companions to our premium wool mattresses, these are some of our bestsellers. Loved by many for the best night sleep, night after night.</p><p></p>",
+        "button_text": "Shop All Bestsellers",
+        "link_to_collection": true,
+        "button_style": "button button--outline",
+        "button_link": "",
+        "products": [],
+        "collection": "best-sellers",
+        "products_to_show": 8
+      }
+    },
+    "ua_article_carousel_KprMJG": {
+      "type": "ua_article_carousel",
+      "name": "Article Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Featured Articles & Blogs",
+        "description": "<p>We're all on a journey for better sleep. And for many of us, that starts with understanding what type of mattress and bedding is best. We have the research and sleep science to help you make the right decision.</p>",
+        "button_text": "Visit the Learning Center",
+        "link_to_blog": false,
+        "button_style": "button button--outline",
+        "button_link": "shopify://blogs/learning",
+        "articles": "",
+        "blog": "learning",
+        "article_tag": "Benefits of Wool",
+        "show_related_articles": true,
+        "items_to_show": 9
+      }
+    },
+    "faqs_4mcijY": {
+      "type": "faqs",
+      "blocks": {
+        "faq_PkKkE8": {
+          "type": "faq",
+          "settings": {
+            "title": "Do Woolroom mattresses need a box spring or foundation?",
+            "content": "<p>We always recommend finding a foundation for your wool mattress. a mattress will contour to the foundation. So, it's important to choose the right one to avoid sagging or over-firming. A wooden or metal slatted baes will firm a mattress significantly, so it's always best to look for a spring option if possible. It's also recommended that the gap between the slats is no more than 4 inches wide to ensure maximum performance of the mattress.</p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_fgyTLK": {
+          "type": "faq",
+          "settings": {
+            "title": "What's the difference between wool and memory foam?",
+            "content": "<p>Wool is a natural fiber, not synthetic like memory foam. Wool stays clean and free from mold, mildew, and bacteria due to its natural fiber coating that repels allergens. Memory foam is a synthetic material that is not breathable. While it offers appealing comfort and firmness, the downside is a mattress that absorbs sweat, dust mites, and dead cells. This decreases its length of use and makes it a hot zone and allergy nightmare.</p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_xwARXy": {
+          "type": "faq",
+          "settings": {
+            "title": "How does your return policy for mattresses work?",
+            "content": "<p>For all returns (excluding Hawaii and Alaska), we offer a free returns service via FedEx, Canada Post or Load Up (Mattresses only). Mattresses or toppers that are not a part of the 100 night sleep trial are not covered under our free return policy.</p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_W98xjR": {
+          "type": "faq",
+          "settings": {
+            "title": "What size mattress do you need?",
+            "content": "<p>The size of the mattress you choose is very important in providing a comfortable sleeping experience. For maximum comfort, think about upgrading to a Queen or King-size mattress that offers a little more width and extra length, perfect for those who are perhaps a little taller.</p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_rdwXMg": {
+          "type": "faq",
+          "settings": {
+            "title": "Does a wool mattress make you hot?",
+            "content": "<p>Actually, it's the opposite. Contrary to what you may think, wool actually is breathable, moisture wicking, and temperature regulating. So, instead of making you hot (and itchy and clammy), wool naturally keeps you cooler. This makes a wool mattress the best choice for night sweat sufferers, hot sleepers, and warm nights. It'll leave you feeling drier and more comfortable for a better night's sleep.</p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_PkKkE8",
+        "faq_fgyTLK",
+        "faq_xwARXy",
+        "faq_W98xjR",
+        "faq_rdwXMg"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#e3d3c1",
+        "title": "FAQs",
+        "description": "<p>Buying a mattress is a big investment in yourself and your sleep. We answer some of the most common questions!</p>",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_fif38F",
+    "product_compare_pqMKf6",
+    "usp_bar_L76Az7",
+    "split_media_content_L7kjrL",
+    "split_media_content_pyLHH4",
+    "ua_product_carousel_N6hjwA",
+    "ua_article_carousel_KprMJG",
+    "faqs_4mcijY"
+  ]
+}

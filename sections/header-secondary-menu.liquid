@@ -1,0 +1,143 @@
+{% style %}
+  .header-secondary-menu {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 var(--space-40);
+    gap: var(--space-12);
+    position: relative;
+    z-index: 5;
+    background-color: rgb(var(--color-background));
+  }
+
+  @media (max-width: 1199px) {
+    .header-secondary-menu {
+      display: none;
+    }
+  }
+
+  .overflow-hidden-all .header-secondary-menu {
+    z-index: 1;
+  }
+
+  .header-secondary-menu__list {
+    display: flex;
+    list-style: none;
+    gap: var(--space-12);
+    align-items: center;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header-secondary-menu__item a {
+    text-decoration: none;
+    font-size: var(--text-size-xs);
+    color: rgb(var(--color-text));
+  }
+  .header-secondary-menu .disclosure__list-wrapper {
+    right: 0;
+    top: calc(100% + var(--space-4));
+    height: fit-content;
+    max-height: 300px;
+    z-index: 1;
+  }
+  .secondary-header-localization {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+  }
+{% endstyle %}
+
+{% liquid
+  assign enable_country_selector = section.settings.enable_country_selector
+  assign enable_language_selector = section.settings.enable_language_selector
+%}
+
+{%- if enable_country_selector or enable_language_selector -%}
+  <link rel="preload" href="{{ 'component-localization-form.css' | asset_url }}" as="style" fetchpriority="high">
+  <link
+    rel="stylesheet"
+    href="{{ 'component-localization-form.css' | asset_url }}"
+    type="text/css"
+    fetchpriority="high"
+  >
+{%- endif -%}
+
+{%- if enable_country_selector or enable_language_selector -%}
+  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<div
+  class="header-secondary-menu small-hide medium-hide"
+>
+  <ul class="header-secondary-menu__list">
+    {%- for item in section.settings.secondary_menu.links -%}
+      <li class="header-secondary-menu__item">
+        <a href="{{ item.url }}" class="header-secondary-menu__link animated--underline">
+          {{ item.title }}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="secondary-header-localization">
+    {%- if enable_country_selector and localization.available_countries.size > 1 -%}
+      <localization-form>
+        {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
+          <div class="no-js-hidden">
+            <p class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</p>
+            {%- render 'country-localization', localPosition: 'HeaderCountry', show_flag: true -%}
+          </div>
+        {%- endform -%}
+      </localization-form>
+    {% endif %}
+
+    {%- if enable_language_selector and localization.available_languages.size > 1 -%}
+      <localization-form>
+        {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
+          <div class="no-js-hidden">
+            <p class="visually-hidden" id="HeaderLanguageLabel">{{ 'localization.language_label' | t }}</p>
+            {%- render 'language-localization', localPosition: 'HeaderLanguage', show_flag: false -%}
+          </div>
+        {%- endform -%}
+      </localization-form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Secondary Menu",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "secondary_menu",
+      "label": "Secondary Menu"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__3.content",
+      "info": "t:sections.header.settings.header__4.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "t:sections.header.settings.enable_country_selector.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__5.content",
+      "info": "t:sections.header.settings.header__6.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "t:sections.header.settings.enable_language_selector.label"
+    }
+  ],
+  "default": {}
+}
+{% endschema %}

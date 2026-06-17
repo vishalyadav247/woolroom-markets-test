@@ -1,0 +1,499 @@
+{% comment %}
+  Renders product variant-picker
+
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - product_form_id: {String} Id of the product form to which the variant picker is associated.
+  - update_url: {Boolean} whether or not to update url when changing variants. If false, the url isn't updated. Default: true (optional).
+  Usage:
+  {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
+{% endcomment %}
+{% liquid
+  assign min = 1
+  assign max = 100
+  assign diff = max | minus: min
+  assign bundle_random_number = 'now' | date: '%s' | modulo: diff | plus: min
+  assign bundle_id = 'fixed-bundle-' | append: bundle_random_number
+%}
+
+{% if block.settings.link_1_text != blank or block.settings.link_2_text != blank %}
+  <div class="variant-links">
+    {% if block.settings.link_1_text != blank %}
+      <a href="{{ block.settings.link_1_url }}">
+        {% render 'ua_icon',
+          id: section.id,
+          icon: block.settings.link_1_icon,
+          height: '16px',
+          width: '16px',
+          img_size: '100',
+          class: 'extra-class',
+          svg_color: 'rgb(var(--color-base-dark))',
+          hover_svg_color: 'rgb(var(--color-base-dark))',
+          margin: '0px 0px 0px 0px'
+        %}
+        <span class="animated--underline">{{ block.settings.link_1_text }}</span>
+      </a>
+    {% endif %}
+    {% if block.settings.link_2_text != blank %}
+      <a href="{{ block.settings.link_2_url }}">
+        {% render 'ua_icon',
+          id: section.id,
+          icon: block.settings.link_2_icon,
+          height: '16px',
+          width: '16px',
+          img_size: '100',
+          class: 'extra-class',
+          svg_color: 'rgb(var(--color-base-dark))',
+          hover_svg_color: 'rgb(var(--color-base-dark))',
+          margin: '0px 0px 0px 0px'
+        %}
+        <span class="animated--underline">{{ block.settings.link_2_text }}</span>
+      </a>
+    {% endif %}
+  </div>
+{% endif %}
+
+{%- unless product.has_only_default_variant -%}
+  <variant-selects
+    data-options-size="{{ product.options_with_values.size }}"
+    id="variant-selects-{{ section.id }}"
+    data-section="{{ section.id }}"
+    data-details-section="js-pdp-details-section"
+    data-url="{{ product.url }}"
+    data-product-id="{{ product.id }}"
+    {% if update_url == false %}
+      data-update-url="false"
+    {% endif %}
+    data-no-accordions="true"
+    {{ block.shopify_attributes }}
+  >
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign swatch_count = option.values | map: 'swatch' | compact | size
+        assign picker_type = 'button'
+        assign has_bundle_items = false
+
+        if swatch_count > 0
+          assign picker_type = 'swatch'
+        endif
+
+        assign is_combined_listing = false
+
+        for value in option.values
+          if value.variant.metafields.custom.bundle_items.value != blank or value.variant.metafields.custom.bundle_items_double.value != blank or value.variant.metafields.custom.bundle_items_quadruple.value != blank
+            assign has_bundle_items = true
+            break
+          endif
+        endfor
+      -%}
+      {% if product.options_with_values.size > 1 or has_bundle_items %}
+        <collapsible-content
+          data-has-bundle-items="{{ has_bundle_items }}"
+          class="collapsible-content collapsible-content--no-collapse type-{{ picker_type }}{% if is_combined_listing %} combined-listing-variants{% endif %}"
+          id="collapsible-content-{{ option.name | handleize }}-{{ forloop.index }}"
+        >
+          <button
+            slot="header"
+            class="collapsible-content__header"
+            {% if forloop.index == 1 %}
+              aria-expanded="true"
+            {% else %}
+              aria-expanded="false"
+            {% endif %}
+          >
+            <div>
+              <span class="collapsible-content__title">
+                {% assign option_name = option.name %}
+                {% if has_bundle_items and product.options_with_values.size <= 1 %}
+                  {{- 'products.product.variant_selector.no_step' | t: option_name: option.name -}}
+                {% else %}
+                  {{- 'products.product.variant_selector.option_select' | t: option_name: option.name -}}
+                {% endif %}
+              </span>
+              {% capture __sel %}{{ option.selected_value | strip }}{% endcapture %}
+              {% assign __hide = false %}
+              {% if option.name == 'Title' %}
+                {% if __sel == 'Default Title' or __sel == 'Default' %}
+                  {% assign __hide = true %}
+                {% endif %}
+              {% endif %}
+              <span
+                class="currently-selected-variant-option"
+              >
+                {% unless __hide %}{{- __sel -}}{% endunless %}
+              </span>
+            </div>
+            <span class="collapsible-content__icon">
+              {% render 'icon-minus' %}
+              {% render 'icon-plus' %}
+            </span>
+          </button>
+          <div
+            class="collapsible__content"
+            {% if forloop.index == 1 %}
+              aria-hidden="false"
+            {% else %}
+              aria-hidden="true"
+            {% endif %}
+          >
+            <div>
+      {% endif %}
+      {%- if picker_type == 'swatch' -%}
+        <fieldset
+          data-fieldset-name="{{ option.name }}"
+          data-fieldset-id="option-{{ option.name | handleize }}-{{ forloop.index }}"
+          class="js product-form__input product-form__input--swatch"
+        >
+          <legend class="form__label visually-hidden">
+            {{ option.name }}:
+            <span data-selected-value>
+              {{- option.selected_value -}}
+            </span>
+          </legend>
+          {% render 'product-variant-options',
+            product: product,
+            option: option,
+            block: block,
+            picker_type: picker_type,
+            has_bundle_items: has_bundle_items,
+            hide_size: true
+          %}
+        </fieldset>
+      {%- elsif picker_type == 'button' -%}
+        <fieldset
+          data-fieldset-name="{{ option.name }}"
+          data-fieldset-id="option-{{ option.name | handleize }}-{{ forloop.index }}"
+          class="js product-form__input product-form__input--pill"
+        >
+          <legend class="form__label visually-hidden">{{ option.name }}</legend>
+          {% render 'product-variant-options',
+            product: product,
+            option: option,
+            block: block,
+            picker_type: picker_type,
+            has_bundle_items: has_bundle_items,
+            hide_size: true
+          %}
+        </fieldset>
+
+        <div class="ctm-selected-size--placeholder" style="order: -1; display: flex; flex-direction: row; gap: 6px;">
+          <span class="collapsible-content__title--placeholder">{{ 'products.product.product_option_title' | t: option_name: option.name }}</span>
+          <span class="currently-selected-variant-option--placeholder js-selected-option-value">{{ product.selected_or_first_available_variant.title }}</span>
+        </div>
+      {%- else -%}
+        <div class="product-form__input product-form__input--dropdown">
+          <label class="form__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+            {{ option.name }}
+          </label>
+          <div class="select">
+            {%- if picker_type == 'swatch_dropdown' -%}
+              <span
+                data-selected-value
+                class="dropdown-swatch"
+              >
+                {% render 'swatch', swatch: option.selected_value.swatch, shape: block.settings.swatch_shape %}
+              </span>
+            {%- endif -%}
+            <select
+              id="Option-{{ section.id }}-{{ forloop.index0 }}"
+              class="select__select"
+              name="options[{{ option.name | escape }}]"
+              form="{{ product_form_id }}"
+            >
+              {% render 'product-variant-options',
+                product: product,
+                option: option,
+                block: block,
+                picker_type: picker_type,
+                has_bundle_items: has_bundle_items,
+                hide_size: true
+              %}
+            </select>
+            {% render 'icon-caret' %}
+          </div>
+        </div>
+      {%- endif -%}
+      {% if product.options_with_values.size > 1 or has_bundle_items %}
+        </div>
+        </div>
+        </collapsible-content>
+      {% endif %}
+      {% assign is_combined_listing = false %}
+    {%- endfor -%}
+    {% if has_bundle_items %}
+      <div class="variant-fixed-bundle-items">
+        {%- for option in product.options_with_values -%}
+          {% liquid
+            assign bundle_items_array = null | sort
+            assign bundle_parts_object = null | sort
+
+            for value in option.values
+              if value.product_url != blank
+                continue
+              endif
+              if value.variant.id == product.selected_or_first_available_variant.id
+                assign bundle_single_items = value.variant.metafields.custom.bundle_items.value
+                assign bundle_double_items = value.variant.metafields.custom.bundle_items_double.value
+                assign bundle_quad_items   = value.variant.metafields.custom.bundle_items_quadruple.value
+                break
+              endif
+            endfor
+
+            # ×1 items
+            for item in bundle_single_items
+              assign bundle_item = item | sort
+              assign bundle_items_array = bundle_items_array | concat: bundle_item
+            endfor
+
+            # ×2 items
+            for item in bundle_double_items
+              for i in (1..2)
+                assign bundle_item = item | sort
+                assign bundle_items_array = bundle_items_array | concat: bundle_item
+              endfor
+            endfor
+
+            # ×4 items
+            for item in bundle_quad_items
+              for i in (1..4)
+                assign bundle_item = item | sort
+                assign bundle_items_array = bundle_items_array | concat: bundle_item
+              endfor
+            endfor
+
+            # build bundle parts
+            for bundle_item in bundle_items_array
+              assign variant_id = bundle_item.id
+              assign variant_price = bundle_item.price
+              assign variant_compare = bundle_item.compare_at_price
+
+              if variant_compare == blank or variant_compare == 0 or variant_compare < variant_price
+                assign final_price = variant_price
+              else
+                assign final_price = variant_compare
+              endif
+
+              assign part = '{ "id": ' | append: variant_id | append: ', "price": ' | append: final_price | append: ' }'
+
+              if forloop.first
+                assign bundle_json = bundle_json | append: part
+              else
+                assign bundle_json = bundle_json | append: ',' | append: part
+              endif
+            endfor
+
+            assign bundle_parts_object = '[' | append: bundle_json | append: ']'
+
+            assign shop_bundle_discounts = shop.metafields.woolroom_app.bundles_setup.value.bundles
+            assign bundle_discount_name = product.metafields.custom.bundle_discount_name_new
+            assign bundle_discount_value = 0
+            for discount in shop_bundle_discounts
+              if discount.bundleName == bundle_discount_name
+                assign bundle_discount_value = discount.bundleDiscountPercentage | times: 1.00 | divided_by: 100
+                break
+              endif
+            endfor
+          %}
+          {% for item in bundle_items_array %}
+            {% liquid
+              assign item_original_price = item.compare_at_price
+              if item_original_price == blank or item_original_price == 0 or item_original_price < item.price
+                assign item_original_price = item.price
+              endif
+              assign item_price_saving = item_original_price | times: bundle_discount_value
+              assign item_price = item_original_price | minus: item_price_saving
+              assign random_number = 'now' | date: '%s' | plus: forloop.index
+            %}
+            <div class="bundle-item">
+              <div class="bundle-item--media">
+                {% if item.product.featured_image %}
+                  <a
+                    href="{{ item.url }}"
+                    aria-label="{{ item.product.title }}"
+                  >
+                    {{
+                      item.product.featured_image
+                      | image_url: width: 164
+                      | image_tag: loading: 'eager', class: 'supporting-logo--image', alt: logo.alt_text
+                    }}
+                  </a>
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag }}
+                {% endif %}
+              </div>
+              <div class="bundle-item--content">
+                <p class="bundle-item-title">
+                  {% if item.product.metafields.custom.bundle_product_title != blank %}
+                    {{
+                      'products.product.variant_selector.bundle_product_title'
+                      | t: product_name: item.product.metafields.custom.bundle_product_title
+                    }}
+                  {% else %}
+                    {{
+                      'products.product.variant_selector.summary_box_title_bundle_item'
+                      | t: item_number: forloop.index
+                    }}
+                  {% endif %}
+                </p>
+                <a
+                  href="{{ item.url }}"
+                  class="bundle-item--content--title"
+                  aria-label="{{ item.product.title }}"
+                >
+                  {{ item.product.title | escape -}}
+                </a>
+                {% if item.options.size > 0 %}
+                  <div class="bundle-item--content--options">
+                    {% assign __printed_any = false %}
+                    {% for option in item.options %}
+                      {% assign opt_text = option.name | default: option %}
+                      {% assign opt_text = opt_text | strip %}
+                      {% assign __skip = false %}
+                      {% if opt_text == 'Default Title' or opt_text == 'Default' %}
+                        {% assign __skip = true %}
+                      {% endif %}
+
+                      {% unless __skip %}
+                        {% if __printed_any %}<span class="bundle-item--content--option-separator"> / </span>{% endif %}
+                        <span>{{ opt_text }}</span>
+                        {% assign __printed_any = true %}
+                      {% endunless %}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                <div class="bundle-item--content--price">
+                  {% if bundle_discount_value > 0 %}
+                    <span class="bundle-item--content--price--compare-at">
+                      {{ item_original_price | money }}
+                    </span>
+                    <span class="bundle-item--content--price--current">
+                      {{ item_price | money }}
+                    </span>
+                  {% else %}
+                    <span class="bundle-item--content--price--current">
+                      {{ item.price | money }}
+                    </span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+          <div>
+            <input
+              class="bundle--input"
+              id="fixed-bundle-id-{{ random_number }}"
+              type="hidden"
+              name="[properties][_woolroomBundleID]"
+              value="{{ bundle_id }}"
+              form="{{ product_form_id }}"
+            >
+            <input
+              class="bundle--input"
+              id="fixed-bundle-parts-{{ random_number }}"
+              type="hidden"
+              name="[properties][_bundleParts]"
+              value="{{ bundle_parts_object | escape }}"
+              form="{{ product_form_id }}"
+            >
+            <input
+              class="bundle--input"
+              id="fixed-bundle-discount-{{ random_number }}"
+              type="hidden"
+              name="[properties][_bundleDiscountName]"
+              value="{{ product.metafields.custom.bundle_discount_name_new }}"
+              form="{{ product_form_id }}"
+            >
+            {% if bundle_discount_value > 0 %}
+              <input
+                class="bundle--input"
+                id="fixed-bundle-discount-value-{{ random_number }}"
+                type="hidden"
+                name="[properties][Bundle Discount]"
+                value="{{ bundle_discount_value | times: 100 | round }}% off!"
+                form="{{ product_form_id }}"
+              >
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if product.options_with_values.size > 1 or has_bundle_items %}
+      <div class="variant-selects__summary-box">
+        <div class="divider"></div>
+        <div class="variant-selects__summary">
+          {% liquid
+            assign summary_box_title_default = 'products.product.variant_selector.summary_box_title' | t
+            if has_bundle_items
+              assign summary_box_title_default = 'products.product.variant_selector.summary_box_title_bundle' | t
+            endif
+            assign summary_box_title = product.metafields.custom.summary_box_title | default: summary_box_title_default
+          %}
+          <p class="variant-selects__summary--title">{{ summary_box_title }}</p>
+          {% if has_bundle_items %}
+            {% for option in product.options_with_values %}
+               {% capture __sel %}{{ option.selected_value | strip }}{% endcapture %}
+              {% assign __skip = false %}
+              {% if option.name == 'Title' %}
+                {% if __sel == 'Default Title' or __sel == 'Default' %}
+                  {% assign __skip = true %}
+                {% endif %}
+              {% endif %}
+              {% unless __skip %}
+                <p class="variant-selects__summary--option {% if forloop.index > 1 %} hidden {% endif %}">
+                  <span data-summary-option-name="{{- option.name -}}" class="variant-selects__summary--option--name">
+                    {{- option.name -}}:
+                  </span>
+                  <span data-selected-value>{{- __sel -}}</span>
+                </p>
+              {% endunless %}
+            {% endfor %}
+            {% for bundle_item in bundle_items_array %}
+              <p class="variant-selects__summary--option ">
+                <span class="variant-selects__summary--option--name">
+                  {% assign default_bundle_sum_title = 'products.product.variant_selector.summary_box_title_bundle_item'
+                    | t: item_number: forloop.index
+                  %}
+                  {{ bundle_item.product.metafields.custom.bundle_product_title | default: default_bundle_sum_title }}:
+                </span>
+                <span>
+                  {{- bundle_item.product.title -}}
+                  {% if bundle_item.options.size > 0 %}
+                    {{ ' ' }}/{{ ' ' }}
+                    {% for option in bundle_item.options %}
+                      {% if option.product_url == blank %}
+                        {{ option.name }}
+                        {% if forloop.last == false %}
+                          <span class="bundle-item--content--option-separator">{{ ' ' }}/{{ ' ' }}</span>
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                </span>
+              </p>
+            {% endfor %}
+          {% else %}
+            {% for option in product.options_with_values %}
+              {% capture __sel %}{{ option.selected_value | strip }}{% endcapture %}
+              {% assign __skip = false %}
+              {% if option.name == 'Title' %}
+                {% if __sel == 'Default Title' or __sel == 'Default' %}
+                  {% assign __skip = true %}
+                {% endif %}
+              {% endif %}
+              {% unless __skip %}
+                <p class="variant-selects__summary--option {% if forloop.index > 1 %} hidden {% endif %}">
+                  <span data-summary-option-name="{{- option.name -}}" class="variant-selects__summary--option--name">
+                    {{- option.name -}}:
+                  </span>
+                  <span data-selected-value>{{- __sel -}}</span>
+                </p>
+              {% endunless %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    <div></div>
+  </variant-selects>
+{%- endunless -%}

@@ -1,0 +1,56 @@
+{%- if block.settings.url != blank and section.settings.whole_card_link == true -%}
+  <a href="{{ block.settings.url }}" title="{{ block.settings.title }}" class="carousel__image-slide-link-wrapper">
+{%- endif -%}
+{%- if block.settings.image != blank -%}
+  <div class="carousel__image-slide-image carousel__image-slide-image--category">
+    <img
+      srcset="{%- if block.settings.image.width >= 275 -%}{{ block.settings.image | image_url: width: 275 }} 275w,{%- endif -%}
+        {%- if block.settings.image.width >= 550 -%}{{ block.settings.image | image_url: width: 550 }} 550w,{%- endif -%}
+        {%- if block.settings.image.width >= 710 -%}{{ block.settings.image | image_url: width: 710 }} 710w,{%- endif -%}
+        {%- if block.settings.image.width >= 1420 -%}{{ block.settings.image | image_url: width: 1420 }} 1420w,{%- endif -%}
+        {{ block.settings.image | image_url }} {{ block.settings.image.width }}w"
+      src="{{ block.settings.image | image_url: width: 550 }}"
+      sizes="(min-width: 750px) calc( 100vw / {{ section.settings.columns_desktop }}), 66vw"
+      alt="{{ block.settings.image.alt }}"
+      height="{{ block.settings.image.height }}"
+      width="{{ block.settings.image.width }}"
+      loading="lazy"
+    >
+  </div>
+{%- endif -%}
+
+{%- if block.settings.media_overlay_opacity > 0 -%}
+  <div class="carousel__slide-overlay"
+    style="
+      --color-background: {{ block.settings.media_overlay_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      opacity: {{ block.settings.media_overlay_opacity }}%;
+    ">
+  </div>
+{%- endif -%}
+
+<div class="carousel__image-slide-content">
+  {%- if block.settings.title != blank -%}
+    <h3 class="carousel__image-slide-title">
+      {{ block.settings.title }}
+    </h3>
+  {%- endif -%}
+  {%- if block.settings.description != blank -%}
+    <div class="carousel__image-slide-copy">
+      {{ block.settings.description }}
+    </div>
+  {%- endif -%}
+  {%- if block.settings.url != blank and block.settings.link_label != blank -%}
+    {% if  section.settings.whole_card_link == true -%}
+      <span class="carousel__image-slide-link">
+        {{ block.settings.link_label }}
+      </span>
+    {%- else -%}
+      <a href="{{ block.settings.url }}" class="carousel__image-slide-link">
+        {{ block.settings.link_label }}
+      </a>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+{%- if block.settings.url != blank and section.settings.whole_card_link == true -%}
+  </a>
+{%- endif -%}

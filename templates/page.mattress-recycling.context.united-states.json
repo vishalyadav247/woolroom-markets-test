@@ -1,0 +1,57 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.mattress-recycling.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "media_banner_6D34qB": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_LUpLMk": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "split_media_content_mYXwJw": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_gURRg6": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    },
+    "rich_text_jEQN7P": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "key_features_fCQ4FH": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "split_media_content_E7Tacx": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "ua_article_carousel_yUgzY3": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

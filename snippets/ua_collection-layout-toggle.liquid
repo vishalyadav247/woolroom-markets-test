@@ -1,0 +1,29 @@
+{% comment %}
+    Accepts:
+    - show_filters: {Boolean} Show the filter in bar
+
+    Usage:
+    {% render 'ua_collection-layout-toggle', show_layout_toggle: true, show_large_grid_option: true, show_med_grid_option: true, show_small_grid_option: true %}
+{% endcomment %}
+
+{% if show_layout_toggle == true %}
+  <layout-toggle class="facets-layout-grid-toggle {% if is_vertical_filters == true %} facets-layout-grid-toggle-vertical {% endif %}">
+    <button type="button">
+      {% if show_large_grid_option == true %}        
+        <div id="expandedGridViewButton" class="grid-layout-option" aria-label="Large grid">
+          {% render 'icon-layout-large-grid' %}
+        </div>
+      {% endif %}
+      {% if show_med_grid_option == true %}   
+        <div id="standardGridViewButton" class="grid-layout-option active" aria-label="Regular grid">
+          {% render 'icon-layout-med-grid' %}
+        </div>
+      {% endif %}
+      {% if show_small_grid_option == true %}
+        <div id="smallGridViewButton" class="grid-layout-option" aria-label="Small grid">
+          {% render 'icon-layout-small-grid' %}
+        </div>
+      {% endif %}
+    </button>
+  </layout-toggle>
+{% endif %}

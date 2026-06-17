@@ -1,0 +1,58 @@
+{%- if settings.free_shipping_enabled -%}
+  {% if context == 'amount' %}
+    {%- capture free_shipping_threshold -%}free_shipping_threshold_{{ cart.currency.iso_code | handleize }}{%- endcapture -%}
+    {%- assign free_shipping_threshold = settings[free_shipping_threshold] | times: 100 -%}
+
+    {%- if free_shipping_threshold > 0 -%}
+      {%- assign cart_total = cart.total_price | times: 1.00 -%}
+      {%- assign progress = cart_total | divided_by: free_shipping_threshold | times: 100 | at_most: 100 -%}
+      {%- assign spend_more = free_shipping_threshold | minus: cart_total | times: 1.00 | at_least: 0 -%}
+
+      {%- assign msg = 'general.cart.free_shipping' | t -%}
+      {%- if cart.total_price >= free_shipping_threshold -%}
+        {% assign msg = 'general.cart.free_shipping_complete' | t %}
+        {%- assign classValue = 'free-shipping--hasQualified' -%}
+      {%- endif -%}
+      {%- if cart_total > 0 -%}
+        {%- assign classValue = classValue | append: ' ' | append: 'free-shipping--isVisible' -%}
+      {%- endif -%}
+
+      <free-shipping
+        class="{{ classValue }} product-toggle"
+        id="mini-cart-incentives"
+        data-id="{{ section.id }}"
+        data-message="{{ msg }}"
+        data-cart-total="{{ cart.total_price }}"
+        data-free-shipping-threshold="{{ free_shipping_threshold }}"
+        data-round-amount="true"
+        data-currency-symbol="{{ cart.currency.symbol }}"
+      >
+        <div class="free-shipping__progress">
+          <progress-bar style="--progress: {{ progress }}%;" data-progress-bar-type="{{ tracker_type }}"></progress-bar>
+          <span class="free-shipping__money">
+            {{ cart_total | money | remove: '.00' }}/{{ free_shipping_threshold | money | remove: '.00' }}
+          </span>
+        </div>
+      </free-shipping>
+    {%- endif -%}
+
+  {% elsif context == 'time' %}
+    {% unless template contains 'giftcard' %}
+      {%- if product.selected_or_first_available_variant.available -%}
+        <div class="product__tax caption rte">
+          {%- capture free_shipping_duration -%}free_shipping_duration_{{ cart.currency.iso_code | handleize }}{%- endcapture -%}
+          {% liquid
+            assign freedays = settings[free_shipping_duration] | plus: 0
+            assign freedate = freedays | times: 24 | times: 60 | times: 60
+            assign freeDelivery = 'now' | date: '%s' | plus: freedate | date: '%a, %b %d'
+          %}
+          {% if freedays > 0 %}
+            <p>
+              {{ 'products.product.shipping_times_free_html' | t: freeDelivery: freeDelivery }}
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endunless %}
+  {%- endif -%}
+{%- endif -%}

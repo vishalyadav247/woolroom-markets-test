@@ -1,0 +1,555 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.craft-quality.json",
+  "context": {
+    "market": "rest-of-world"
+  },
+  "sections": {
+    "rich_text_3mTYM": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_Umjmf": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>We're all about partnerships - with farmers, craftspeople, and you. We believe in investing in the best, ensuring that these invaluable trades continue to thrive for years to come.</h2>"
+          }
+        },
+        "content_bfXJL": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Craftsmanship and quality are all about the little things, the attention to detail, the dedication that goes into every stitch and seam. When something is crafted with care and precision, it's not just a mattress or a comforter — it's a work of art that brings joy and satisfaction every time you use it.</p><p>And the best part: quality craftsmanship means durability. It means your favorite pieces last longer, reducing waste and making a positive impact on our planet. We're extremely proud of the quality of our products and the difference they make in your life, night after night.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_Umjmf",
+        "content_bfXJL"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "split_media_content_hQVTV": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": true,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/split-factory-image_1.jpg",
+        "image_desktop": "shopify://shop_images/split-factory-image_1.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "caption_VpCWN": {
+          "type": "caption",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_6bHQU": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Finest Factories",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_L8xhn": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our wool bedding is made by the finest bedding factories in the world. Using years of expert knowledge to create the highest quality bedding products.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_rJdJr": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our bed linen is expertly woven in the renowned Guimaraes region of northern Portugal, by the world's leading craftspeople and individually piece dyed.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_3Aqb9": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our mattresses are manufactured right here in the UK by skilled craftsmen. We work closely with the family run factories who provide a kind working environment, competitive pay and regular breaks for their workers.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "button_anKR7": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_VpCWN",
+        "title_6bHQU",
+        "text_L8xhn",
+        "text_rJdJr",
+        "text_3Aqb9",
+        "button_anKR7"
+      ],
+      "name": "Split Media content"
+    },
+    "split_media_content_zeqwz": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": true,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/sheep-to-sleep_1.jpg",
+        "image_desktop": "shopify://shop_images/sheep-to-sleep_1.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "caption_hcccf": {
+          "type": "caption",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_n6gY9": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "From Sheep to Sleep",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_QykXN": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our<a href=\"https://www.thewoolroom.com/us/wool-id/\" target=\"_blank\"> Wool ID®</a> program provides traceability and transparency on where the wool in our products come from.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_z8xAc": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Every one of our products comes with a unique QR code which tells you more about the people, the places - and the sheep - that helped to bring you a good night’s sleep.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_TNLUJ": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Knowing the origin of where our wool came from allows us to hand select the best quality and correct type of wool for each individual product. This includes paying a premium for our wool to help support the industry’s survival.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_bBpw4": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We work closely with the farmers as well as British Wool and adhere to the 5 Freedoms outlined by the UK Animal Welfare act 2006.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "button_Law4m": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_hcccf",
+        "title_n6gY9",
+        "text_QykXN",
+        "text_z8xAc",
+        "text_TNLUJ",
+        "text_bBpw4",
+        "button_Law4m"
+      ],
+      "name": "Split Media content"
+    },
+    "split_media_content_yqTQc": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": true,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/wool-pinch_1.jpg",
+        "image_desktop": "shopify://shop_images/wool-pinch_1.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "caption_RXaAB": {
+          "type": "caption",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_FweRi": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "The right breed, for the right need",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_hCzqA": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We hand select the most appropriate wool for its use.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_CycmK": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "The length of the fibre (staple length) and the thickness (micron) are critical when making the perfect bedding or mattress.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_H6Ar3": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our bedding uses a shorter staple length but needs a thicker (but not too coarse) micron to ensure good bulk and insulation. Our mattresses use a slightly longer staple length and a coarser wool with a good crimp (spring).",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_WqdYe": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "By using the right British wool, which incidentally is the best wool type in the world for sleep products, will increase resistance, comfort and longevity of life.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "button_HYRMY": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_RXaAB",
+        "title_FweRi",
+        "text_hCzqA",
+        "text_CycmK",
+        "text_H6Ar3",
+        "text_WqdYe",
+        "button_HYRMY"
+      ],
+      "name": "Split Media content"
+    },
+    "split_media_content_Ne7AY": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": true,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/triple-image_1.jpg",
+        "image_desktop": "shopify://shop_images/triple-image_1.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "caption_8E8Pm": {
+          "type": "caption",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_76njn": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "It’s all in the details.",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_FBGYb": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Luxury can be found in each small detail of our bedding. Each have been carefully and thoughtfully considered to ensure comfort and quality.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_L966h": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Tab-free zippers on all our pillows mean they lie flat and there is no risk of sleeping on something uncomfortable.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_8dCmb": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We have expertly quilted our duvets, toppers, protectors and pillows to ensure there is even distribution of wool and no migration of fillings over time.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_kTVhE": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "All our mattresses are handmade. We use hand side stitching on all our mattresses.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_cgRAQ": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our washable bedding is a world first. We are the only truly washable wool bedding and have dedicated years of research into <a href=\"https://www.thewoolroom.com/the-home-of-machine-washable-wool-bedding/\" target=\"_blank\">the process of washability.</a> Washable bedding is where clean sleep meets practicality.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "button_VwKnW": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_8E8Pm",
+        "title_76njn",
+        "text_FBGYb",
+        "text_L966h",
+        "text_8dCmb",
+        "text_kTVhE",
+        "text_cgRAQ",
+        "button_VwKnW"
+      ],
+      "name": "Split Media content"
+    },
+    "tp_product_reviews_LwC4k": {
+      "type": "tp-product-reviews",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24
+      },
+      "blocks": {},
+      "block_order": [],
+      "name": "TP Product Reviews"
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_3mTYM",
+    "split_media_content_hQVTV",
+    "split_media_content_zeqwz",
+    "split_media_content_yqTQc",
+    "split_media_content_Ne7AY",
+    "tp_product_reviews_LwC4k"
+  ]
+}

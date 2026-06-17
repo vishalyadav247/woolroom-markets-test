@@ -1,0 +1,416 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/protector-buying-guide-hero.jpg",
+        "image_mobile": "shopify://shop_images/protector-buying-guide-hero.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_XmfhW4": {
+      "type": "rich-text",
+      "blocks": {
+        "content_zfGLXL": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>When choosing a mattress topper, there are a few things to think about. Which size topper works best? What is the best mattress protector? And does having a topper really make a difference? Find answers to your questions with our mattress topper buying guide below.</p><h2>Mattress Topper Buying Guide: Why Wool?</h2><p>When it comes to bedding, opting for wool over synthetic materials is a good way to go. Not only is it all natural, but wool also offers a variety of qualities that benefit your health, comfort and wellbeing, such as:</p><ul><li>Made from biodegradable, sustainable and renewable materials</li><li>Long life durability</li><li>Naturally flame retardant</li><li>Temperature regulating</li><li>100% British wool</li><li>Naturally hypoallergenic</li><li>Delivered in environmentally friendly packaging</li></ul><p>Woolroom are also the first – and only - <a href=\"/pages/wool-id\" target=\"_blank\" title=\"Wool ID® - Traceable Wool Program\"><span style=\"text-decoration:underline\"><strong>traceable wool</strong></span></a> bedding company in the US. This means that the wool in our bedding can be traced right back to the farm it came from.</p><p>These unique qualities are the reason that wool mattress pads are in high demand. They’re also much softer than many alternatives, which helps you to achieve that authentic ‘sleeping on a cloud’ feeling. Organic wool is allergen resistant and can ward off mold and dust mites from your bed, which makes for a much cleaner and healthier sleeping environment. It is also a natural insulator, keeping you warm in the colder months and cool and fresh in the summer.<br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_zfGLXL"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_b8UU3q": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_gLd3eE": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Mattress Topper Buying Guide: What’s the Difference?",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_HteaDr": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "While there isn’t much of a distinction between a mattress topper and a pad, a mattress protector brings different qualities to your sleep. But how do the two work together?",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "title_gLd3eE",
+        "text_HteaDr"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/topper-Buying-Guide.jpg",
+        "image_desktop": "shopify://shop_images/topper-Buying-Guide.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_7LThig": {
+      "type": "rich-text",
+      "blocks": {
+        "content_EHDcgg": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Mattress Protector, Pad or Topper?</h2><p>Whether you’re looking to keep your mattress protected or add an extra slice of comfort to your sleep, our range of mattress pads, protectors and toppers offer a whole host of benefits. But which one do you need? Or should you opt for more than one? Find out more below.<br/></p><ul><li><strong>Mattress Protector: </strong>Love your mattress? Want to keep it free from stains? A wool mattress protector provides a thin layer between you and your mattress that helps to regulate heat, keeping you cool, clean and comfortable.</li><li><strong>Mattress Pad: </strong>Looking for an added layer of comfort for a mattress that’s old or a bit too firm? A wool mattress pad offers a thin cushion of comfort that elevates the coziness of any bed, while also working to control body temperature.</li><li><strong>Mattress Topper: </strong>Struggling to sleep on an uncomfortable mattress? Waking up too hot on a memory foam bed? Choose a wool bed topper to add an extra thick layer of padding to your bed for maximum, luxurious comfort.</li></ul><p>While toppers, pads and protectors work separately to enhance your sleep, investing in one can put a whole new spin on your sleeping environment. And whichever type of wool mattress topper, protector or pad you choose, you can rest assured that they’re all designed to include the sleep-enhancing benefits of wool.</p><h2>How Do They Work Together?</h2><p>So how do a mattress topper and protector work in tandem together?</p><p>While we all have different preferences when it comes to our sleep, the biggest priority is our level of comfort and support. But we also want to sleep somewhere that’s clean, protected and allergy-free. To achieve all of this, it’s best to invest in both a protector and a topper. They’re great individually, but are much more powerful as a team!</p><p>If you’re settled on a <a href=\"/collections/wool-mattress-toppers\" target=\"_blank\" title=\"Wool Mattress Toppers\"><span style=\"text-decoration:underline\"><strong>wool mattress topper </strong></span></a>but need more advice, our mattress topper buying guide will tell you everything you need to know about the best mattress toppers available at Woolroom.</p><h2>How To Choose The Best Mattress Topper From Woolroom</h2><p>Our collection of mattress toppers and protectors are perfect for tailoring to everyone’s specific sleep needs. If you’re looking for something to keep the little ones warm and cozy at night, you can find more information below about our kids range of <a href=\"/collections/wool-mattress-protectors-pads-and-toppers\" target=\"_blank\" title=\"Wool Mattress Protectors, Pads & Toppers\"><span style=\"text-decoration:underline\"><strong>mattress enhancers and protectors</strong></span></a>.</p><h2>Mattress Protectors</h2><p>Made from 100% traceable British and machine washable wool, and a 200 thread count organic cotton cover for the ultimate natural sleep. And to make things that little easier, our Deluxe and Organic Washable Wool Mattress Protectors are completely machine washable. The mattress protector buying guide below highlights the product benefits and the sizes available.</p><h2>Deluxe Wool Mattress Protector</h2>"
+          }
+        }
+      },
+      "block_order": [
+        "content_EHDcgg"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_krfA8C": {
+      "type": "custom-liquid",
+      "custom_css": [],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div class=\"responsive-table\">\n<table>\n    <tr>\n        <th>Available Sizes</th>\n        <td>        Twin (39 x 75 Inches)        Twin XL (39 x 80 Inches)        Full (54 x 75 Inches)        Queen (60 x 80 Inches)        King (76 x 80 Inches)        California King (72 x 84 Inches)      </td>\n    </tr>\n    <tr>\n        <th>Filling Weight (oz sq/yd)</th>\n        <td>7</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mold Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>Yes</td>\n    </tr>\n</table>\n</div>"
+      }
+    },
+    "rich_text_TfrR99": {
+      "type": "rich-text",
+      "blocks": {
+        "content_mBmEBq": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>For more information on the difference between mattress toppers, protectors and pads, head to our <a href=\"/blogs/learning-center\" target=\"_blank\" title=\"Learning\"><span style=\"text-decoration:underline\"><strong>Sleep Health and Advice hub</strong></span></a>. To start investing in a happier, healthier sleep, browse our collection of <a href=\"/collections/wool-mattress-protectors-pads-and-toppers\" target=\"_blank\" title=\"Wool Mattress Protectors, Pads & Toppers\"><span style=\"text-decoration:underline\"><strong>wool mattress toppers and protectors</strong></span></a>- designed to help you get a better night’s slumber.</p><h2>Mattress Pads</h2><p>Made from 100% traceable British and machine washable wool, and a 200 thread count organic cotton cover for the ultimate natural sleep. Designed to add an extra 2-3 inches of wooly comfort to your bed they're a great choice for those looking to enhance their sleep set up. The mattress pad buying guide below highlights the product benefits and the sizes available.</p><h3>Deluxe Wool Mattress Pad</h3>"
+          }
+        }
+      },
+      "block_order": [
+        "content_mBmEBq"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_6U6TjU": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <tr>\n        <th>Available Sizes</th>\n        <td><br>        Twin (39 x 75 Inches)<br>        Twin XL (39 x 80 Inches)<br>        Full (54 x 75 Inches)<br>        Queen (60 x 80 Inches)<br>        King (76 x 80 Inches)<br>        California King (72 x 84 Inches)<br>      </td>\n    </tr>\n    <tr>\n        <th>Filling Weight (oz sq/yd)</th>\n        <td>30</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mold Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>No</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>No</td>\n    </tr>\n</table>"
+      }
+    },
+    "rich_text_DLhgLw": {
+      "type": "rich-text",
+      "blocks": {
+        "content_xnCg6T": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>For something that goes the extra mile to keep you comfortable in bed, take a look at our <a href=\"/products/organic-wool-mattress-pad\" target=\"_blank\" title=\"Organic Wool Mattress Pad\"><span style=\"text-decoration:underline\"><strong>Organic Mattress Pad</strong></span></a>.</p><p>As well as being traceable, our luxurious Organic bedding collection is also 100% organic and fully GOTS-certified, helping you achieve clean sleep that’s better for you and the environment. Unlike synthetic alternatives that are dyed with inks and colorants that can be damaging to the environment, our organic wool bedding is completely eco-friendly and free from chemicals and synthetics. Find out more about our traceable, luxurious Organic Mattress Pads below.</p><h3>Organic Wool Mattress Pad</h3>"
+          }
+        }
+      },
+      "block_order": [
+        "content_xnCg6T"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_LxApDt": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <tr>\n        <th>Available Sizes</th>\n        <td><br>        Twin (39 x 75 Inches)<br>        Twin XL (39 x 80 Inches)<br>        Full (54 x 75 Inches)<br>        Queen (60 x 80 Inches)<br>        King (76 x 80 Inches)<br>        California King (72 x 84 Inches)<br>      </td>\n    </tr>\n    <tr>\n        <th>Filling Weight (oz sq/yd)</th>\n        <td>30</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mold Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>No</td>\n    </tr>\n</table>"
+      }
+    },
+    "rich_text_cLWgJ3": {
+      "type": "rich-text",
+      "blocks": {
+        "content_63NajH": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Mattress Toppers</h2><p>Hand-crafted from 100% traceable British wool, and a coil or Talalay latex support system for the ultimate natural sleep. Designed to add an extra 4-5 inches of wooly comfort to your bed these are the ultimate choice to enhance your sleep set up. The mattress topper buying guide below highlights the product benefits and the sizes available.</p><h3></h3><h3>Wooly Mattress Topper</h3>"
+          }
+        }
+      },
+      "block_order": [
+        "content_63NajH"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_i7rEbk": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <tr>\n        <th>Available Sizes</th>\n        <td><br>        Twin (39 x 75 Inches)<br>        Twin XL (39 x 80 Inches)<br>        Full (54 x 75 Inches)<br>        Queen (60 x 80 Inches)<br>        King (76 x 80 Inches)<br>        California King (72 x 84 Inches)<br>      </td>\n    </tr>\n    <tr>\n        <th>Depth</th>\n        <td>3–4 Inches</td>\n    </tr>\n    <tr>\n        <th>Filling Type</th>\n        <td>Traceable British Wool &amp;amp; Steel Coils</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mold Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>Yes – Organic British wool</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>No</td>\n    </tr>\n</table>"
+      }
+    },
+    "rich_text_Yzacpt": {
+      "type": "rich-text",
+      "blocks": {
+        "content_eXDjnN": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>For something that uses latex instead of coils to keep you comfortable in bed, take a look at our <a href=\"/products/the-latex-wooly-topper\" target=\"_blank\" title=\"The Latex Wooly Topper\"><span style=\"text-decoration:underline\"><strong>L</strong></span><span style=\"text-decoration:underline\">atex Wooly Mattress Topper</span></a>.</p><h3>Latex Wooly Mattress Topper</h3>"
+          }
+        }
+      },
+      "block_order": [
+        "content_eXDjnN"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_KPaKQ4": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table class=\"responsive-table\">\n    <tr>\n        <th>Available Sizes</th>\n        <td><br>        Twin (39 x 75 Inches)<br>        Twin XL (39 x 80 Inches)<br>        Full (54 x 75 Inches)<br>        Queen (60 x 80 Inches)<br>        King (76 x 80 Inches)<br>        California King (72 x 84 Inches)<br>      </td>\n    </tr>\n    <tr>\n        <th>Depth</th>\n        <td>4–5 Inches</td>\n    </tr>\n    <tr>\n        <th>Filling Type</th>\n        <td>Traceable British Wool &amp;amp; Talalay Latex</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mold Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>Yes – Organic British wool</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>No</td>\n    </tr>\n</table>"
+      }
+    },
+    "ua_product_carousel_nKzEzY": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop Mattress Protectors, Pads, & Toppers",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "deluxe-wool-mattress-pad",
+          "the-wooly-mattress-topper",
+          "the-latex-wooly-topper",
+          "deluxe-washable-wool-mattress-protector-us",
+          "deluxe-washable-wool-waterproof-mattress-protector",
+          "organic-washable-wool-mattress-protector-us",
+          "organic-wool-mattress-pad"
+        ],
+        "collection": "",
+        "products_to_show": 7
+      }
+    },
+    "rich_text_gKExBE": {
+      "type": "rich-text",
+      "blocks": {
+        "content_XYEMBR": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Looking For More Buying Guides?</h3><p>Check out a selection of other buying guides via the link below.</p><p><a href=\"/pages/buying-guides\" title=\"Buying Guides\">Back To All Buying Guides</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_XYEMBR"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_XmfhW4",
+    "split_media_content_b8UU3q",
+    "rich_text_7LThig",
+    "custom_liquid_krfA8C",
+    "rich_text_TfrR99",
+    "custom_liquid_6U6TjU",
+    "rich_text_DLhgLw",
+    "custom_liquid_LxApDt",
+    "rich_text_cLWgJ3",
+    "custom_liquid_i7rEbk",
+    "rich_text_Yzacpt",
+    "custom_liquid_KPaKQ4",
+    "ua_product_carousel_nKzEzY",
+    "rich_text_gKExBE"
+  ]
+}

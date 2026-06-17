@@ -1,0 +1,136 @@
+{%- if predictive_search.performed -%}
+  {% liquid
+    assign queries_size = predictive_search.resources.queries.size
+    assign products_size = predictive_search.resources.products.size
+    assign articles_size = predictive_search.resources.articles.size
+  %}
+  {%- if queries_size == 0 and products_size == 0 and articles_size == 0 -%}
+    <div class="predictive-search__no-results">
+      <p class="predictive-search__no-results-text">
+        {{- 'templates.search.no_results' | t: terms: predictive_search.terms -}}
+      </p>
+    </div>
+  {% else %}
+    <div class="predictive-search__results--wrapper">
+      {% if queries_size > 0 %}
+        <div class="predictive-search__results queries-results">
+          <h2 id="predictive-search-queries" class="predictive-search__heading text-body">
+            {{- 'templates.search.suggestions' | t -}}
+          </h2>
+          <ul
+            id="predictive-search-results-queries-list"
+            class="list-unstyled"
+            role="group"
+            aria-labelledby="predictive-search-queries"
+          >
+            {%- for query in predictive_search.resources.queries -%}
+              <li
+                id="predictive-search-option-query-{{ forloop.index }}"
+                class="predictive-search__list-item"
+                role="option"
+                aria-selected="false"
+              >
+                <a href="{{ query.url }}" class="predictive-search__item link link--text" tabindex="-1">
+                  <div class="predictive-search__item-content">
+                    <p
+                      class="predictive-search__item-query-result animated--underline"
+                      aria-label="{{ query.text }}"
+                    >
+                      {{ query.styled_text }}
+                    </p>
+                  </div>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+      <div class="predictive-search__results all-results {% if queries_size == 0 %} full-col-width {% endif %}">
+        <div class="predictive-search__heading-wrapper">
+          <search-tabs class="predictive-search__tabs" id="predictive-search-tabs">
+            {% if products_size > 0 %}
+              <button class="active" data-search-results="{{- 'templates.search.products' | t -}}">
+                {{- 'templates.search.products' | t -}}
+              </button>
+            {% endif %}
+            {%- if articles_size > 0 -%}
+              <button
+                class="{% if products_size == 0 and articles_size > 0 %} active {% endif %}"
+                data-search-results="{{- 'templates.search.articles' | t -}}"
+              >
+                {{- 'templates.search.articles' | t -}}
+              </button>
+            {%- endif -%}
+          </search-tabs>
+          <div id="predictive-search-option-search-keywords" class="predictive-search__search-for-button">
+            <button
+              class="predictive-search__item"
+              tabindex="-1"
+              role="option"
+              aria-selected="false"
+            >
+              <span data-predictive-search-search-for-text>
+                {{- 'templates.search.search_for' | t: terms: predictive_search.terms -}}
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="predictive-search__results-content">
+          {%- if products_size > 0 -%}
+            <div
+              aria-hidden="false"
+              aria-selected="true"
+              data-search-results="{{- 'templates.search.products' | t -}}"
+              class="predictive-search-tab predictive-search__results-products"
+            >
+              <ul
+                id="predictive-search-results-products-list"
+                class="predictive-search__results-list list-unstyled"
+                role="group"
+                aria-labelledby="predictive-search-products"
+              >
+                {%- for product in predictive_search.resources.products -%}
+                  {% render 'card-product',
+                    card_product: product,
+                    lazy_load: false,
+                    img_sizes: '(min-width: 1200px) 33vw, 100vw',
+                    show_rating: false
+                  %}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- if articles_size > 0 -%}
+            <div
+              {% if products_size == 0 and articles_size > 0 %}
+                aria-hidden="false"
+                aria-selected="true"
+              {% else %}
+                aria-hidden="true"
+                aria-selected="false"
+              {% endif %}
+              data-search-results="{{- 'templates.search.articles' | t -}}"
+              class="predictive-search-tab predictive-search__results-articles"
+            >
+              <ul
+                id="predictive-search-results-articles-list"
+                class="predictive-search__results-list list-unstyled"
+                role="group"
+                aria-labelledby="predictive-search-articles"
+              >
+                {%- for article in predictive_search.resources.articles -%}
+                  {% render 'article-card',
+                    card_article: article,
+                    lazy_load: false,
+                    img_sizes: '(min-width: 1200px) 33vw, 100vw'
+                  %}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

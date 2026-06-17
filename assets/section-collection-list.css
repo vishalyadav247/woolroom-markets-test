@@ -1,0 +1,108 @@
+.collection-list {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.collection-list-title {
+  margin: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .collection-list:not(.slider) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .section-collection-list .page-width {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .section-collection-list .collection-list:not(.slider) {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+}
+
+.collection-list__item:only-child {
+  max-width: 100%;
+  width: 100%;
+}
+
+@media screen and (max-width: 749px) {
+  .slider.collection-list--1-items {
+    padding-bottom: 0;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .slider.collection-list--1-items,
+  .slider.collection-list--2-items,
+  .slider.collection-list--3-items,
+  .slider.collection-list--4-items {
+    padding-bottom: 0;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .collection-list__item a:hover {
+    box-shadow: none;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .collection-list.slider .collection-list__item {
+    max-width: 100%;
+  }
+}
+
+.collection-list-view-all {
+  margin-top: var(--space-4);
+}
+
+/* Collection cards */
+.collection-list__item .card-wrapper,
+.collection-list__item .card {
+  height: 100%;
+}
+
+.collection-list__item .card {
+  --color-background: rgb(var(--color-clay-light));
+  background: var(--color-background);
+}
+
+.collection-list__item .card__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.collection-list__item .card__content {
+  padding: var(--space-16) var(--space-8);
+}
+
+.collection-list__item .card__heading {
+  display: inline-block;
+  font-family: var(--font-body-family);
+  letter-spacing: var(--tracking-normal);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-looser);
+  font-size: var(--text-size-m);
+  margin: 0;
+}
+
+.collection-list__item .card__caption {
+  font-size: var(--text-size-xs);
+  line-height: var(--leading-looser);
+}
+
+@media screen and (min-width: 750px) {
+  .collection-list__item .card__heading {
+    font-size: var(--text-size-lg);
+  }
+
+  .collection-list__item .card__caption {
+    font-size: var(--text-size-s);
+  }
+}

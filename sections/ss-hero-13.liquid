@@ -1,0 +1,1435 @@
+{% comment %}
+---------------------------------------------------------
+Copyright © 2023 Section Store. All rights reserved.
+Unauthorized copying, modification, distribution, or use
+of this code or any portion of it, is strictly prohibited.
+Violators will be prosecuted to the fullest extent of the law.
+For inquiries or permissions, contact daniel@section.store
+---------------------------------------------------------
+{% endcomment %}
+
+{%- liquid 
+  assign padding_horizontal = section.settings.padding_horizontal
+  assign padding_horizontal_mobile = section.settings.padding_horizontal_mobile
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+  assign border_color = section.settings.border_color
+  assign border_thickness = section.settings.border_thickness
+  assign margin_top = section.settings.margin_top
+  assign margin_bottom = section.settings.margin_bottom
+  assign margin_horizontal_mobile = section.settings.margin_horizontal_mobile
+  assign margin_horizontal = section.settings.margin_horizontal
+  assign background_color = section.settings.background_color
+  assign background_gradient = section.settings.background_gradient
+  assign full_width = section.settings.full_width
+  assign content_width = section.settings.content_width
+  assign section_radius = section.settings.section_radius
+
+  assign hero_height = section.settings.hero_height
+  assign hero_fixed_height = section.settings.hero_fixed_height
+
+  assign body_gap_mobile = section.settings.body_gap_mobile
+  assign body_gap = section.settings.body_gap
+
+  assign content_horizontal_align_mobile = section.settings.content_horizontal_align_mobile
+  assign content_horizontal_align = section.settings.content_horizontal_align
+  assign content_vertical_align = section.settings.content_vertical_align
+  assign content_padding_vertical = section.settings.content_padding_vertical
+  assign content_padding_horizontal = section.settings.content_padding_horizontal
+  assign content_overlay = section.settings.content_overlay
+
+  assign text_align = ""
+  if content_horizontal_align == "start"
+    assign text_align = "left"
+  elsif content_horizontal_align == "center"
+    assign text_align = "center"
+  else
+    assign text_align = "right"
+  endif
+
+  assign text_align_mobile = ""
+  if content_horizontal_align_mobile == "start"
+    assign text_align_mobile = "left"
+  elsif content_horizontal_align_mobile == "center"
+    assign text_align_mobile = "center"
+  else
+    assign text_align_mobile = "right"
+  endif
+
+  assign heading = section.settings.heading
+  assign heading_size = section.settings.heading_size
+  assign heading_size_mobile = section.settings.heading_size_mobile
+  assign heading_color = section.settings.heading_color
+  assign heading_color_mobile = section.settings.heading_color_mobile
+  assign heading_custom = section.settings.heading_custom
+  assign heading_font = section.settings.heading_font
+  assign heading_height = section.settings.heading_height
+  assign heading_mt_mobile = section.settings.heading_mt_mobile
+
+  assign text = section.settings.text
+  assign text_size = section.settings.text_size
+  assign text_size_mobile = section.settings.text_size_mobile
+  assign text_color = section.settings.text_color
+  assign text_color_mobile = section.settings.text_color_mobile
+  assign text_custom = section.settings.text_custom
+  assign text_font = section.settings.text_font
+  assign text_height = section.settings.text_height
+  assign text_mt = section.settings.text_mt
+
+  assign button = section.settings.button
+  assign button_url = section.settings.button_url
+  assign button_size = section.settings.button_size
+  assign button_size_mobile = section.settings.button_size_mobile
+  assign button_color = section.settings.button_color
+  assign button_hover_color = section.settings.button_hover_color
+  assign button_custom = section.settings.button_custom
+  assign button_font = section.settings.button_font
+  assign button_height = section.settings.button_height
+  assign button_mt = section.settings.button_mt
+  assign button_mt_mobile = section.settings.button_mt_mobile
+  assign button_padding_vertical = section.settings.button_padding_vertical
+  assign button_padding_vertical_mobile = section.settings.button_padding_vertical_mobile
+  assign button_padding_horizontal = section.settings.button_padding_horizontal
+  assign button_padding_horizontal_mobile = section.settings.button_padding_horizontal_mobile
+  assign button_radius = section.settings.button_radius
+  assign button_border_thickness = section.settings.button_border_thickness
+  assign button_border_color = section.settings.button_border_color
+  assign button_border_hover_color = section.settings.button_border_hover_color
+  assign button_bg_color = section.settings.button_bg_color
+  assign button_bg_hover_color = section.settings.button_bg_hover_color
+  assign button_style = section.settings.button_style
+
+  assign content_image = section.settings.content_image
+  assign content_image_radius = section.settings.content_image_radius
+  assign content_image_mt_mobile = section.settings.content_image_mt_mobile
+  assign content_image_ratio_mobile = section.settings.content_image_ratio_mobile
+  assign content_image_hide_mobile = section.settings.content_image_hide_mobile
+
+  assign video = section.settings.video
+  assign video_url = section.settings.video_url
+  assign video_radius = section.settings.video_radius
+  assign video_ratio_mobile = section.settings.video_ratio_mobile
+  assign video_bottom_mobile = section.settings.video_bottom_mobile
+  assign video_hide_mobile = section.settings.video_hide_mobile
+  
+-%}
+
+{%- style -%}
+
+  {{  heading_font | font_face: font_display: 'swap' }}
+  {{  text_font | font_face: font_display: 'swap' }}
+  {{  button_font | font_face: font_display: 'swap' }}
+  
+  .section-{{ section.id }} {
+    border-top: solid {{ border_color }} {{ border_thickness }}px;
+    border-bottom: solid {{ border_color }} {{ border_thickness }}px;
+    margin-top: {{ margin_top | times: 0.75 | round: 0 }}px;
+    margin-bottom: {{ margin_bottom | times: 0.75 | round: 0 }}px;
+    margin-left: {{ margin_horizontal_mobile }}rem;
+    margin-right: {{ margin_horizontal_mobile }}rem;
+    border-radius: {{ section_radius | times: 0.6 | round: 0 }}px;
+    overflow: hidden;
+  }
+  
+  .section-{{ section.id }}-settings {
+    margin: 0 auto;
+    padding-top: {{ padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ padding_bottom | times: 0.75 | round: 0 }}px;
+    padding-left: {{ padding_horizontal_mobile }}rem;
+    padding-right: {{ padding_horizontal_mobile }}rem;
+    height: 100%;
+  }
+
+  .hero-body-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: {{ body_gap_mobile }}px;
+    height: 100%;
+  }
+
+  .hero-content-{{ section.id }} {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: {{ content_horizontal_align_mobile }};
+  }
+
+  .hero-heading-{{ section.id }} {
+    margin-top: {{ heading_mt_mobile }}px;
+    text-align: {{ text_align_mobile }};
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-heading-{{ section.id }} * {
+    margin: 0;
+    font-size: {{ heading_size_mobile }}px;
+    color: {{ heading_color_mobile }};
+    line-height: {{ heading_height }}%;
+    text-transform: unset;
+  }
+
+  .hero-text-{{ section.id }} {
+    margin-top: {{ text_mt | times: 0.75 | round: 0 }}px;
+    text-align: {{ text_align_mobile }};
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-text-{{ section.id }} * {
+    margin: 0;
+    font-size: {{ text_size_mobile }}px;
+    color: {{ text_color_mobile }};
+    line-height: {{ text_height }}%;
+    text-transform: unset;
+  }
+
+  .hero-button-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: fit-content;
+    margin: 0;
+    margin-top: {{ button_mt_mobile }}px;
+    font-size: {{ button_size_mobile }}px;
+    color: {{ button_color }};
+    line-height: {{ button_height }}%;
+    text-align: center;
+    text-transform: unset;
+    text-decoration: none;
+    padding: {{ button_padding_vertical_mobile }}px {{ button_padding_horizontal_mobile }}px;
+    border-radius: {{ button_radius }}px;
+    transition: all 0.25s ease 0s;
+    position: relative;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  .hero-button-{{ section.id }}:hover {
+    color: {{ button_hover_color }};
+    transition: all 0.25s ease 0s;
+  }
+
+  .hero-button-{{ section.id }} svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero-button-{{ section.id }} svg path {
+    fill: {{ button_color }};
+    transition: all 0.25s ease 0s;
+  }
+
+  .hero-button-{{ section.id }}:hover svg path {
+    fill: {{ button_hover_color }};
+    transition: all 0.25s ease 0s;
+  }
+
+  .hero-image-{{ section.id }} {
+    overflow: hidden;
+    border-radius: {{ content_image_radius }}px;
+    margin-top: {{ content_image_mt_mobile }}px;
+  }
+
+  .hero-image-{{ section.id }} img,
+  .hero-image-{{ section.id }} svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-image-{{ section.id }} svg {
+    background-color: #AFAFAF;
+  }
+
+  .hero-video-{{ section.id }} {
+    border-radius: {{ video_radius }}px;
+    overflow: hidden;
+  }
+
+  .hero-video-{{ section.id }} video,
+  .hero-video-{{ section.id }} iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: none;
+    border: 0px;
+  }
+  
+  @media(min-width: 1024px) {
+
+    .section-{{ section.id }} {
+      margin-top: {{ margin_top }}px;
+      margin-bottom: {{ margin_bottom }}px;
+      margin-left: {{ margin_horizontal }}rem;
+      margin-right: {{ margin_horizontal }}rem;
+      border-radius: {{ section_radius }}px;
+    }
+    
+    .section-{{ section.id }}-settings {
+      padding: 0 5rem;
+      padding-top: {{ padding_top }}px;
+      padding-bottom: {{ padding_bottom }}px;
+      padding-left: {{ padding_horizontal }}rem;
+      padding-right: {{ padding_horizontal }}rem;
+    }
+
+    .hero-body-{{ section.id }} {
+      gap: {{ body_gap }}px;
+    }
+
+    .hero-heading-{{ section.id }} {
+      margin: 0px;
+      text-align: {{ text_align }};
+    }
+
+    .hero-heading-{{ section.id }} * {
+      font-size: {{ heading_size }}px;
+      color: {{ heading_color }};
+    }
+
+    .hero-text-{{ section.id }} {
+      margin-top: {{ text_mt }}px;
+      text-align: {{ text_align }};
+    }
+
+    .hero-text-{{ section.id }} * {
+      font-size: {{ text_size }}px;
+      color: {{ text_color }};
+    }
+
+    .hero-button-{{ section.id }} {
+      margin-top: {{ button_mt }}px;
+      padding: {{ button_padding_vertical }}px {{ button_padding_horizontal }}px;
+      font-size: {{ button_size }}px;
+    }
+
+    .hero-content-{{ section.id }} {
+      justify-content: {{ content_vertical_align }};
+      align-items: {{ content_horizontal_align }};
+      padding: {{ content_padding_vertical }}px {{ content_padding_horizontal }}px;
+      order: 1 !important;
+    }
+
+    .hero-content-{{ section.id }}:after {
+      content: '';
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: rgba(0,0,0,{{ content_overlay }});
+      z-index: 1;
+    }
+
+    .hero-image-{{ section.id }},
+    .hero-video-{{ section.id }} {
+      border-radius: 0px;
+      aspect-ratio: auto !important;
+    }
+
+    .hero-video-{{ section.id }} {
+      display: block !important;
+      order: 2 !important;
+    }
+
+    .hero-image-{{ section.id }} {
+      display: block !important;
+      margin: 0px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+  }
+  
+{%- endstyle -%}
+
+{% unless full_width %}
+  <style>
+    .section-{{ section.id }}-settings {
+      max-width: {{ content_width }}rem;
+    }
+  </style>
+{% endunless %}
+
+{% if margin_horizontal_mobile > 0 %}
+  <style>
+    .section-{{ section.id }} {
+      border-left: solid {{ border_color }} {{ border_thickness }}px;
+      border-right: solid {{ border_color }} {{ border_thickness }}px;
+    }
+    
+    @media(min-width: 1024px) {
+      .section-{{ section.id }} {
+        border-left: 0px;
+        border-right: 0px;
+      }
+    }
+  </style>
+{% endif %}
+
+{% if margin_horizontal > 0 %}
+  <style>
+    @media(min-width: 1024px) {
+      .section-{{ section.id }} {
+        border-left: solid {{ border_color }} {{ border_thickness }}px;
+        border-right: solid {{ border_color }} {{ border_thickness }}px;
+      }
+    }
+  </style>
+{% endif %}
+
+{% if hero_height == "adapt_first" %}
+  <style>
+
+    @media(min-width: 1024px) {
+      .hero-{{ section.id }} {
+        height: 95vh;
+      }
+    }
+  </style>
+{% else %}
+  <style>
+  
+    @media(min-width: 1024px) {
+      .hero-{{ section.id }} {
+        height: {{ hero_fixed_height }}px;
+      }
+    }
+  </style>
+{% endif %}
+
+{% if heading_custom %}
+  <style>
+    .hero-heading-{{ section.id }} * {
+      font-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+      font-weight: {{ heading_font.weight }};
+      font-style: {{ heading_font.style }};
+    }
+  </style>
+{% endif %}
+
+{% if text_custom %}
+  <style>
+    .hero-text-{{ section.id }} * {
+      font-family: {{ text_font.family }}, {{ text_font.fallback_families }};
+      font-weight: {{ text_font.weight }};
+      font-style: {{ text_font.style }};
+    }
+  </style>
+{% endif %}
+
+{% if button_custom %}
+  <style>
+    .hero-button-{{ section.id }} {
+      font-family: {{ button_font.family }}, {{ button_font.fallback_families }};
+      font-weight: {{ button_font.weight }};
+      font-style: {{ button_font.style }};
+    }
+  </style>
+{% endif %}
+
+{% if button_style == "non_outline" or button_style == "non_outline_arrow" %}
+  <style>
+    .hero-button-{{ section.id }} {
+      background-color: {{ button_bg_color }};
+    }
+
+    .hero-button-{{ section.id }}:hover {
+      background-color: {{ button_bg_hover_color }};
+    }
+  </style>
+{% elsif button_style == "outline" or button_style == "outline_arrow" %}
+  <style>
+    .hero-button-{{ section.id }} {
+      background-color: {{ button_bg_color }};
+      border: {{ button_border_thickness }}px solid {{ button_border_color }};
+    }
+
+    .hero-button-{{ section.id }}:hover {
+      background-color: {{ button_bg_hover_color }};
+      border: {{ button_border_thickness }}px solid {{ button_border_hover_color }};
+    }
+  </style>
+{% endif %}
+
+{% if video != null or video_url != null %}
+  <style>
+    @media(min-width: 1024px) {
+      .hero-body-{{ section.id }} {
+        grid-template-columns: 70% 30%;
+      }
+    }
+  </style>
+{% endif %}
+
+{% if content_image_ratio_mobile == "portrait" %}
+    <style>
+        .hero-image-{{ section.id }} {
+            aspect-ratio: 9.6/12; 
+        }
+    </style>
+{% elsif content_image_ratio_mobile == "landscape" %}
+    <style>
+        .hero-image-{{ section.id }}{
+            aspect-ratio: 12/10; 
+        }
+    </style>
+{% elsif content_image_ratio_mobile == "square" %}
+    <style>
+        .hero-image-{{ section.id }} {
+            aspect-ratio: 12/12; 
+        }
+    </style>
+{% else %}
+    <style>
+        .hero-image-{{ section.id }} {
+            aspect-ratio: auto; 
+        }
+    </style>
+{% endif %}
+
+{% if video_ratio_mobile == "portrait" %}
+    <style>
+        .hero-video-{{ section.id }} {
+            aspect-ratio: 9.6/12; 
+        }
+    </style>
+{% elsif video_ratio_mobile == "landscape" %}
+    <style>
+        .hero-video-{{ section.id }}{
+            aspect-ratio: 12/10; 
+        }
+    </style>
+{% elsif video_ratio_mobile == "square" %}
+    <style>
+        .hero-video-{{ section.id }} {
+            aspect-ratio: 12/12; 
+        }
+    </style>
+{% else %}
+    <style>
+        .hero-video-{{ section.id }} {
+            aspect-ratio: auto; 
+        }
+    </style>
+{% endif %}
+
+{% if video_bottom_mobile %}
+  <style>
+     .hero-video-{{ section.id }} {
+      order: 2;
+     }
+    
+    .hero-content-{{ section.id }} {
+      order: 1;
+    }
+  </style>
+{% else %}
+  <style>
+    .hero-video-{{ section.id }} {
+      order: 1;
+     }
+    
+    .hero-content-{{ section.id }} {
+      order: 2;
+    }
+  </style>
+{% endif %}
+
+{% if content_image_hide_mobile %}
+  <style>
+    .hero-image-{{ section.id }} {
+      display: none;
+    }
+  </style>
+{% endif %}
+
+{% if video_hide_mobile %}
+  <style>
+    .hero-video-{{ section.id }} {
+      display: none;
+    }
+  </style>
+{% endif %}
+
+<div class="section-{{ section.id }} hero-{{ section.id }}" style="background-color:{{ background_color }}; background-image: {{ background_gradient }};">
+    <div class="section-{{ section.id }}-settings">
+      <div class="hero-body-{{ section.id }}">
+        <div class="hero-content-{{ section.id }}">
+          {% if video_bottom_mobile %}
+            <div class="hero-image-{{ section.id }}">
+              {% if content_image != blank %}
+                <img src="{{ content_image | image_url }}" alt="{{ content_image.alt }}">
+              {% else %}
+                {{ 'image' | placeholder_svg_tag }}
+              {% endif %}
+            </div>
+          {% endif %}
+          
+          {% if heading != blank %}
+            <div class="hero-heading-{{ section.id }}">
+              {{ heading }}
+            </div>
+          {% endif %}
+
+          {% if text != blank %}
+            <div class="hero-text-{{ section.id }}">
+              {{ text }}
+            </div>
+          {% endif %}
+
+          {% if button != blank %}
+            <a href="{{ button_url }}" class="hero-button-{{ section.id }}">
+              {{ button }}
+              {% if button_style == "non_outline_arrow" or button_style == "outline_arrow" %}
+                <svg width="192" height="192" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M187.827 98.7858C188.123 98.4749 188.123 98.4749 188.123 98.1761C188.419 97.8652 188.419 97.5663 188.704 97.5663C189 96.9566 189 96.6458 189 96.0361C189 95.4263 189 94.8166 188.704 94.5058C188.704 94.195 188.408 93.8961 188.123 93.5852C188.123 93.2744 187.827 93.2744 187.827 92.9755L103.287 4.21945C102.41 3.29889 101.533 3 100.668 3C99.791 3 98.6295 3.31083 98.0488 4.21945C97.1719 5.14 96.8872 6.06058 96.8872 6.96919C96.8872 7.88974 97.1833 9.10918 98.0488 9.7189L175.587 92.0539H6.79206C4.75371 92.0539 3 93.895 3 96.0351C3 98.1751 4.75365 100.016 6.79206 100.016H175.575L97.7543 182.042C96.2967 183.572 96.2967 186.322 97.7543 187.852C99.2119 189.383 101.831 189.383 103.288 187.852L187.827 98.7858Z" fill="black"></path>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M188.607 97.5657C188.432 97.5657 188.365 97.6788 188.27 97.8382C188.211 97.9378 188.141 98.0554 188.027 98.1748C188.027 98.4734 188.027 98.4734 187.731 98.7839L103.281 187.759C101.825 189.287 99.2085 189.287 97.7524 187.759C96.2963 186.23 96.2963 183.483 97.7524 181.954L175.492 100.013L6.88489 100.013C4.8486 100.013 3.09677 98.1739 3.09677 96.036C3.09677 93.8982 4.84866 92.059 6.88489 92.059L175.504 92.059L98.0465 9.80878C97.182 9.19968 96.8862 7.9815 96.8862 7.0619C96.8862 6.15422 97.1706 5.2346 98.0465 4.315C98.6267 3.40732 99.787 3.0968 100.663 3.0968C101.527 3.0968 102.403 3.39539 103.279 4.315L187.731 92.9796C187.731 93.1274 187.804 93.2021 187.877 93.2774C187.952 93.3543 188.027 93.4319 188.027 93.5887C188.046 93.6098 188.066 93.6308 188.085 93.6518C188.338 93.9267 188.584 94.1935 188.606 94.4689C188.607 94.482 188.607 94.4951 188.607 94.5083C188.903 94.8188 188.903 95.4279 188.903 96.037C188.903 96.6461 188.903 96.9566 188.607 97.5657ZM191.489 93.2767C191.79 93.8661 191.89 94.4204 191.934 94.7363C192.001 95.2226 192 95.7194 192 95.9856L192 96.037C192 96.0544 192 96.0729 192 96.0926C192 96.3523 192.001 96.8096 191.924 97.2931C191.828 97.8884 191.64 98.41 191.393 98.9184L190.546 100.663H190.212C190.127 100.759 190.038 100.852 189.988 100.905L189.974 100.92L105.527 189.891C102.85 192.701 98.1865 192.704 95.51 189.895C94.1476 188.464 93.5636 186.587 93.5636 184.857C93.5636 183.128 94.1468 181.252 95.5071 179.822M191.489 93.2767C191.316 92.7908 191.078 92.4357 190.938 92.2406C190.903 92.1912 190.866 92.142 190.828 92.0939V91.7408L105.522 2.17912C104.076 0.661813 102.397 0 100.663 0C99.3914 0 97.0569 0.401401 95.6212 2.37737C94.3151 3.83819 93.7895 5.45521 93.7895 7.0619C93.7895 8.26663 94.1183 10.6061 95.9608 12.111L168.333 88.9622L6.88489 88.9622C2.9981 88.9622 0 92.3316 0 96.036C0 99.7405 2.99801 103.11 6.88489 103.11L168.285 103.11" fill="black"></path>
+                  <path d="M169.5 104L16.5 102.5V90H171L97.5 10.5V7L107.5 4.5C131.167 29.6667 180.2 81.5 187 87.5C193.8 93.5 191.5 99 189.5 101L105.5 184L94 181.5L169.5 104Z" fill="black"></path>
+                </svg>
+              {% endif %}
+            </a>
+          {% endif %}
+
+          {% unless video_bottom_mobile %}
+            <div class="hero-image-{{ section.id }}">
+              {% if content_image != blank %}
+                <img src="{{ content_image | image_url }}" alt="{{ content_image.alt }}">
+              {% else %}
+                {{ 'image' | placeholder_svg_tag }}
+              {% endif %}
+            </div>
+          {% endunless %}
+        </div>
+        {%- if video != null or video_url != null -%}
+          <div class="hero-video-{{ section.id }}">
+            {% assign video_id = video.id | default: video_url.id %}
+            {% assign loop = '&loop=1&playlist=' | append: video_id %}  
+            {%- if video == null and video_url != null -%}
+            {%- if video_url.type == 'youtube' -%}
+              <iframe
+                src="https://www.youtube.com/embed/{{ video_id }}?enablejsapi=1&mute=1&autoplay=1&controls=0&showinfo=0{{ loop }}"
+                data-src="https://www.youtube.com/embed/{{ video_id }}?enablejsapi=1&mute=0&autoplay=1&controls=0&showinfo=0{{ loop }}"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                class="lozad"
+              ></iframe>
+            {%- else -%}
+              <iframe
+                src="https://player.vimeo.com/video/{{ video_id }}?enablejsapi=1&mute=1&autoplay=1&controls=0&showinfo=0{{ loop }}"
+                data-src="https://player.vimeo.com/video/{{ video_id }}?enablejsapi=1&mute=0&autoplay=1&controls=0&showinfo=0{{ loop }}"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                class="lozad"
+              ></iframe>
+            {% endif %}
+          
+          {% else %}
+
+            {{ video | video_tag:
+                autoplay: true,
+                preload: "none",
+                loop: true,
+                controls: false,
+                muted: true,
+                playsinline: true
+            }}
+
+          
+          {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+</div>
+
+{% schema %}
+  {
+    "name": "SS - Hero #13",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Hero Settings"
+      },
+      {
+        "type": "select",
+        "id": "hero_height",
+        "label": "Hero Height",
+        "default": "adapt_first",
+        "options": [
+          {
+            "label": "Adapt to first",
+            "value": "adapt_first"
+          },
+          {
+            "label": "Fixed Height",
+            "value": "fixed_height"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "hero_fixed_height",
+        "min": 200,
+        "max": 1000,
+        "step": 10,
+        "unit": "px",
+        "label": "Hero Fixed Height",
+        "default": 600
+      },
+      {
+        "type": "header",
+        "content": "Body Settings"
+      },
+      {
+        "type": "range",
+        "id": "body_gap",
+        "min": 0,
+        "max": 150,
+        "step": 2,
+        "unit": "px",
+        "label": "Body Gap",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "body_gap_mobile",
+        "min": 0,
+        "max": 150,
+        "step": 2,
+        "unit": "px",
+        "label": "Body Gap - Mobile",
+        "default": 40
+      },
+      {
+        "type": "header",
+        "content": "Content Settings"
+      },
+      {
+        "type": "select",
+        "id": "content_vertical_align",
+        "label": "Content Vertical Align",
+        "default": "end",
+        "options": [
+          {
+              "label": "Top",
+              "value": "start"
+          },
+          {
+              "label": "Center",
+              "value": "center"
+          },
+          {
+              "label": "Bottom",
+              "value": "end"
+          }
+        ]
+      },
+      {
+          "type": "select",
+          "id": "content_horizontal_align",
+          "label": "Content Horizontal Align",
+          "default": "start",
+          "options": [
+              {
+                  "label": "Left",
+                  "value": "start"
+              },
+              {
+                  "label": "Center",
+                  "value": "center"
+              },
+              {
+                  "label": "Right",
+                  "value": "end"
+              }
+          ]
+      },
+      {
+        "type": "select",
+        "id": "content_horizontal_align_mobile",
+        "label": "Content Horizontal Align - Mobile",
+        "default": "center",
+        "options": [
+            {
+                "label": "Left",
+                "value": "start"
+            },
+            {
+                "label": "Center",
+                "value": "center"
+            },
+            {
+                "label": "Right",
+                "value": "end"
+            }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "content_padding_vertical",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Content Padding Vertical",
+        "default": 56
+      },
+      {
+         "type": "range",
+         "id": "content_padding_horizontal",
+         "min": 0,
+         "max": 150,
+         "step": 2,
+         "unit": "px",
+         "label": "Content Padding Horizontal",
+         "default": 56
+      },
+      {
+        "type": "range",
+        "id": "content_overlay",
+        "min": 0,
+        "max": 1,
+        "step": 0.1,
+        "label": "Content Overlay ",
+        "default": 0.2
+      },
+      {
+        "type": "header",
+        "content": "Image Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "content_image",
+        "label": "Image"
+      },
+      {
+         "type": "range",
+         "id": "content_image_radius",
+         "min": 0,
+         "max": 100,
+         "step": 2,
+         "unit": "px",
+         "label": "Image Roundness - Mobile",
+         "default": 20
+      },
+      {
+         "type": "range",
+         "id": "content_image_mt_mobile",
+         "min": 0,
+         "max": 100,
+         "step": 2,
+         "unit": "px",
+         "label": "Image Margin Top - Mobile",
+         "default": 40
+      },
+      {
+          "type": "select",
+          "id": "content_image_ratio_mobile",
+          "label": "Image Aspect Ratio - Mobile",
+          "default": "landscape",
+          "options": [
+          {
+              "label": "Portrait",
+              "value": "portrait"
+          },
+          {
+              "label": "Square",
+              "value": "square"
+          },
+          {
+              "label": "Landscape",
+              "value": "landscape"
+          },
+          {
+              "label": "Original",
+              "value": "original"
+          }
+          ]
+      },
+      {
+        "type": "checkbox",
+        "id": "content_image_hide_mobile",
+        "label": "Image Hide on Mobile"
+      },
+      {
+        "type": "header",
+        "content": "Heading Settings"
+      },
+      {
+        "type": "richtext",
+        "id": "heading",
+        "label": "Heading",
+        "default": "<h1>Heading</h1>"
+      },
+      {
+        "type": "checkbox",
+        "id": "heading_custom",
+        "label": "Use Custom Font",
+        "default": false
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Heading Font Family",
+        "default": "josefin_sans_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_size",
+        "min": 0,
+        "max": 72,
+        "step": 2,
+        "unit": "px",
+        "label": "Heading Size",
+        "default": 54
+      },
+      {
+        "type": "range",
+        "id": "heading_size_mobile",
+        "min": 0,
+        "max": 72,
+        "step": 2,
+        "unit": "px",
+        "label": "Heading Size - Mobile",
+        "default": 32
+      },
+      {
+        "type": "range",
+        "id": "heading_height",
+        "min": 50,
+        "max": 200,
+        "step": 10,
+        "unit": "%",
+        "label": "Heading Line Height",
+        "default": 130
+      },
+      {
+        "type": "range",
+        "id": "heading_mt_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Heading Margin Top - Mobile",
+        "default": 0,
+        "info": "Apply heading margin when video is positioned at the bottom on mobile."
+      },
+      {
+        "type": "header",
+        "content": "Text Settings"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text",
+        "default": "<p>And optional subtext</p>"
+      },
+      {
+        "type": "checkbox",
+        "id": "text_custom",
+        "label": "Use Custom Font",
+        "default": false
+      },
+      {
+        "type": "font_picker",
+        "id": "text_font",
+        "label": "Text Font Family",
+        "default": "josefin_sans_n4"
+      },
+      {
+        "type": "range",
+        "id": "text_size",
+        "min": 0,
+        "max": 72,
+        "step": 2,
+        "unit": "px",
+        "label": "Text Size",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "text_size_mobile",
+        "min": 0,
+        "max": 72,
+        "step": 2,
+        "unit": "px",
+        "label": "Text Size - Mobile",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "text_height",
+        "min": 50,
+        "max": 200,
+        "step": 10,
+        "unit": "%",
+        "label": "Text Line Height",
+        "default": 150
+      },
+      {
+        "type": "range",
+        "id": "text_mt",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Text Margin Top",
+        "default": 24
+      },
+      {
+        "type": "header",
+        "content": "Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "button",
+        "label": "Button Text",
+        "default": "SHOP NOW"
+      },
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "Button URL"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_custom",
+        "label": "Use Custom Font",
+        "default": false
+      },
+      {
+        "type": "font_picker",
+        "id": "button_font",
+        "label": "Button Font Family",
+        "default": "josefin_sans_n4"
+      },
+      {
+        "type": "range",
+        "id": "button_size",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Size",
+        "default": 13
+      },
+      {
+        "type": "range",
+        "id": "button_size_mobile",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Size - Mobile",
+        "default": 13
+      },
+      {
+        "type": "range",
+        "id": "button_height",
+        "min": 50,
+        "max": 200,
+        "step": 10,
+        "unit": "%",
+        "label": "Button Line Height",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "button_mt",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Button Margin Top",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "button_mt_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Button Margin Top - Mobile",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "button_padding_vertical",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Button Padding Vertical",
+        "default": 14
+      },
+      {
+        "type": "range",
+        "id": "button_padding_vertical_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Button Padding Vertical - Mobile",
+        "default": 14
+      },
+      {
+         "type": "range",
+         "id": "button_padding_horizontal",
+         "min": 0,
+         "max": 100,
+         "step": 2,
+         "unit": "px",
+         "label": "Button Padding Horizontal",
+         "default": 32
+      },
+      {
+         "type": "range",
+         "id": "button_padding_horizontal_mobile",
+         "min": 0,
+         "max": 100,
+         "step": 2,
+         "unit": "px",
+         "label": "Button Padding Horizontal - Mobile",
+         "default": 32
+      },
+      {
+         "type": "range",
+         "id": "button_radius",
+         "min": 0,
+         "max": 100,
+         "step": 2,
+         "unit": "px",
+         "label": "Button Border Radius",
+         "default": 100
+      },
+      {
+         "type": "range",
+         "id": "button_border_thickness",
+         "min": 0,
+         "max": 10,
+         "step": 1,
+         "unit": "px",
+         "label": "Button Border Thickness",
+         "default": 0
+      },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "Button Style",
+        "default": "non_outline",
+        "options": [
+          {
+            "label": "Link",
+            "value": "link"
+          },
+          {
+            "label": "Non-Outline",
+            "value": "non_outline"
+          },
+          {
+            "label": "Non-Outline & Arrow",
+            "value": "non_outline_arrow"
+          },
+          {
+            "label": "Outline",
+            "value": "outline"
+          },
+          {
+            "label": "Outline & Arrow",
+            "value": "outline_arrow"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Videos Settings"
+      },
+      {
+        "type": "video",
+        "id": "video",
+        "label": "Video from Shopify"
+      },
+      {
+        "type": "video_url",
+        "id": "video_url",
+        "label": "Video Embed from Url",
+        "accept": ["youtube", "vimeo"],
+        "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "info": "Shows when no Shopify-hosted video is selected."
+      },
+      {
+         "type": "range",
+         "id": "video_radius",
+         "min": 0,
+         "max": 100,
+         "step": 2,
+         "unit": "px",
+         "label": "Video Roundness - Mobile",
+         "default": 20
+      },
+      {
+          "type": "select",
+          "id": "video_ratio_mobile",
+          "label": "Video Aspect Ratio - Mobile",
+          "default": "landscape",
+          "options": [
+          {
+              "label": "Portrait",
+              "value": "portrait"
+          },
+          {
+              "label": "Square",
+              "value": "square"
+          },
+          {
+              "label": "Landscape",
+              "value": "landscape"
+          },
+          {
+              "label": "Original",
+              "value": "original"
+          }
+          ]
+      },
+      {
+        "type": "checkbox",
+        "id": "video_bottom_mobile",
+        "label": "Video Bottom on Mobile",
+        "info": "Apply heading margin to fix body gap when video is positioned at the bottom on mobile."
+      },
+      {
+        "type": "checkbox",
+        "id": "video_hide_mobile",
+        "label": "Video Hide on Mobile"
+      },
+      {
+        "type": "header",
+        "content": "Button Colors"
+      },
+      {
+        "type": "color",
+        "label": "Button Text Color",
+        "id": "button_color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "label": "Button Hover Text Color",
+        "id": "button_hover_color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "label": "Button Background Color",
+        "id": "button_bg_color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "label": "Button Background Hover Color",
+        "id": "button_bg_hover_color",
+        "default": "#555555"
+      },
+      {
+        "type": "color",
+        "label": "Button Border Color",
+        "id": "button_border_color",
+        "default": "#B5B5B5"
+      },
+      {
+        "type": "color",
+        "label": "Button Border Hover Color",
+        "id": "button_border_hover_color",
+        "default": "#555555"
+      },
+      {
+        "type": "header",
+        "content": "Section Colors"
+      },
+      {
+        "type": "color",
+        "label": "Heading Color",
+        "id": "heading_color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "label": "Heading Color - Mobile",
+        "id": "heading_color_mobile",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "label": "Text Color",
+        "id": "text_color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "label": "Text Color - Mobile",
+        "id": "text_color_mobile",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "label": "Section background",
+        "id": "background_color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color_background",
+        "id": "background_gradient",
+        "label": "Section background gradient"
+      },
+      {
+        "type": "color",
+        "label": "Border",
+        "id": "border_color",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Section margin (outside)"
+      },
+      {
+        "type": "range",
+        "id": "margin_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Margin top",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "margin_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Margin bottom",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "margin_horizontal",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "rem",
+        "label": "Margin sides",
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "margin_horizontal_mobile",
+        "min": 0,
+        "max": 15,
+        "step": 0.5,
+        "unit": "rem",
+        "label": "Margin sides mobile",
+        "default": 1.5
+      },
+      {
+        "type": "header",
+        "content": "Section padding (inside)"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Padding top",
+        "default": 0
+      },
+      {
+         "type": "range",
+         "id": "padding_bottom",
+         "min": 0,
+         "max": 100,
+         "step": 4,
+         "unit": "px",
+         "label": "Padding bottom",
+         "default": 0
+      },
+      {
+        "type": "range",
+        "id": "padding_horizontal",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "rem",
+        "label": "Padding sides",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "padding_horizontal_mobile",
+        "min": 0,
+        "max": 15,
+        "step": 0.5,
+        "unit": "rem",
+        "label": "Padding sides mobile",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Section Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full Width",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "content_width",
+        "min": 0,
+        "max": 400,
+        "step": 10,
+        "unit": "rem",
+        "label": "Section content width",
+        "default": 120
+      },
+      {
+        "type": "range",
+        "id": "border_thickness",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Border thickness",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "section_radius",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "label": "Section Roundness",
+        "default": 32
+      }
+    ],
+    "presets": [
+      {
+        "name": "SS - Hero #13"
+      }
+    ]
+  }
+{% endschema %}

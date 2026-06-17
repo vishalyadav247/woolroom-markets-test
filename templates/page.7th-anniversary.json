@@ -1,0 +1,208 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_qXhxUE": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "50",
+        "background_color": "#FBFAF8",
+        "foreground_color": "#3f3f3f",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "Wool 7th Wedding Anniversary Gifts",
+        "description": "<p>What’s the perfect way to celebrate seven years of love and happiness?<br/>With a better night’s sleep - gifted by nature’s miracle fibre: wool. Discover<br/>our range of luxurious wool anniversary gifts and 7th wedding anniversary<br/>present ideas, designed to bring lasting comfort and joy.</p>",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--2-1",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "ua_product_carousel_PcTC4p": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#FBFAF8",
+        "foreground_color": "#3f3f3f",
+        "title": "For the bedroom",
+        "description": "<p>Create your perfect sleep sanctuary with our collection of wool duvets, <a href=\"/collections/wool-pillows\" title=\"Wool Pillows\">pillows</a>, <a href=\"/collections/wool-mattress-toppers\" title=\"Wool Mattress Toppers\">toppers</a>, and <a href=\"/collections/wool-mattress-protectors\" title=\"Wool Mattress Protectors\">protectors</a>. Each piece is crafted from 100% British wool to help you both sleep deeper and more comfortably - naturally regulating temperature and supporting healthier rest, night after night.</p>",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": "{{ metaobjects.product_carrousels[\"uk-summer-sale\"].list.value }}",
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "ua_product_carousel_pcbVbA": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#FBFAF8",
+        "foreground_color": "#3f3f3f",
+        "title": "For those cosy moments",
+        "description": "<p>Whether you’re curling up on the sofa or adding a finishing touch to your bed, our wool throws and blankets bring warmth, texture and timeless comfort to every moment. Naturally breathable and irresistibly soft, they’re made for snuggling up together.</p>",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": "{{ metaobjects.product_carrousels[\"uk-summer-sale\"].list.value }}",
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "ua_product_carousel_XMTP8y": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#FBFAF8",
+        "foreground_color": "#3f3f3f",
+        "title": "For the full natural sleep experience",
+        "description": "<p>Transform your sleep completely with our wool bedding bundles - combining a natural wool duvet, two supportive pillows, and a mattress protector for the ultimate comfort. Choose from our Classic, Deluxe Washable, or Organic Washable collections, or build your own, to enjoy the full Woolroom sleep experience, naturally.</p>",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": "{{ metaobjects.product_carrousels[\"uk-summer-sale\"].list.value }}",
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "rich_text_Vz6WNV": {
+      "type": "rich-text",
+      "blocks": {
+        "content_CbjAWQ": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Why is Wool the Traditional 7th Wedding Anniversary Gift?</h2>"
+          }
+        },
+        "content_rYYiEV": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>In the UK, wool is the traditional gift for a 7th wedding anniversary. It symbolises the warmth, comfort, and strength that come from seven years of love and commitment. Just as wool is durable, flexible, and naturally resilient, so too is a marriage that has grown and strengthened over time.</p><p>Giving a wool anniversary gift is a beautiful way to celebrate that bond - offering something soft, natural, and lasting. From <a href=\"/collections/wool-duvets\" title=\"Wool Duvets\">wool duvets</a> to <a href=\"/collections/wool-accessories-blankets-throws\" title=\"Wool Blankets & Wool Throws\">luxurious blankets</a>, it’s a heartfelt reminder of enduring comfort and connection. After all, what better gift could there be than night after night of truly restful sleep?</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_CbjAWQ",
+        "content_rYYiEV"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "cta_banners_WJ8wc7": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_mTEhHr": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/30-Night-Moon-Nude.png",
+            "title": "30 Night Sleep Trial",
+            "text": "<p>Available with wool pillows, duvets, mattress toppers and protectors</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        },
+        "banner_tGnCFx": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/60-Night-Sleep-Trial-benefit.webp",
+            "title": "60 Night Sleep Trial",
+            "text": "<p>Available with selected bedding </p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_mTEhHr",
+        "banner_tGnCFx"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_title": "Find Your Perfect Match with Woolroom’s Sleep Trials",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "100%",
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 600,
+        "desktop_force_full_width": false,
+        "background_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_qXhxUE",
+    "ua_product_carousel_PcTC4p",
+    "ua_product_carousel_pcbVbA",
+    "ua_product_carousel_XMTP8y",
+    "rich_text_Vz6WNV",
+    "cta_banners_WJ8wc7"
+  ]
+}

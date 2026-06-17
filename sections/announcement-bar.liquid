@@ -1,0 +1,372 @@
+<script src="{{ 'ua_countdown-timer.js' | asset_url }}" defer></script>
+{{ 'ua_countdown-timer.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  inverse, background-1, accent-1
+{% endcomment %}
+
+{% style %}
+  /* section-announcement-bar */
+
+  .announcement-bar-section{
+    position: relative;
+  }
+
+  .announcement-bar {
+    border-bottom: var(--space-pixel) solid rgba(var(--color-foreground), 0.08);
+    color: rgb(var(--color-foreground));
+    min-height: var(--space-15);
+    display: flex;
+    overflow: hidden;
+    background-color: {{ section.settings.announcement_bg }};
+    color: {{ section.settings.announcement_text }};
+    font-weight: var({{ section.settings.font_weight }});
+  }
+
+  .announcement-bar a.announcement-items__container {
+    text-decoration: none;
+    color: {{ section.settings.announcement_text }};
+  }
+
+  .announcement-bar span,
+  .announcement-bar clock {
+    font-weight: var({{ section.settings.font_weight }});
+  }
+
+  .announcement-items__container {
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .announcement-bar .announcement-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    flex: 1 0 100%;
+  }
+
+  .announcement-bar__link {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .announcement-bar__link .icon-arrow {
+    display: inline-block;
+    pointer-events: none;
+    margin-left: var(--space-2);
+    vertical-align: middle;
+    margin-bottom: var(--space-pixel);
+  }
+
+  .announcement-bar__link .announcement-bar__message {
+    padding: 0 var(--space-1);
+  }
+
+  .announcement-bar__message {
+    margin: 0;
+    padding: var(--space-4);
+    font-size: var(--text-size-xs);
+    font-weight: var(--font-weight-normal);
+    width: 100%;
+    text-align: center;
+  }
+
+  p.announcement-bar__message {
+    text-align: center;
+  }
+
+  .announcement-bar__message active-content .countdown__heading {
+    height: 100%;
+    display: inline-flex;
+  }
+
+  .announcement-bar__message span {
+    translate: 0 0.07em;
+  }
+
+  .announcement-bar__message countdown-timer {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    row-gap: 0;
+    column-gap: 3px;
+  }
+
+  .announcement-bar__message countdown-timer clock {
+    font-size: var(--text-size-xs);
+  }
+
+  .announcement-item[data-ended="true"].hide-before-text-after-end .countdown__heading--before,
+  .announcement-item[data-ended="true"].hide-after-text-after-end .countdown__heading--after {
+    display: none;
+  }
+{% endstyle %}
+
+{%- liquid
+  assign announcement_tag = 'div'
+  if section.settings.announcement_bar_link != blank
+    assign announcement_tag = 'a'
+  endif
+  assign block_is_countdown = false
+  assign hide_when_complete = false
+-%}
+
+{% liquid
+  for block in section.blocks
+    case block.type
+      when 'countdown'
+        assign input_datetime = block.settings.countdown_end_date
+        assign formatted_datetime = input_datetime | replace: '/', '-'
+        assign target_time = formatted_datetime | date: '%s'
+        assign now = 'now' | date: '%s'
+        assign hide_block = false
+        assign block_is_countdown = true
+        assign hide_when_complete = block.settings.hide_when_complete
+
+        if now > target_time
+          assign hide_block = true
+        else
+          assign hide_block = false
+        endif
+    endcase
+  endfor
+%}
+
+{% unless section.settings.index_only == true and template.name != 'index' %}
+  <div
+    class="announcement-bar ge-hide-display-none"
+    role="region"
+    aria-label="{{ 'sections.header.announcement' | t }}"
+    {% if block_is_countdown and hide_when_complete and hide_block %}
+      style="display: none;"
+    {% endif %}
+  >
+    <{{ announcement_tag }}
+      class="announcement-items__container"
+      {% if section.settings.announcement_bar_link != blank %}
+        href="{{ section.settings.announcement_bar_link }}"
+        aria-label="{{ section.settings.link_title_text }}"
+        title="{{ section.settings.link_title_text }}"
+      {% endif %}
+    >
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'announcement' -%}
+            <div class="announcement-item">
+              <span class="announcement-bar__message">
+                <span class="countdown__heading medium-hide large-up-hide rte">{{ block.settings.text_mobile }}</span>
+                <span class="countdown__heading small-hide">{{ block.settings.text_desktop }}</span>
+              </span>
+            </div>
+          {%- when 'countdown' -%}
+            <div
+              class="
+                announcement-item
+                {% if block.settings.show_before_text_after_end != true %}
+                  hide-before-text-after-end
+                {% endif %}
+                {% if block.settings.show_after_text_after_end != true %}
+                  hide-after-text-after-end
+                {% endif %}
+              "
+            >
+              {%- if block.settings.link != blank -%}
+                <a
+                  href="{{ block.settings.link }}"
+                  class="announcement-bar__link link link--text focus-inset animate-arrow"
+                >
+              {%- endif -%}
+              <span class="announcement-bar__message">
+                {%- if block.settings.countdown_end_date != blank -%}
+                  <countdown-timer
+                    data-end-date="{{ block.settings.countdown_end_date }}"
+                    data-hide-when-ended="{{ block.settings.hide_when_complete }}"
+                  >
+                    <span class="countdown__heading countdown__heading--before medium-hide large-up-hide rte">
+                      {{- block.settings.text_before_mobile -}}
+                    </span>
+                    <span class="countdown__heading countdown__heading--before small-hide rte">
+                      {{- block.settings.text_before_desktop -}}
+                    </span>
+                    <ended-content>
+                      {%- if block.settings.countdown_end_text != blank -%}
+                        <span class="countdown__heading">{{ block.settings.countdown_end_text }}</span>
+                      {%- else -%}
+                        <span class="countdown__heading medium-hide large-up-hide rte">
+                          {{- block.settings.text_before_mobile -}}
+                        </span>
+                        <span class="countdown__heading small-hide">{{ block.settings.text_before_desktop }}</span>
+                      {%- endif -%}
+                    </ended-content>
+                    <clock style="color: {{ block.settings.announcement_text }}">
+                      <days data-title="d"></days>
+                      <hours data-title="h"></hours>
+                      <minutes data-title="m"></minutes>
+                      <seconds data-title="s"></seconds>
+                    </clock>
+                    <span class="countdown__heading countdown__heading--after medium-hide large-up-hide">
+                      {{- block.settings.text_after_mobile -}}
+                    </span>
+                    <span class="countdown__heading countdown__heading--after small-hide">
+                      {{- block.settings.text_after_desktop -}}
+                    </span>
+                  </countdown-timer>
+                {% else %}
+                  {{ block.settings.text }}
+                {%- endif -%}
+              </span>
+              {%- if block.settings.link != blank -%}
+                </a>
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </{{ announcement_tag }}>
+  </div>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "t:sections.announcement-bar.name",
+  "max_blocks": 1,
+  "class": "announcement-bar-section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "announcement_bg",
+      "label": "t:sections.announcement-bar.blocks.announcement.settings.announcement_bg.label",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "announcement_text",
+      "label": "t:sections.announcement-bar.blocks.announcement.settings.announcement_text.label",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "default": "--font-weight-semi-bold",
+      "options": [
+        {
+          "value": "--font-weight-normal",
+          "label": "Normal"
+        },
+        {
+          "value": "--font-weight-semi-bold",
+          "label": "Semibold"
+        },
+        {
+          "value": "--font-weight-bold",
+          "label": "Bold"
+        }
+      ]
+    },
+    {
+      "type": "url",
+      "id": "announcement_bar_link",
+      "label": "t:sections.announcement-bar.settings.announcement_bar_link.label",
+      "info": "t:sections.announcement-bar.settings.announcement_bar_link.info"
+    },
+    {
+      "type": "text",
+      "id": "link_title_text",
+      "label": "t:sections.announcement-bar.settings.link_title_text.label",
+      "info": "t:sections.announcement-bar.settings.link_title_text.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "index_only",
+      "label": "t:sections.announcement-bar.settings.index_only.label",
+      "info": "t:sections.announcement-bar.settings.index_only.info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "t:sections.announcement-bar.blocks.announcement.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text_mobile",
+          "label": "Mobile: Announcement text"
+        },
+        {
+          "type": "richtext",
+          "id": "text_desktop",
+          "label": "Desktop: Announcement text"
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "Countdown",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text_before_mobile",
+          "label": "Mobile: Text positioned before countdown"
+        },
+        {
+          "type": "richtext",
+          "id": "text_before_desktop",
+          "label": "Desktop: Text positioned before countdown"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_before_text_after_end",
+          "label": "Continue showing text after countdown ends",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "text_after_mobile",
+          "label": "Mobile: Text positioned after countdown"
+        },
+        {
+          "type": "richtext",
+          "id": "text_after_desktop",
+          "label": "Desktop: Text positioned after countdown"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_after_text_after_end",
+          "label": "Continue showing text after countdown ends",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "countdown_end_date",
+          "label": "Countdown End Date",
+          "info": "Format: YYYY/MM/DD HH:SS",
+          "default": "2030/01/01 12:00"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "countdown_end_text",
+          "label": "Countdown End Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_when_complete",
+          "label": "Hide when Complete",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "announcement"
+      }
+    ]
+  }
+}
+{% endschema %}

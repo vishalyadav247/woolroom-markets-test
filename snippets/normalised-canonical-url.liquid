@@ -1,0 +1,53 @@
+{%- doc -%}
+  Renders a normalised canonical URL based on the current request, ensuring it is
+  rendered in lowercase and without a trailing slash.
+
+  @example {%- render 'normalised-canonical-url' -%}
+{%- enddoc -%}
+
+{%- liquid
+  assign url_to_use = ''
+
+  if request.page_type == 'page' and page != blank
+    assign url_to_use = page.url | prepend: request.origin
+  elsif request.page_type == 'password'
+    assign url_to_use = request.origin
+  elsif request.page_type == 'product' and product != blank
+    assign url_to_use = request.origin | append: product.url
+  else
+    assign default_canonical_url = request.origin | append: request.path
+    assign url_to_use = canonical_url | default: default_canonical_url
+  endif
+
+  assign normalised_canonical_url = ''
+
+  unless url_to_use == blank or url_to_use == ''
+    # Force to lower case
+    assign normalised_canonical_url = url_to_use | downcase
+
+    # Remove trailing slash (if it exists) but not if it's just the domain
+    if normalised_canonical_url.size > 0 and normalised_canonical_url contains '/'
+      assign last_char = normalised_canonical_url | slice: -1
+      assign url_without_protocol = normalised_canonical_url | remove: 'https://' | remove: 'http://'
+
+      if last_char == '/' and url_without_protocol contains '/'
+        assign normalised_canonical_url = normalised_canonical_url | slice: 0, -1
+      endif
+    endif
+
+  # Fallback: construct from request origin and path
+  else
+    # Force to lower case
+    assign normalised_canonical_url = request.origin | append: request.path | downcase
+
+    # Remove trailing slash if it exists and it's not just the domain
+    assign last_char = normalised_canonical_url | slice: -1
+    assign url_without_protocol = normalised_canonical_url | remove: 'https://' | remove: 'http://'
+
+    if last_char == '/' and url_without_protocol contains '/'
+      assign normalised_canonical_url = normalised_canonical_url | slice: 0, -1
+    endif
+  endunless
+
+  echo normalised_canonical_url
+-%}

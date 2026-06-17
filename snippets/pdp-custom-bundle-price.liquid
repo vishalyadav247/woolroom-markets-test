@@ -1,0 +1,127 @@
+{% liquid
+  assign selected_variant = product.selected_or_first_available_variant
+
+  assign toppers = selected_variant.metafields.custom.bundle_builder_toppers.value
+  assign protectors = selected_variant.metafields.custom.bundle_builder_protectors.value
+  assign duvets = selected_variant.metafields.custom.bundle_builder_duvets.value
+  assign duvets_sizes = selected_variant.metafields.custom.bundle_builder_duvets_sizes.value
+  assign pillows = selected_variant.metafields.custom.bundle_builder_pillow.value
+
+  assign lowest_topper_protector_price = 0
+  for topper in toppers
+    assign temp_price = topper.compare_at_price
+    if temp_price == 0 or temp_price == blank or temp_price <= topper.price
+      assign temp_price = topper.price
+    endif
+    if forloop.first
+      assign lowest_topper_protector_price = temp_price
+    elsif lowest_topper_protector_price > temp_price
+      assign lowest_topper_protector_price = temp_price
+    endif
+  endfor
+  for protector in protectors
+    assign temp_price = protector.compare_at_price
+    if temp_price == 0 or temp_price == blank or temp_price <= protector.price
+      assign temp_price = protector.price
+    endif
+    if lowest_topper_protector_price > temp_price
+      assign lowest_topper_protector_price = temp_price
+    endif
+  endfor
+
+  assign lowest_duvet_price = 0
+  for duvet in duvets
+    assign temp_price = duvet.compare_at_price
+    if temp_price == 0 or temp_price == blank or temp_price <= duvet.price
+      assign temp_price = duvet.price
+    endif
+    if forloop.first
+      assign lowest_duvet_price = temp_price
+    elsif lowest_duvet_price > temp_price
+      assign lowest_duvet_price = temp_price
+    endif
+  endfor
+  assign lowest_duvet_size_price = 0
+  for duvet_size in duvets_sizes
+    assign temp_price = duvet_size.compare_at_price
+    if temp_price == 0 or temp_price == blank or temp_price <= duvet_size.price
+      assign temp_price = duvet_size.price
+    endif
+    if forloop.first
+      assign lowest_duvet_size_price = temp_price
+    elsif lowest_duvet_size_price > temp_price
+      assign lowest_duvet_size_price = temp_price
+    endif
+  endfor
+  assign lowest_pillow_price = 0
+  for pillow in pillows
+    assign temp_price = pillow.compare_at_price
+    if temp_price == 0 or temp_price == blank or temp_price <= pillow.price
+      assign temp_price = pillow.price
+    endif
+    if forloop.first
+      assign lowest_pillow_price = temp_price
+    elsif lowest_pillow_price > temp_price
+      assign lowest_pillow_price = temp_price
+    endif
+  endfor
+  assign bundle_price = lowest_topper_protector_price | plus: lowest_duvet_price | plus: lowest_duvet_size_price | plus: lowest_pillow_price
+
+  assign shop_bundle_discounts = shop.metafields.woolroom_app.bundles_setup.value.bundles
+  assign bundle_discount_name = product.metafields.custom.bundle_discount_name_new
+  assign bundle_discount_value = 0
+  for discount in shop_bundle_discounts
+    if discount.bundleName == bundle_discount_name
+      assign bundle_discount_value = discount.bundleDiscountPercentage | times: 1.00 | divided_by: 100
+      break
+    endif
+  endfor
+
+  assign bundle_save_amount = bundle_price | times: bundle_discount_value
+  assign bundle_final_price = bundle_price | minus: bundle_save_amount
+%}
+
+<div id="pdp-custom-bundle-price" class="custom-bundle-price samilable-price">
+  <span class="bundle-price-from">
+    {{- 'products.product.custom_bundle_picker.custom_bundle_picker_price.from' | t -}}
+  </span>
+  <span class="bundle-final-price">{{ bundle_final_price | money }}</span>
+  {% if bundle_discount_value > 0 %}
+    <span class="bundle-price">{{ bundle_price | money }}</span>
+    {% if context != 'sticky-atc' %}
+      <span class="bundle-save-amount">
+        {{- 'products.product.custom_bundle_picker.custom_bundle_picker_price.save' | t -}}
+        {{ ' ' }}
+        {{ bundle_save_amount | money -}}
+      </span>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% style %}
+  .custom-bundle-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .custom-bundle-price .bundle-final-price {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semi-bold);
+    color: rgb(var(--color-base-brand-sale));
+  }
+  .custom-bundle-price .bundle-price {
+    text-decoration: line-through;
+    color: var(--color-secondary);
+    font-size: var(--text-size-xs);
+    opacity: 0.8;
+  }
+  .custom-bundle-price .bundle-save-amount {
+    color: rgb(var(--color-base-brand-sale));
+    font-size: var(--text-size-xs);
+    font-weight: var(--font-weight-semi-bold);
+    padding: 6px 12px;
+    background-color: rgb(var(--color-base-brand-septenary-stroke));
+    border-radius: 4px;
+  }
+{% endstyle %}

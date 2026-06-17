@@ -1,0 +1,199 @@
+.media-gallery {
+  display: block;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+@media screen and (min-width: 750px) {
+  .media-gallery {
+    padding-top: var(--space-22);
+    padding-bottom: var(--space-22);
+  }
+}
+
+/* Header */
+.media-gallery__header {
+  margin-bottom: var(--space-16);
+}
+
+.media-gallery__title {
+  font-size: var(--text-size-2xl);
+}
+
+.media-gallery__title,
+.media-gallery__description {
+  margin: 0;
+  font-weight: var(--font-weight-normal);
+}
+
+.media-gallery__title + .media-gallery__description {
+  margin-top: var(--space-12);
+}
+
+@media (max-width: 749px) {
+  .media-gallery__description {
+    font-size: var(--text-size-s);
+  }
+
+  .media-gallery__title + .media-gallery__description {
+    margin-top: var(--space-8);
+  }
+}
+
+/* Gallery */
+@media screen and (max-width: 749px) {
+  .media-gallery__main-gallery .media-gallery__block:not(.active) {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .media-gallery__main-gallery {
+    display: grid;
+    column-gap: var(--space-6);
+    row-gap: var(--space-6);
+  }
+}
+
+.media-gallery__media-container {
+  border-radius: var(--space-2);
+  overflow: hidden;
+}
+
+@media screen and (min-width: 750px) {
+  .media-gallery__media-container--large {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.media-gallery__block {
+  position: relative;
+}
+
+.media-gallery__play-icon {
+  position: absolute;
+  bottom: var(--space-12);
+  right: var(--space-12);
+  height: 4.4rem;
+  width: 4.4rem;
+  border-radius: 50%;
+  background: rgba(217, 217, 217, 0.50);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-gallery__play-icon .icon {
+  translate: 10% 0;
+  color: rgb(255,255,255);
+}
+
+/* Tumbnails */
+.media-gallery__thumbs-list {
+  --gap: var(--space-8);
+  --scroll-margin: var(--padding-sections-mobile);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow: auto;
+  list-style: none;
+  margin-top: var(--gap);
+  gap: var(--gap);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.media-gallery__tumbnail-item {
+  scroll-margin-left: var(--scroll-margin);
+  scroll-snap-align: start;
+}
+
+.media-gallery__tumbnail-item:first-child {
+  margin-left: var(--scroll-margin);
+}
+
+.media-gallery__tumbnail-item:last-child {
+  margin-right: var(--scroll-margin);
+}
+
+.media-gallery__thumb {
+  width: 12rem;
+  background: none;
+  border: none;
+  padding: 0;
+  color: pointer;
+}
+
+/* Modal */
+.media-gallery-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  z-index: 1000;
+  background: rgb(var(--color-background));
+}
+
+.media-gallery-modal[open] {
+  display: block;
+}
+
+.media-gallery-modal__dialog {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-gallery-modal__toggle {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  height: var(--space-18);
+  width: var(--space-18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: 50%;
+  background: rgba(217, 217, 217, 0.50);
+  border: none;
+  cursor: pointer;
+  color: rgb(var(--color-base-light));
+}
+
+.media-gallery-modal .media-gallery__block:not(.active) {
+  display: none;
+}
+
+.media-gallery-modal__content,
+.media-gallery-modal .media-gallery__block {
+  width: 100%;
+  height: 100%;
+}
+
+.media-gallery-modal .media-gallery__block img,
+.media-gallery-modal .media-gallery__block video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.media-gallery-modal .media-gallery__block .video-section__media {
+  padding-bottom: 0;
+  height: auto;
+}
+
+.media-gallery-modal .media-gallery__block .video-section__media video {
+  position: fixed;
+  object-fit: contain;
+  background: none;
+}

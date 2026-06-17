@@ -1,0 +1,71 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "footer-group.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "custom_liquid_miWkV": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "header-cde7583e363eb6007a85ab9bd0e7fa1f": null,
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "header-294fef0351d02732d68ff80cc6f5f282": null,
+        "page_width": true,
+        "background_color": "#769990",
+        "custom_liquid": "<div class=\"klaviyo-form-V4CUiz\"></div>"
+      },
+      "blocks": {},
+      "block_order": [],
+      "name": "t:sections.custom-liquid.presets.name"
+    },
+    "custom_liquid_Q7WVeN": {
+      "disabled": false,
+      "settings": {
+        "custom_liquid": "<div class=\"klaviyo-form-Uf2DZp\"></div>\n<div class=\"klaviyo-form-ViY2Ad\"></div>"
+      },
+      "blocks": {}
+    },
+    "custom_liquid_eVNTHE": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "footer": {
+      "custom_css": [
+        ".footer__additional-logo img {height: auto !important; max-width: 100%; display: block;}"
+      ],
+      "settings": {
+        "content": "<p><strong>Company Headquarters</strong></p><p>Woolroom Inc, 70 W. Madison, Suite 5750, Chicago, IL 60602</p>",
+        "additional_logo": "shopify://shop_images/queens-award-footer.png",
+        "menu": "footer-menu-us",
+        "additional_menu": "footer-bottom-links-us",
+        "social_icons": [
+          "facebook-us",
+          "youtube-us",
+          "instagram-us"
+        ]
+      },
+      "blocks": {}
+    }
+  },
+  "order": [
+    "custom_liquid_g9kTfw",
+    "custom_liquid_miWkV",
+    "custom_liquid_Q7WVeN",
+    "custom_liquid_eVNTHE",
+    "footer"
+  ]
+}

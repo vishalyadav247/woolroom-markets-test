@@ -1,0 +1,197 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'blog-hero-banner.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'blog-hero-banner.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'blog-hero-banner.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'blog-hero-banner.css' | asset_url }}"></noscript>
+{% endif %}
+
+{%- liquid
+  assign categories_list = shop.metaobjects.categories_list['categories-list'].categories.value
+  assign base_path = request.path | split: '/tagged/' | first
+-%}
+
+<div
+  class="blog-hero-banner section--margins section-{{ section.id }}-padding"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --background-color: {{ section.settings.background_color }};
+    --max-width: {{ section.settings.desktop_max_width }}px;
+  "
+>
+  <div class="blog-hero-banner__main">
+    <div class="page-width">
+      <div class="category-hero-banner__breadcrumbs medium-hide large-up-hide">
+        {% render 'breadcrumbs' %}
+      </div>
+
+      <div class="blog-hero-banner__content">
+        {%- if section.settings.title != blank -%}
+          <h1 class="blog-hero-banner__title">
+            {{ section.settings.title }}
+          </h1>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="category-hero-banner__description p small-hide">
+            {% if section.settings.truncate_description %}
+              {% render 'read-more',
+                copy: section.settings.description,
+                character_limit: section.settings.truncate_description_length,
+                is_rich_text: true,
+                inline_truncated: true
+              %}
+            {% else %}
+              {{ section.settings.description }}
+            {% endif %}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="blog-hero-banner__categories">
+      <a
+        href="{{ base_path }}"
+        class="button button--secondary blog-hero-banner__category{% unless current_tags %} blog-hero-banner__category--active{% endunless %}"
+      >
+        All
+      </a>
+      {%- for category in categories_list -%}
+        {%- if blog.all_tags contains category.category_name -%}
+          {%- liquid
+            assign category_handle = category.category_name | handleize
+            assign category_active = false
+            if current_tags contains category.category_name
+              assign category_active = true
+            endif
+          -%}
+          <a
+            href="{{ base_path }}/tagged/{{ category_handle }}?view=filtered"
+            class="button button--secondary blog-hero-banner__category{% if category_active %} blog-hero-banner__category--active{% endif %}"
+          >
+            {{ category.category_name }}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="blog-hero-banner__filters small-hide">
+    {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+    <aside
+      aria-labelledby="verticalTitle"
+      class="
+        facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if filter_type != 'vertical' %} page-width{% endif %}
+        {% if filter_type == 'vertical' %} grid--colspan-4 grid--tablet-colspan-2{% endif %}
+      "
+      id="main-blog-filters"
+      data-id="{{ section.id }}"
+    >
+      {% render 'facets',
+        results: blog,
+        enable_filtering: true,
+        enable_blog_filtering: true,
+        enable_article_search: true,
+        article_search_button: true,
+        disable_layout_toggle: disable_layout_toggle,
+        filter_type: filter_type,
+        paginate: paginate,
+        is_article_filter: true
+      %}
+    </aside>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog hero banner",
+  "class": "section section--blog-hero-banner",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "info": "Leave blank to hide the title."
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "info": "Leave blank to hide the description."
+    },
+    {
+      "type": "checkbox",
+      "id": "truncate_description",
+      "label": "Truncate Description",
+      "info": "If enabled, the description will be truncated to a specified length.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "truncate_description_length",
+      "label": "Truncate Description Length",
+      "min": 50,
+      "max": 500,
+      "step": 10,
+      "default": 300,
+      "visible_if": "{{ section.settings.truncate_description == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog hero banner",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}

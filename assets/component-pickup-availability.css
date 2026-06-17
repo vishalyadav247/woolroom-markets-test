@@ -1,0 +1,172 @@
+pickup-availability {
+  display: block;
+}
+
+pickup-availability[available] {
+  min-height: 8rem;
+}
+
+.pickup-availability-preview {
+  align-items: flex-start;
+  display: flex;
+  gap: calc(var(--space-pixel * 2));
+  padding: var(--space-2) var(--space-4) 0 0;
+}
+
+.pickup-availability-preview .icon {
+  flex-shrink: 0;
+  height: var(--space-4);
+}
+
+.pickup-availability-preview .icon-unavailable {
+  height: var(--space-3);
+  margin-top: var(--space-pixel);
+}
+
+.pickup-availability-button {
+  background-color: transparent;
+  color: rgba(var(--color-foreground), 0.75);
+  letter-spacing: var(--tracking-wide);
+  padding: 0 0 var(--space-pixel);
+  text-align: left;
+  text-decoration: underline;
+}
+
+.pickup-availability-button:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.pickup-availability-info * {
+  margin: 0 0 var(--space-3);
+}
+
+pickup-availability-drawer {
+  background-color: rgb(var(--color-background));
+  height: 100%;
+  opacity: 0;
+  overflow-y: auto;
+  padding: var(--space-4);
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 4;
+  transition: opacity var(--duration-default) ease, transform var(--duration-default) ease;
+  transform: translateX(100%);
+  width: 100%;
+  border-width: 0 0 0 var(--drawer-border-width);
+  border-color: rgba(var(--color-foreground), var(--drawer-border-opacity));
+  border-style: solid;
+  filter: drop-shadow(var(--drawer-shadow-horizontal-offset) var(--drawer-shadow-vertical-offset) var(--drawer-shadow-blur-radius) rgba(var(--color-shadow), var(--drawer-shadow-opacity)));
+}
+
+pickup-availability-drawer[open] {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@media screen and (min-width: 750px) {
+  pickup-availability-drawer {
+    transform: translateX(100%);
+    width: 37.5rem;
+  }
+
+  pickup-availability-drawer[open] {
+    opacity: 1;
+    transform: translateX(0);
+    animation: animateDrawerOpen var(--duration-default) ease;
+  }
+}
+
+.pickup-availability-header {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.pickup-availability-drawer-title {
+  margin: var(--space-3) 0 0;
+}
+
+.pickup-availability-header .icon {
+  width: var(--space-4);
+}
+
+.pickup-availability-drawer-button {
+  background-color: transparent;
+  border: none;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+  display: block;
+  height: var(--space-9);
+  padding: var(--space-2);
+  width: var(--space-9);
+}
+
+.pickup-availability-drawer-button:hover {
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.pickup-availability-variant {
+  font-size: var(--text-size-xs);
+  line-height: var(--leading-looser);
+  margin: 0 0 var(--space-2);
+  text-transform: capitalize;
+}
+
+.pickup-availability-variant > * + strong {
+  margin-left: var(--space-3);
+}
+
+.pickup-availability-list__item {
+  border-bottom: var(--space-pixel) solid rgba(var(--color-foreground), 0.08);
+  padding: var(--space-4) 0;
+}
+
+.pickup-availability-list__item:first-child {
+  border-top: var(--space-pixel) solid rgba(var(--color-foreground), 0.08);
+}
+
+.pickup-availability-list__item > * {
+  margin: 0;
+}
+
+.pickup-availability-list__item > * + * {
+  margin-top: var(--space-2);
+}
+
+.pickup-availability-address {
+  font-style: normal;
+  font-size: var(--space-2);
+  line-height: var(--leading-looser);
+}
+
+.pickup-availability-address p {
+  margin: 0;
+}
+
+@keyframes animateDrawerOpen {
+  @media screen and (max-width: 749px) {
+    0% {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    0% {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

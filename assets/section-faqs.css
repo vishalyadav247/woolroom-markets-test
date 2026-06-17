@@ -1,0 +1,40 @@
+.faqs__heading-wrapper {
+  margin-bottom: var(--space-12);
+}
+
+.faqs__title {
+  font-size: var(--text-size-2xl);
+  font-weight: var(--font-weight-normal);
+  margin-bottom: 0;
+}
+
+.faqs__description {
+  font-size: var(--text-size-s);
+  line-height: var(--leading-looser);
+}
+
+.faqs__title + .faqs__description {
+  margin-top: var(--space-8);
+}
+
+.faqs .collapsible-content__title {
+  font-size: var(--text-size-s);
+  font-weight: var(--font-weight-semi-bold);
+  color: rgb(var(--color-foreground));
+  text-align: left;
+  display: inline-block;
+}
+
+.collapsible-content__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: rgb(var(--color-foreground));
+}
+
+.faqs .collapsible__content {
+  border-bottom: var(--space-pixel) solid rgb(var(--color-border));
+}
+
+.faqs .collapsible-content__cta-button {
+  margin-top: var(--space-8);
+}

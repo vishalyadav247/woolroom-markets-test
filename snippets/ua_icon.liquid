@@ -1,0 +1,96 @@
+{% comment %}
+  SCHEMA
+  {
+    "type": "metaobject",
+    "metaobject_type": "icon",
+    "label": "Icon",
+    "id": "icon",
+  },
+
+  USAGE:
+  {% render 'ua_icon'
+    id: section.id
+    icon: shop.metaobjects.icon['customer-service'],
+    height: "20px",
+    width: "20px",
+    img_size: "200",
+    class: "extra-class",
+    svg_color: "rgb(var(--color-base-light))",
+    hover_svg_color: "rgb(var(--color-base-dark))",
+    margin: '0px 0px 3px 0px'
+  %}
+{% endcomment %}
+
+{%- liquid
+  assign width = width | default: '20px'
+  assign height = height | default: '20px'
+-%}
+
+{% unless icon.svg == blank and icon.image == blank %}
+  {% style %}
+    #ua-icon-{{ id }} {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: {{ width }};
+      min-width: {{ width }};
+      max-width: {{ width }};
+      height: {{ height }};
+      min-height: {{ height }};
+      max-height: {{ height }};
+      overflow: hidden;
+    }
+    #ua-icon-{{ id }} svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      {% if svg_color != blank %}
+        color: {{ svg_color }};
+      {% endif %}
+    }
+    #ua-icon-{{ id }} img.icon__image {
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+    {% if hover_svg_color != blank %}
+      #ua-icon-{{ id }} .button:has(.ua-icon):hover .ua-icon svg {
+        color: {{ hover_svg_color }};
+    }
+    .button:has(.ua-icon):hover #ua-icon-{{ id }} svg {
+      color: {{ hover_svg_color }};
+    }
+    {% endif %}
+  {% endstyle %}
+
+  <div
+    id="ua-icon-{{ id }}"
+    class="ua-icon {{ icon }} {{ class }}"
+    style="
+      width: {{ width }} !important;
+      height: {{ height }} !important;
+      {% if margin != blank %}
+        margin: {{ margin }};
+      {% endif %}
+    "
+    {% if icon.image.value.alt != blank %}
+      {% assign alt = icon.image.value.alt | default: 'Icon Image' %}
+      aria-label="{{ alt }}"
+      role="img"
+    {% endif %}
+  >
+    {% if icon.svg != blank %}
+      {{ icon.svg }}
+    {% else %}
+      {% liquid
+        assign image_width = img_size | times: 2
+        assign widths = '100, 200, 300, 400, 600, 800'
+      %}
+      {{
+        icon.image
+        | image_url: width: image_width
+        | image_tag: loading: 'lazy', class: 'icon__image', alt: alt, sizes: widths
+      }}
+    {% endif %}
+  </div>
+{% endunless %}

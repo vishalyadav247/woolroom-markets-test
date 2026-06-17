@@ -1,0 +1,248 @@
+<div id="cartSummary" class="cart-page-summary">
+  <div class="cart-page-summary__main">
+    <h2 class="cart-page-summary__title">{{ 'sections.cart.summary.title' | t }}</h2>
+
+    {% render 'ua_free-shipping', context: 'amount' %}
+
+    <div class="cart-page-summary__details">
+      <div class="cart-page-summary__totals">
+        <div class="totals" role="status">
+          <p class="h2 totals__subtotal">{{ 'sections.cart.subtotal' | t }}</p>
+          <p class="totals__subtotal-value">{{ cart.total_price | money }}</p>
+        </div>
+
+        {% if cart.total_discount > 0 %}
+          <div class="totals totals--discount" role="status">
+            <p class="h2 totals__subtotal">{{ 'sections.cart.total_discount' | t }}</p>
+            <p class="totals__subtotal-value">-{{ cart.total_discount | money }}</p>
+          </div>
+        {% endif %}
+
+        <div>
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li class="discounts__discount discounts__discount--end">
+                  {%- render 'icon-discount' -%}
+                  {{ discount.title }}
+                  (-{{ discount.total_allocated_amount | money }})
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {% comment %}
+        <div class="cart-page-summary__referred-friend">
+          <a href="#" class="referred-friend__link">
+            {{ 'sections.cart.discount.referred_by' | t }}
+          </a>
+        </div>
+      {% endcomment %}
+
+      <div class="cart-page-summary__saving-options">
+        <div class="cart-page-summary__discount-code">
+          <class-toggle
+            class="discount-code__details-toggle"
+            role="button"
+            data-target="#discountCodeDetails"
+            data-class="visually-hidden"
+          >
+            <div class="discount-code__details-toggle-text">
+              {%- render 'icon-discount-hollow' -%}
+              <span>{{ 'sections.cart.discount.message' | t }}</span>
+            </div>
+            <div class="discount-code__details-toggle-label">
+              <span>{{ 'sections.cart.discount.view_more.label' | t }}</span>
+              {% render 'icon-chevron-down' %}
+            </div>
+          </class-toggle>
+        </div>
+
+        <div class="cart-page-summary__discount-details visually-hidden" id="discountCodeDetails">
+          <form method="post" action="{{ routes.cart_url }}" id="cart-discount-form">
+            <label for="discount-code" class="visually-hidden">{{ 'sections.cart.discount.label' | t }}</label>
+            <input
+              type="text"
+              name="discount"
+              id="discount-code"
+              placeholder="{{ 'sections.cart.discount.placeholder' | t }}"
+            >
+            <button class="button" type="submit">
+              <span>Apply</span>
+            </button>
+          </form>
+        </div>
+
+        {%- if cart.discount_applications.size > 0 -%}
+          <ul class="cart-page-summary__discount-list">
+            {%- for discount in cart.discount_applications -%}
+              <li class="applied-discount">
+                <span>
+                  {%- render 'icon-discount' -%}
+                  <span class="applied-discount__title">{{ discount.title }}</span>
+                  <button
+                    type="button"
+                    class="applied-discount__remove"
+                    data-remove-discount="true"
+                    data-remove-discount-code="{{ discount.title }}"
+                    aria-label="{{ 'sections.cart.discount.remove' | t: discount_title: discount.title }}"
+                  >
+                    {% render 'icon-remove' %}
+                  </button>
+                </span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="cart-page-summary__taxes">
+        <small class="tax-note rte">
+          {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+            {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+          {%- elsif cart.taxes_included -%}
+            {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+          {%- elsif shop.shipping_policy.body != blank -%}
+            {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+          {%- else -%}
+            {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+          {%- endif -%}
+        </small>
+      </div>
+    </div>
+
+    <div class="cart__ctas">
+      <noscript>
+        <button type="submit" class="cart__update-button button button--secondary" form="CartDrawer-Form">
+          {{ 'sections.cart.update' | t }}
+        </button>
+      </noscript>
+
+      <button
+        type="submit"
+        id="CartDrawer-Checkout"
+        class="cart__checkout-button button button--cta"
+        name="checkout"
+        form="CartDrawer-Form"
+        {% if cart == empty %}
+          disabled
+        {% endif %}
+      >
+        {% render 'icon-padlock' %}
+        <span>{{ 'sections.cart.checkout' | t }}</span>
+      </button>
+    </div>
+
+    <div class="cart-page-summary__payment-icons">
+      <ul class="payment-icons list-unstyled">
+        {% for type in shop.enabled_payment_types %}
+          <li class="payment-icon">
+            {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+          </li>
+        {% endfor %}
+
+        {%- comment -%} Placeholder for payment icons {%- endcomment -%}
+        {%- comment -%} END Placeholder for payment icons {%- endcomment -%}
+      </ul>
+    </div>
+  </div>
+
+  <div class="cart-page-summary__cart-info cart-info-cards">
+    {%- if delivery_estimate_date != blank -%}
+      <div class="cart-info-card cart__delivery-estimate">
+        <div class="cart-info__icon">
+          {% render 'icon-delivery' %}
+        </div>
+        <div class="cart-info__text">
+          <p class="cart-info__text-title">{{ 'sections.cart.delivery_estimate.title' | t }}</p>
+          <p class="cart-info__text-description">
+            {{ 'sections.cart.delivery_estimate.estimate_html' | t: date: delivery_estimate_date }}
+          </p>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if settings.click_and_collect_url != blank -%}
+      <div class="cart-info-card cart__click-and-collect">
+        <div class="cart-info__icon">
+          {% render 'icon-box' %}
+        </div>
+        <div class="cart-info__text">
+          <p class="cart-info__text-title">{{ 'sections.cart.click_and_collect.title' | t }}</p>
+          <p class="cart-info__text-description">
+            <a href="{{settings.click_and_collect_url }}" class="cart__click-and-collect-link">
+              {{ 'sections.cart.click_and_collect.link' | t }}
+            </a>
+          </p>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script defer>
+  let existingDiscounts = [];
+
+  // Fetch existing cart discounts
+  fetch(window.Shopify.routes.root + 'cart.js')
+    .then((response) => response.json())
+    .then((data) => {
+      // Store only the code strings
+      existingDiscounts = data.discount_codes.map((dc) => dc.code);
+    })
+    .catch((error) => console.error('Error fetching cart:', error));
+
+  // Apply discount code from form
+  document.getElementById('cart-discount-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const discountCode = document.getElementById('discount-code').value.trim();
+
+    // Start from current codes
+    let codesToApply = [...existingDiscounts];
+
+    if (discountCode && !codesToApply.includes(discountCode)) {
+      codesToApply.push(discountCode);
+
+      fetch(window.Shopify.routes.root + 'cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ discount: codesToApply.join(',') }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          existingDiscounts = data.discount_codes.map((dc) => dc.code); // update stored list
+        })
+        .finally(() => {
+          window.location.reload();
+        });
+    }
+  });
+
+  // Remove a discount code
+  document.querySelectorAll('[data-remove-discount]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+
+      const discountCode = button.dataset.removeDiscountCode;
+
+      // Remove clicked discount from stored list
+      const codesToApply = existingDiscounts.filter((code) => code.toLowerCase() !== discountCode.toLowerCase());
+
+      fetch(window.Shopify.routes.root + 'cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ discount: codesToApply.join(',') }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          existingDiscounts = data.discount_codes.map((dc) => dc.code); // update stored list
+        })
+        .finally(() => {
+          window.location.reload();
+        });
+    });
+  });
+</script>

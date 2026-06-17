@@ -1,0 +1,173 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_jXHFrA": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "50",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#000000",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--2-1",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_URcTqJ": {
+      "type": "rich-text",
+      "blocks": {
+        "content_m46gpp": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Everything you ever wanted to know about our wool bedding, beds and mattresses, from choosing the right duvet to understanding our Sleep Guarantee.</p><h2>Why should I choose wool bedding over other bedding materials?</h2><p>Wool offers a variety of natural sleep-enhancing properties that other bedding materials can't match. For example, it is proven to be more effective at absorbing moisture than either polyester or feather/down, making it ideal for people who suffer with <a href=\"https://www.thewoolroom.com/sleep-health-and-advice/night-sweats-and-sleep//blogs/learning/night-sweats-and-sleep\" target=\"_blank\" title=\"night-sweats-and-sleep\">night sweats.</a> It is also highly effective at regulating body temperature, helping you to stay cool when you're hot and warm when you're not, making it a popular choice for both cold and hot sleepers. And finally, it also provides a hypoallergenic sleeping environment, ideal for allergy sufferers.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_m46gpp"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_K4bHDE": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <style>\n    .video-container {\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      margin-top: 20px;\n    }\n  </style>\n</head>\n<body>\n\n  <div class=\"video-container\">\n  <iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/Oflrso-ldjM?si=j9hJ2T1YwYDa5vMY\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n  </div>\n\n</body>\n</html>"
+      }
+    },
+    "rich_text_e3F98x": {
+      "type": "rich-text",
+      "blocks": {
+        "content_jMRDd4": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>And while anyone can benefit from the sleep-enhancing properties of wool, some people tend to find it particularly beneficial. These include people who are experiencing night sweats (whether through the menopause or another medical condition), allergy suffers (particularly asthma or dust mite allergy), and also babies and young children as their bodies are not yet able to manage temperature effectively.</p><p><strong>What tog duvet do I need?</strong></p><p>Before choosing the right duvet, it's important to understand the difference between how synthetic duvets and wool duvets are measured in terms of warmth.</p><p>Tog is a measure of thermal resistance that was invented during the 1960s to help synthetic bedding manufacturers rate the warmth of their duvets. As such, this measurement is suitable for fibres which are inert - such as polyester - but not as suitable for wool. Because wool fibres \"breathe\", absorbing and releasing moisture into the surrounding environment, they are never constant, meaning that a tog measurement is never truly accurate.</p><p>That's why on all our wool duvets, you'll see an indication of tog rating range e.g. 3-6 tog or 11-14 tog, to help you understand how warm each of our duvets is. As well as this, you'll see our own warmth rating - from \"Light\" through to \"Warm\" and also \"All Season\", giving you a clearer indication of whether a duvet is right for you.</p><p>When choosing the right duvet, you need to take into account a few different factors, including the time of year you're buying for and also whether you're a light or warm sleeper. Lighter options tend to be best for the warmer months of the year, and also for warm sleepers year round. For the colder months, medium and warm duvets tend to be best for most people. If you're buying for all year round, our All Season duvet is a popular choice, providing three different warmth levels, so you can adjust to the level that's right for you.</p><p><strong>What is your sleep guarantee?</strong></p><p>We're big believers in the power of wool to improve sleep quality. Our Sleep Guarantee allows you to try our wool bedding or a wool mattress for yourself - safe in the knowledge that if you don't sleep better after 30 days, you can return your purchase and receive a refund. This is available on specific products - please read the full details and terms and conditions of <a href=\"/pages/sleep-trials\" target=\"_blank\" title=\"Sleep Trials\">Our Sleep Guarantee</a> before you buy.</p><p><strong>Is wool bedding suitable for people with allergies?</strong></p><p>Yes; it's a common myth that wool is not suitable for people with allergies, but this actually isn't the case. Here at woolroom, our bedding is not only hypoallergenic - it has also received the Allergy UK seal of approval for its anti-allergy properties.</p><p>How is this possible? Because it absorbs and then releases moisture so effectively, wool does not provide the warm, damp environment that dust mites and fungal spores need to thrive. These are the allergens that trigger night-time allergies - so by eliminating them from your bedding, allergy sufferers can get a better night's sleep.</p><p>Learn more about <a href=\"/blogs/learning/hypoallergenic-bedding\" target=\"_blank\" title=\"/blogs/learning/hypoallergenic-bedding\">anti-allergy bedding.</a></p><p><strong>What about wool allergies?</strong></p><p>True wool allergies are uncommon. In fact, wool is very similar in construction to human hair and unlikely to cause an allergic reaction by itself. While some people can experience an irritation when they wear woollen clothing, this is more commonly caused by the sensation of coarse (and often poor quality) wool fibres rubbing directly against the skin.</p><p>That's where wool bedding is different. We use a hand-selected blend of wool for our bedding - these are softer, high quality fibres. Furthermore, they are encased in a high quality cotton outer, meaning that the wool shouldn't come into direct contact with your skin.</p><p><strong>What about lanolin allergy?</strong></p><p>Lanolin is a natural grease that is found within wool. It's commonly used within beauty products such as cosmetics and face creams. Lanolin allergy affects less than one per cent of the population, so it is very uncommon, although for some people who believe they are allergic to wool, an allergy to lanolin can be the actual cause.</p><p>All the wool we use within our bedding goes through a scouring process to clean it. This removes 95% of the lanolin within the wool.</p><p><strong>Is wool bedding suitable for babies?</strong></p><p>Yes. Wool's heat-regulating properties make it ideal for babies, as it can help prevent them from overheating at night. Overheating is a particular problem for babies and young children as their bodies are not yet fully able to manage temperature effectively.</p><p>With this in mind, we've created a range of <a href=\"/collections/all-kids-baby-products\" title=\"All Kids & Baby Products\">kids bedding</a> suitable for babies and toddlers. For babies under 12 months old, we recommend that they use a baby sleeping bag for a safe and comfortable night's sleep. For babies and toddlers aged 12 months and over, it is possible for them to continue using a sleeping bag or to sleep under a wool duvet designed for cots instead.</p><p><strong>What is the difference between a mattress topper and protector? Which do I need?</strong></p><p>Mattress protectors are designed to create a protective layer between your mattress and sheet, keeping your mattress clean and fresh. By using a mattress protector, you can keep your mattress in tip-top condition for longer. They are ideal if you've invested in a <a href=\"/collections/wool-mattresses\" target=\"_blank\" title=\"Wool Mattresses\">high quality mattress.</a></p><p>Mattress toppers also create a layer between your mattress and your sheet. The difference is that they are padded to increase the comfort of your mattress. That's why they're also sometimes known as mattress enhancers. Mattress toppers are ideal if you like to have a cushioned layer on top of your mattress, and also if you want to make your mattress feel softer without buying a new one.</p><p>But you don't need to choose between a mattress topper or protector. For maximum comfort, combine both to enhance your bed.</p><p><strong>How do you make your duvets machine washable?</strong></p><p>We've worked hard to make our wool duvets machine washable. It's achieved firstly through the quilting design and secondly, through a cleaning process that our wool goes through. Together, these keep the wool fibres secure and in good condition, even after machine washing.</p><p>Learn more about <a href=\"/blogs/learning/5-reasons-to-buy-wool-bedding\" target=\"_blank\" title=\"5 Reasons to Buy Wool Bedding\">how to wash your wool bedding.</a></p><p><strong>What dry cleaning do you recommend for the deluxe and classic ranges?</strong></p><p>Johnsons provides a GreenEarth chemical-free dry cleaning service that will leave your bedding feeling fresh, clean and chemical-free. You can find your nearest Johnsons branch <a href=\"https://www.johnsoncleaners.com/\">here.</a><br/><br/><strong>Is wool fire retardant?</strong></p><p>Yes. It's a little known fact that wool as a fibre is naturally fire retardant, making it ideal to use in beds and bedding.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_jMRDd4"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_NgynH8": {
+      "type": "custom-liquid",
+      "custom_css": [
+        "iframe {display: block;}"
+      ],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": false,
+        "background_color": "#ffffff",
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <style>\n    .video-container {\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      margin-top: 20px;\n    }\n  </style>\n</head>\n<body>\n\n  <div class=\"video-container\">\n    <iframe width=\"560\" height=\"315\"\n      src=\"https://www.youtube.com/embed/vcDpbMyFulk?si=nrSHETBGld6Bxyak\"\n      title=\"YouTube video player\" frameborder=\"0\"\n      allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen>\n    </iframe>\n  </div>\n\n</body>\n</html>"
+      }
+    },
+    "rich_text_hUReCj": {
+      "type": "rich-text",
+      "blocks": {
+        "content_YMT8Ci": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Everything you ever wanted to know about our wool bedding, beds and mattresses, from choosing the right duvet to understanding our Sleep Guarantee.</p><h2>Why should I choose wool bedding over other bedding materials?</h2><p>Wool offers a variety of natural sleep-enhancing properties that other bedding materials can't match. For example, it is proven to be more effective at absorbing moisture than either polyester or feather/down, making it ideal for people who suffer with <a href=\"/blogs/learning/5-reasons-to-buy-wool-bedding\" target=\"_blank\" title=\"5 Reasons to Buy Wool Bedding\">night sweats.</a> It is also highly effective at regulating body temperature, helping you to stay cool when you're hot and warm when you're not, making it a popular choice for both cold and hot sleepers. And finally, it also provides a hypoallergenic sleeping environment, ideal for allergy sufferers.</p><p>And while anyone can benefit from the sleep-enhancing properties of wool, some people tend to find it particularly beneficial. These include people who are experiencing night sweats (whether through the menopause or another medical condition), allergy suffers (particularly asthma or dust mite allergy), and also babies and young children as their bodies are not yet able to manage temperature effectively.</p><p><strong>What tog duvet do I need?</strong></p><p>Before choosing the right duvet, it's important to understand the difference between how synthetic duvets and wool duvets are measured in terms of warmth.</p><p>Tog is a measure of thermal resistance that was invented during the 1960s to help synthetic bedding manufacturers rate the warmth of their duvets. As such, this measurement is suitable for fibres which are inert - such as polyester - but not as suitable for wool. Because wool fibres \"breathe\", absorbing and releasing moisture into the surrounding environment, they are never constant, meaning that a tog measurement is never truly accurate.</p><p>That's why on all our wool duvets, you'll see an indication of tog rating range e.g. 3-6 tog or 11-14 tog, to help you understand how warm each of our duvets is. As well as this, you'll see our own warmth rating - from \"Light\" through to \"Warm\" and also \"All Season\", giving you a clearer indication of whether a duvet is right for you.</p><p>When choosing the right duvet, you need to take into account a few different factors, including the time of year you're buying for and also whether you're a light or warm sleeper. Lighter options tend to be best for the warmer months of the year, and also for warm sleepers year round. For the colder months, medium and warm duvets tend to be best for most people. If you're buying for all year round, our All Season duvet is a popular choice, providing three different warmth levels, so you can adjust to the level that's right for you.</p><p><strong>What is your sleep guarantee?</strong></p><p>We're big believers in the power of wool to improve sleep quality. Our Sleep Guarantee allows you to try our wool bedding or a wool mattress for yourself - safe in the knowledge that if you don't sleep better after 30 days, you can return your purchase and receive a refund. This is available on specific products - please read the full details and terms and conditions of <a href=\"/pages/sleep-trials\" target=\"_blank\" title=\"Sleep Trials\">Our Sleep Guarantee</a> before you buy.</p><p><strong>Is wool bedding suitable for people with allergies?</strong></p><p>Yes; it's a common myth that wool is not suitable for people with allergies, but this actually isn't the case. Here at woolroom, our bedding is not only hypoallergenic - it has also received the Allergy UK seal of approval for its anti-allergy properties.</p><p>How is this possible? Because it absorbs and then releases moisture so effectively, wool does not provide the warm, damp environment that dust mites and fungal spores need to thrive. These are the allergens that trigger night-time allergies - so by eliminating them from your bedding, allergy sufferers can get a better night's sleep.</p><p>Learn more about <a href=\"/blogs/learning/hypoallergenic-bedding\" target=\"_blank\" title=\"/blogs/learning/hypoallergenic-bedding\">anti-allergy bedding.</a></p><p><strong>What about wool allergies?</strong></p><p>True wool allergies are uncommon. In fact, wool is very similar in construction to human hair and unlikely to cause an allergic reaction by itself. While some people can experience an irritation when they wear woollen clothing, this is more commonly caused by the sensation of coarse (and often poor quality) wool fibres rubbing directly against the skin.</p><p>That's where wool bedding is different. We use a hand-selected blend of wool for our bedding - these are softer, high quality fibres. Furthermore, they are encased in a high quality cotton outer, meaning that the wool shouldn't come into direct contact with your skin.</p><p><strong>What about lanolin allergy?</strong></p><p>Lanolin is a natural grease that is found within wool. It's commonly used within beauty products such as cosmetics and face creams. Lanolin allergy affects less than one per cent of the population, so it is very uncommon, although for some people who believe they are allergic to wool, an allergy to lanolin can be the actual cause.</p><p>All the wool we use within our bedding goes through a scouring process to clean it. This removes 95% of the lanolin within the wool.</p><p><strong>Is wool bedding suitable for babies?</strong></p><p>Yes. Wool's heat-regulating properties make it ideal for babies, as it can help prevent them from overheating at night. Overheating is a particular problem for babies and young children as their bodies are not yet fully able to manage temperature effectively.</p><p>With this in mind, we've created a range of <a href=\"/collections/all-kids-baby-products\" title=\"All Kids & Baby Products\">kids bedding</a> suitable for babies and toddlers. For babies under 12 months old, we recommend that they use a baby sleeping bag for a safe and comfortable night's sleep. For babies and toddlers aged 12 months and over, it is possible for them to continue using a sleeping bag or to sleep under a wool duvet designed for cots instead.</p><p><strong>What is the difference between a mattress topper and protector? Which do I need?</strong></p><p>Mattress protectors are designed to create a protective layer between your mattress and sheet, keeping your mattress clean and fresh. By using a mattress protector, you can keep your mattress in tip-top condition for longer. They are ideal if you've invested in a <a href=\"/collections/wool-mattresses\" target=\"_blank\" title=\"Wool Mattresses\">high quality mattress.</a></p><p>Mattress toppers also create a layer between your mattress and your sheet. The difference is that they are padded to increase the comfort of your mattress. That's why they're also sometimes known as mattress enhancers. Mattress toppers are ideal if you like to have a cushioned layer on top of your mattress, and also if you want to make your mattress feel softer without buying a new one.</p><p>But you don't need to choose between a mattress topper or protector. For maximum comfort, combine both to enhance your bed.</p><p><strong>How do you make your duvets machine washable?</strong></p><p>We've worked hard to make our wool duvets machine washable. It's achieved firstly through the quilting design and secondly, through a cleaning process that our wool goes through. Together, these keep the wool fibres secure and in good condition, even after machine washing.</p><p>Learn more about <a href=\"/blogs/learning/5-reasons-to-buy-wool-bedding\" target=\"_blank\" title=\"5 Reasons to Buy Wool Bedding\">how to wash your wool bedding.</a></p><p><strong>What dry cleaning do you recommend for the deluxe and classic ranges?</strong></p><p>Johnsons provides a GreenEarth chemical-free dry cleaning service that will leave your bedding feeling fresh, clean and chemical-free. You can find your nearest Johnsons branch <a href=\"https://www.johnsoncleaners.com/\">here.</a><br/><br/><strong>Is wool fire retardant?</strong></p><p>Yes. It's a little known fact that wool as a fibre is naturally fire retardant, making it ideal to use in beds and bedding.</p><p><strong>Do you use any chemicals in your wool bedding?</strong></p><p>We believe that a natural sleep environment is the key to a healthy night's sleep. That's why we keep all our wool bedding free from nasty chemicals.</p><p>During the manufacturing process, our wool is washed with a chlorine solution to smooth out the fibres. This prevents felting and helps to enhance its heat regulating properties. The solution is then double washed out of our wool - at the end of this process the amount of chlorine in the product is less than you would find in regular tap water.</p><p><strong>How can I choose the right mattress?</strong></p><p>Here at woolroom we've created three different mattress ranges, each of which comes in a number of spring counts and tensions. Take a look at our <a href=\"/blogs/learning/benefits-of-chemical-free-mattress-production\" title=\"Benefits of Chemical Free Mattress Production\">mattress guide</a>to understand the key differences between the ranges and to find the right option for you. Of course, if you need more advice, speak with our customer services team or visit one of our stores to talk through your specific requirements.</p><p><strong>Where can I try your mattresses?</strong></p><p>You can try our range of mattresses at one of our stores across the UK. <a href=\"https://www.thewoolroom.com/our-stores/\" target=\"_blank\">Find your nearest store.</a> We also attend a number of events throughout the year, giving you even more opportunities to try our mattresses. Take a look at our Events calendar. Looking to buy online? Our Sleep Guarantee means you can order your mattress online and try it for 100 days to see if it's right for you. Learn more about our <a href=\"https://www.thewoolroom.com/sleep-trial/\" target=\"_blank\">Sleep Guarantee</a> and the full terms and conditions.</p><p><strong>Do I need to buy a divan base to go with my mattress?</strong></p><p>While our mattresses are designed to fit most beds and bedsteads, for maximum comfort we recommend that they are partnered with a <a href=\"/collections/wool-mattresses\" target=\"_blank\" title=\"Wool Mattresses\">sprung divan base.</a> In particular, our divan bases are designed to provide support right to the edge of the mattress, helping to ensure that it stays in top condition for as long as possible.</p><p><strong>Can I return my purchase if it's not right?</strong></p><p>Yes; provided that your purchase meets the requirements of our <a href=\"https://www.thewoolroom.com/sleep-trial/\" target=\"_blank\">Sleep Guarantee</a> it is possible to try it and return it if you aren't sleeping better within 100 days. This does not affect your statutory rights.</p><p><strong>How long does delivery take?</strong></p><p>Bedding orders placed before lunchtime usually arrive the next working day. Smaller items usually take 2-3 working days from dispatch. We use a DPD Local service for UK deliveries so that your orders will arrive as quickly as possible. When placing your order or creating an account your mobile phone number and email should be supplied so we can keep you updated with your latest delivery information. When receiving delivery notifications, you may be given additional options such as leaving your parcel in a safe place, drop off to a pick up shop or rearranging a suitable delivery time. Please note that these options are offered by the courier (usually free of charge) for your convenience.</p><p>The majority of our bed and mattresses are in stock and can be delivered within a week. For beds and mattresses not currently in stock, the standard delivery time is 5-6 weeks. The current delivery time for each item can be seen on the product page, by selecting the size you require. You can read full details about times and costs on our <a href=\"/pages/delivery-information\" target=\"_blank\" title=\"Delivery information\">Delivery Information page.</a></p><p><strong>Can you make custom size mattresses, duvets and toppers?</strong></p><p>If you're looking for bedding suitable to fit an EU or US size bed, we already stock a selection of duvets, protectors and toppers on this website ready to order. Simply select EU or US size from the menu on the left-hand side to view the products available in the size you need.</p><p>Additionally, most of our products can be made to bespoke sizes. Call us on 01780 461 217 to talk through your requirements. Not found the answer to your question above? <a href=\"/pages/contact-us\" title=\"Contact Us\">Contact our customer services team</a> - we'll be happy to help.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_YMT8Ci"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_jXHFrA",
+    "rich_text_URcTqJ",
+    "custom_liquid_K4bHDE",
+    "rich_text_e3F98x",
+    "custom_liquid_NgynH8",
+    "rich_text_hUReCj"
+  ]
+}

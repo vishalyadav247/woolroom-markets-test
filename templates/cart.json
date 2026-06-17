@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cart-items": {
+      "type": "main-cart-items",
+      "settings": {}
+    },
+    "cd6a238f-4858-4c4f-8fbe-c58f1d190802": {
+      "type": "ua_product_recommendations",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Product recommendations",
+        "hide_title": true,
+        "description": "",
+        "show_recommended_tab": false,
+        "recommended_collection": "",
+        "show_recent_tab": true,
+        "products_to_show": 8
+      }
+    },
+    "1772792773d2c2d772": {
+      "type": "apps",
+      "settings": {}
+    }
+  },
+  "order": [
+    "cart-items",
+    "1772792773d2c2d772",
+    "cd6a238f-4858-4c4f-8fbe-c58f1d190802"
+  ]
+}

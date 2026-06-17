@@ -1,0 +1,15 @@
+{{ 'range-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'range-slider.js' | asset_url }}" defer="defer"></script>
+
+<range-slider class="range-slider"
+  data-min="{{ min }}"
+  data-max="{{ max }}"
+  data-step="{{ step }}"
+  data-min-element-id="{{ min_element_id }}"
+  data-max-element-id="{{ max_element_id }}"
+>
+  <div class="range-slider__track"></div>
+  <div class="range-slider__range"></div>
+  <input type="range" id="price-range-min" min="{{ min }}" max="{{ max }}" step="1">
+  <input type="range" id="price-range-max" min="{{ min }}" max="{{ max }}" step="1">
+</range-slider>

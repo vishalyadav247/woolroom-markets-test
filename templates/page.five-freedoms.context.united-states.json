@@ -1,0 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.five-freedoms.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_eK93xG": {
+      "settings": {},
+      "blocks": {
+        "content_48KEyy": {
+          "settings": {
+            "content": "<p>Here at Woolroom, we care deeply for the welfare of all animals. That's why we only purchase from partners who adhere to the '5 Freedoms' outlined in the Animal Welfare Act 2006.</p><h1>1. Freedom from hunger and thirst</h1><p>…By providing access to fresh water and a diet that maintains full health and vigor.</p><h1>2. Freedom from discomfort</h1><p>…By providing a suitable environment including shelter and a comfortable rest area</p><h1>3. Freedom from pain, injury or disease</h1><p>…By prevention or rapid diagnosis and treatment</p><h1>4. Freedom to express normal behaviour</h1><p>…By providing sufficient space, proper facilities and company of the animal’s own kind.</p><h1>5. Freedom from fear and distress</h1><p>…By ensuring conditions and treatment which avoid mental suffering</p>"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "ua_style-guide",
+      "settings": {}
+    },
+    "component_details_7QUNyN": {
+      "type": "component-details",
+      "blocks": {
+        "tab_NDT7FN": {
+          "type": "tab",
+          "settings": {
+            "title": "Grown With Love",
+            "content": "<h1>Grown With Love</h1><p>Our bedding wool comes from soft, down breeds such as Texel, Suffolk, Poll Dorset, Portland, Southdown and Lleyn. They're sheared once a year to keep them in the best possible shape - because better heritage, health and welfare means the highest quality wool.</p><p>We only work with farms that can guarantee the 5 freedoms outlined in the UK Animal Welfare Act 2006. If a supplier can't guarantee their wool is from healthy, happy animals, we won't buy it. So you can sleep easy, knowing our wool is the most ethical choice.</p>",
+            "image": "shopify://shop_images/US_0401HBSHETLSAGE.jpg",
+            "default_active": false
+          }
+        },
+        "tab_mymyAY": {
+          "type": "tab",
+          "settings": {
+            "title": "Sorted & Graded",
+            "content": "<h1>Sorted & Graded</h1><p>Our bedding wool comes from soft, down breeds such as Texel, Suffolk, Poll Dorset, Portland, Southdown and Lleyn. They're sheared once a year to keep them in the best possible shape - because better heritage, health and welfare means the highest quality wool.</p><p>We only work with farms that can guarantee the 5 freedoms outlined in the UK Animal Welfare Act 2006. If a supplier can't guarantee their wool is from healthy, happy animals, we won't buy it. So you can sleep easy, knowing our wool is the most ethical choice.</p>",
+            "default_active": false
+          }
+        },
+        "tab_QrCbAx": {
+          "type": "tab",
+          "settings": {
+            "title": "Hand Crafted",
+            "content": "<h1>Hand Crafted</h1><p>Our bedding wool comes from soft, down breeds such as Texel, Suffolk, Poll Dorset, Portland, Southdown and Lleyn. They're sheared once a year to keep them in the best possible shape - because better heritage, health and welfare means the highest quality wool.</p><p>We only work with farms that can guarantee the 5 freedoms outlined in the UK Animal Welfare Act 2006. If a supplier can't guarantee their wool is from healthy, happy animals, we won't buy it. So you can sleep easy, knowing our wool is the most ethical choice.ls here.</p>",
+            "image": "shopify://shop_images/0101BUNDLECLASSL_6_691e3eec-5e9e-48f5-9a1f-f2c562d6ba70.jpg",
+            "default_active": false
+          }
+        },
+        "tab_x3Yj7A": {
+          "type": "tab",
+          "settings": {
+            "title": "Delivered With Care",
+            "content": "<h1>Delivered With Care</h1><p>Our bedding wool comes from soft, down breeds such as Texel, Suffolk, Poll Dorset, Portland, Southdown and Lleyn. They're sheared once a year to keep them in the best possible shape - because better heritage, health and welfare means the highest quality wool.</p><p>We only work with farms that can guarantee the 5 freedoms outlined in the UK Animal Welfare Act 2006. If a supplier can't guarantee their wool is from healthy, happy animals, we won't buy it. So you can sleep easy, knowing our wool is the most ethical choice.</p>",
+            "image": "shopify://shop_images/USCUSTOMBEDDING_5.jpg",
+            "default_active": false
+          }
+        },
+        "tab_8kjPUE": {
+          "type": "tab",
+          "settings": {
+            "title": "Trace It Back",
+            "content": "<h1>Trace It Back</h1><p>Our bedding wool comes from soft, down breeds such as Texel, Suffolk, Poll Dorset, Portland, Southdown and Lleyn. They're sheared once a year to keep them in the best possible shape - because better heritage, health and welfare means the highest quality wool.</p><p>We only work with farms that can guarantee the 5 freedoms outlined in the UK Animal Welfare Act 2006. If a supplier can't guarantee their wool is from healthy, happy animals, we won't buy it. So you can sleep easy, knowing our wool is the most ethical choice.</p>",
+            "default_active": false
+          }
+        },
+        "tab_PRxEWd": {
+          "type": "tab",
+          "settings": {
+            "title": "Sleep",
+            "content": "<h1>Sleep</h1><p>Our bedding wool comes from soft, down breeds such as Texel, Suffolk, Poll Dorset, Portland, Southdown and Lleyn. They're sheared once a year to keep them in the best possible shape - because better heritage, health and welfare means the highest quality wool.</p><p>We only work with farms that can guarantee the 5 freedoms outlined in the UK Animal Welfare Act 2006. If a supplier can't guarantee their wool is from healthy, happy animals, we won't buy it. So you can sleep easy, knowing our wool is the most ethical choice.</p>",
+            "image": "shopify://shop_images/USCUSTOMBEDDING_4.jpg",
+            "default_active": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_NDT7FN",
+        "tab_mymyAY",
+        "tab_QrCbAx",
+        "tab_x3Yj7A",
+        "tab_8kjPUE",
+        "tab_PRxEWd"
+      ],
+      "name": "Details Section",
+      "settings": {
+        "background_color": "#ae1b1b",
+        "text_color": "#262626",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "layout_style_desktop": "full_width"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "component_details_7QUNyN"
+  ]
+}

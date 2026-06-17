@@ -1,0 +1,237 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_kFrnh6": {
+      "settings": {},
+      "blocks": {
+        "custom_liquid_jEq7zG": {
+          "disabled": true,
+          "settings": {}
+        },
+        "custom_liquid_qaRXze": {
+          "disabled": false,
+          "settings": {}
+        },
+        "custom_liquid_7bdWeh": {
+          "disabled": true,
+          "settings": {}
+        },
+        "custom_liquid_CVHCX": {
+          "type": "custom_liquid",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_1.webp?v=1774017558?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_1.webp?v=1774017558?v=1774017558?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_1.webp?v=1774017558?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_1.webp?v=1774017558?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_1.webp?v=1774017558?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Hand resting on a white mattress surface\"\n>"
+          }
+        },
+        "content_VeFgfL": {
+          "settings": {
+            "content": "<h3>Pocket Spring Mattresses</h3><p>Pocket spring mattresses contain hundreds – sometimes thousands – of individual springs, each housed in its own fabric pocket. The springs move independently, so they contour to your body to provide consistent support across the surface.</p><p><strong>They’re best for: </strong>balanced support, breathability and couples</p><p><strong>What sets them apart: </strong>they’re responsive to movement, durable and maintain good airflow</p><h3>Natural Fiber Mattresses</h3><p>Packed with natural materials, such as wool, cotton, silk, cashmere, horsehair, mohair and more, they’re designed to offer a clean, natural sleep experience. They’re breathable, hypoallergenic, moisture-wicking and chemical-free.</p><p>Some traditional mattresses also use feather and down as a comfort layer. While natural, these fillings tend to compress over time, offer limited support and can retain heat or trigger allergies - which is why they’re far less commonly recommended today.</p><p><strong>They’re best for:</strong> hot sleepers, allergy sufferers, eco-conscious buyers</p><p><strong>What sets them apart:</strong> when filled with materials like wool, they offer cooler sleep and excellent moisture control. They’re also sustainable and hypoallergenic.</p><h3>Pillow-Top Mattresses</h3><p>With a pillow-top mattress, you get an extra comfort layer – often consisting of mini-springs, wool or natural fibers. It’s stitched onto the top of the mattress to create a plush, cushioned feel.</p><p><strong>They’re best for: </strong>a softer, hotel-style sleep surface</p><p><strong>What sets them apart</strong>: it’s all about the luxurious feel and enhanced pressure relief they can deliver.</p>"
+          }
+        },
+        "custom_liquid_Lcjrem": {
+          "disabled": true,
+          "settings": {}
+        },
+        "custom_liquid_NbRWX": {
+          "type": "custom_liquid",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_2.webp?v=1774017993?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_2.webp?v=1774017993?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_2.webp?v=1774017993?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_2.webp?v=1774017993?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US_2.webp?v=1774017993?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Hand resting on a white mattress surface\"\n>"
+          }
+        }
+      },
+      "block_order": [
+        "content_jk7Pet",
+        "custom_liquid_fUwypg",
+        "content_PqXH6E",
+        "content_FwYFzR",
+        "custom_liquid_jEq7zG",
+        "custom_liquid_qaRXze",
+        "content_gVjwTE",
+        "custom_liquid_CEqL7h",
+        "content_xaDNBY",
+        "custom_liquid_7bdWeh",
+        "custom_liquid_CVHCX",
+        "content_VeFgfL",
+        "custom_liquid_Lcjrem",
+        "custom_liquid_NbRWX",
+        "content_9EBLqr"
+      ]
+    },
+    "rich_text_jx9cNa": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "content_6HDxLh": {
+          "settings": {
+            "content": "<h2>What Makes Wool Mattresses a Great Choice?</h2><p>We believe wool can genuinely transform the way you sleep – and there’s a good reason it’s been used in bedding for centuries.</p><p>As a natural fiber, wool offers a rare combination of comfort, breathability and durability. Try as they might, no synthetic material has ever truly replicated the benefits of nature’s miracle material. And even other natural fillings struggle to match wool’s performance.</p><p>When layered over a supportive pocket-spring system, wool creates a sleeping environment that actively helps your body rest, recover and regulate its temperature throughout the night.</p><p>Want to know more? Here are some of the key reasons:</p>"
+          }
+        }
+      }
+    },
+    "key_features_GYMdKf": {
+      "settings": {},
+      "blocks": {
+        "key_feature_NgV8jm": {
+          "settings": {
+            "short_description": "Wool is a keratin fiber – it’s naturally high in water and nitrogen content. This composition gives it flame-resistant properties. There’s no need for the chemical treatments often used in foam or polyester-based mattresses. It means you can rest easier at night."
+          }
+        },
+        "key_feature_LpBayp": {
+          "settings": {
+            "short_description": "Wool fibers naturally spring back into shape, helping your mattress maintain its structure and comfort over time. Unlike foam, which can soften or form body impressions, or feather and down, which can clump and flatten, wool keeps performing night after night."
+          }
+        },
+        "key_feature_3bbn8A": {
+          "settings": {
+            "short_description": "Here, at the Woolroom, our mattresses are filled with British wool (the best type!). You can even trace it back to the farm it came from, with our Wool ID® traceability program. It’s sustainable, and all produced by sheep reared on a diet of water, grass and sunshine. Learn more about <a href=\"/blogs/learning/not-all-wool-is-grown-equal\" title=\"/blogs/learning/not-all-wool-is-grown-equal\">the importance of having the right wool for the right bedding.</a>"
+          }
+        },
+        "key_feature_wUBhDw": {
+          "settings": {
+            "short_description": "Wool actively helps your body stay at a comfortable temperature as you sleep. The fibers respond to changes in heat and humidity, reducing the build-up that can lead to overheating or night sweats - ideal for hot sleepers or couples with different temperature needs."
+          }
+        }
+      }
+    },
+    "split_media_content_J3mfhx": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "split_media_content_amWbDb": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_i6KKFg": {
+          "settings": {
+            "text": "<p>Our Hebridean 3000 Mattress features 1,000 hand-nested pocket springs, 2,000 micro coils and a luxurious blend of natural fibers - including traceable British wool, cashmere, silk and cotton - to deliver deep, responsive, breathable comfort. It’s double-sided for longer life and meets UK fire safety standards naturally, without chemical sprays.</p><ul><li><strong>Best for: </strong>Deeper support and breathable comfort</li><li><strong>Firmness options: </strong>Regular</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Single XL, Small Double, Euro Double, Euro King</li></ul>"
+          }
+        }
+      }
+    },
+    "split_media_content_TxAPYF": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_FcABK4": {
+          "settings": {
+            "text": "<p>The Standen Mattress offers a naturally soft, cushioned feel with reliable support throughout. Featuring 1,400 hand-nested pocket springs and a plush blend of traceable British wool, cotton, cashmere and silk, it delivers a breathable, luxurious sleeping surface crafted entirely from natural materials. What makes it distinctive is its gently cushioned, traditional natural-mattress feel - created with premium fibers and generous depth - offering comfort that feels soft, breathable and effortlessly supportive.</p><ul><li><strong>Best for:</strong> Naturally soft, breathable comfort with dependable support</li><li><strong>Firmness options</strong>: Soft, Regular, Firm</li><li><strong>Available sizes</strong>: Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>"
+          }
+        }
+      }
+    },
+    "split_media_content_73bRDX": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_4npqzQ": {
+          "settings": {
+            "text": "<p>The Rodmarton Pillowtop Mattress is designed for sleepers who love a softer, more cushioned feel without sacrificing natural support or breathability. Its pillowtop layer - containing thousands of mini and calico springs and premium natural fibers - creates a luxurious, pressure-relieving surface, while the hand-nested calico pocket springs beneath deliver stable, consistent support.</p><ul><li><strong>Best for:</strong> Plush, hotel-style comfort with breathable, natural materials</li><li><strong>Firmness options:</strong> Soft, Regular, Firm</li><li><strong>Available sizes:</strong> Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>"
+          }
+        }
+      }
+    },
+    "split_media_content_fRnjeQ": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_aiRF9L": {
+          "settings": {
+            "text": "<p>The Blackwell Mattress is crafted with a double layer of 2,000 hand-nested calico pocket springs and a blend of naturally supportive fibers - including traceable British wool, cotton and white cattle hair. This creates a resilient, breathable mattress with excellent edge stability and long-lasting structural integrity.</p><ul><li><strong>Best for: </strong>Strong, stable support with natural resilience</li><li><strong>Firmness options: </strong>Regular, Firm</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>"
+          }
+        }
+      }
+    },
+    "split_media_content_w8W4Mw": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_xRqaEr": {
+          "settings": {
+            "text": "<p>The Lindisfarne Mattress is crafted with a double layer of 2,400 hand-nested calico pocket springs and a rich blend of fully traceable natural fibers - including British wool, cotton, mohair, horsehair, cashmere and silk. Its generous depth and meticulous hand-finished details create a breathable, supportive and exceptionally comfortable natural sleeping surface.</p><ul><li><strong>Best for: </strong>Deep, consistent support </li><li><strong>Firmness options: </strong>Soft, Regular, Firm</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>"
+          }
+        }
+      }
+    },
+    "split_media_content_w6xNEz": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_tm3K6V": {
+          "settings": {
+            "text": "<p>The Holcombe Mattress represents the highest level of natural mattress craftsmanship. Every element - from the spring system to the natural fibers to the hand-finished details - is designed to deliver deeply supportive comfort, outstanding breathability and long-lasting performance, from edge to edge.</p><ul><li><strong>Best for:</strong> Exceptional support, natural luxury and superior craftsmanship</li><li><strong>Firmness options: </strong>Regular, Firm</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>"
+          }
+        }
+      }
+    },
+    "split_media_content_ajknyz": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "split_media_content_iKQyj6": {
+      "disabled": false,
+      "settings": {
+        "media_position_mobile": "bottom",
+        "media_position_desktop": "left"
+      },
+      "blocks": {}
+    },
+    "split_media_content_tWQhBt": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_Y4pQyb": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_hKHmbn": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "custom_liquid_E9CCE3": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    },
+    "faqs_p3G4iK": {
+      "custom_css": [],
+      "settings": {
+        "enable_max_width": true,
+        "desktop_max_width": 900
+      },
+      "blocks": {
+        "faq_7bgCmP": {
+          "settings": {
+            "content": "<p>Most mattresses can be slept on the same day they’re delivered – our mattresses are no different. And because we craft them from only natural fibers with no chemical treatments, they don’t need time to off-gas.  </p><p>Just remove the packaging and allow it to air – this will allow it settle and return to its full size. So, don’t worry if it seems a little shorter than your bed’s frame or base. </p>"
+          }
+        },
+        "faq_GkwxVH": {
+          "settings": {
+            "content": "<p>A Woolroom mattress is designed to give you night after night of better sleep, naturally. Depending on the model you go for and how well you look after it, you can expect it to last up to 10 years or even longer.  </p><p>We choose the materials that fill our products very carefully. Natural fibers like wool, cotton and horsehair are incredibly resilient. Our hand-nested calico spring systems are designed to deliver long-term performance.  </p><p>Regular rotation (and flipping for double-sided models) helps the fillings settle evenly and can further extend the lifespan. With proper care, many customers find their Woolroom mattress lasts well beyond a decade – it’s an investment in your sleep.</p>"
+          }
+        }
+      }
+    }
+  },
+  "context": {
+    "market": "united-states"
+  },
+  "parent": "page.mattress-buy-guide-copy.json"
+}

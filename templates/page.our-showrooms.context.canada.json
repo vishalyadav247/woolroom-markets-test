@@ -1,0 +1,69 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.our-showrooms.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "rich_text_xe4Xrb": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "cta_banners_MywM9C": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_hYYFWM": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_qgHct": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#000000",
+        "alignment_desktop": "center",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_KMcCH": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We currently don't have any stores in Canada. </p><p>We do hope to open store here so please keep checking for any updates.<br/><br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_KMcCH"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_xe4Xrb",
+    "cta_banners_MywM9C",
+    "rich_text_hYYFWM",
+    "rich_text_qgHct"
+  ]
+}

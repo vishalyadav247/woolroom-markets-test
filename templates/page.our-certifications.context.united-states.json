@@ -1,0 +1,149 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.our-certifications.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "faqs_8BLNF": {
+      "type": "faqs",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "header-020789815a5841efbcb9fc8e42dcce34": null,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "seperator_color": "#e3d3c1",
+        "header-5970dc93c6e3165a8445ae0f49369a2a": null,
+        "title": "Frequently Asked Questions",
+        "description": "",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "header-a55eb0dc024213db92ad9f27769f062f": null,
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      },
+      "blocks": {
+        "faq_FjjaT": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "How does a product become GOTS certified?",
+            "content": "<p>To be certified, products must meet high standards regarding organic fiber content, chemical use, and ecological and social criteria. The entire process is verified by independent, accredited certifiers, ensuring that all aspects of production adhere to the stringent requirements set out by GOTS. <br/></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_NyewU": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "What are the environmental and social benefits of GOTS certification?",
+            "content": "<p>GOTS certified textiles ensure minimal impact on the environment by restricting the use of hazardous chemicals and encouraging wastewater treatment and responsible waste management. Socially, the certification supports fair labor practices and workers' rights, aiming to improve working conditions and livelihoods throughout the supply chain</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_NbNMq": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "How does OEKO-TEX® testing work?",
+            "content": "<p>The testing process includes checking for regulated and non-regulated substances that could be harmful to human health. This extensive testing covers all ways a substance can be absorbed (skin, mouth, breathing) and often exceeds international standards</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_kUEYU": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "What does it mean for British wool to be traceable?",
+            "content": "<p>Certified traceability requires tracking through the entire production chain. Each stage of the wool processing—from shearing, cleaning, and carding, to spinning, dyeing, and finishing—is recorded. This ensures that the wool maintains its integrity and quality throughout the entire process.</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_QmPEK": {
+          "type": "faq",
+          "disabled": false,
+          "settings": {
+            "title": "How do you receive the Allergy UK Seal of Approval?",
+            "content": "<p>This seal is awarded after rigorous scientific testing to ensure that products meet strict criteria to benefit people with allergies. This endorsement reassures consumers about product safety, particularly for those concerned with allergies, making it easier to choose suitable products for their needs. For people with several allergies, sensitivities, and medical conditions, this is a critical seal for peace of mind.<br/></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_FjjaT",
+        "faq_NyewU",
+        "faq_NbNMq",
+        "faq_kUEYU",
+        "faq_QmPEK"
+      ],
+      "name": "FAQs"
+    },
+    "split_media_content_KGwAwe": {
+      "settings": {
+        "media_position_desktop": "left"
+      },
+      "blocks": {
+        "button_kipYMF": {
+          "settings": {
+            "button_url": "shopify://blogs/learning/proudly-certified-by-oeko-tex-standard-100"
+          }
+        }
+      }
+    },
+    "split_media_content_jyjF8p": {
+      "settings": {
+        "media_position_desktop": "left"
+      },
+      "blocks": {}
+    },
+    "split_media_content_enrriw": {
+      "settings": {
+        "media_position_desktop": "right"
+      },
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_miBzwy",
+    "split_media_content_V6eX8y",
+    "split_media_content_KGwAwe",
+    "split_media_content_NYtkU9",
+    "split_media_content_enrriw",
+    "split_media_content_jyjF8p",
+    "split_media_content_kPxG6K",
+    "split_media_content_i6XXGD",
+    "faqs_8BLNF"
+  ]
+}

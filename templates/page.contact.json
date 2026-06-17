@@ -1,0 +1,155 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_LNF8TX": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "50",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--2-1",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_zEDygA": {
+      "type": "rich-text",
+      "blocks": {
+        "custom_liquid_bYcNpF": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 0,
+            "custom_liquid": "{% assign now = 'now' | date: \"%s\" %}\n{% assign start = \"2026-04-01 00:00:00 +0000\" | date: \"%s\" %}\n{% assign end = \"2026-04-06 23:59:59 +0000\" | date: \"%s\" %}\n\n{% if now >= start and now <= end %}\n<h3><b>Easter Bank Holiday</b></h3>\n<p>Some of our team will be taking a well-earned break over the Easter weekend, so we’ll be running with a smaller team than usual. We’re still here, just a little slower getting back to you.</p>\n<p>Our warehouse partners will also be on slightly different schedules. Because of this, orders may take a little longer to be processed and dispatched.</p>\n<p>Thanks so much for your patience, and we hope you’re enjoying a slow, cosy Easter weekend 🐣</p>\n{% endif %}"
+          }
+        }
+      },
+      "block_order": [
+        "custom_liquid_bYcNpF"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "contact_form_wRbzhR": {
+      "type": "contact-form",
+      "blocks": {
+        "contact_Jjh3x9": {
+          "type": "contact",
+          "settings": {
+            "icon": "phone",
+            "title": "Call Us",
+            "country_icon": "country-gb",
+            "country_name": "United Kindom",
+            "phone_number": "(+44) 01780 461217",
+            "opening_hours": "Mon - Fri: 09:00am - 02:00am GMT\nSaturday & Sunday - Closed"
+          }
+        },
+        "content_rFi6Cp": {
+          "type": "content",
+          "settings": {
+            "icon": "earth",
+            "title": "See Us",
+            "copy": "Woolroom Ltd.\n33-35 Pillings Road\nOakham\nRutland\nUnited Kingdom\nLE15 6QF\n\nFor more information out opening times and days, please view our <a href> Oakham store page</a>",
+            "show_live_chat": false
+          }
+        },
+        "email_94t7wJ": {
+          "type": "email",
+          "settings": {
+            "icon": "mail",
+            "title": "Email Us",
+            "copy": "UK & EU",
+            "email_address": "info@thewoolroom.com"
+          }
+        },
+        "content_zTq9KL": {
+          "type": "content",
+          "settings": {
+            "icon": "chat",
+            "title": "Chat with us",
+            "copy": "Chat with a member of the team. We usually respond within 1 minute during opening hours",
+            "show_live_chat": true
+          }
+        }
+      },
+      "block_order": [
+        "contact_Jjh3x9",
+        "content_rFi6Cp",
+        "email_94t7wJ",
+        "content_zTq9KL"
+      ],
+      "custom_css": [
+        ".contact-section__contact-form {display: none;}",
+        "@media screen and (min-width: 750px) {.contact-section__content {width: 50%; margin: auto; }}",
+        ".contact-block__contact-info {gap: var(--space-2);}",
+        ".button--secondary {color: #fff; background-color: #3f3f3f;}",
+        ".contact-section .contact-block {padding: 10px;}"
+      ],
+      "name": "t:sections.contact-form.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 45,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "border_color": "#ffffff",
+        "icon_color": "#769990",
+        "form_title": "Send us a message",
+        "blocks_title": "Get in touch"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_LNF8TX",
+    "rich_text_zEDygA",
+    "contact_form_wRbzhR"
+  ]
+}

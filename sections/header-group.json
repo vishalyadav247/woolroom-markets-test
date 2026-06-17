@@ -1,0 +1,212 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "market-specific-css": {
+      "type": "market-specific-css",
+      "settings": {}
+    },
+    "mobile-menu": {
+      "type": "ua_mobilemenu",
+      "custom_css": [],
+      "settings": {
+        "menu": "main-menu-row-mobile",
+        "submenu": "secondary-menu",
+        "title": "",
+        "copy": "",
+        "link": "",
+        "link_text": "",
+        "image_title": "",
+        "image_button_text": "",
+        "image_button_link": "",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "social_icons": [
+          "instagram-uk",
+          "youtube-uk",
+          "facebook-uk"
+        ]
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "countdown_UUcagn": {
+          "type": "countdown",
+          "settings": {
+            "text_before_mobile": "<p><strong>FLASH SALE -</strong> UP TO <strong>40% </strong>OFF ENDS IN</p>",
+            "text_before_desktop": "<p><strong>FLASH SALE -</strong> UP TO <strong>40% </strong>OFF ENDS IN</p>",
+            "show_before_text_after_end": false,
+            "text_after_mobile": "",
+            "text_after_desktop": "",
+            "show_after_text_after_end": false,
+            "countdown_end_date": "2025/10/19 23:59",
+            "countdown_end_text": "",
+            "hide_when_complete": false
+          }
+        }
+      },
+      "block_order": [
+        "countdown_UUcagn"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "p {margin: 0px;}"
+      ],
+      "settings": {
+        "announcement_bg": "#994744",
+        "announcement_text": "#ffffff",
+        "font_weight": "--font-weight-semi-bold",
+        "announcement_bar_link": "shopify://collections/wool-bedding",
+        "link_title_text": "Link to Wool Bedding Collection",
+        "index_only": false
+      }
+    },
+    "custom_liquid_TRCJX4": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".page-width {padding: 0px !important; position: sticky;}"
+      ],
+      "name": "Sami Announcement Bar",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "{% assign announcement = shop.metaobjects.announcement_bar[\"announcement-bar-uk\"] %}{{ announcement.sami_labels_code }}"
+      }
+    },
+    "header-secondary-menu": {
+      "type": "header-secondary-menu",
+      "settings": {
+        "secondary_menu": "secondary-menu",
+        "enable_country_selector": true,
+        "enable_language_selector": false
+      }
+    },
+    "ua_header": {
+      "type": "ua_header",
+      "blocks": {
+        "layout_0_UhDTCj": {
+          "type": "layout-0",
+          "settings": {
+            "title": "Wool Bedding",
+            "imageLink1Heading": "Up to 35% Off Bedding",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Shop Bedding",
+            "imageLink1LinkUrl": "shopify://collections/deluxe-bedding-collection",
+            "imageLink1Image": "shopify://shop_images/Bedding-Meganav-Spring.webp",
+            "image_alt": "A brunette lady stretching in bed, laying under a Woolroom duvet"
+          }
+        },
+        "layout_0_kcxFCR": {
+          "type": "layout-0",
+          "settings": {
+            "title": "Bed Linen",
+            "imageLink1Heading": "Up to 30% Off Bed Linen",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Shop Linen",
+            "imageLink1LinkUrl": "shopify://collections/linen-bundles",
+            "imageLink1Image": "shopify://shop_images/Spring-Meganav-Linens.webp",
+            "image_alt": "Bundle of neatly folded green bed linen, sat on a wooden bench."
+          }
+        },
+        "layout_0_EaT7BX": {
+          "type": "layout-0",
+          "settings": {
+            "title": "Bedding Bundles & Sets",
+            "imageLink1Heading": "35% Off Bedding Bundles",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Build Your Perfect Bundle",
+            "imageLink1LinkUrl": "shopify://collections/wool-bedding-bundles",
+            "imageLink1Image": "shopify://shop_images/Bundles-Meganav-Spring.webp",
+            "image_alt": "A blonde lady sitting on a mattress, with a pile of Woolroom bedding, including a duvet, pillows and mattress protector"
+          }
+        },
+        "layout_0_YBktNj": {
+          "type": "layout-0",
+          "settings": {
+            "title": "Mattresses & Beds",
+            "imageLink1Heading": "25% Off Mattresses",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Shop Mattresses",
+            "imageLink1LinkUrl": "shopify://collections/wool-mattresses",
+            "imageLink1Image": "shopify://shop_images/Blackwell-Mattress-4.jpg",
+            "image_alt": "A man hand teasing wool on top of a mattress, in Woolroom's factory"
+          }
+        },
+        "layout_0_yfPwPQ": {
+          "type": "layout-0",
+          "settings": {
+            "title": "Baby & Kids",
+            "imageLink1Heading": "25% Off Kids Bedding",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Shop Kids Bedding",
+            "imageLink1LinkUrl": "shopify://collections/kids-and-baby-wool-bedding",
+            "imageLink1Image": "shopify://shop_images/Kids-Meganav-Spring.webp",
+            "image_alt": "Image of a green Woolroom kids label sewn into the edge of a kids pillow"
+          }
+        },
+        "layout_0_GFwfKW": {
+          "type": "layout-0",
+          "settings": {
+            "title": "Accessories & Homewares",
+            "imageLink1Heading": "25% Off Throws & Blankets",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Shop Wool Throws",
+            "imageLink1LinkUrl": "shopify://collections/wool-accessories-blankets-throws",
+            "imageLink1Image": "shopify://shop_images/Accessories-Meganav-Spring.webp",
+            "image_alt": "A collection of blue, green, red, beige and yellow wool throws draped over a wooden banister in a home."
+          }
+        },
+        "layout_0_QEAjnr": {
+          "type": "layout-0",
+          "disabled": true,
+          "settings": {
+            "title": "Christmas",
+            "imageLink1Heading": "Order Today for Pre-Christmas Delivery",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Delivery Information",
+            "imageLink1LinkUrl": "shopify://pages/delivery-information",
+            "imageLink1Image": "shopify://shop_images/BLOG_THUMNAIL_800X800_5.png",
+            "image_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "layout_0_UhDTCj",
+        "layout_0_kcxFCR",
+        "layout_0_EaT7BX",
+        "layout_0_YBktNj",
+        "layout_0_yfPwPQ",
+        "layout_0_GFwfKW",
+        "layout_0_QEAjnr"
+      ],
+      "custom_css": [],
+      "settings": {
+        "menu": "main-menu",
+        "header_overlap": true,
+        "enable_light_mode": false
+      }
+    }
+  },
+  "order": [
+    "market-specific-css",
+    "mobile-menu",
+    "announcement-bar",
+    "custom_liquid_TRCJX4",
+    "header-secondary-menu",
+    "ua_header"
+  ]
+}

@@ -1,0 +1,419 @@
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+a:empty,
+ul:empty,
+dl:empty,
+div:empty,
+section:empty,
+article:empty,
+p:empty,
+h1:empty,
+h2:empty,
+h3:empty,
+h4:empty,
+h5:empty,
+h6:empty {
+  display: none;
+}
+
+html {
+  font-size: calc(var(--font-body-scale) * 62.5%);
+  box-sizing: border-box;
+  height: 100%;
+}
+
+body {
+  background-color: rgb(var(--color-base-background));
+  color: rgb(var(--color-base-text));
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--padding-sections-mobile);
+  flex: 1 0 auto;
+  min-height: 100%;
+  margin: 0;
+  font-size: var(--text-size-base);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-looser);
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: var(--font-body-weight);
+}
+
+@media only screen and (min-width: 750px) {
+  body {
+    font-size: var(--text-size-xs);
+    line-height: var(--leading-looser);
+    padding: 0 var(--padding-sections-desktop);
+  }
+}
+
+::selection {
+  background-color: rgba(var(--color-base-text), 0.2);
+}
+
+h1,
+.h1,
+h2,
+.h2 {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-looser);
+}
+
+h1,
+.h1 {
+  font-size: calc(var(--font-heading-scale) * var(--text-size-2xl));
+}
+
+@media only screen and (min-width: 750px) {
+  h1,
+  .h1 {
+    font-size: calc(var(--font-heading-scale) * var(--text-size-3xl));
+  }
+}
+
+h2,
+.h2 {
+  font-size: calc(var(--font-heading-scale) * var(--text-size-xl));
+}
+
+@media only screen and (min-width: 750px) {
+  h2,
+  .h2 {
+    font-size: calc(var(--font-heading-scale) * var(--text-size-2xl));
+  }
+}
+
+.skip-to-content-link:focus {
+  z-index: 9999;
+  position: inherit;
+  overflow: auto;
+  width: auto;
+  height: auto;
+  clip: auto;
+}
+
+.link {
+  cursor: pointer;
+  display: inline-block;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+  padding: var(--space-3);
+  font-size: var(--text-size-xs);
+  line-height: var(--leading-looser);
+  text-decoration: underline;
+  color: rgb(var(--color-base-outline-button-labels));
+}
+
+.link:hover {
+  color: rgba(var(--color-base-outline-button-labels), 0.75);
+}
+
+.button {
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: none;
+  padding: var(--space-3) var(--space-6);
+  text-decoration: none;
+  background-color: rgb(var(--color-base-brand));
+  box-shadow: 0 0 0 0.1rem rgb(var(--color-base-brand));
+  color: rgb(var(--color-base-solid-button-labels));
+  min-width: 12rem;
+  height: auto;
+  font-size: var(--text-size-base);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-looser);
+}
+
+.button::selection {
+  background-color: rgba(var(--color-base-solid-button-labels), 0.3);
+}
+
+.button:hover {
+  box-shadow: 0 0 0 0.2rem rgb(var(--color-base-brand));
+}
+
+.button--secondary {
+  color: rgb(var(--color-base-outline-button-labels));
+  box-shadow: 0 0 0 0.1rem rgb(var(--color-base-outline-button-labels));
+  background-color: transparent;
+}
+
+.button--secondary::selection {
+  background-color: rgba(var(--color-base-outline-button-labels), 0.3);
+}
+
+.button--secondary:hover {
+  box-shadow: 0 0 0 0.2rem rgb(var(--color-base-outline-button-labels));
+}
+
+.gift-card {
+  padding-bottom: var(--space-7);
+}
+
+.gift-card__title {
+  text-align: center;
+  word-break: break-word;
+  padding: var(--space-8) 0 var(--space-4);
+}
+
+@media only screen and (min-width: 990px) {
+  .gift-card__title {
+    padding: var(--space-12) 0 var(--space-5);
+  }
+}
+
+.gift-card__image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: rgb(var(--color-base-background));
+  margin-bottom: var(--space-2);
+  margin: 0 auto;
+}
+
+@media only screen and (min-width: 750px) {
+  .gift-card__image-wrapper {
+    margin-bottom: 0;
+    width: 40rem;
+  }
+}
+
+.gift-card__image {
+  max-width: 100%;
+  padding: 0 var(--padding-sections-mobile);
+  height: auto;
+  object-fit: scale-down;
+  max-height: 26rem;
+}
+
+@media only screen and (min-width: 750px) {
+  .gift-card__image {
+    padding: 0;
+  }
+}
+
+.gift-card__heading {
+  font-weight: 400;
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.gift-card__price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0rem 1rem;
+  justify-content: center;
+  font-size: var(--text-size-base);
+  font-weight: 400;
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-looser);
+  margin-top: var(--space-8);
+  opacity: 0.85;
+}
+
+.gift-card__price h1 {
+  margin: 0;
+}
+
+.gift-card__price > p:first-child {
+  margin-bottom: var(--space-2);
+}
+
+@media only screen and (min-width: 750px) {
+  .gift-card__price {
+    font-size: var(--text-size-base);
+  }
+}
+
+.gift-card__label:not(.badge) {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.gift-card__number {
+  background-color: transparent;
+  border: none;
+  color: rgb(var(--color-base-text));
+  font-size: var(--text-size-base);
+  font-weight: 400;
+  line-height: var(--leading-looser);
+  text-align: center;
+  width: 100%;
+  margin-bottom: var(--space-2);
+}
+
+@media only screen and (min-width: 750px) {
+  .gift-card__number {
+    font-size: var(--text-size-base);
+  }
+}
+
+.gift-card__text {
+  margin-bottom: var(--space-8);
+  opacity: 0.7;
+  text-align: center;
+}
+
+.gift-card__shop-name {
+  text-align: center;
+}
+
+.gift-card__information {
+  text-align: center;
+  margin-top: var(--space-6);
+}
+
+.gift-card__label {
+  font-size: var(--text-size-xs);
+  letter-spacing: var(--tracking-wide);
+  font-weight: 500;
+  display: inline;
+  margin-left: var(--space-2);
+}
+
+.badge {
+  border: 1px solid transparent;
+  margin: var(--space-4) 0 var(--space-2) var(--space-2);
+  border-radius: var(--space-8);
+  display: inline-block;
+  font-size: var(--text-size-xs);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-looser);
+  padding: var(--space-3) var(--space-3);
+  text-align: center;
+  background-color: rgb(var(--color-base-background));
+  border-color: rgba(var(--color-base-text), 0.04);
+  color: rgb(var(--color-base-text));
+}
+
+.badge--inverse {
+  background-color: rgb(var(--color-base-text));
+  border-color: rgb(var(--color-base-text));
+  color: rgb(var(--color-base-background));
+}
+
+.caption-large {
+  font-size: var(--text-size-s);
+  line-height: var(--leading-looser);
+  letter-spacing: var(--tracking-wide);
+}
+
+.gift-card__copy-code {
+  margin-bottom: var(--space-4);
+}
+
+.gift-card__qr-code {
+  margin-top: var(--space-6);
+}
+
+@media only screen and (min-width: 750px) {
+  .gift-card__qr-code {
+    margin-top: var(--space-10);
+  }
+}
+
+.gift-card__qr-code img {
+  margin: 0 auto;
+}
+
+.gift_card__apple-wallet {
+  line-height: var(--leading-none);
+  display: block;
+  margin-bottom: var(--space-10);
+}
+
+.gift-card__buttons {
+  display: flex;
+  flex-direction: column;
+  max-width: 25rem;
+  flex-wrap: wrap;
+  margin: var(--space-8) auto 0;
+  padding-bottom: var(--space-16);
+}
+
+.gift-card__buttons > .button:first-child {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+/*
+  Focus ring - default (with offset)
+*/
+
+/* Fallback - for browsers that don't support :focus-visible, a fallback is set for :focus */
+*:focus {
+  outline: 0;
+  box-shadow: none;
+}
+
+*:focus-visible {
+  outline: 0.2rem solid rgba(var(--color-base-text), 0.5);
+  outline-offset: 0.3rem;
+  box-shadow: 0 0 0 0.3rem rgb(var(--color-base-background)), 0 0 var(--space-3) var(--space-3) rgba(var(--color-base-text), 0.3);
+}
+
+/* Fallback - for browsers that don't support :focus-visible, a fallback is set for :focus */
+.focused,
+.no-js *:focus {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0.3rem;
+  box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 var(--space-3) var(--space-3) rgba(var(--color-foreground), 0.3);
+}
+
+.button:focus-visible {
+  box-shadow: 0 0 0 0.1rem rgb(var(--color-base-brand)), 0 0 0 0.3rem rgb(var(--color-base-background)), 0 0 var(--space-3) var(--space-3) rgba(var(--color-base-text), 0.3);
+}
+
+/* Negate the fallback side-effect for browsers that support :focus-visible */
+.no-js *:focus:not(:focus-visible) {
+  outline: 0;
+  box-shadow: none;
+}
+
+.button:focus {
+  box-shadow: 0 0 0 0.1rem rgb(var(--color-base-brand)), 0 0 0 0.3rem rgb(var(--color-base-background)), 0 0 var(--space-3) var(--space-3) rgba(var(--color-base-text), 0.3);
+}
+
+.button--secondary:focus-visible {
+  box-shadow: 0 0 0 0.1rem rgb(var(--color-base-outline-button-labels)), 0 0 0 0.3rem rgb(var(--color-base-background)), 0 0 var(--space-3) var(--space-3) rgba(var(--color-base-text), 0.3);
+}
+
+.button--secondary:focus {
+  box-shadow: 0 0 0 0.1rem rgb(var(--color-base-outline-button-labels)), 0 0 0 0.3rem rgb(var(--color-base-background)), 0 0 var(--space-3) var(--space-3) rgba(var(--color-base-text), 0.3);
+}
+
+.form__message {
+  align-items: center;
+  display: flex;
+  font-size: var(--text-size-xs);
+  line-height: var(--leading-looser);
+  margin-top: var(--space-2);
+  justify-content: center;
+}
+
+.form__message .icon {
+  flex-shrink: 0;
+  height: var(--space-3);
+  margin-right: var(--space-3);
+  width: var(--space-3);
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+}

@@ -1,0 +1,443 @@
+{% liquid
+  assign serif_stack = ', Times, serif'
+  assign sans_serif_stack = ', Helvetica, Arial, sans-serif'
+  assign settings_body_font = settings.body_font
+  assign settings_heading_font = settings.heading_font
+
+  for object in shop.metaobjects['fontface']values
+    assign stack = sans_serif_stack
+    if object.typeface_category == 'serif'
+      assign stack = serif_stack
+    endif
+    if object.font_family == settings_body_font
+      assign body_font_typeface = settings_body_font | append: stack
+    elsif object.font_family == settings_heading_font
+      assign heading_font_typeface = settings_heading_font | append: stack
+    endif
+  endfor
+%}
+
+{% capture font_face %}
+  {% for object in shop.metaobjects['fontface'].values %}
+    @font-face {
+      font-family: '{{ object.font_family }}';
+      src: url({{ object.woff_2.value.url }}) format('woff2'),
+          url({{ object.woff.value.url }}) format('woff');
+      font-weight: {{ object.weight }};
+      font-style: {{ object.style }};
+      font-display: swap;
+    }
+  {% endfor %}
+{% endcapture %}
+
+{% capture font_face_preload %}
+  {% for object in shop.metaobjects['fontface'].values %}
+    <link rel="preload" as="font" href="{{ object.woff_2.value.url }}" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="{{ object.woff.value.url }}" type="font/woff" crossorigin>
+  {% endfor %}
+{% endcapture %}
+
+{% style %}
+  {{ font_face }}
+
+  :root {
+    {% comment %}
+        _animation
+        Use whenever animation occurs
+    {% endcomment %}
+
+    --duration-short: 100ms;
+    --duration-default: 200ms;
+    --duration-medium: 350ms;
+    --duration-long: 500ms;
+    --duration-extreme: 1000ms;
+
+    {% comment %}
+        _typography
+        Global type settings
+    {% endcomment %}
+
+    --font-body-scale: 1;
+    --font-heading-scale: 1;
+
+    --text-size-5xl: 7rem;
+    --text-size-4xl: 6.4rem;
+    --text-size-3xl: 4.8rem;
+    --text-size-2xl: 3.2rem;
+    --text-size-xl: 2.4rem;
+    --text-size-lg: 2rem;
+    --text-size-md: 1.8rem;
+    --text-size-base: 1.6rem;
+    --text-size-s: 1.4rem;
+    --text-size-xs: 1.2rem;
+    --text-size-xxs: 1rem;
+
+    --font-weight-thin: 100;
+    --font-weight-extra-light: 200;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semi-bold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extra-bold: 800;
+    --font-weight-black: 900;
+
+    --font-style-normal: normal;
+    --font-style-italic: italic;
+    --font-style-oblique: oblique;
+    --font-style-initial: initial;
+    --font-style-inherit: inherit;
+
+    --font-body-family: {{ body_font_typeface }};
+    --font-body-style: var(--font-style-normal);
+    --font-body-weight: var(--font-weight-normal);
+    --font-body-weight-bold: var(--font-weight-semi-bold);
+
+    --font-heading-family: {{ heading_font_typeface }};
+    --font-heading-style: var(--font-style-normal);
+    --font-heading-weight: var(--font-weight-normal);
+
+    {% comment %} letter-spacing {% endcomment %}
+
+    --tracking-tighter: -0.025rem;
+    --tracking-tight:  -0.015rem;
+    --tracking-normal: 0;
+    --tracking-wide: 0.06rem;
+    --tracking-wider: 0.11rem;
+    --tracking-extra-wide: 1.3px;
+
+    {% comment %} line-height {% endcomment %}
+
+    --leading-none: 0;
+
+    --leading-tighter: 0.6;
+    --leading-tight: 0.8;
+    --leading-normal: 1.0;
+    --leading-loose: 1.2;
+    --leading-looser: 1.5;
+    --leading-loosest: 1.8;
+
+    {% comment %}
+        _layout
+        Values for margin, padding, grids
+    {% endcomment %}
+
+    --space--40: -8.0rem;
+    --space--32: -6.4rem;
+    --space--24: -4.8rem;
+    --space--20: -4.0rem;
+    --space--4: -0.8rem;
+
+    --space-0: 0.0rem;
+    --space-1: 0.2rem;
+    --space-2: 0.4rem;
+    --space-3: 0.6rem;
+    --space-4: 0.8rem;
+    --space-5: 1.0rem;
+    --space-6: 1.2rem;
+    --space-7: 1.4rem;
+    --space-8: 1.6rem;
+    --space-9: 1.8rem;
+    --space-10: 2.0rem;
+    --space-11: 2.2rem;
+    --space-12: 2.4rem;
+    --space-13: 2.6rem;
+    --space-14: 2.8rem;
+    --space-15: 3.0rem;
+    --space-16: 3.2rem;
+    --space-17: 3.4rem;
+    --space-18: 3.6rem;
+    --space-19: 3.8rem;
+    --space-20: 4.0rem;
+    --space-21: 4.2rem;
+    --space-22: 4.4rem;
+    --space-23: 4.6rem;
+    --space-24: 4.8rem;
+    --space-25: 5.0rem;
+    --space-26: 5.2rem;
+    --space-27: 5.4rem;
+    --space-28: 5.6rem;
+    --space-29: 5.8rem;
+    --space-30: 6rem;
+    --space-31: 6.2rem;
+    --space-32: 6.4rem;
+    --space-33: 6.6rem;
+    --space-34: 6.8rem;
+    --space-35: 7.0rem;
+    --space-36: 7.2rem;
+    --space-37: 7.4rem;
+    --space-38: 7.6rem;
+    --space-39: 7.8rem;
+    --space-40: 8.0rem;
+    --space-41: 8.2rem;
+    --space-42: 8.4rem;
+    --space-43: 8.6rem;
+    --space-44: 8.8rem;
+    --space-45: 9.0rem;
+    --space-46: 9.2rem;
+    --space-47: 9.4rem;
+    --space-48: 9.6rem;
+    --space-49: 9.8rem;
+    --space-50: 10.0rem;
+    --space-51: 10.2rem;
+    --space-52: 10.4rem;
+    --space-53: 10.6rem;
+    --space-54: 10.8rem;
+    --space-55: 11.0rem;
+    --space-56: 11.2rem;
+    --space-57: 11.4rem;
+    --space-58: 11.6rem;
+    --space-59: 11.8rem;
+    --space-60: 12.0rem;
+    --space-61: 12.2rem;
+    --space-62: 12.4rem;
+
+    --space-offset-1: 0.5rem;
+    --space-offset-2: 1.0rem;
+    --space-offset-3: 1.5rem;
+    --space-offset-4: 2.0rem;
+    --space-offset-5: 2.5rem;
+    --space-offset-6: 3.0rem;
+    --space-offset-7: 3.5rem;
+    --space-offset-8: 4.0rem;
+    --space-offset-9: 4.5rem;
+    --space-offset-10: 5.0rem;
+    --space-offset-11: 5.5rem;
+
+    --space-pixel: 1px;
+
+    --logo-width: 23.2rem;
+
+    --drawer-width: 50rem;
+
+    --page-width: {{ settings.page_width | divided_by: 10 }}rem;
+
+    {% if settings.page_width_full == true %}
+      --page-width: 100%;
+    {% endif %}
+    --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
+
+    --layout-max-width: {{ settings.page_width | divided_by: 10 }}rem;
+    --layout-max-width-narrow: {{ settings.page_width_narrow | divided_by: 10 }}rem;
+    --layout-max-width-wide:  {{ settings.page_width_wide | divided_by: 10 }}rem;
+
+    --padding-sections-desktop: var(--space-40);
+    --padding-sections-tablet: var(--space-20);
+    --padding-sections-mobile: var(--space-12);
+
+    --padding-sections: var(--padding-sections-mobile);
+    @media (min-width: 750px) {
+      --padding-sections: var(--padding-sections-tablet);
+    }
+    @media (min-width: 990px) {
+      --padding-sections: var(--padding-sections-desktop);
+    }
+
+    --grid-desktop-vertical-spacing: var(--space-12);
+    --grid-desktop-horizontal-spacing: var(--space-12);
+    --grid-mobile-vertical-spacing: var(--space-6);
+    --grid-mobile-horizontal-spacing: var(--space-6);
+
+    --hero-banner-blog-mobile: 33rem;
+    --hero-banner-blog: 66rem;
+    --hero-banner-mobile: 39rem;
+    --hero-banner: 72rem;
+
+    --mobile-search-bar-height: 4.5rem;
+    --ann-secondary-header-height: 194px;
+    --ann-secondary-header-height-mobile: 86px;
+
+
+    {% comment %}
+        _colours
+        Master colour list. Add more if you need.
+    {% endcomment %}
+
+    /* Primary Colours */
+    --color-green: 51, 130, 108; /* #33826c */
+    --color-dark-green: 61, 82, 77; /* #3D524D */
+    --color-dark-sage: 118, 153, 144; /* #769990 */
+    --color-light-sage: 176, 188, 163; /* #B0BCA3 */
+    --color-rusty-nude: 227, 211, 193; /* #E3D3C1 */
+    --color-clay: 188, 174, 155; /* #BCB89B */
+    --color-clay-light: 251, 250, 248; /* #FBFAF8 */
+    --color-clay-stroke: 242, 239, 232; /* #F2EFE8 */
+    --color-granary-grey: 63, 63, 63; /* #3F3F3F */
+    --color-red-wine: 153, 68, 68; /* #994444 */
+    --color-custom-divider: 188, 174, 155; /* #BCAE9B; */
+
+    /* Secondary Colours */
+    --color-light-grey: 169, 169, 169; /* #A9A9A9 */
+
+    /* Theme colours */
+    --color-base-dark: 0,0,0; /* #3f3f3f */
+    --color-base-light: 255,255,255; /* #FFFFFF */
+
+    --color-base-text: 38,38,38; /* #3f3f3f */
+    --color-shadow: var(--color-base-dark); /* #3f3f3f */
+
+    --color-base-background: var(--color-base-light);
+
+    --color-base-brand: var(--color-dark-green);
+    --color-base-brand-secondary: var(--color-dark-sage);
+    --color-base-brand-tertiary: var( --color-light-sage);
+    --color-base-brand-quaternary: var(--color-rusty-nude);
+    --color-base-brand-quinary: var(--color-granary-grey);
+    --color-base-brand-septenary: var(--color-clay);
+    --color-base-brand-septenary-light: var(--color-clay-light);
+    --color-base-brand-septenary-stroke: var(--color-clay-stroke);
+
+
+    --color-base-solid-button-labels: var(--color-base-light);
+    --color-base-outline-button-labels: var(--color-base-dark);
+
+    --color-border: var(--color-base-dark);
+    --color-table-border: var(--color-base-dark);
+
+    --payment-terms-background-color: var(--color-base-light);
+
+    --color-base-brand-error: var(--color-red-wine);
+    --color-base-brand-sale: var(--color-red-wine);
+
+    --color-icons: var(--color-base-dark);
+
+    --checkbox-background: var(--color-base-dark);
+    --checkbox-foreground: var(--color-base-light);
+
+    --color-off-white: 245, 245, 245;
+
+    {% comment %}
+        _user interface settings
+        For cards, popups and drawers
+    {% endcomment %}
+
+    --badge-corner-radius: 0rem;
+
+    --media-padding: 0rem;
+    --media-border-opacity: 0.2;
+    --media-border-width: var(--space-pixel);
+    --media-radius: 0rem;
+    --media-shadow-opacity: 0;
+    --media-shadow-horizontal-offset: 0;
+    --media-shadow-vertical-offset: 0;
+    --media-shadow-blur-radius: 0;
+    --media-shadow-visible: 0;
+
+    --card-image-padding: 0rem;
+    --card-corner-radius: 0rem;
+    --card-text-alignment: left;
+    --card-border-width: 0rem;
+    --card-border-opacity: 0;
+    --card-shadow-opacity: 0;
+    --card-shadow-visible: 0;
+    --card-shadow-horizontal-offset: 0rem;
+    --card-shadow-vertical-offset: 0rem;
+    --card-shadow-blur-radius: 0rem;
+
+
+
+    --popup-border-width: var(--space-pixel);
+    --popup-border-opacity: 0.1;
+    --popup-corner-radius: 0rem;
+    --popup-shadow-opacity: 0;
+    --popup-shadow-horizontal-offset: 0rem;
+    --popup-shadow-vertical-offset: 0rem;
+    --popup-shadow-blur-radius: 0rem;
+
+    --drawer-border-width: var(--space-pixel);
+    --drawer-border-opacity: 0.1;
+    --drawer-shadow-opacity: 0;
+    --drawer-shadow-horizontal-offset: 0rem;
+    --drawer-shadow-vertical-offset: 0rem;
+    --drawer-shadow-blur-radius: 0rem;
+
+    --inputs-radius: 2px;
+    --inputs-border-width: var(--space-pixel);
+    --inputs-border-opacity: 0.55;
+    --inputs-shadow-opacity: 0;
+    --inputs-shadow-horizontal-offset: 0rem;
+    --inputs-margin-offset: 0rem;
+    --inputs-shadow-vertical-offset: 0rem;
+    --inputs-shadow-blur-radius: 0rem;
+    --inputs-radius-outset: 0rem;
+
+    --variant-pills-radius: var(--space-8);
+    --variant-pills-border-width: var(--space-pixel);
+    --variant-pills-border-opacity: 0.55;
+    --variant-pills-shadow-opacity: 0;
+    --variant-pills-shadow-horizontal-offset: 0rem;
+    --variant-pills-shadow-vertical-offset: 0rem;
+    --variant-pills-shadow-blur-radius: 0rem;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  html {
+    box-sizing: border-box;
+    font-size: calc(var(--font-body-scale) * 62.5%);
+    height: 100%;
+  }
+
+  body {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: 100%;
+    min-height: 100%;
+    margin: 0;
+    font-size: var(--text-size-base);
+    letter-spacing: var(--tracking-normal);
+    line-height: var(--leading-loose);
+    font-family: var(--font-body-family);
+    font-style: var(--font-body-style);
+    font-weight: var(--font-body-weight);
+  }
+
+  .drawer:not(.animate) {
+    visibility: hidden;
+    height:0;
+  }
+
+  {% liquid
+    for colour in colour_group_arr
+      assign colour_pair = colour | split: '='
+      assign colour_title_group = colour_pair[0] | split: ':'
+      assign colour_title = colour_title_group[1]
+
+      echo '.color-' | append: colour_title | append: ' { '
+        echo '--color-button: var(--color-' | append: colour_title | append: ');'
+        echo '--color-button-text: var(--color-base-light);'
+        echo '--color-link: var(--color-base-light);'
+
+        echo '--color-foreground: var(--color-' | append: colour_title | append: ');'
+        echo '--color-background: var(--color-' | append: colour_title | append: ');'
+        echo '--color-card-hover: var(--color-base-solid-button-labels);'
+
+        echo '--grid-background-color: var(--color-' | append: colour_title | append: ');'
+        echo '--text-color: var(--color-' | append: colour_title | append: ');'
+        echo '--color-icons: var(--color-' | append: colour_title | append: ');'
+        echo 'color: rgb(var(--color-' | append: colour_title | append: '));'
+        echo 'fill: rgb(var(--color-' | append: colour_title | append: '));'
+      echo ' } '
+
+      echo '.color-' | append: colour_title | append: '.button--secondary { '
+        echo '--color-button-text: var(--color-' | append: colour_title | append: ');'
+        echo '--color-button: transparent;'
+        echo '--color-button-border-color: var(--color-' | append: colour_title | append: ');'
+      echo ' } '
+
+      echo '.bg-' | append: colour_title | append: ' { '
+        echo 'background-color: ' | append: 'rgb(var(--color-' | append: colour_title | append: '));'
+      echo ' } '
+
+      echo '.border-' | append: colour_title | append: ' { '
+        echo '--color-border: ' | append: color_rgb | append: ';'
+      echo ' } '
+    endfor
+  %}
+{% endstyle %}
+
+{{ font_face_preload }}

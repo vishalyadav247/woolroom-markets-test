@@ -1,0 +1,141 @@
+<script src="{{ 'ua_countdown-timer.js' | asset_url }}" defer></script>
+{{ 'ua_countdown-timer.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign announcement_tag = 'div'
+  if url != blank
+    assign announcement_tag = 'a'
+  endif
+
+  assign input_datetime = countdown_end_date
+  assign formatted_datetime = input_datetime | replace: '/', '-'
+  assign target_time = formatted_datetime | date: '%s'
+  assign now = 'now' | date: '%s'
+  assign hide_block = false
+  assign block_is_countdown = false
+
+  if enable_countdown_timer == 'true'
+    assign block_is_countdown = true
+  endif
+  assign hide_when_complete = false
+  if hide_when_complete == 'true'
+    assign hide_when_complete = true
+  endif
+
+  if now > target_time
+    assign hide_block = true
+  else
+    assign hide_block = false
+  endif
+-%}
+
+{% style %}
+  {% if hide_block and block_is_countdown and hide_when_complete %}
+    #{{ id }}.pdp__info--banner {
+      display: none;
+    }
+  {% endif %}
+  #{{ id }}.pdp__info--banner a {
+    text-decoration: none;
+  }
+  #{{ id }}.pdp__info--banner countdown-timer {
+    column-gap: var(--space-2);
+    row-gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  #{{ id }}.pdp__info--banner .pdp__info--banner--item span,
+  #{{ id }}.pdp__info--banner .pdp__info--banner--item clock * {
+    font-size: var(--text-size-xs);
+    font-weight: var(--font-weight-semi-bold);
+    line-height: 14px;
+  }
+  #{{ id }}.pdp__info--banner .pdp__info--banner--item clock {
+    line-height: 14px;
+  }
+  #{{ id }}.pdp__info--banner {
+    border-radius: 3px;
+  }
+  #{{ id }}.pdp__info--banner .pdp__info--banner--item {
+    padding: var(--space-6) var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    justify-content: center;
+    align-items: center;
+  }
+  #{{ id }}.pdp__info--banner .pdp__info--banner--item span {
+    font-weight: var(--font-weight-semi-bold);
+    text-align: center;
+    text-wrap: balance;
+  }
+  #{{ id }}.pdp__info--banner .pdp__info--banner--item[data-ended='true'] .countdown__heading--before,
+  #{{ id }}.pdp__info--banner .pdp__info--banner--item[data-ended='true'] .countdown__heading--after {
+    display: none;
+  }
+{% endstyle %}
+
+<div
+  id="{{ id }}"
+  class="pdp__info--banner"
+  role="region"
+  aria-label="{{ 'sections.header.announcement' | t }}"
+  style="background-color: {{ background_color }};"
+>
+  <{{ announcement_tag }}
+    class="pdp__info--banner--container"
+    {% if url != blank %}
+      href="{{ url }}"
+    {% endif %}
+  >
+    {%- if block_is_countdown == false -%}
+      <div class="pdp__info--banner--item">
+        {%- if url != blank -%}
+          <a
+            href="{{ url }}"
+            class="pdp__info--banner__link link link--text focus-inset animate-arrow"
+          >
+        {%- endif -%}
+        {%- if url != blank -%}
+          </a>
+        {%- endif -%}
+        <span class="pdp__info--banner__message">
+          <span style="color: {{ text_color }};" class="countdown__heading rte">{{ text }}</span>
+        </span>
+      </div>
+    {%- else -%}
+      <div
+        class="pdp__info--banner--item"
+      >
+        <span class="pdp__info--banner__message" style="color: {{ text_color }};">
+          {%- if countdown_end_date != blank -%}
+            <countdown-timer
+              data-end-date="{{ countdown_end_date }}"
+              data-hide-when-ended="{{ hide_when_complete }}"
+            >
+              <span class="countdown__heading countdown__heading--before rte">
+                {{- text_before -}}
+              </span>
+              <ended-content>
+                {%- if countdown_end_text != blank -%}
+                  <span class="countdown__heading">{{ countdown_end_text }}</span>
+                {%- endif -%}
+              </ended-content>
+              <clock style="color: {{ block.settings.announcement_text }}">
+                <days data-title="d"></days>
+                <hours data-title="h"></hours>
+                <minutes data-title="m"></minutes>
+                <seconds data-title="s"></seconds>
+              </clock>
+              <span class="countdown__heading countdown__heading--after">
+                {{- text_after -}}
+              </span>
+            </countdown-timer>
+          {% else %}
+            {{ text }}
+          {%- endif -%}
+        </span>
+      </div>
+    {%- endif -%}
+  </{{ announcement_tag }}>
+</div>

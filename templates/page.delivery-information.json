@@ -1,0 +1,232 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "Delivery",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/delivery-banner_511e285f-656f-47dd-997d-770179240ad6.jpg",
+        "image_mobile": "shopify://shop_images/delivery-banner-mobile.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_XPghfq": {
+      "type": "rich-text",
+      "blocks": {
+        "content_nmNYKK": {
+          "type": "content",
+          "name": "Delay Delivery",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><strong>Delivery Notice as of the 13/03/2026</strong></p><p>We're currently juggling a mountain of orders due to the exceptionally busy period, so dispatch might take a little longer than usual. Our team is on it, making sure your order gets to you as quickly as possible.</p><p>You'll get a tracking email as soon as your order is on its way, and you can always check your account page for the latest updates.</p><p>Thanks so much for your patience, your understanding, and for supporting thoughtfully made, natural sleep products. It won't be long now until you're sleeping better, naturally!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_nmNYKK"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "rich_text_qtkBwh": {
+      "type": "rich-text",
+      "blocks": {
+        "content_nEFBCK": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<ul><li><strong>FREE DELIVERY FOR ALL UK ORDERS OVER £50 </strong>(excludes Ottoman storage boxes when purchased without a bed).</li><li><strong>FREE TWO-MAN DELIVERY TO YOUR ROOM OF CHOICE ON BEDS & MATTRESSES*</strong></li></ul><p>(Charges apply for international deliveries. See our chart below.)</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_nEFBCK"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_bFXr9z": {
+      "type": "rich-text",
+      "blocks": {
+        "content_3ENfNY": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Standard Items (bedding, interiors etc...)</h2><p>We use a DPD Local service for UK deliveries so that your orders will arrive as quickly as possible. When placing your order or creating an account your mobile phone number and email should be supplied so we can keep you updated with your latest delivery information. When receiving delivery notifications, you may be given additional options such as leaving your parcel in a safe place, drop off to a pick up shop or rearranging a suitable delivery time. Please note that these options are offered by the courier (usually free of charge) for your convenience.</p><p>All orders are sent out on a fully tracked service via DPD Local. This is for UK mainland orders only, other regions may be a couple of days longer.</p><p>Please note that orders left in your chosen safe place are your responsibility and Woolroom will not reimburse or replace these orders if lost, stolen or damaged.</p><h2>Beds & Mattresses</h2><p><strong>Please Note: Our made to order mattresses, along with all divans and headboards, are subject to a lead time of approximately 4 to 5 weeks. Upholstered bedsteads are made bespoke, and therefore can take 8-10 weeks. </strong></p><p><strong>(We maintain stock of our Beulah, Hebridean, and Standen mattresses in a regular tension across Single, Double, King, and Super King (Not Standen) sizes, with a delivery time of 2-3 working weeks) </strong><br/></p><p>A special two-man service is used to deliver our beds and mattresses to ensure quality of service</p><p><strong>(We use Rhenus & DX as our delivery partners)</strong>. </p><p>As standard, all beds and mattresses will be delivered to a room of your choice (excludes Woolly Mattress Toppers and Junior Mattresses, which are delivered to the door only), unpackaged and assembled (where applicable) and all packaging taken away. This is a free service, but a small charge may apply for certain postcode areas. The delivery service offered is to the first floor only. Our delivery team can deliver to additional floors however this will come at an additional cost. Please get in touch with us for a quote to deliver to a room above the first floor.</p><p><strong>Please note: You will get the option to pick the date you would like it delivered, however we do recommend staying in all day on the chosen delivery date to avoid a failed delivery.</strong></p><p>Please ensure that the mattress or bed you are ordering is able to fit into your property. In the event of a failed delivery, once confirmed with the courier, due to reasons out of Woolroom's control we will have to incur a charge of £100 to cover the cost of the failed delivery which will be taken from the refund or charged before the delivery is rearranged. If you need assistance with specific dimensions of the products you'd like to order please reach out to our customer service team who will be able to assist.For a small additional charge, we can even remove and responsibly recycle a like-for-like product.</p><p>Please note: Beds & mattresses are available for UK mainland delivery at no additional cost. If you are requiring delivery overseas then we are able to do this at an additional cost depending on location. Please contact us for a delivery quote on 01780 461217 or email toinfo@thewoolroom.com. 100 night guarantees would also not be applicable for overseas mattress orders.</p><h2>International Delivery</h2><p>We use either DPD, DHL or FedEx for our international order. Shipping times and charges will vary dependent on destination and weight. Delivery charges are calculated at the checkout based on combined product weight and destination. If you believe your order is being delayed you can either contact the courier directly or contact us for more information.</p><h2>EU Deliveries, VAT and Customs Charges</h2><p>We are pleased to be able to deliver to customers across the 27 EU member states again.</p><p>Due to current EU regulations, we accept EU orders with a value over €150. For these orders, UK VAT is removed at checkout.</p><p>Your order will be shipped using our delivery partner DPD. Before delivery, DPD will contact you directly to collect any VAT due at your local VAT rate, along with any applicable import duties required by your destination country.</p><p>At checkout, once you enter your delivery address, you will see whether UK VAT has been removed from your order total. Please note that <strong>customs duties cannot be calculated or confirmed by Woolroom at checkout</strong>, as these are set by local authorities and are determined once the shipment reaches your country.</p><p>Any taxes, VAT, or customs charges applied after dispatch are imposed by local legislation and are outside of Woolroom’s control. These charges are payable by the recipient.</p><p>If your order is being delivered to another person, please ensure they are aware they may be required to pay these charges on delivery.</p><p>If an order is refused or delivery fails due to unpaid charges, a return handling fee of up to 20% of the order value will be deducted from the refund.</p><h2>Other Delivery Information</h2><ul><li>We make every effort to deliver goods within the estimated timescales. However, delays are occasionally inevitable due to unforeseen factors. We shall be under no liability for any delay or failure to deliver the goods or otherwise perform any obligation as specified in these terms and conditions if the same is wholly or partly caused whether directly or indirectly by circumstances beyond our reasonable control</li><li> All UK orders automatically have free  delivery as standard if over £50. International order delivery fees vary, please see the price calculated at checkout or use our chart below.</li><li>As our merchandise is 'of reasonable value', we have chosen a delivery service which requires a signature on delivery. Please bear this in mind when placing your order.</li><li>On occasions we reserve the right to ship items with DHL and Royal Mail at our discretion, we will always chose the service we feel will benefit the customer the most.</li><li>In the unlikely event of goods not being delivered within 15 working days from the despatch date, customers should advise us. We will make every effort to locate the goods and if necessary, send a replacement at our expense, or provide a full refund.</li><li>If the goods arrive damaged in any way, customers should contact us within 3 working days of receipt and return the goods within 7 working days. We will send a replacement upon confirmation that the damaged goods have been returned.</li><li>Risk of loss and damage of goods passes to you on the date when the goods are delivered or on the date of first attempted delivery by us.</li><li>Time of delivery shall not be of the essence of the contract.</li></ul><h2>Delivery Charges</h2><p>Please note: sprung mattress toppers, mattresses, divans, beds, bedsteads, ottomans & headboards are deliverable to UK Mainland only. For more information please contact our Customer Services team.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_3ENfNY"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_xpNgri": {
+      "type": "rich-text",
+      "blocks": {
+        "content_bPtnwa": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Standard Items (bedding, interiors etc...)</h2><p>For all orders we deliver on a next working day service when ordered before 2pm<strong>.</strong></p><p>We use a DPD Local service for UK deliveries so that your orders will arrive as quickly as possible. When placing your order or creating an account your mobile phone number and email should be supplied so we can keep you updated with your latest delivery information. When receiving delivery notifications, you may be given additional options such as leaving your parcel in a safe place, drop off to a pick up shop or rearranging a suitable delivery time. Please note that these options are offered by the courier (usually free of charge) for your convenience.</p><p>All orders are sent out on a fully tracked service via DPD Local. This is for UK mainland orders only, other regions may be a couple of days longer.</p><p>Please note that orders left in your chosen safe place are your responsibility and Woolroom will not reimburse or replace these orders if lost, stolen or damaged.</p><h2>Beds & Mattresses</h2><p><strong>Please Note: Our made to order mattresses, along with all divans and headboards, are subject to a lead time of approximately 4 to 5 weeks. Upholstered bedsteads are made bespoke, and therefore can take 8-10 weeks. </strong></p><p><strong>(We maintain stock of our Beulah, Hebridean, and Standen mattresses in a regular tension across Single, Double, King, and Super King (Not Standen) sizes, with a delivery time of 1-2 working weeks)</strong></p><p>A special two-man service is used to deliver our beds and mattresses to ensure quality of service</p><p><strong>(We use Rhenus as our delivery partner)</strong>. </p><p>As standard, all beds and mattresses will be delivered to a room of your choice (excludes Woolly Mattress Toppers and Junior Mattresses, which are delivered to the door only), unpackaged and assembled (where applicable) and all packaging taken away. This is a free service, but a small charge may apply for certain postcode areas. The delivery service offered is to the first floor only. Our delivery team can deliver to additional floors however this will come at an additional cost. Please get in touch with us for a quote to deliver to a room above the first floor.</p><p><strong>Please note: You will get the option to pick the date you would like it delivered, however we do recommend staying in all day on the chosen delivery date to avoid a failured delivery.</strong></p><p>Please ensure that the mattress or bed you are ordering is able to fit into your property. In the event of a failed delivery, once confirmed with the courier, due to reasons out of Woolroom's control we will have to incur a charge of £100 to cover the cost of the failed delivery which will be taken from the refund or charged before the delivery is rearranged. If you need assistance with specific dimensions of the products you'd like to order please reach out to our customer service team who will be able to assist.For a small additional charge, we can even remove and responsibly recycle a like-for-like product.</p><p>Please note: Beds & mattresses are available for UK mainland delivery at no additional cost. If you are requiring delivery overseas then we are able to do this at an additional cost depending on location. Please contact us for a delivery quote on 01780 461217 or email toinfo@thewoolroom.com. 100 night guarantees would also not be applicable for overseas mattress orders.</p><h2>International Delivery</h2><p>We use either DPD, DHL or FedEx for our international order. Shipping times and charges will vary dependent on destination and weight. Delivery charges are calculated at the checkout based on combined product weight and destination. If you believe your order is being delayed you can either contact the courier directly or contact us for more information.</p><h2>EU Deliveries, VAT and Customs Charges</h2><p>We are pleased to be able to deliver to customers across the 27 EU member states again.</p><p>Due to current EU regulations, we accept EU orders with a value over €150. For these orders, UK VAT is removed at checkout.</p><p>Your order will be shipped using our delivery partner DPD. Before delivery, DPD will contact you directly to collect any VAT due at your local VAT rate, along with any applicable import duties required by your destination country.</p><p>At checkout, once you enter your delivery address, you will see whether UK VAT has been removed from your order total. Please note that <strong>customs duties cannot be calculated or confirmed by Woolroom at checkout</strong>, as these are set by local authorities and are determined once the shipment reaches your country.</p><p>Any taxes, VAT, or customs charges applied after dispatch are imposed by local legislation and are outside of Woolroom’s control. These charges are payable by the recipient.</p><p>If your order is being delivered to another person, please ensure they are aware they may be required to pay these charges on delivery.</p><p>If an order is refused or delivery fails due to unpaid charges, a return handling fee of up to 20% of the order value will be deducted from the refund.</p><h2>Other Delivery Information</h2><ul><li>We make every effort to deliver goods within the estimated timescales. However, delays are occasionally inevitable due to unforeseen factors. We shall be under no liability for any delay or failure to deliver the goods or otherwise perform any obligation as specified in these terms and conditions if the same is wholly or partly caused whether directly or indirectly by circumstances beyond our reasonable control</li><li><strong>Note: we are working around the clock to fulfil orders on a next working day service, but due to exceptional Black Friday demand there may be a slight delay of up to 48 hours on some deliveries.</strong> All UK orders automatically have free next working day delivery as standard if over £50. International order delivery fees vary, please see the price calculated at checkout or use our chart below.</li><li>As our merchandise is 'of reasonable value', we have chosen a delivery service which requires a signature on delivery. Please bear this in mind when placing your order.</li><li>On occasions we reserve the right to ship items with DHL and Royal Mail at our discretion, we will always chose the service we feel will benefit the customer the most.</li><li>In the unlikely event of goods not being delivered within 15 working days from the despatch date, customers should advise us. We will make every effort to locate the goods and if necessary, send a replacement at our expense, or provide a full refund.</li><li>If the goods arrive damaged in any way, customers should contact us within 3 working days of receipt and return the goods within 7 working days. We will send a replacement upon confirmation that the damaged goods have been returned.</li><li>Risk of loss and damage of goods passes to you on the date when the goods are delivered or on the date of first attempted delivery by us.</li><li>Time of delivery shall not be of the essence of the contract.</li></ul><h2>Delivery Charges</h2><p>Please note: sprung mattress toppers, mattresses, divans, beds, bedsteads, ottomans & headboards are deliverable to UK Mainland only. For more information please contact our Customer Services team.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_bPtnwa"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_tVwHpA": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div class=\"responsive-table\">\n  <table>\n<tbody>\n<tr>\n<th><strong>upto 1kg</strong></th>\n<th><strong>upto 10kg</strong></th>\n<th><strong>upto 20kg</strong></th>\n<th><strong>upto 40kg</strong></th>\n<th><strong>upto 60kg</strong></th>\n</tr>\n<tr>\n<td><strong>UK</strong></td>\n<td>&pound;5.95</td>\n<td>&pound;5.95</td>\n<td>&pound;5.95</td>\n<td>&pound;5.95</td>\n<td>&pound;5.95</td>\n</tr>\n<tr>\n<td><strong>Ireland</strong></td>\n<td>&pound;15.00</td>\n<td>&pound;15.00</td>\n<td>&pound;15.00</td>\n<td>&pound;25.00</td>\n<td>&pound;25.00</td>\n</tr>\n<tr>\n<td><strong>Belgium</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;15.00</td>\n<td>&pound;15.00</td>\n<td>&pound;25.00</td>\n<td>&pound;25.00</td>\n</tr>\n<tr>\n<td><strong>France</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;15.00</td>\n<td>&pound;15.00</td>\n<td>&pound;25.00</td>\n<td>&pound;25.00</td>\n</tr>\n<tr>\n<td><strong>Germany</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;15.00</td>\n<td>&pound;15.00</td>\n<td>&pound;25.00</td>\n<td>&pound;25.00</td>\n</tr>\n<tr>\n<td><strong>Netherlands</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;15.00</td>\n<td>&pound;15.00</td>\n<td>&pound;25.00</td>\n<td>&pound;25.00</td>\n</tr>\n<tr>\n<td><strong>Austria</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;20.00</td>\n<td>&pound;20.00</td>\n<td>&pound;35.00</td>\n<td>&pound;35.00</td>\n</tr>\n<tr>\n<td><strong>Denmark</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;20.00</td>\n<td>&pound;20.00</td>\n<td>&pound;35.00</td>\n<td>&pound;35.00</td>\n</tr>\n<tr>\n<td><strong>Hungary</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;20.00</td>\n<td>&pound;20.00</td>\n<td>&pound;35.00</td>\n<td>&pound;35.00</td>\n</tr>\n<tr>\n<td><strong>Poland</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;20.00</td>\n<td>&pound;20.00</td>\n<td>&pound;35.00</td>\n<td>&pound;35.00</td>\n</tr>\n<tr>\n<td><strong>Spain</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;20.00</td>\n<td>&pound;20.00</td>\n<td>&pound;35.00</td>\n<td>&pound;35.00</td>\n</tr>\n<tr>\n<td><strong>Sweden</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;20.00</td>\n<td>&pound;20.00</td>\n<td>&pound;35.00</td>\n<td>&pound;35.00</td>\n</tr>\n<tr>\n<td><strong>Switzerland</strong></td>\n<td>&pound;11.00</td>\n<td>&pound;20.00</td>\n<td>&pound;20.00</td>\n<td>&pound;35.00</td>\n<td>&pound;35.00</td>\n</tr>\n<tr>\n<td><strong>Bulgaria</strong></td>\n<td>&pound;35.00</td>\n<td>&pound;50.00</td>\n<td>&pound;50.00</td>\n<td>&pound;95.00</td>\n<td>&pound;95.00</td>\n</tr>\n<tr>\n<td><strong>EU other</strong></td>\n<td>&pound;35.00</td>\n<td>&pound;50.00</td>\n<td>&pound;50.00</td>\n<td>&pound;95.00</td>\n<td>&pound;95.00</td>\n</tr>\n<tr>\n<td><strong>Finland</strong></td>\n<td>&pound;35.00</td>\n<td>&pound;50.00</td>\n<td>&pound;50.00</td>\n<td>&pound;95.00</td>\n<td>&pound;95.00</td>\n</tr>\n<tr>\n<td><strong>Greece</strong></td>\n<td>&pound;35.00</td>\n<td>&pound;50.00</td>\n<td>&pound;50.00</td>\n<td>&pound;95.00</td>\n<td>&pound;95.00</td>\n</tr>\n<tr>\n<td><strong>Italy</strong></td>\n<td>&pound;35.00</td>\n<td>&pound;50.00</td>\n<td>&pound;50.00</td>\n<td>&pound;95.00</td>\n<td>&pound;95.00</td>\n</tr>\n<tr>\n<td><strong>Norway</strong></td>\n<td>&pound;35.00</td>\n<td>&pound;50.00</td>\n<td>&pound;50.00</td>\n<td>&pound;95.00</td>\n<td>&pound;95.00</td>\n</tr>\n<tr>\n<td><strong>Portugal</strong></td>\n<td>&pound;35.00</td>\n<td>&pound;50.00</td>\n<td>&pound;50.00</td>\n<td>&pound;95.00</td>\n<td>&pound;95.00</td>\n</tr>\n<tr>\n<td><strong>USA</strong></td>\n<td>&pound;30.00</td>\n<td>&pound;30.00</td>\n<td>&pound;40.00</td>\n<td>&pound;50.00</td>\n<td>&pound;100.00</td>\n</tr>\n<tr>\n<td><strong>Cyprus</strong></td>\n<td>&pound;30.00</td>\n<td>&pound;45.00</td>\n<td>&pound;75.00</td>\n<td>&pound;120.00</td>\n<td>&pound;240.00</td>\n</tr>\n<tr>\n<td><strong>Malta</strong></td>\n<td>&pound;30.00</td>\n<td>&pound;45.00</td>\n<td>&pound;75.00</td>\n<td>&pound;120.00</td>\n<td>&pound;240.00</td>\n</tr>\n<tr>\n<td><strong>Russia</strong></td>\n<td>&pound;30.00</td>\n<td>&pound;45.00</td>\n<td>&pound;75.00</td>\n<td>&pound;120.00</td>\n<td>&pound;240.00</td>\n</tr>\n<tr>\n<td><strong>Australia</strong></td>\n<td>&pound;45.00</td>\n<td>&pound;60.00</td>\n<td>&pound;90.00</td>\n<td>&pound;150.00</td>\n<td>&pound;285.00</td>\n</tr>\n<tr>\n<td><strong>China</strong></td>\n<td>&pound;45.00</td>\n<td>&pound;60.00</td>\n<td>&pound;90.00</td>\n<td>&pound;150.00</td>\n<td>&pound;285.00</td>\n</tr>\n<tr>\n<td><strong>Malaysia</strong></td>\n<td>&pound;45.00</td>\n<td>&pound;60.00</td>\n<td>&pound;90.00</td>\n<td>&pound;150.00</td>\n<td>&pound;285.00</td>\n</tr>\n<tr>\n<td><strong>Singapore</strong></td>\n<td>&pound;45.00</td>\n<td>&pound;60.00</td>\n<td>&pound;90.00</td>\n<td>&pound;150.00</td>\n<td>&pound;285.00</td>\n</tr>\n<tr>\n<td><strong>UAE</strong></td>\n<td>&pound;45.00</td>\n<td>&pound;60.00</td>\n<td>&pound;90.00</td>\n<td>&pound;150.00</td>\n<td>&pound;285.00</td>\n</tr>\n<tr>\n<td><strong>New Zealand</strong></td>\n<td>&pound;45.00</td>\n<td>&pound;90.00</td>\n<td>&pound;150.00</td>\n<td>&pound;270.00</td>\n<td>&pound;360.00</td>\n</tr>\n<tr>\n<td><strong>South Africa</strong></td>\n<td>&pound;45.00</td>\n<td>&pound;90.00</td>\n<td>&pound;150.00</td>\n<td>&pound;270.00</td>\n<td>&pound;360.00</td>\n</tr>\n<tr>\n<td><strong>Worldwide</strong></td>\n<td>&pound;60.00</td>\n<td>&pound;150.00</td>\n<td>&pound;225.00</td>\n<td>&pound;412.50</td>\n<td>&pound;525.00</td>\n</tr>\n</tbody>\n  </table></div>"
+      }
+    },
+    "custom_liquid_Cq3HJf": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<!-- TrustBox widget - Carousel -->\n<div class=\"trustpilot-widget\" data-locale=\"en-GB\" data-template-id=\"53aa8912dec7e10d38f59f36\" data-businessunit-id=\"59b869070000ff0005ab0598\" data-style-height=\"140px\" data-style-width=\"100%\" data-stars=\"4,5\" data-review-languages=\"en\" data-font-family=\"Montserrat\" data-text-color=\"#262626\">\n  <a href=\"https://uk.trustpilot.com/review/thewoolroom.com\" target=\"_blank\" rel=\"noopener\">Trustpilot</a>\n</div>\n<!-- End TrustBox widget -->"
+      }
+    },
+    "rich_text_4LdXq6": {
+      "type": "rich-text",
+      "blocks": {
+        "content_jJqEgr": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>*Exclusions and delivery charges apply. Please see delivery chart for more information regarding shipping costs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_jJqEgr"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_XPghfq",
+    "rich_text_qtkBwh",
+    "rich_text_bFXr9z",
+    "rich_text_xpNgri",
+    "custom_liquid_tVwHpA",
+    "custom_liquid_Cq3HJf",
+    "rich_text_4LdXq6"
+  ]
+}

@@ -1,0 +1,643 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.holiday.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "media_banner_FjWUR": {
+      "type": "media-banner",
+      "blocks": {
+        "image_DAmVV": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:left",
+            "image_mobile": "shopify://shop_images/holiday_hero_banner_1.png",
+            "image_desktop": "shopify://shop_images/holiday_hero_banner_1_8e835b50-7d34-46d9-8aef-6098f8649170.png",
+            "image_overlay_opacity": 0,
+            "image_overlay_color": "#000000",
+            "text_color": "#f1ede5",
+            "text_color_mobile": "#f1ede5",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-left",
+            "heading": "Naturally Thoughtful Holiday Gifting",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 50,
+            "description": "Get ready for the holiday season with wool bedding, natural mattresses, and more gifts for your loved ones. A treat for them or for yourself.",
+            "sub_title": "",
+            "button_1_label": "",
+            "button_1_style": "button button--secondary",
+            "button_1_link": "shopify://collections/best-sellers",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--secondary",
+            "button_2_link": "shopify://blogs/learning/bedding-gifts-ideas"
+          }
+        }
+      },
+      "block_order": [
+        "image_DAmVV"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-1",
+        "desktop_image_ratio": "ratio--3-1"
+      }
+    },
+    "apps_AAbcme": {
+      "type": "apps",
+      "blocks": {
+        "sami_product_labels_app_block_banner_PMCLR8": {
+          "type": "shopify://apps/sami-product-labels/blocks/app-block-banner/b9b44663-5d51-4be1-8104-faedd68da8c5",
+          "settings": {
+            "shortcode": "<div class=\"samitaPL-banner\" data-id=\"2449\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "sami_product_labels_app_block_banner_PMCLR8"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "ua_category_carousel_P8RTh": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_6e6fA": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/pillow_card.png",
+            "title": "Wool Pillows",
+            "description": "",
+            "link_label": "",
+            "url": "",
+            "media_overlay_opacity": 40,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_r8ybm": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/blankets_card.png",
+            "title": "Throws & Blankets",
+            "description": "",
+            "link_label": "",
+            "url": "",
+            "media_overlay_opacity": 40,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_qDgdq": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/bundle_cards.png",
+            "title": "Bedding Bundles",
+            "description": "",
+            "link_label": "",
+            "url": "",
+            "media_overlay_opacity": 40,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_9LJXz": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/CUSTOMBEDDING-Bundle-7_47da70a9-0d0c-4ff2-985d-495a7a9f1d07.jpg",
+            "title": "Wool Comforters",
+            "description": "",
+            "link_label": "",
+            "url": "",
+            "media_overlay_opacity": 40,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_FnBWL": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/linen_cards.png",
+            "title": "Sheet Sets",
+            "description": "",
+            "link_label": "",
+            "url": "",
+            "media_overlay_opacity": 40,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_jb8w3": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/US-Mattress-Collection-Tile.jpg",
+            "title": "Wool Mattresses",
+            "description": "",
+            "link_label": "",
+            "url": "",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "category_6e6fA",
+        "category_r8ybm",
+        "category_qDgdq",
+        "category_9LJXz",
+        "category_FnBWL",
+        "category_jb8w3"
+      ],
+      "disabled": true,
+      "name": "Category Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Cozy Nights Made Simple",
+        "description": "",
+        "button_text": "",
+        "button_style": "button",
+        "button_link": "",
+        "items_to_show": 8,
+        "whole_card_link": true
+      }
+    },
+    "ua_product_carousel_bKwecC": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Holiday Gifting, the Woolroom Way",
+        "description": "<p>Choose pure, sustainable comfort made from the finest traceable wool and organic fibers.</p>",
+        "button_text": "Shop All Throws & Blankets",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "shopify://collections/all",
+        "products": [
+          "greta-herringbone-wool-blanket-beige",
+          "greta-herringbone-wool-blanket-beige-us",
+          "greta-herringbone-wool-blanket-grey",
+          "greta-herringbone-wool-blanket-grey-us",
+          "greta-herringbone-wool-blanket-terracotta",
+          "greta-herringbone-wool-blanket-terracotta-us",
+          "herringbone-shetland-wool-throw-apple",
+          "herringbone-shetland-wool-throw-apple-us",
+          "herringbone-shetland-wool-throw-berry",
+          "herringbone-shetland-wool-throw-berry-us",
+          "sofa-throw-beige-rainbow-spot-throw",
+          "sofa-throw-beige-rainbow-spot-throw-us",
+          "wild-and-wool-bee-wool-throw-yellow-and-black",
+          "wild-and-wool-bee-wool-throw-yellow-and-black-us",
+          "wild-and-wool-deer-wool-throw-berry",
+          "wild-and-wool-deer-wool-throw-berry-us",
+          "wild-and-wool-fox-wool-throw-rust",
+          "wild-and-wool-fox-wool-throw-rust-us",
+          "wild-and-wool-hedgehog-wool-throw-teal",
+          "wild-and-wool-highland-coo-wool-throw-rust",
+          "wild-and-wool-highland-coo-wool-throw-rust-us",
+          "wild-and-wool-horse-wool-throw-latte",
+          "wild-and-wool-horse-wool-throw-latte-us",
+          "wild-and-wool-horse-wool-throw-stone",
+          "wild-and-wool-horse-wool-throw-stone-us",
+          "wild-and-wool-lamb-throw-latte",
+          "wild-and-wool-lamb-wool-throw-latte",
+          "wild-and-wool-lamb-wool-throw-stone",
+          "wild-and-wool-lamb-wool-throw-stone-us",
+          "wild-and-wool-moose-wool-throw-berry",
+          "wild-and-wool-rabbit-wool-throw-moss",
+          "wild-and-wool-rabbit-wool-throw-moss-us"
+        ],
+        "collection": "",
+        "products_to_show": 12
+      }
+    },
+    "split_media_content_haQ8UB": {
+      "type": "split-media-content",
+      "blocks": {
+        "hotspot_mMinnG": {
+          "type": "hotspot",
+          "settings": {
+            "hotspot_type": "tooltip",
+            "padding_top": 0,
+            "padding_bottom": 32,
+            "icon": "shop",
+            "label": "Linens",
+            "content_type": "product",
+            "content_text": "<p>Shop this product</p>",
+            "content_product": "mariana-linen-blend-set-rose",
+            "position_y": "45",
+            "position_x": "25"
+          }
+        },
+        "hotspot_x3RtJ": {
+          "type": "hotspot",
+          "disabled": true,
+          "settings": {
+            "hotspot_type": "tooltip",
+            "padding_top": 0,
+            "padding_bottom": 32,
+            "icon": "shop",
+            "label": "Linens",
+            "content_type": "product",
+            "content_text": "<p>Shop this product</p>",
+            "content_product": "mariana-linen-blend-set-rose",
+            "position_y": "45",
+            "position_x": "25"
+          }
+        },
+        "caption_rcyxND": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_N3KJQk": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Deck the Halls (and the Bed)",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#f1ede5"
+          }
+        },
+        "text_wCAdf8": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Transform your bedroom (guest rooms included) into a haven of natural holiday comfort with our beautifully crafted organic cotton and linen blend sheets and duvet covers.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#f1ede5"
+          }
+        },
+        "button_jG9mge": {
+          "type": "button",
+          "settings": {
+            "button_text": "Shop Now",
+            "button_style": "button button--secondary",
+            "button_url": "shopify://collections/best-sellers",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_mMinnG",
+        "hotspot_x3RtJ",
+        "caption_rcyxND",
+        "title_N3KJQk",
+        "text_wCAdf8",
+        "button_jG9mge"
+      ],
+      "disabled": true,
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#994744",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-40-60",
+        "image_mobile": "shopify://shop_images/recoloured-hat-xmas.jpg",
+        "image_desktop": "shopify://shop_images/recoloured-hat-xmas.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "bottom",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "media_banner_d64MF": {
+      "type": "media-banner",
+      "blocks": {
+        "image_hityz": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/ChristmasBundles__25.jpg",
+            "image_desktop": "shopify://shop_images/ChristmasBundles__25.jpg",
+            "image_overlay_opacity": 0,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "",
+            "sub_title": "",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_hityz"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-1",
+        "desktop_image_ratio": "ratio--3-1"
+      }
+    },
+    "media_banner_timed_EXGJwE": {
+      "blocks": {
+        "image_3pVdxc": {
+          "settings": {
+            "heading": "Naturally Thoughtful Holiday Gifting",
+            "text_size_desktop": 50,
+            "description": "Get ready for the holiday season with wool bedding, natural mattresses, and more gifts for your loved ones. A treat for them or for yourself.",
+            "sub_title": "",
+            "button_1_label": "Shop Holiday Comfort",
+            "button_1_style": "button button--secondary",
+            "button_1_link": "shopify://collections/best-sellers",
+            "button_2_label": "Read Gift Guide",
+            "button_2_style": "button button--secondary",
+            "button_2_link": "shopify://blogs/learning/bedding-gifts-ideas"
+          }
+        }
+      },
+      "disabled": true,
+      "settings": {
+        "mobile_image_ratio": "ratio--mobile-1",
+        "desktop_image_ratio": "ratio--3-1"
+      }
+    },
+    "quick_category_links_mzyfji": {
+      "blocks": {
+        "quick_link_HCqkP": {
+          "type": "quick_link",
+          "disabled": true,
+          "settings": {
+            "text": "Link text",
+            "url": ""
+          }
+        },
+        "quick_link_9J9j6n": {
+          "settings": {
+            "text": "Gifts under $150"
+          }
+        },
+        "quick_link_xcHhaU": {
+          "settings": {
+            "text": "Gifts under $500"
+          }
+        },
+        "quick_link_zkPzwA": {
+          "settings": {
+            "text": "Gifts under $1,000"
+          }
+        },
+        "quick_link_aUpUg": {
+          "type": "quick_link",
+          "settings": {
+            "text": "Luxury Gifts",
+            "url": "shopify://collections/best-sellers"
+          }
+        }
+      },
+      "block_order": [
+        "quick_link_HCqkP",
+        "quick_link_9J9j6n",
+        "quick_link_xcHhaU",
+        "quick_link_zkPzwA",
+        "quick_link_aUpUg"
+      ],
+      "settings": {
+        "background_color": "#ffffff",
+        "border_color": "#ffffff"
+      }
+    },
+    "split_media_content_QWLqjM": {
+      "blocks": {
+        "hotspot_ErrVQk": {
+          "settings": {
+            "label": "Deluxe Washable Bedding Bundle",
+            "content_product": "deluxe-washable-bedding-set-warm",
+            "position_y": "65"
+          }
+        },
+        "hotspot_eW9Q4J": {
+          "settings": {
+            "content_product": "herringbone-shetland-wool-throw-apple-us"
+          }
+        },
+        "hotspot_kYU8t6": {
+          "settings": {
+            "label": "Rose Mariana Linen Sheets",
+            "content_product": "mariana-linen-blend-bundle-rose",
+            "position_y": "40",
+            "position_x": "30"
+          }
+        },
+        "title_b8w8AW": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Deck the Halls (and the Bed)",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#f1ede5"
+          }
+        },
+        "title_HfQEkp": {
+          "disabled": true
+        },
+        "text_mi8VPE": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Transform your bedroom (guest rooms included) into a haven of natural holiday comfort with our beautifully crafted organic cotton and linen blend sheets and duvet covers.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#f1ede5"
+          }
+        },
+        "text_VdxjBT": {
+          "disabled": true
+        },
+        "button_VUN7mT": {
+          "settings": {
+            "button_text": "Shop Bed Sheets",
+            "button_url": "shopify://collections/bedding-sets"
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_ErrVQk",
+        "hotspot_eW9Q4J",
+        "hotspot_kYU8t6",
+        "caption_awXd7h",
+        "title_b8w8AW",
+        "title_HfQEkp",
+        "text_mi8VPE",
+        "text_VdxjBT",
+        "button_VUN7mT"
+      ],
+      "settings": {
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--16-9",
+        "media_overlay_opacity": 40
+      }
+    },
+    "split_media_content_jHrHFp": {
+      "disabled": true,
+      "settings": {}
+    },
+    "ua_product_carousel_XbBFgE": {
+      "settings": {
+        "title": "Holiday Bedding Favorites - Up to 40% Off",
+        "description": "<p>Refresh your own space or give a gift to someone special with our bestsellers.</p>",
+        "button_text": "Shop All Bestsellers",
+        "products": [
+          "arinta-organic-cotton-comforter-cover-marshmallow",
+          "deluxe-washable-3-in-1-wool-duvet-all-season",
+          "deluxe-washable-wool-comforter-all-season",
+          "custom-bedding-set-builder",
+          "the-wooly-mattress-topper",
+          "eye-masks",
+          "mariana-linen-blend-bundle-sage",
+          "classic-wooly-mattress",
+          "mariana-linen-blend-duvet-set-pebble",
+          "extra-wool-for-washable-pillows-us",
+          "deluxe-v-shaped-washable-wool-pillow",
+          "deluxe-outer-pillow-cover",
+          "classic-wool-comforter-warm",
+          "ribblesdale-cellular-wool-bed-blanket-mocha-us"
+        ],
+        "collection": "",
+        "products_to_show": 12
+      }
+    },
+    "ua_category_carousel_fBHM67": {
+      "blocks": {
+        "category_aCKNbf": {
+          "settings": {
+            "media_overlay_opacity": 50
+          }
+        },
+        "category_aRMJzH": {
+          "disabled": true
+        }
+      },
+      "settings": {
+        "title": "Gifts for Every Sleeper, Everywhere",
+        "description": "<p>No matter how they sleep or where they call home, there’s a Woolroom gift made just for them!</p>"
+      }
+    },
+    "ua_product_carousel_PwdVb6": {
+      "settings": {
+        "title": "A Cleaner, Greener Kind of Comfort",
+        "description": "<p>Eco-friendly pillows for a chemical-free, natural fiber to rest your head on.</p>",
+        "button_text": "Shop All Pillows",
+        "button_link": "shopify://collections/wool-pillows",
+        "products": [],
+        "collection": "wool-pillows"
+      }
+    },
+    "17643258375f4be1e5": {
+      "settings": {}
+    },
+    "cta_banners_VVHDRX": {
+      "blocks": {
+        "banner_r4EzTw": {
+          "settings": {
+            "button_label": "Find Out More",
+            "button_style": "button button--primary"
+          }
+        },
+        "banner_VCRmpF": {
+          "settings": {
+            "button_label": "Find Out More",
+            "button_style": "button button--primary"
+          }
+        },
+        "banner_jNwDfg": {
+          "settings": {
+            "button_label": "Find Out More",
+            "button_style": "button button--primary"
+          }
+        }
+      },
+      "settings": {
+        "section_title": "About Woolroom",
+        "image_aspect_ratio": "100%"
+      }
+    },
+    "featured_articles_KKaTzP": {
+      "settings": {
+        "title": "Your Guides to Gifting Natural Comfort"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_FjWUR",
+    "media_banner_timed_EXGJwE",
+    "apps_AAbcme",
+    "quick_category_links_mzyfji",
+    "ua_category_carousel_P8RTh",
+    "ua_product_carousel_bKwecC",
+    "split_media_content_QWLqjM",
+    "split_media_content_haQ8UB",
+    "split_media_content_jHrHFp",
+    "ua_product_carousel_XbBFgE",
+    "ua_category_carousel_fBHM67",
+    "media_banner_d64MF",
+    "ua_product_carousel_PwdVb6",
+    "17643258375f4be1e5",
+    "cta_banners_VVHDRX",
+    "featured_articles_KKaTzP"
+  ]
+}

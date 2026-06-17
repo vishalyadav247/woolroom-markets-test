@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.protector-pads-top-guides.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_XmfhW4": {
+      "settings": {},
+      "blocks": {
+        "content_zfGLXL": {
+          "settings": {
+            "content": "<p>When choosing a mattress topper, there are a few things to think about. Which size topper works best? What is the best mattress protector? And does having a topper really make a difference? Find answers to your questions with our mattress topper buying guide below.</p><h2>Mattress Topper Buying Guide: Why Wool?</h2><p>When it comes to bedding, opting for wool over synthetic materials is a good way to go. Not only is it all natural, but wool also offers a variety of qualities that benefit your health, comfort and wellbeing, such as:</p><ul><li>Made from biodegradable, sustainable and renewable materials</li><li>Long life durability</li><li>Naturally flame retardant</li><li>Temperature regulating</li><li>100% British wool</li><li>Naturally hypoallergenic</li><li>Delivered in environmentally friendly packaging</li></ul><p>Woolroom are also the first – and only - <a href=\"/pages/wool-id\" target=\"_blank\" title=\"Wool ID® - Traceable Wool Program\"><span style=\"text-decoration:underline\"><strong>traceable wool</strong></span></a> bedding company in the US. This means that the wool in our bedding can be traced right back to the farm it came from.</p><p>These unique qualities are the reason that wool mattress pads are in high demand. They’re also much softer than many alternatives, which helps you to achieve that authentic ‘sleeping on a cloud’ feeling. Organic wool is allergen resistant and can ward off mold and dust mites from your bed, which makes for a much cleaner and healthier sleeping environment. It is also a natural insulator, keeping you warm in the colder months and cool and fresh in the summer.<br/></p>"
+          }
+        }
+      }
+    },
+    "rich_text_TfrR99": {
+      "settings": {},
+      "blocks": {
+        "content_mBmEBq": {
+          "settings": {
+            "content": "<p>For more information on the difference between mattress toppers, protectors and pads, head to our <a href=\"/blogs/learning\" target=\"_blank\" title=\"Learning\"><span style=\"text-decoration:underline\"><strong>Sleep Health and Advice hub</strong></span></a>. To start investing in a happier, healthier sleep, browse our collection of <a href=\"/collections/wool-mattress-protectors-pads-and-toppers\" target=\"_blank\" title=\"Wool Mattress Protectors, Pads & Toppers\"><span style=\"text-decoration:underline\"><strong>wool mattress toppers and protectors</strong></span></a>- designed to help you get a better night’s slumber.</p><h2>Mattress Pads</h2><p>Made from 100% traceable British and machine washable wool, and a 200 thread count organic cotton cover for the ultimate natural sleep. Designed to add an extra 2-3 inches of wooly comfort to your bed they're a great choice for those looking to enhance their sleep set up. The mattress pad buying guide below highlights the product benefits and the sizes available.</p><h3>Deluxe Wool Mattress Pad</h3>"
+          }
+        }
+      }
+    }
+  }
+}

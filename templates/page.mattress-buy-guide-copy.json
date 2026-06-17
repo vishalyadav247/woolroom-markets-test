@@ -1,0 +1,1299 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "Mattress Buying Guide",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/mattress-guide-image-desktop.jpg",
+        "image_mobile": "shopify://shop_images/mattress-guide-image-desktop.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_cViFFz": {
+      "type": "rich-text",
+      "blocks": {
+        "content_BkGJP4": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>The Impact of Your Mattress on Your Sleep</h3><p>A good night's sleep starts long before you close your eyes. It begins the moment you pull back the sheets and settle onto a comfortable surface - a mattress that supports your body, regulates your temperature, and helps you fall into deeper, more restorative sleep.</p><p>We spend roughly a third of our lives in bed, yet many of us hold onto a mattress long after it's stopped working for us. Discomfort, restlessness, overheating, or pressure points often creep in slowly, until they become impossible to ignore.</p><p>The right mattress can transform your sleep routine. It can ease pressure, reduce tossing and turning, support your back and joints, and help keep night sweats and allergens at bay - so you wake feeling genuinely rested.</p><p>In this buying guide, we’ll walk you through what really matters when choosing a mattress, explain why wool works best, and ultimately help you find the one that works with your body, not against it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_BkGJP4"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_kFrnh6": {
+      "type": "rich-text",
+      "blocks": {
+        "content_jk7Pet": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 8,
+            "content": "<h2>How to Decide on Mattress Firmness Levels?</h2><p>Choosing the right firmness (or tension) is one of the most important steps in finding a mattress that really supports your body. Yet it’s also one of the most misunderstood. Many people assume that ‘firmer means uncomfortable’ or that ‘soft is always the most comfortable,’ but these are common misconceptions.</p><p>The reality is that we’re all different. The ideal tension depends on a combination of factors: your body type, your sleep position, and your personal preference when it comes to comfort.</p><p>Here, at the Woolroom, we offer three mattress firmness options: <strong>Firm</strong>, <strong>Regular </strong>and <strong>Soft</strong>. Let us talk you through them.</p>"
+          }
+        },
+        "custom_liquid_fUwypg": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 24,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Hand_on_Mattress.png?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Hand_on_Mattress.png?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Hand_on_Mattress.png?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Hand_on_Mattress.png?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Hand_on_Mattress.png?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Hand resting on a white mattress surface\"\n>"
+          }
+        },
+        "content_PqXH6E": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Soft</h3><p>A soft mattress gently cradles your body, allowing your hips and shoulders to sink in slightly.</p><p><strong>It’s best for:</strong></p><ul><li>Side sleepers who need extra cushioning on pressure points</li><li>Lighter-weight sleepers</li><li>Anyone who prefers to ‘sink in’ to their mattress.</li></ul><p><strong>It feels:</strong> plush, cushioned, and pressure-relieving.</p><h3>Regular</h3><p>Our regular tension, sometimes described as ‘medium’ by other brands, offers a balanced level of support. It keeps your spine aligned while still providing enough comfort for most sleeping positions.</p><p><strong>It’s best for:</strong></p><ul><li>Most types of sleepers</li><li>Combination sleepers (those who shift between positions at night)</li><li>Couples with different firmness preferences</li></ul><p><strong>It feels</strong>: supportive yet comfortable, without too much sink or push-back.</p><h3>Firm</h3><p>A firm mattress keeps the body lifted and well supported, preventing excessive sinkage.</p><p><strong>It’s best for:</strong></p><ul><li>Back or stomach sleepers</li><li>Heavier-weight sleepers</li><li>Sleepers who prefer a stable, more supportive feel</li></ul><p><strong>It feels: </strong>strong, stable and supportive – ideal for maintaining spinal alignment.</p>"
+          }
+        },
+        "content_FwYFzR": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 8,
+            "content": "<h2>Sleep Positions and How They Impact Which Mattress You Should Buy</h2><p>There are four primary sleeping positions – <strong>side</strong>, <strong>back</strong>, <strong>stomach </strong>and a <strong>combination of any of the three</strong>. Each position places pressure on different parts of your body, which means the type of support and cushioning you need can vary.</p><p>Below you’ll find a quick guide to the four sleeping positions and how they should influence your mattress choice.</p>"
+          }
+        },
+        "custom_liquid_jEq7zG": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions.png?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions.png?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions.png?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions.png?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions.png?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Hand resting on a white mattress surface\"\n>"
+          }
+        },
+        "custom_liquid_qaRXze": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US.webp?v=1774003564?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US.webp?v=1774003564?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US.webp?v=1774003564?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US.webp?v=1774003564?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mattress_buy_guide_US.webp?v=1774003564?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Hand resting on a white mattress surface\"\n>"
+          }
+        },
+        "content_gVjwTE": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><strong>Side Sleepers</strong></p><p>Side sleeping is the most common position. It creates pressure on the shoulders and hips, so a mattress with enough cushioning is essential to keep the spine aligned and reduce discomfort.</p><p><strong>What side sleepers need is:</strong> gentle contouring and pressure relief</p><p><strong>Back Sleepers</strong></p><p>Back sleepers typically need balanced, even support that keeps the spine in a neutral position. Too much sink can cause lower-back strain, while overly firm mattresses can create pressure on the upper back.</p><p><strong>What back sleepers need is:</strong> stable support with a touch of cushioning.</p><p><strong>Stomach Sleepers</strong></p><p>Stomach sleeping places more pressure on the lower back, meaning sleepers can easily dip into the mattress if it’s too soft. A firmer tension helps keep the hips lifted and spine aligned.</p><p><strong>What stomach sleepers need is</strong>: firmer, more elevated support.</p><p><strong>Combination Sleepers</strong></p><p>Combination sleepers shift between positions throughout the night. They need a mattress that adapts quickly, offers balanced support, and feels comfortable whether they’re on their side, back or stomach.</p><p><strong>What combination sleepers need is:</strong> responsive, medium-balanced comfort.</p>"
+          }
+        },
+        "custom_liquid_CEqL7h": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<p><br></p>\n<div class=\"responsive-table\">\n<table class=\"sleep-position-table\">\n<thead>\n<tr>\n<th>Sleeping Position</th>\n<th>Key Pressure Areas</th>\n<th>What You Need in a Mattress</th>\n<th>Recommended Firmness</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Side</td>\n<td>Shoulders, hips</td>\n<td>Good cushioning and contouring to relieve pressure</td>\n<td>Soft or Regular</td>\n</tr>\n<tr>\n<td>Back</td>\n<td>Lower back, upper back</td>\n<td>Even, stable support with gentle comfort layers</td>\n<td>Regular or Firm</td>\n</tr>\n<tr>\n<td>Stomach</td>\n<td>Lower back, hips</td>\n<td>Firmer support to prevent dipping and maintain spinal alignment</td>\n<td>Firm</td>\n</tr>\n<tr>\n<td>Combination</td>\n<td>Varies throughout the night</td>\n<td>Responsive feel that adapts quickly, offering balanced comfort and support</td>\n<td>Regular</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p><br></p>"
+          }
+        },
+        "content_xaDNBY": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What Types of Mattress Can I Buy?</h2><p>As well as your sleeping position, it’s also important to consider the different types of mattress available. Each type offers a different configuration of comfort, support, breathability and durability. Knowing how they compare can make your decision considerably easier.</p><p>We’ve put together this short overview of the most common types you’ll find when mattress shopping:</p>"
+          }
+        },
+        "custom_liquid_7bdWeh": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_2.png?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_2.png?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_2.png?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_2.png?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_2.png?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Hand resting on a white mattress surface\"\n>"
+          }
+        },
+        "content_VeFgfL": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Pocket Spring Mattresses</h3><p>Pocket spring mattresses contain hundreds – sometimes thousands – of individual springs, each housed in its own fabric pocket. The springs move independently, so they contour to your body to provide consistent support across the surface.</p><p><strong>They’re best for: </strong>balanced support, breathability and couples</p><p><strong>What sets them apart: </strong>they’re responsive to movement, durable and maintain good airflow</p><h3>Natural Fibre Mattresses</h3><p>Packed with natural materials, such as wool, cotton, silk, cashmere, horsehair, mohair and more, they’re designed to offer a clean, natural sleep experience. They’re breathable, hypoallergenic, moisture-wicking and chemical-free.</p><p>Some traditional mattresses also use feather and down as a comfort layer. While natural, these fillings tend to compress over time, offer limited support and can retain heat or trigger allergies - which is why they’re far less commonly recommended today.</p><p><strong>They’re best for:</strong> hot sleepers, allergy sufferers, eco-conscious buyers</p><p><strong>What sets them apart:</strong> when filled with materials like wool, they offer cooler sleep and excellent moisture control. They’re also sustainable and hypoallergenic.</p><h3>Pillow-Top Mattresses</h3><p>With a pillow-top mattress, you get an extra comfort layer – often consisting of mini-springs, wool or natural fibres. It’s stitched onto the top of the mattress to create a plush, cushioned feel.</p><p><strong>They’re best for: </strong>a softer, hotel-style sleep surface</p><p><strong>What sets them apart</strong>: it’s all about the luxurious feel and enhanced pressure relief they can deliver.</p>"
+          }
+        },
+        "custom_liquid_Lcjrem": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_3.png?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_3.png?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_3.png?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_3.png?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Sleep_Positions_3.png?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Hand resting on a white mattress surface\"\n>"
+          }
+        },
+        "content_9EBLqr": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Open-Coil (Traditional) Spring Mattresses</h3><p>Made from a single interlinked spring system. They’re typically more affordable but offer less contouring and can transfer movement more easily.</p><p><strong>They’re best for: </strong>guest or spare rooms or short-term use</p><p><strong>What sets them apart: </strong>they’re often more budget-friendly and lighter, but also less adaptive.</p><h3>Memory Foam Mattresses</h3><p>Memory foam softens with heat and pressure, moulding closely to the body. This can feel enveloping, but it may also trap heat and feel less breathable.</p><p><strong>They’re best for:</strong> deep contouring, minimal motion transfer</p><p><strong>What sets them apart: </strong>they provide that sink-in feel, which can be appealing, but can be slow to respond to movement, while the sleep experience can be consistently warmer.</p><h3>Hybrid Mattresses</h3><p>Hybrids combine pocket springs with foam or latex layers. They aim to offer the support of springs with the softness or contouring of foam.</p><p><strong>They’re best for: </strong>blending bounce with cushioning</p><p><strong>What sets them apart:</strong> they’re offer a more versatile feel depending on top layer.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_jk7Pet",
+        "custom_liquid_fUwypg",
+        "content_PqXH6E",
+        "content_FwYFzR",
+        "custom_liquid_jEq7zG",
+        "custom_liquid_qaRXze",
+        "content_gVjwTE",
+        "custom_liquid_CEqL7h",
+        "content_xaDNBY",
+        "custom_liquid_7bdWeh",
+        "content_VeFgfL",
+        "custom_liquid_Lcjrem",
+        "content_9EBLqr"
+      ],
+      "name": "All",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_jx9cNa": {
+      "type": "rich-text",
+      "blocks": {
+        "content_6HDxLh": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What Makes Wool Mattresses a Great Choice?</h2><p>We believe wool can genuinely transform the way you sleep – and there’s a good reason it’s been used in bedding for centuries.</p><p>As a natural fibre, wool offers a rare combination of comfort, breathability and durability. Try as they might, no synthetic material has ever truly replicated the benefits of nature’s miracle material. And even other natural fillings struggle to match wool’s performance.</p><p>When layered over a supportive pocket-spring system, wool creates a sleeping environment that actively helps your body rest, recover and regulate its temperature throughout the night.</p><p>Want to know more? Here are some of the key reasons:</p>"
+          }
+        },
+        "custom_liquid_FqdwF7": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<img\n  src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/c2-Recovered-2.jpg?width=2000\"\n  srcset=\"\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/c2-Recovered-2.jpg?width=800 800w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/c2-Recovered-2.jpg?width=1200 1200w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/c2-Recovered-2.jpg?width=1600 1600w,\n    https://cdn.shopify.com/s/files/1/0905/3293/8113/files/c2-Recovered-2.jpg?width=2000 2000w\n  \"\n  sizes=\"(min-width: 750px) 700px, 92vw\"\n  loading=\"lazy\"\n  style=\"max-width:100%; height:auto;\"\n  alt=\"Hand resting on a white mattress surface\"\n>"
+          }
+        }
+      },
+      "block_order": [
+        "content_6HDxLh",
+        "custom_liquid_FqdwF7"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "key_features_GYMdKf": {
+      "type": "key-features",
+      "blocks": {
+        "key_feature_eKn9KT": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "green-hypoallergenic",
+            "title": "Hypoallergenic and cleaner by design",
+            "short_description": "Wool is naturally hypoallergenic – it’s resistant to dust mites, mould spores and bacteria. When compared to materials like feather and down - which can compress, retain moisture and trigger allergies - wool provides a cleaner, more hygienic sleep environment.",
+            "long_description": ""
+          }
+        },
+        "key_feature_NgV8jm": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "non-flammable",
+            "title": "Naturally fire-resistant",
+            "short_description": "Wool is a keratin fibre – it’s naturally high in water and nitrogen content. This composition gives it flame-resistant properties. There’s no need for the chemical treatments often used in foam or polyester-based mattresses. It means you can rest easier at night.",
+            "long_description": ""
+          }
+        },
+        "key_feature_LpBayp": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "hand-crafted-sage",
+            "title": "Durable and resilient",
+            "short_description": "Wool fibres naturally spring back into shape, helping your mattress maintain its structure and comfort over time. Unlike foam, which can soften or form body impressions, or feather and down, which can clump and flatten, wool keeps performing night after night.",
+            "long_description": ""
+          }
+        },
+        "key_feature_3bbn8A": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "organic-sage",
+            "title": "Sustainable and ethically sourced",
+            "short_description": "Here, at the Woolroom, our mattresses are filled with British wool (the best type!). You can even trace it back to the farm it came from, with our Wool ID® traceability programme. It’s sustainable, and all produced by sheep reared on a diet of water, grass and sunshine. Learn more about <a href=\"/blogs/learning/not-all-wool-is-grown-equal\" title=\"/blogs/learning/not-all-wool-is-grown-equal\">the importance of having the right wool for the right bedding.</a>",
+            "long_description": ""
+          }
+        },
+        "key_feature_77DCzj": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "green-breathable",
+            "title": "Breathable and moisture-wicking",
+            "short_description": "Forget the stereotypes of woolly jumpers in warm weather - wool is incredibly breathable. It allows air to circulate and draws moisture away from your body when you’re warm, helping to keep your sleep environment cool, dry and comfortable.",
+            "long_description": ""
+          }
+        },
+        "key_feature_wUBhDw": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "green-temp-reg",
+            "title": "Temperature regulating",
+            "short_description": "Wool actively helps your body stay at a comfortable temperature as you sleep. The fibres respond to changes in heat and humidity, reducing the build-up that can lead to overheating or night sweats - ideal for hot sleepers or couples with different temperature needs.",
+            "long_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "key_feature_eKn9KT",
+        "key_feature_NgV8jm",
+        "key_feature_LpBayp",
+        "key_feature_3bbn8A",
+        "key_feature_77DCzj",
+        "key_feature_wUBhDw"
+      ],
+      "custom_css": [
+        "a {color: #3f3f3f;}"
+      ],
+      "name": "Key Features",
+      "settings": {
+        "title": "",
+        "bg_color": "#ffffff",
+        "fg_color": "#3f3f3f",
+        "margin_top_mobile": 24,
+        "margin_bottom_mobile": 24,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "margin_top_desktop": 48,
+        "margin_bottom_desktop": 48,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "columns_desktop": 3
+      }
+    },
+    "rich_text_Gned98": {
+      "type": "rich-text",
+      "blocks": {
+        "content_d9Cay9": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>How To Choose A Mattress From Woolroom</h2><p>We currently offer seven handcrafted models in our wool mattress range – with something for every sleeper. Whether you struggle with allergies, night sweats or simply want a more natural, sustainable way to sleep, there's a Woolroom mattress to suit your needs.</p><p>Below, we’ve broken down each model in our collection:</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_d9Cay9"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_J3mfhx": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_gLG9Jy": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Beulah 1000 No-Turn Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_LCpKhi": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>Our Beulah 1000 No-Turn Mattress combines 1,000 pocket springs with the finest traceable British wool. It’s a naturally supportive and breathable sleep surface and a great entry point to the world of wool sleep. With its no-turn design, it’s easy to care for and provides long-lasting comfort.</p><ul><li><strong>Best for: </strong>Easy maintenance, everyday comfort</li><li><strong>Firmness options: </strong>Regular</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Single XL, Small Double, Euro Double, Euro King</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_3Nxymm": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/beulah-1000-no-turn-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_gLG9Jy",
+        "multiline_richtext_LCpKhi",
+        "button_3Nxymm"
+      ],
+      "name": "UK Beulah",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Beulah-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Beulah-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_amWbDb": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_3en9by": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Hebridean 3000 Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_i6KKFg": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>Our Hebridean 3000 Mattress features 1,000 hand-nested pocket springs, 2,000 micro coils and a luxurious blend of natural fibres - including traceable British wool, cashmere, silk and cotton - to deliver deep, responsive, breathable comfort. It’s double-sided for longer life and meets UK fire safety standards naturally, without chemical sprays.</p><ul><li><strong>Best for: </strong>Deeper support and breathable comfort</li><li><strong>Firmness options: </strong>Regular</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Single XL, Small Double, Euro Double, Euro King</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_P6yTyW": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/hebridean-3000-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_3en9by",
+        "multiline_richtext_i6KKFg",
+        "button_P6yTyW"
+      ],
+      "name": "UK Hebridean",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Hebridean-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Hebridean-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "bottom",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_TxAPYF": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_J9AWLK": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Standen Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_FcABK4": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>The Standen Mattress offers a naturally soft, cushioned feel with reliable support throughout. Featuring 1,400 hand-nested pocket springs and a plush blend of traceable British wool, cotton, cashmere and silk, it delivers a breathable, luxurious sleeping surface crafted entirely from natural materials. What makes it distinctive is its gently cushioned, traditional natural-mattress feel - created with premium fibres and generous depth - offering comfort that feels soft, breathable and effortlessly supportive.</p><ul><li><strong>Best for:</strong> Naturally soft, breathable comfort with dependable support</li><li><strong>Firmness options</strong>: Soft, Regular, Firm</li><li><strong>Available sizes</strong>: Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_wDPg3j": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/standen-wool-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_J9AWLK",
+        "multiline_richtext_FcABK4",
+        "button_wDPg3j"
+      ],
+      "name": "UK Standen",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Standen-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Standen-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_73bRDX": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_dKJahD": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Rodmarton Pillowtop Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_4npqzQ": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>The Rodmarton Pillowtop Mattress is designed for sleepers who love a softer, more cushioned feel without sacrificing natural support or breathability. Its pillowtop layer - containing thousands of mini and calico springs and premium natural fibres - creates a luxurious, pressure-relieving surface, while the hand-nested calico pocket springs beneath deliver stable, consistent support.</p><ul><li><strong>Best for:</strong> Plush, hotel-style comfort with breathable, natural materials</li><li><strong>Firmness options:</strong> Soft, Regular, Firm</li><li><strong>Available sizes:</strong> Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_8VM74a": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/rodmarton-pillowtop-wool-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_dKJahD",
+        "multiline_richtext_4npqzQ",
+        "button_8VM74a"
+      ],
+      "name": "UK Rodmarton",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Rodmarton-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Rodmarton-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "bottom",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_fRnjeQ": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_aCJNyg": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Blackwell Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_aiRF9L": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>The Blackwell Mattress is crafted with a double layer of 2,000 hand-nested calico pocket springs and a blend of naturally supportive fibres - including traceable British wool, cotton and white cattle hair. This creates a resilient, breathable mattress with excellent edge stability and long-lasting structural integrity.</p><ul><li><strong>Best for: </strong>Strong, stable support with natural resilience</li><li><strong>Firmness options: </strong>Regular, Firm</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_4fkH8N": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/blackwell-wool-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_aCJNyg",
+        "multiline_richtext_aiRF9L",
+        "button_4fkH8N"
+      ],
+      "name": "UK Blackwell",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Blackwell-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Blackwell-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_w8W4Mw": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_mRxiep": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Lindisfarne Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_xRqaEr": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>The Lindisfarne Mattress is crafted with a double layer of 2,400 hand-nested calico pocket springs and a rich blend of fully traceable natural fibres - including British wool, cotton, mohair, horsehair, cashmere and silk. Its generous depth and meticulous hand-finished details create a breathable, supportive and exceptionally comfortable natural sleeping surface.</p><ul><li><strong>Best for: </strong>Deep, consistent support </li><li><strong>Firmness options: </strong>Soft, Regular, Firm</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_jLAetp": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/lindisfarne-wool-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_mRxiep",
+        "multiline_richtext_xRqaEr",
+        "button_jLAetp"
+      ],
+      "name": "UK Lindisfarne",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Lindisfarne-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Lindisfarne-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "bottom",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_w6xNEz": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_arbBVF": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Holcombe Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_tm3K6V": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>The Holcombe Mattress represents the highest level of natural mattress craftsmanship. Every element - from the spring system to the natural fibres to the hand-finished details - is designed to deliver deeply supportive comfort, outstanding breathability and long-lasting performance, from edge to edge.</p><ul><li><strong>Best for:</strong> Exceptional support, natural luxury and superior craftsmanship</li><li><strong>Firmness options: </strong>Regular, Firm</li><li><strong>Available sizes: </strong>Single, Double, King, Superking, Emperor, Small Double, Euro Double, Euro King</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_QL4PwW": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/holcombe-wool-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_arbBVF",
+        "multiline_richtext_tm3K6V",
+        "button_QL4PwW"
+      ],
+      "name": "UK Holcombe",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Holcombe-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Holcombe-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_ajknyz": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_MNdWb6": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Classic Wooly Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "multiline_richtext_dLftE9": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>Our Classic Wooly Mattress offers an affordable all natural mattress combining 2000 coils with the finest hand-selected natural fillings to offer a supportive and comfortable sleeping surface. A simple, yet natural design provides you with a natural environment to let you sleep peacefully.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_Dpaa7G": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/classic-wooly-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_MNdWb6",
+        "multiline_richtext_dLftE9",
+        "button_Dpaa7G"
+      ],
+      "disabled": true,
+      "name": "US & CA Classic",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Holcombe-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Holcombe-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_iKQyj6": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_CCc763": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Deluxe Wooly Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "multiline_richtext_pUq9kf": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>Introducing the Luxury Wooly Mattress - our most luxurious mattress ever designed, delivering unparalleled comfort and support using 8,500 of the latest coil technology combined with the finest, hand-selected natural fillings. A Merino wool blended outer cover ensures this mattress is completely chemical free, while also being naturally flame resistant.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_xRUxQD": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/deluxe-wooly-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_CCc763",
+        "multiline_richtext_pUq9kf",
+        "button_xRUxQD"
+      ],
+      "disabled": true,
+      "name": "US & CA Deluxe",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Holcombe-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Holcombe-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_tWQhBt": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_CT6xhk": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Luxury Wooly Mattress",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "multiline_richtext_Et9Dk7": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>Introducing the Luxury Wooly Mattress - our most luxurious mattress ever designed, delivering unparalleled comfort and support using 8,500 of the latest coil technology combined with the finest, hand-selected natural fillings. A Merino wool blended outer cover ensures this mattress is completely chemical free, while also being naturally flame resistant.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_MQq6ix": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://products/luxury-wooly-mattress",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_CT6xhk",
+        "multiline_richtext_Et9Dk7",
+        "button_MQq6ix"
+      ],
+      "disabled": true,
+      "name": "US & CA Luxury",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Holcombe-Mattress-New-Main.jpg",
+        "image_desktop": "shopify://shop_images/Holcombe-Mattress-New-Main.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_Y4pQyb": {
+      "type": "rich-text",
+      "blocks": {
+        "content_LCRFfT": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What Is The Most Comfortable Mattress?</h2><p>A natural and handmade mattress, The Wooly combines layers of the latest spring technologies with layers of hand-picked British wool. This unique combination offers an exceptional level of support and comfort that fibers such as memory foam or latex simply can’t match.</p><h2>What Type Of Mattress Is Best For The environment?</h2><p>Unlike many other mattresses, <a href=\"/collections/the-wooly-collection\" target=\"_blank\" title=\"The Wooly Collection\"><span style=\"text-decoration:underline\"><strong>The Wooly</strong></span></a> is free of foams, synthetics, glues and adhesives, petrochemicals and chemical flame retardants. This means that every component of The Wooly mattress is recyclable, breathable, eco-friendly and ethically sourced – providing a healthier sleep for you, and a healthier environment for our planet.</p><h2>How To Choose A Mattress With Woolroom</h2><p>Ready to transform the way you sleep? Take a look at <a href=\"/collections/the-wooly-collection\" target=\"_blank\" title=\"The Wooly Collection\"><span style=\"text-decoration:underline\"><strong>The Wooly mattress collection</strong></span></a> for a natural, breathable and eco-friendly sleep that doesn’t cost the Earth.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_LCRFfT"
+      ],
+      "disabled": true,
+      "name": "US & CA",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_hKHmbn": {
+      "type": "rich-text",
+      "blocks": {
+        "content_JfX9Ny": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Which Mattress is Best for You?</h2><p>To help you determine which mattress is best for you, we’ve compiled all the key features and specifications of each of our models into the table below.</p>"
+          }
+        },
+        "custom_liquid_E9CCE3": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<div class=\"responsive-table\">\n<table>\n    <thead>\n        <tr>\n            <th>Mattress</th>\n            <th>Spring System</th>\n            <th>Natural Fillings</th>\n            <th>Firmness Options</th>\n            <th>Construction</th>\n            <th>Side Stitching</th>\n            <th>Tufting</th>\n            <th>Depth</th>\n            <th>Best For </th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Beulah 1000</td>\n            <td>1,000 pocket springs</td>\n            <td>Traceable British wool</td>\n            <td>Regular</td>\n            <td>No-turn</td>\n            <td>3 rows</td>\n            <td>Wool pom-pom</td>\n            <td>24cm</td>\n            <td>Easy care, breathable comfort </td>\n        </tr>\n        <tr>\n            <td>Hebridean 3000</td>\n            <td>1,000 hand-nested + 2,000 micro coils</td>\n            <td>Traceable British wool, cotton, cashmere, silk</td>\n            <td>Soft, Regular, Firm</td>\n            <td>Double-sided</td>\n            <td>3 rows</td>\n            <td>Wool pom-pom</td>\n            <td>28cm</td>\n            <td>Deep support, added responsiveness </td>\n        </tr>\n        <tr>\n            <td>Standen</td>\n            <td>1,400 hand-nested springs</td>\n            <td>Traceable British wool, cotton, cashmere, silk</td>\n            <td>Regular</td>\n            <td>Double-sided</td>\n            <td>3 rows</td>\n            <td>Wool pom-pom</td>\n            <td>29cm</td>\n            <td>Soft-feeling natural comfort </td>\n        </tr>\n        <tr>\n            <td>Rodmarton Pillowtop</td>\n            <td>1,400 hand-nested + 3,000 mini springs (pillowtop)</td>\n            <td>Traceable British wool, cashmere, natural latex, cotton, merino</td>\n            <td>Soft, Regular, Firm</td>\n            <td>Pillowtop (no-flip)</td>\n            <td>2 rows</td>\n            <td>Wool pom-pom</td>\n            <td>33cm</td>\n            <td>Plush, hotel-style comfort </td>\n        </tr>\n        <tr>\n            <td>Blackwell</td>\n            <td>Double layer of 2,000 hand-nested calico springs</td>\n            <td>Traceable British wool, cotton, white cattle hair</td>\n            <td>Regular, Firm</td>\n            <td>Double-sided</td>\n            <td>3 rows</td>\n            <td>Wool pom-pom</td>\n            <td>31cm</td>\n            <td>Strong support &amp; natural resilience </td>\n        </tr>\n        <tr>\n            <td>Lindisfarne</td>\n            <td>Double layer of 2,400 hand-nested calico springs</td>\n            <td>Traceable British wool, cotton, mohair, horsehair, cashmere, silk</td>\n            <td>Regular, Firm</td>\n            <td>Double-sided</td>\n            <td>4 rows</td>\n            <td>Wool pom-pom</td>\n            <td>32cm</td>\n            <td>Deep support with luxury natural layers </td>\n        </tr>\n        <tr>\n            <td>Holcombe</td>\n            <td>Double layer of 3,400 hand-nested calico springs</td>\n            <td>Traceable British wool, cashmere, merino, mohair, horsehair, cotton</td>\n            <td>Regular, Firm</td>\n            <td>Double-sided</td>\n            <td>5 rows</td>\n            <td>Wool pom-pom</td>\n            <td>32cm</td>\n            <td>Exceptional luxury &amp; premium support </td>\n        </tr>\n    </tbody>\n</table>\n</div>"
+          }
+        },
+        "content_Ne4QH8": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Want to compare specific models against one another? </p><p>Use our <a href=\"/pages/compare-mattresses\" title=\"/pages/compare-mattresses\">Mattress Comparison Tool </a>to help you find the right one for you. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_JfX9Ny",
+        "custom_liquid_E9CCE3",
+        "content_Ne4QH8"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "faqs_p3G4iK": {
+      "type": "faqs",
+      "blocks": {
+        "faq_7bgCmP": {
+          "type": "faq",
+          "settings": {
+            "title": "How long should you leave a mattress before sleeping on it?",
+            "content": "<p>Most mattresses can be slept on the same day they’re delivered – our mattresses are no different. And because we craft them from only natural fibres with no chemical treatments, they don’t need time to off-gas.  </p><p>Just remove the packaging and allow it to air – this will allow it settle and return to its full size. So, don’t worry if it seems a little shorter than your bed’s frame or base. </p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_Jz3jCe": {
+          "type": "faq",
+          "settings": {
+            "title": "Should you rotate your mattress?",
+            "content": "<p>Yes, rotating your mattress helps the natural fillings settle evenly and extends its lifespan.</p><ul><li>For <strong>no-turn mattresses</strong> like the <strong>Beulah 1000</strong> and the <strong>Rodmarton</strong>, we recommend rotating them regularly for the first 12 weeks. Following that, you should rotate every 3 to 4 months.</li><li>For all other <strong>double-sided mattresses</strong> in our range, we recommend rotating them regularly for the first 12 weeks, and rotating and flipping every 3 to 4 months. This will help to ensure even wear across both sides.</li></ul><p>Learn more about <a href=\"/blogs/learning/how-to-prolong-the-life-of-your-mattress\" title=\"/blogs/learning/how-to-prolong-the-life-of-your-mattress\">How to Prolong the Life of Your Mattress</a>.</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_FVEqzK": {
+          "type": "faq",
+          "settings": {
+            "title": "How do you measure a mattress?",
+            "content": "<p>You should measure the <strong>length</strong>, <strong>width </strong>and <strong>depth </strong>of your mattress. We follow UK sizes, as well as offering Euro sizes.</p><ul><li>Single - W90 x L190</li><li>Small Double - W120 x L190</li><li>Double - W135 x L190</li><li>King - W150 x L200</li><li>Superking - W180 x L200</li><li>Emperor - W200 x L200</li></ul><p>It’s important to always measure your bed frame or base before buying a new mattress. And remember to allow for slight variations with handmade, natural mattresses.  </p><p>Head over to our <a href=\"/pages/size-guide\" target=\"_blank\" title=\"/pages/size-guide\"><span style=\"text-decoration:underline\"><strong>Size Guide</strong></span></a><strong> </strong>page for more information. </p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_GkwxVH": {
+          "type": "faq",
+          "settings": {
+            "title": "How long should a mattress last?",
+            "content": "<p>A Woolroom mattress is designed to give you night after night of better sleep, naturally. Depending on the model you go for and how well you look after it, you can expect it to last up to 10 years or even longer.  </p><p>We choose the materials that fill our products very carefully. Natural fibres like wool, cotton and horsehair are incredibly resilient. Our hand-nested calico spring systems are designed to deliver long-term performance.  </p><p>Regular rotation (and flipping for double-sided models) helps the fillings settle evenly and can further extend the lifespan. With proper care, many customers find their Woolroom mattress lasts well beyond a decade – it’s an investment in your sleep.</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_7bgCmP",
+        "faq_Jz3jCe",
+        "faq_FVEqzK",
+        "faq_GkwxVH"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#e3d3c1",
+        "title": "FAQs",
+        "description": "",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    },
+    "rich_text_nYTfHy": {
+      "type": "rich-text",
+      "blocks": {
+        "content_yVFCUd": {
+          "type": "content",
+          "name": "Content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Ready to Find Your Perfect Wool Mattress?</h2><p>Explore our full range of <a href=\"/collections/wool-mattresses\" title=\"/collections/wool-mattresses\">Classic and Artisan Wool Mattresses</a> today.</p><p>For the complete clean sleep experience, bundle with a <a href=\"/collections/wool-mattress-protectors\" title=\"/collections/wool-mattress-protectors\">wool mattress protector</a> and <a href=\"/collections/wool-mattress-toppers\" title=\"/collections/wool-mattress-toppers\">topper</a> from our collection – you’ll find full help and advice on choosing the right one to pair with your mattress in our toppers and protectors buying guides.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_yVFCUd"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_UmjVqJ": {
+      "type": "ua_product_carousel",
+      "name": "UK",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop Our Wooly Mattress Collection",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "beulah-1000-no-turn-mattress",
+          "blackwell-wool-mattress",
+          "hebridean-3000-mattress",
+          "holcombe-wool-mattress",
+          "lindisfarne-wool-mattress",
+          "rodmarton-pillowtop-wool-mattress",
+          "standen-wool-mattress"
+        ],
+        "collection": "",
+        "products_to_show": 4
+      }
+    },
+    "ua_product_carousel_Uiy8b3": {
+      "type": "ua_product_carousel",
+      "disabled": true,
+      "name": "US & CA",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#000000",
+        "title": "Shop Our Wooly Mattress Collection",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "classic-wooly-mattress",
+          "deluxe-wooly-mattress",
+          "luxury-wooly-mattress",
+          "hybrid-latex-wooly-mattress"
+        ],
+        "collection": "",
+        "products_to_show": 4
+      }
+    },
+    "rich_text_jCFcDt": {
+      "type": "rich-text",
+      "blocks": {
+        "content_6qxNwH": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Looking For More Buying Guides?</h3><p>Check out a selection of other buying guides via the link below.</p><p><a href=\"/pages/buying-guides\" title=\"Buying Guides\">Back To All Buying Guides</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_6qxNwH"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_cViFFz",
+    "rich_text_kFrnh6",
+    "rich_text_jx9cNa",
+    "key_features_GYMdKf",
+    "rich_text_Gned98",
+    "split_media_content_J3mfhx",
+    "split_media_content_amWbDb",
+    "split_media_content_TxAPYF",
+    "split_media_content_73bRDX",
+    "split_media_content_fRnjeQ",
+    "split_media_content_w8W4Mw",
+    "split_media_content_w6xNEz",
+    "split_media_content_ajknyz",
+    "split_media_content_iKQyj6",
+    "split_media_content_tWQhBt",
+    "rich_text_Y4pQyb",
+    "rich_text_hKHmbn",
+    "faqs_p3G4iK",
+    "rich_text_nYTfHy",
+    "ua_product_carousel_UmjVqJ",
+    "ua_product_carousel_Uiy8b3",
+    "rich_text_jCFcDt"
+  ]
+}

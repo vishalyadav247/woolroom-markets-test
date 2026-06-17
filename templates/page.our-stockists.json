@@ -1,0 +1,122 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "rich_text_WrNhUD": {
+      "type": "rich-text",
+      "blocks": {
+        "content_YDDL4m": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h1>Our Stockists</h1>"
+          }
+        },
+        "content_twnnzb": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><a href=\"https://www.thebedspecialist.co.uk/\" target=\"_blank\"><span style=\"text-decoration:underline\"><strong>The Bed Specialist - Preston Furnishings</strong></span></a></p><p><a href=\"https://www.sienna.ie/\" target=\"_blank\"><span style=\"text-decoration:underline\"><strong>Sienna Home Furnishings</strong></span></a></p><p><a href=\"https://www.snug-interiors.com/\" target=\"_blank\"><span style=\"text-decoration:underline\"><strong>Snug Interiors</strong></span></a></p><p><a href=\"https://www.heals.com/\" target=\"_blank\"><span style=\"text-decoration:underline\"><strong>Heals LTD</strong></span></a></p><p><a href=\"https://www.number8shrewsbury.co.uk/beds\" target=\"_blank\" title=\"https://www.number8shrewsbury.co.uk/beds\"><span style=\"text-decoration:underline\"><strong>Number 8 Shrewsbury</strong></span></a></p><p><a href=\"https://belmontfurnishings.co.uk/\" target=\"_blank\"><span style=\"text-decoration:underline\"><strong>Belmont Furnishings</strong></span></a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_YDDL4m",
+        "content_twnnzb"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "cta_banners_GaXLKY": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_qqFiAP": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Topper-Which_716c7b95-5085-49e6-a94b-b04ecfd0dddf.webp",
+            "title": "The Woolly Sprung Topper",
+            "text": "<p>Our customer favourite Woolly topper has won a Which? best buy award. Take a look to find out why</p>",
+            "button_label": "Shop Now",
+            "button_style": "button button--secondary button--solid",
+            "url": "shopify://products/the-woolly-sprung-mattress-topper"
+          }
+        },
+        "banner_p6RNHU": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/linen-tile-hp-uk.webp",
+            "title": "Bed Linen",
+            "text": "<p>Beautiful linen that helps wick away moisture from your skin to keep you cool and dry for a deeper sleep.</p>",
+            "button_label": "Shop Bed Linen",
+            "button_style": "button button--secondary button--solid",
+            "url": "shopify://collections/bed-linen"
+          }
+        },
+        "banner_43AXxH": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/bundle-tile-hp-uk.webp",
+            "title": "Bedding Bundles",
+            "text": "<p>Discover a guaranteed better night's sleep and save 30% when buying any wool bedding bundle.</p>",
+            "button_label": "Shop Now",
+            "button_style": "button button--secondary button--solid",
+            "url": "shopify://collections/wool-bedding-bundles"
+          }
+        }
+      },
+      "block_order": [
+        "banner_qqFiAP",
+        "banner_p6RNHU",
+        "banner_43AXxH"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 820,
+        "desktop_force_full_width": true,
+        "background_color": "#fbfaf8"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_WrNhUD",
+    "cta_banners_GaXLKY"
+  ]
+}

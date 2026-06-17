@@ -1,0 +1,64 @@
+countdown-timer {
+  display: none;
+  grid-gap: 0.75rem;
+  font-family: inherit;
+  justify-content: center;
+}
+
+countdown-timer active-content,
+countdown-timer ended-content {
+  flex-direction: column;
+  text-align: center;
+  display: none;
+}
+
+countdown-timer [data-title] {
+  display: flex;
+  align-items: center;
+}
+
+countdown-timer [data-title]:not(:last-child) {
+  margin-right: 0.3em;
+}
+
+countdown-timer [data-title]::after {
+  content: attr(data-title);
+  display: inline;
+}
+
+countdown-timer > span {
+  display: inline;
+}
+
+countdown-timer clock {
+  font-family: var(--font-body-family-secondary);
+  font-size: var(--text-size-s);
+  font-weight: var(--font-weight-normal);
+  line-height: normal;
+}
+
+countdown-timer clock div {
+  flex-direction: column;
+  display: none;
+}
+
+countdown-timer digits {
+  display: flex;
+}
+
+countdown-timer digit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+countdown-timer digit::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  z-index: 0;
+}

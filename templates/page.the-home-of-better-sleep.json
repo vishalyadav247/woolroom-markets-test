@@ -1,0 +1,459 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/how-to_sleep-better-banner.webp",
+        "image_mobile": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_KHMhDW": {
+      "type": "rich-text",
+      "blocks": {
+        "content_Ethart": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Our products are scientifically proven to help you sleep better, naturally and more sustainably.</h2><p>We are dedicated to providing the right sleep solution for you. Our bedding is scientifically proven to promote better sleep, using the incredible natural qualities of wool to help people live healthier, happier lives. We are the world's leading natural sleep specialist, bringing a wealth of expertise, knowledge and passion to every product made. Better sleep, naturally, is Woolroom's commitment to helping sleepers across the globe achieve the perfect night’s sleep. We believe everyone deserves the benefits of clean, natural and life-changing sleep. We're all about creating the perfect sleep solution for you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_Ethart"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "rich_text_G9UiH3": {
+      "type": "rich-text",
+      "blocks": {
+        "buttons_TDFnpy": {
+          "type": "buttons",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 24,
+            "button_text": "Shop Wool Bedding",
+            "button_url": "shopify://collections/wool-bedding",
+            "button_style": "button button--outline",
+            "button_icon_1": "",
+            "button_text_2": "",
+            "button_url_2": "",
+            "button_style_2": "button",
+            "button_icon_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "buttons_TDFnpy"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 10,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "split_media_content_x9c9YP": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_8MdK4k": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Your sleep environment experts",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_qm9bYr": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "All you need to sleep well, all in one place, from a range that encompasses everything you come into contact with as you sleep. If you are not sure where to start, one of our sleep experts can help and advise online and in <a href=\"/pages/our-showrooms\" title=\"Our Showrooms\">our stores</a>. Helping you to create a tailored sleep environment just for you. All our bedding works in perfect harmony to regulate your temperature and ensure you enjoy longer, deeper, more regenerative sleep, night after night",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_ApBKnq": {
+          "type": "button",
+          "settings": {
+            "button_text": "Read more about our story",
+            "button_style": "button-link",
+            "button_url": "shopify://pages/about-woolroom",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_8MdK4k",
+        "text_qm9bYr",
+        "button_ApBKnq"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f2efea",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/your-sleep-environment-experts.webp",
+        "image_desktop": "shopify://shop_images/your-sleep-environment-experts.webp",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_8pH6LU": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_byX8GC": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Scientifically proven to promote better sleep",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_W34gwf": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We believe everything we do should be backed by evidence so that you can shop with confidence and clarity. Wool bedding is proven to boost your chances of a good night’s sleep by 67% and can help you get 25% more deep, regenerative sleep than other types of bedding. Wool naturally regulates your temperature and controls moisture, meaning you wake up less and get better sleep. Naturally hypoallergenic, wool is also good for alleviating sleep prohibiting allergies. We’re the only natural sleep solution approved by Allergy UK.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_kY86Uh": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find out more about our certifications and testing",
+            "button_style": "button-link",
+            "button_url": "shopify://pages/our-certifications",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_byX8GC",
+        "text_W34gwf",
+        "button_kY86Uh"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f2efea",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/scientifically-proven-sleep.jpg",
+        "image_desktop": "shopify://shop_images/scientifically-proven-sleep.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_ANPDzp": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_Tgf43f": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Truly Machine Washable",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_pHTtEw": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Creating a truly machine washable range of wool bedding isn't easy. It took Woolroom more than 12 years to develop the perfect process, going to the nth degree to bring your <a href=\"/collections/deluxe-bedding-collection\" title=\"Deluxe Bedding Collection\">Washable</a> and <a href=\"/collections/wool-bedding-organic\" title=\"Organic Wool Bedding\">Organic Washable</a> bedding, without fear of felting or shrinking.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_Gp7JmC": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find out more about our machine washable process",
+            "button_style": "button-link",
+            "button_url": "shopify://pages/the-home-of-machine-washability",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_Tgf43f",
+        "text_pHTtEw",
+        "button_Gp7JmC"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f2efea",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/machine-washability-SB-BEtter-update.webp",
+        "image_desktop": "shopify://shop_images/machine-washability-SB-BEtter-update.webp",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_EQp7bg": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_RaH4cM": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Rest Easy in the Finest British Wool",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_j6gwEK": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We source only the finest quality, fully traceable wool from British farms that follow the highest standards. We believe that the better the heritage, health and welfare of the sheep, the higher the quality of their wool will be.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_HQTLYb": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our knowledge and experience teaches us that by selecting the perfect wool type of the highest quality the better it performs, and the longer it will last. We also use our expertise to ensure the right type of wool is used in each of our products to achieve the optimum performance.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_AcFrdt": {
+          "type": "button",
+          "settings": {
+            "button_text": "Our traceability programme",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/wool-id",
+            "full_width_mobile": true
+          }
+        },
+        "button_JWk4qi": {
+          "type": "button",
+          "settings": {
+            "button_text": "Our quality and craftmanship",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/craft-and-quality",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_RaH4cM",
+        "text_j6gwEK",
+        "text_HQTLYb",
+        "button_AcFrdt",
+        "button_JWk4qi"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f2efea",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/home-of-sleep-update.webp",
+        "image_desktop": "shopify://shop_images/home-of-sleep-update.webp",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_kBBWrQ": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_TREJRq": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "The Responsible Choice",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_eWibje": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We believe everything we do should be backed by evidence so that you can shop with confidence and clarity. Wool bedding is proven to boost your chances of a good night’s sleep by 67% and can help you get 25% more deep, regenerative sleep than other types of bedding. Wool naturally regulates your temperature and controls moisture, meaning you wake up less and get better sleep. Naturally hypoallergenic, wool is also good for alleviating sleep prohibiting allergies. We’re the only natural sleep solution approved by Allergy UK.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_TREJRq",
+        "text_eWibje"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f2efea",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/responsible-choice-better-sleep.jpg",
+        "image_desktop": "shopify://shop_images/responsible-choice-better-sleep.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_KHMhDW",
+    "rich_text_G9UiH3",
+    "split_media_content_x9c9YP",
+    "split_media_content_8pH6LU",
+    "split_media_content_ANPDzp",
+    "split_media_content_EQp7bg",
+    "split_media_content_kBBWrQ"
+  ]
+}

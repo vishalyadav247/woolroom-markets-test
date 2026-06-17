@@ -1,0 +1,409 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_zTkKJn": {
+      "type": "media-banner",
+      "blocks": {
+        "image_mQiTa9": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/Oakham-image-sp.jpg",
+            "image_desktop": "shopify://shop_images/Oakham-image-sp.jpg",
+            "image_overlay_opacity": 35,
+            "image_overlay_color": "#3f3f3f",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "Woolroom Oakham",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "",
+            "sub_title": "",
+            "button_1_label": "Book a Sleep Consultation",
+            "button_1_style": "button button--secondary",
+            "button_1_link": "https://woolroom.appointedd.com/booking-widget/699d81002aa1fee166ee5cc1",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_mQiTa9"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-1",
+        "desktop_image_ratio": "ratio--6-1"
+      }
+    },
+    "split_media_content_GEi9E6": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_Ai3CUB": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Oakham, Rutland",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "multiline_richtext_9EBe37": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p><strong>Showroom Details</strong></p><p>33-35 Pillings Road</p><p>Oakham</p><p>Rutland</p><p>LE15 6QF</p><p><strong>Opening Hours</strong></p><p>Monday - Friday: 09:00 - 17.00 (We are closed on Bank Holidays)</p><p>Other Saturdays - Sundays: By appointment only (book down below)</p><p><strong>T</strong>: <a href=\"tel:+441780461217\" title=\"tel:+441780461217\">01780 461217</a></p><p><strong>E</strong>: <a href=\"mailto:info@thewoolroom.com\">info@thewoolroom.com</a></p><p><strong>Nearest Train Station</strong></p><p>Oakham 0.6 miles (approx. 15 minute walk)</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_Ai3CUB",
+        "multiline_richtext_9EBe37"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/oakham-map.webp",
+        "image_desktop": "shopify://shop_images/oakham-map.webp",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--16-9",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "key_features_TpVLrN": {
+      "type": "key-features",
+      "blocks": {
+        "key_feature_NP4Fkz": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "chris-oakham-store",
+            "title": "Chris Tattersall, Managing Director",
+            "short_description": "\"Pop in to our wonderful new showroom, located within our head office in the picturesque county of Rutland. Here, our sleep experts will take your though everything you need to know and guide you towards your best nights sleep.\"",
+            "long_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "key_feature_NP4Fkz"
+      ],
+      "custom_css": [
+        ".key-features {text-align: center !important; width: 80%;}",
+        "#ua-icon-key-features-icon- {margin: auto !important;}",
+        "#ua-icon-key-features-icon-1 {margin: auto;}"
+      ],
+      "name": "Key Features",
+      "settings": {
+        "title": "A message from Chris",
+        "bg_color": "#ffffff",
+        "fg_color": "#3f3f3f",
+        "margin_top_mobile": 24,
+        "margin_bottom_mobile": 24,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "margin_top_desktop": 48,
+        "margin_bottom_desktop": 48,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "columns_desktop": 1
+      }
+    },
+    "split_media_content_MLqMrb": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_i37mwk": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "In-Store",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_Nx8anV": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>In-storeWe have a selection of our natural mattress range available in-store for you to try and help you create your perfect sleep sanctuary at home:</p><p><strong>Mattresses:</strong></p><ul><li>Beulah - Regular</li><li>Hebridean - Regular</li><li>Standen - Regular/Firm</li><li>Rodmarton - Regular/Firm</li><li>Blackwell - Regular/Firm</li><li>Lindisfarne - Regular/Firm</li><li>Holcombe - Regular/Firm</li></ul><p><strong>Beds, Divans & Headboards:</strong></p><ul><li>Audley Divan on Legs</li><li>Chartwell FE Divan</li><li>Amelia Bedstead</li><li>Isabella Bedstead</li><li>Broadway Headboard</li><li>Shaw Headboard</li><li>Goddards Headboard</li><li>Stoneywell Headboard</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_i37mwk",
+        "multiline_richtext_Nx8anV"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/oakham-image-sp3.jpg",
+        "image_desktop": "shopify://shop_images/oakham-image-sp3.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--16-9",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_dDDQJb": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_N7UWpH": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "A day in Oakham",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_r9Tmz7": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 8,
+            "text": "A day out in Oakham, located in the heart of Rutland, offers a delightful mix of history, nature, and local charm.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_4XrMwC": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 8,
+            "text": "Start your visit at Oakham Castle, renowned for its impressive Norman architecture and unique collection of ceremonial horseshoes donated by visiting royalty and nobility.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_HByLaw": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 8,
+            "text": "For nature enthusiasts, a trip to Rutland Water Nature Reserve is a must. It offers extensive walking and cycling trails, birdwatching opportunities, and water sports activities.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_8JUtA4": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Nearby, Barnsdale Gardens provides a horticultural haven with 38 themed gardens, perfect for garden lovers and those seeking inspiration for their own green spaces.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_N7UWpH",
+        "text_r9Tmz7",
+        "text_4XrMwC",
+        "text_HByLaw",
+        "text_8JUtA4"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/oakham-image-sp4.jpg",
+        "image_desktop": "shopify://shop_images/oakham-image-sp4.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--16-9",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_iBXNaC": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_YbJda7": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Book a Sleep Consultation",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_CLtc7P": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "Need help finding your best night's sleep? Our team of sleep experts are on hand to help.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_ktcGEm": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Simply book using the below link and a member of the team will be able to guide you into your best night's sleep!",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_enyLXp": {
+          "type": "button",
+          "settings": {
+            "button_text": "Book a sleep consultation",
+            "button_style": "button button--primary",
+            "button_url": "https://woolroom.appointedd.com/",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_YbJda7",
+        "text_CLtc7P",
+        "text_ktcGEm",
+        "button_enyLXp"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Deluxe-washable-temp-reg-SB.png",
+        "image_desktop": "shopify://shop_images/Deluxe-washable-temp-reg-SB.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "custom_liquid_dm8UxR": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<script src=\"https://booking-tools-sdk.appointedd.com/appointedd-booking-tools-sdk-v1.js\"></script>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_zTkKJn",
+    "split_media_content_GEi9E6",
+    "key_features_TpVLrN",
+    "split_media_content_MLqMrb",
+    "split_media_content_dDDQJb",
+    "split_media_content_iBXNaC",
+    "custom_liquid_dm8UxR"
+  ]
+}

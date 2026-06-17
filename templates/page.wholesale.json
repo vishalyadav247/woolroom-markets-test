@@ -1,0 +1,246 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "<p>Improve Your Customers Lives Through Wool</p>",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/wholesale-lp-hero-image.jpg",
+        "image_mobile": "shopify://shop_images/wholesale-lp-hero-image.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 47,
+        "image_overlay_color": "#3f3f3f",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_zBehhq": {
+      "type": "rich-text",
+      "blocks": {
+        "content_xihi4h": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Thank you for your interest in becoming a Woolroom wholesale partner.</p><p>Here at Woolroom we offer a fantastic range of products that can add a significant benefit to your prospective customers. We are passionate about delivering an improved quality of life to our customers through sleep. By spreading the word of wool around the world we helping to deliver a better night’s sleep to thousands of people. We already partner with numerous local retail stores, wellness retreats, B & B’s, boutique hotels and interior designers & small business owners all over the world.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_xihi4h"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "split_media_content_piCg6T": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_bMRmQ6": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "What we guarantee with all our wholesale partners:",
+            "text_size": "--text-size-xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_ARECXE": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<ul><li>Highest quality bedding, mattresses and accessories</li><li>Fast processing of orders and delivery within 2-3 business days, either to you or direct to your customer.</li><li>Great margins for your business</li><li>World class customer service</li><li>Ethically sourced products made in the UK & Europe</li><li>Advertising on site for your local store, B&B or equivalent</li><li>Use of marketing assets and brand name</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_bMRmQ6",
+        "multiline_richtext_ARECXE"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "page_width": false,
+        "limit_section_width": true,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/wholesale-image-2-SB.jpg",
+        "image_desktop": "shopify://shop_images/wholesale-image-2-SB.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_DaqtTk": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_i3LkRU": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Products that we offer at wholesale rates:",
+            "text_size": "--text-size-xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_ijLjjV": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<ul><li>Bedding (Duvets, Pillows, Mattress Protectors,Mattress Toppers, Bed Linens, Bed Blankets)</li><li>Beds & Mattresses</li><li>Accessories (Throws, Blankets, Cushions)</li></ul>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_i3LkRU",
+        "multiline_richtext_ijLjjV"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "page_width": false,
+        "limit_section_width": true,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Merino-5_d136641c-bef0-4680-ba50-a49c00358f66.jpg",
+        "image_desktop": "shopify://shop_images/Merino-5_d136641c-bef0-4680-ba50-a49c00358f66.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_a9xRdr": {
+      "type": "rich-text",
+      "blocks": {
+        "content_4fyRtB": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>If you are interested in joining us on our journey then simply contact us on the details below and we will be happy to respond to your enquiry with more information on our wholesale partnerships.</p><p></p><p><strong>Email </strong>–info@thewoolroom.com<br/></p><p><strong>Phone </strong>– (+44) 01780 461217</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_4fyRtB"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "newsletter_RYGUzA": {
+      "type": "newsletter",
+      "name": "Newsletter Signup",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 0,
+        "layout": "content_layout",
+        "background_color": "#769990",
+        "text_color": "#ffffff",
+        "left_content": "",
+        "newsletter_consent": "By subscribing, you agree to receive marketing emails from us. You can unsubscribe at any time.",
+        "right_content": "",
+        "button_label": "",
+        "button_style": "button button--primary",
+        "button_link": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_zBehhq",
+    "split_media_content_piCg6T",
+    "split_media_content_DaqtTk",
+    "rich_text_a9xRdr",
+    "newsletter_RYGUzA"
+  ]
+}

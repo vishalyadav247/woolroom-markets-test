@@ -1,0 +1,609 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_pKgGP4": {
+      "type": "media-banner",
+      "blocks": {
+        "image_wNgfMx": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/earthday-lp-hero.webp",
+            "image_desktop": "shopify://shop_images/earthday-lp-hero.webp",
+            "image_overlay_opacity": 45,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "Cooling Bedding",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "Save 30% off our lightweight bedding essentials, designed for warm weather nights. The perfect upgrade to your sleep environment ahead of the Summer.",
+            "sub_title": "",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_wNgfMx"
+      ],
+      "disabled": true,
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-34-57",
+        "desktop_image_ratio": "ratio--6-1"
+      }
+    },
+    "rich_text_BjqpCF": {
+      "type": "rich-text",
+      "blocks": {
+        "content_BpBemV": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h1>Cool Nights Start with Wool</h1><p>At Woolroom, we are on a mission to share the cooling power of wool. Wool is a highly breathable, moisture-wicking fiber that works with your body to keep you cool and dry, even on the warmest nights.</p><p>That's why, right now <a href=\"https://www.thewoolroom.com/us/lightweight-comforters/\" target=\"_blank\"><span style=\"text-decoration:underline\">Woolroom's Lightweight Bedding</span></a> is on sale for 30% off. Our lightweight bedding options are designed for summer sleep, with the natural built-in temperature regulating properties of wool. Whether you invest in the bundle or opt for a single comforter, Woolroom has the perfect cool bedding solutions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_BpBemV"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_8AL4hD": {
+      "type": "ua_product_carousel",
+      "disabled": true,
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#000000",
+        "title": "Save 30% on Lightweight, Cooling Bedding",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "deluxe-washable-wool-comforter-us",
+          "deluxe-washable-wool-comforter-light",
+          "organic-washable-wool-comforter-light-us",
+          "organic-washable-wool-comforter-light-clearance",
+          "deluxe-washable-waterproof-wool-mattress-protector",
+          "organic-washable-wool-mattress-protector",
+          "organic-washable-wool-mattress-protector-us",
+          "organic-washable-wool-mattress-protector-crib-us",
+          "deluxe-washable-wool-mattress-protector",
+          "deluxe-washable-wool-mattress-protector-us",
+          "deluxe-washable-wool-mattress-protector-extra-deep-skirt",
+          "deluxe-washable-bedding-set-warm",
+          "deluxe-washable-wool-pillow",
+          "deluxe-washable-wool-pillow-us",
+          "deluxe-washable-wool-pillow-kingsize",
+          "deluxe-washable-wool-pillow-1"
+        ],
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "rich_text_QURBt8": {
+      "type": "rich-text",
+      "blocks": {
+        "content_x4rbYz": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>How Does Wool Keep You Cool?</h2><p>At Woolroom, we harness the remarkable properties of wool to create bedding that keeps you at the perfect temperature all night long. Wool's a unique structure contains tiny pockets of air that provide natural insulation, while its hygroscopic fibers actively absorb and release moisture to help regulate body temperature.</p><p>Unlike synthetic materials, feather and down, which trap heat and moisture, wool adapts to your needs—keeping you cool when it’s warm and warm when it’s cool. Scientifically proven to help you fall asleep faster and stay asleep longer, wool creates the ideal sleep microclimate for deep, restorative rest. Experience the natural solution to night sweats, overheating, and restless sleep this summer.</p>"
+          }
+        },
+        "buttons_eKgtUU": {
+          "type": "buttons",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 24,
+            "button_text": "Shop Wool Bedding",
+            "button_url": "shopify://collections/wool-bedding",
+            "button_style": "button",
+            "button_icon_1": "",
+            "button_text_2": "Shop Wool Bundles",
+            "button_url_2": "shopify://collections/wool-bedding-bundles",
+            "button_style_2": "button",
+            "button_icon_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_x4rbYz",
+        "buttons_eKgtUU"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "featured_articles_RpQ7fM": {
+      "type": "featured-articles",
+      "blocks": {
+        "article_WHaQhq": {
+          "type": "article",
+          "settings": {
+            "article": "learning-center/the-best-bedding-for-hot-weather-will-surprise-you"
+          }
+        },
+        "article_8AV7D8": {
+          "type": "article",
+          "settings": {
+            "article": "learning-center/why-is-your-memory-foam-mattress-too-hot-at-night"
+          }
+        },
+        "article_6arbcG": {
+          "type": "article",
+          "settings": {
+            "article": "learning-center/top-tips-to-beat-the-heat"
+          }
+        }
+      },
+      "block_order": [
+        "article_WHaQhq",
+        "article_8AV7D8",
+        "article_6arbcG"
+      ],
+      "disabled": true,
+      "name": "Featured Articles",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "title": "",
+        "description": "",
+        "featured_blog": ""
+      }
+    },
+    "cta_banners_xtNeYa": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_EGHyf9": {
+          "type": "banner",
+          "source": "{{ metaobjects.key_feature[\"100-traceable-with-wool-id\"] }}",
+          "settings": {
+            "image": "{{ metaobjects.key_feature[\"100-traceable-with-wool-id\"].icon.value.image.value }}",
+            "title": "{{ metaobjects.key_feature[\"100-traceable-with-wool-id\"].default_title.value }}",
+            "text": "",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        },
+        "banner_QBPJm8": {
+          "type": "banner",
+          "source": "{{ metaobjects.key_feature[\"good-for-you-and-for-the-plant\"] }}",
+          "settings": {
+            "image": "{{ metaobjects.key_feature[\"good-for-you-and-for-the-plant\"].icon.value.image.value }}",
+            "title": "{{ metaobjects.key_feature[\"good-for-you-and-for-the-plant\"].default_title.value }}",
+            "text": "",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        },
+        "banner_4NRnq9": {
+          "type": "banner",
+          "source": "{{ metaobjects.key_feature[\"ethically-sourced-and-regenerative-fiber\"] }}",
+          "settings": {
+            "image": "{{ metaobjects.key_feature[\"ethically-sourced-and-regenerative-fiber\"].icon.value.image.value }}",
+            "title": "{{ metaobjects.key_feature[\"ethically-sourced-and-regenerative-fiber\"].default_title.value }}",
+            "text": "",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_EGHyf9",
+        "banner_QBPJm8",
+        "banner_4NRnq9"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".cta-banner-card__info {text-align: center;}",
+        ".cta-banner-card .media img {padding: 10%;}"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 820,
+        "desktop_force_full_width": true,
+        "background_color": "#b0bca3"
+      }
+    },
+    "split_media_content_tC7jMg": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_Xkgpan": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Ethical Sourcing & Traceability",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_g3cTKG": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "With our Wool ID® program, you can trace the wool in your bedding right back to the farm it came from — giving you complete transparency and peace of mind.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_7eir8j": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Simply scan the unique QR code on your product to discover the story behind your bedding — from the farms and the farmers to the flocks that make it all possible. It’s our way of bringing you a naturally better night’s sleep, with care, craft and connection at its heart",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "button_mXiFDJ": {
+          "type": "button",
+          "settings": {
+            "button_text": "What is Traceable Wool?",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/wool-id",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_Xkgpan",
+        "text_g3cTKG",
+        "text_7eir8j",
+        "button_mXiFDJ"
+      ],
+      "disabled": true,
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#e3d3c1",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/truly-sustainable-fiber-US-SB-updated.jpg",
+        "image_desktop": "shopify://shop_images/truly-sustainable-fiber-US-SB-updated.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "split_media_content_HDLEDQ": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_BMqCnC": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Industry Leading Certifications",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_PCctVG": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "To ensure our bedding and mattress collections are non-toxic, eco-friendly, and produced in a sustainable way, we make sure our products and materials meet the highest standards in the world.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_eK9kgd": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our goal at Woolroom is to foster healthy indoor living environments and promote sustainability. Our certifications and testing provide you with complete transparency into our products and the processes that take place in our factories.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "button_BdrMqk": {
+          "type": "button",
+          "settings": {
+            "button_text": "See Woolroom's Certifications",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/our-certifications",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_BMqCnC",
+        "text_PCctVG",
+        "text_eK9kgd",
+        "button_BdrMqk"
+      ],
+      "disabled": true,
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#b0bca3",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/our-sustainability-image-2-sb-us.jpg",
+        "image_desktop": "shopify://shop_images/our-sustainability-image-2-sb-us.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "split_media_content_E3gm7W": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_8nnBCK": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Eco-Friendly Packaging and Shipping",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_RkF73p": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Using eco-friendly packaging is right thing to do. Investing in sustainable packaging solutions helps to safeguards the planet's delicate ecosystems. That's why we’re on a constant mission to eliminate plastics from our packaging, using only natural calico bags packed in recyclable cardboard.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_nmcqzR": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Learn about all the ways Woolroom is being a planet-friendly line leader, with published Guides, Blogs, and Articles to help you learn.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "button_6nFaKx": {
+          "type": "button",
+          "settings": {
+            "button_text": "Go to the Learning Center",
+            "button_style": "button button--primary",
+            "button_url": "shopify://blogs/learning-center",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_8nnBCK",
+        "text_RkF73p",
+        "text_nmcqzR",
+        "button_6nFaKx"
+      ],
+      "disabled": true,
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#e3d3c1",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Natural_Reusable_Packaging_Bundle.jpg",
+        "image_desktop": "shopify://shop_images/Natural_Reusable_Packaging_Bundle.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "rich_text_PxnrKb": {
+      "type": "rich-text",
+      "blocks": {
+        "content_W8MJGB": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Sorry, this page isn't available in your country.</p>"
+          }
+        },
+        "buttons_AGebfd": {
+          "type": "buttons",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 24,
+            "button_text": "Home",
+            "button_url": "/",
+            "button_style": "button",
+            "button_icon_1": "",
+            "button_text_2": "",
+            "button_url_2": "",
+            "button_style_2": "button",
+            "button_icon_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_W8MJGB",
+        "buttons_AGebfd"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_edtMap": {
+      "type": "rich-text",
+      "blocks": {
+        "content_DYzGhE": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Sorry, This page isn't available in your country</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_DYzGhE"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_pKgGP4",
+    "rich_text_BjqpCF",
+    "ua_product_carousel_8AL4hD",
+    "rich_text_QURBt8",
+    "featured_articles_RpQ7fM",
+    "cta_banners_xtNeYa",
+    "split_media_content_tC7jMg",
+    "split_media_content_HDLEDQ",
+    "split_media_content_E3gm7W",
+    "rich_text_PxnrKb",
+    "rich_text_edtMap"
+  ]
+}

@@ -1,0 +1,105 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.mattress-buying-guides.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "rich_text_kFrnh6": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {
+        "content_Eb3aF6": {
+          "settings": {
+            "content": "<p>Wondering how to choose a mattress? We’re here to point you in the right direction, from filling and comfort to sustainability and materials. Ready to get started? Read our mattress buying guide below and find out how to pick a mattress that makes a real difference to the quality of your sleep.</p><h2>Mattress Buying Guide: Why Wool?</h2><p>At Woolroom, we’re proud to be the first – and only - <a href=\"/pages/wool-id\" target=\"_blank\" title=\"Wool ID® - Traceable Wool Program\"><span style=\"text-decoration:underline\"><strong>traceable wool</strong></span></a> bedding and mattress company in the US. This means that all of our wool can be traced right back to the farm it came from, and is ethically sourced from a flock of happy sheep that are nurtured and cared for by our wool keepers. Because of this, our wool mattresses offer a large range of health benefits, as well as providing a luxuriously comfortable night’s sleep.</p><p>If you’re wondering what type of mattress is best for you, there are a few things to consider, including comfort, size, firmness and anything else relevant to your health. But when it comes to the choice of filling, you can’t go wrong with the all-natural miracle fiber: wool. Choosing wool is not only an investment in your comfort, but your health too. Why? Because wool offers a variety of unbeatable perks, such as:</p><ul><li>Wool is made from biodegradable, sustainable and renewable materials.</li><li>It has long life durability</li><li>It’s naturally flame retardant.</li><li>It effortlessly controls your body temperature while you sleep.</li><li>Wool is naturally hypoallergenic.</li><li>Our wool mattresses are made with 100% British wool, and are delivered in environmentally friendly packaging.</li></ul><p>If you’re settled on a wool mattress but need more advice on which one suits you best, our mattress buying guide will tell you everything you need to know about how to pick the best mattress.</p>"
+          }
+        }
+      }
+    },
+    "split_media_content_xNPn7x": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_LeJWqL": {
+          "settings": {
+            "text": "<p>Our three mattresses are the perfect all-rounder, tailoring to everyone’s specific sleep needs. Whether you suffer from allergy flare ups, night sweats, discomfort at night or you’re simply looking for a mattress that is kinder to the planet, The Wooly mattress collection encompasses everything you need for a happy, healthy sleep. Below we've broken down each of our three models by specification and a visible cross section showing you the extra materials used as you go up the range.</p>"
+          }
+        }
+      }
+    },
+    "rich_text_R8Gikt": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_4edNFA": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_kx6FEJ": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_emBzmh": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {},
+      "name": "US & CA - Classic"
+    },
+    "rich_text_7QtHyh": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_WkA9dh": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_Y4pQyb": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "ua_product_carousel_UmjVqJ": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_UUNH78": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_NXhVqT": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_XTbRDn": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_AhtXNq": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "ua_product_carousel_Uiy8b3": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

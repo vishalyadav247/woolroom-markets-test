@@ -1,0 +1,30 @@
+{%- if block.settings.url != blank -%}
+  <a href="{{ block.settings.url }}">
+{%- endif -%}
+{%- if block.settings.image != blank -%}
+  <img
+    class="carousel__image-slide-image"
+    srcset="{%- if block.settings.image.width >= 275 -%}{{ block.settings.image | image_url: width: 275 }} 275w,{%- endif -%}
+      {%- if block.settings.image.width >= 550 -%}{{ block.settings.image | image_url: width: 550 }} 550w,{%- endif -%}
+      {%- if block.settings.image.width >= 710 -%}{{ block.settings.image | image_url: width: 710 }} 710w,{%- endif -%}
+      {%- if block.settings.image.width >= 1420 -%}{{ block.settings.image | image_url: width: 1420 }} 1420w,{%- endif -%}
+      {{ block.settings.image | image_url }} {{ block.settings.image.width }}w"
+    src="{{ block.settings.image | image_url: width: 550 }}"
+    sizes="(min-width: 750px) calc( 100vw / {{ section.settings.columns_desktop }}), 66vw"
+    alt="{{ block.settings.image.alt }}"
+    height="{{ block.settings.image.height }}"
+    width="{{ block.settings.image.width }}"
+    loading="lazy"
+  >
+{%- endif -%}
+<div class="carousel__image-slide-content">
+  <h3 class="carousel__copy rte">
+    {{ block.settings.heading }}
+  </h3>
+  <div class="carousel__copy rte">
+    {{ block.settings.copy }}
+  </div>
+</div>
+{%- if block.settings.url != blank -%}
+  </a>
+{%- endif -%}

@@ -1,0 +1,30 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "404.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "ua_category_carousel_TEGeEB": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "ua_category_carousel_rtgwmk": {
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0
+      },
+      "blocks": {}
+    }
+  }
+}

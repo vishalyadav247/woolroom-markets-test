@@ -1,0 +1,167 @@
+{% comment %}
+Values:
+    desktop_class: // use a class to identify desktop visibility
+    mobile_class:  // use a class to identify mobile visibility
+    video_desktop: // a video object, using schema video upload
+    video_mobile: // a video object, using schema video upload
+    enable_video_looping: // true or false, to loop the video
+    show_video_controls: // true or false to show native browser video controls
+    fix_video_ratio: // setting to adjust video aspect ratio to 100% if anything other than wrapper (fits a landscape into square or portrait for example)
+    fix_video_ratio_mobile: // mobile specific ratio adjustment
+    use_desktop_as_mobile: // true or false to use the same video file on mobiel as desktop if no mobile alternative,
+    autoplay_video: // true or false to autoplay video on load
+
+Example Usage: 
+    {% render 'ua_video-loader', 
+        desktop_class: 'banner--desktop', 
+        mobile_class: 'banner--mobile',
+        video_desktop: section.settings.video, 
+        video_mobile: section.settings.video_mobile, 
+        enable_video_looping: section.settings.enable_video_looping, 
+        show_video_controls: section.settings.show_video_controls, 
+        fix_video_ratio: section.settings.fix_video_ratio,
+        fix_video_ratio_mobile: section.settings.fix_video_ratio_mobile,
+        use_desktop_as_mobile: section.settings.use_desktop_as_mobile,
+        autoplay_video: section.settings.autoplay_video
+    %}
+{% endcomment %}
+
+{%- liquid
+
+    assign desktop_class = desktop_class
+    assign mobile_class = mobile_class
+
+    assign video_desktop = video_desktop
+    assign video_mobile = video_mobile
+
+    assign video_viewport_desktop = ''
+    assign video_viewport_mobile = mobile_class
+
+    assign video_desktop_url = null
+    assign video_mobile_url = null
+
+    assign use_desktop_as_mobile = use_desktop_as_mobile
+
+    assign lazyload = 'lazy'
+    assign fetchpriority = 'low'
+    if section.index <= 2
+        assign lazyload = 'eager'
+        assign fetchpriority = 'high'
+    endif
+
+    if video_desktop != null 
+  
+        assign video_desktop_preview_image = video_desktop.preview_image
+        assign poster = video_desktop_preview_image
+
+        if video_mobile == null and use_desktop_as_mobile == true
+            assign video_mobile = video_desktop
+            assign video_mobile_preview_image = video_mobile.preview_image
+        endif
+
+        for source in video_desktop.sources
+            unless source.url contains '.m3u8'
+                assign video_desktop_url = source.url
+                break
+            endunless
+        endfor
+
+    endif
+
+    if video_mobile != null 
+        assign poster_mobile = video_mobile.preview_image
+        for source in video_mobile.sources
+            unless source.url contains '.m3u8'
+                assign video_mobile_url = source.url
+                break
+            endunless
+        endfor
+    endif
+
+    if video_desktop_url != null and video_mobile_url != null
+        assign video_viewport_desktop = desktop_class
+        assign poster = video_desktop_preview_image
+    endif
+
+-%} 
+
+{%- if video_desktop_url != null -%}
+    {{ 'video-section.css' | asset_url | stylesheet_tag }}
+    {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'ua_video-loader.js' | asset_url }}" defer="defer"></script>
+
+    
+
+    <video-loader>
+        {%- if video_mobile_url != null -%}
+            <div
+                class="video-section__media media-fit-cover {{ video_viewport_mobile }}"
+                {% if poster_mobile != null %}
+                    style="{% if fix_video_ratio_mobile %}--ratio-percent: 0; height:100%;{% else %}--ratio-percent: {{ 1 | divided_by: poster_mobile.aspect_ratio | times: 100 }}%;{% endif %}"
+                {% endif %}
+                data-mobile-video
+            >
+                <video 
+                    playsinline="playsinline" 
+                    loop="{{ enable_video_looping }}" 
+                    muted="muted" 
+                    preload="metadata" 
+                    poster="{{ poster_mobile | img_url: '990x' }}"
+                    {% unless autoplay_video == false %}
+                        autoplay="autoplay" 
+                    {% endunless %}
+                    {% if show_video_controls == true %}
+                        controls="controls" 
+                        disablePictureInPicture 
+                        controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                    {% endif %}
+                    >
+                    <source data-src="{{ video_mobile_url }}" type="video/mp4">
+
+                    <track src="{{ 'default.vtt' | asset_url }}" label="English" kind="captions" srclang="en" default >
+
+                    {{ poster_mobile
+                        | image_url: width: 750
+                        | image_tag: loading: lazyload, sizes: sizes, widths: '165, 360, 535, 750', class: '', fetchpriority: fetchpriority
+                    }}
+
+                </video>
+
+            </div>
+        {% endif %}
+
+        <div
+            class="video-section__media media-fit-cover {{ video_viewport_desktop }}"
+            {% if poster != null %}
+            style="{% if fix_video_ratio %}--ratio-percent: 0; height:100%;{% else %}--ratio-percent: {{ 1 | divided_by: poster.aspect_ratio | times: 100 }}%;{% endif %}"
+            {% endif %}
+            data-desktop-video
+        >
+            <video 
+                playsinline="playsinline" 
+                loop="{{ enable_video_looping }}" 
+                muted="muted" 
+                preload="metadata"
+                {% unless autoplay_video == false %}
+                    autoplay="autoplay" 
+                {% endunless %}
+                {% if show_video_controls == true %}
+                    controls="controls" 
+                    disablePictureInPicture 
+                    controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+                {% endif %}
+                poster="{{ poster | img_url: '1100x' }}"
+            >
+                <source data-src="{{ video_desktop_url }}" type="video/mp4">
+
+                <track src="{{ 'default.vtt' | asset_url }}" label="English" kind="captions" srclang="en" default >
+
+                {{ poster
+                    | image_url: width: 1100
+                    | image_tag: loading: lazyload, sizes: sizes, widths: '535, 750, 990, 1100', class: '', fetchpriority: fetchpriority
+                }}
+
+            </video>
+        </div>
+    </video-loader>
+{%- endif -%}

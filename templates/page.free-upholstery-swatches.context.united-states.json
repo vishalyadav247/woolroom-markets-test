@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.free-upholstery-swatches.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "custom_liquid_nq7W7f": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_nwizCw": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    },
+    "category_hero_banner_pkyFac": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{% assign GTM_ID_EU  = 'GTM-PASTE-EU'  %}
+{% assign GTM_ID_US  = 'GTM-NB3VFP8Z'  %}
+{% assign GTM_ID_UK  = 'GTM-TBRQPPVP'  %}
+{% assign GTM_ID_CA  = 'GTM-THKLS4LM'  %}
+{% assign GTM_ID_ROW = 'GTM-PASTE-ROW' %}
+
+{%- liquid
+  assign eu_countries = "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE" | split: ","
+  assign other_countries = "US,CA,GB" | split: ","
+  assign country = localization.country.iso_code | upcase
+  assign varify = nil
+
+  case country
+    else
+      if eu_countries contains country
+        assign GTM_ID = GTM_ID_EU
+      elsif country == "GB"
+        assign GTM_ID = GTM_ID_UK
+        assign varify = 4853
+      elsif country == "US"
+        assign GTM_ID = GTM_ID_US
+        assign varify = 4854
+      elsif country == "CA"
+        assign GTM_ID = GTM_ID_CA
+        assign varify = 4855
+      else
+        assign GTM_ID = GTM_ID_ROW
+      endif
+  endcase
+-%}
+<script>
+    gtmid="{{ GTM_ID }}";
+    cntry="{{ country }}";
+    window.gtm_ = gtmid;
+    window.cntrycode = cntry;
+    console.log("GTM id is ", gtmid, " window scoped: ", window.gtm_);
+    console.log("country is ", cntry, " window scoped: ", window.cntrycode);
+</script>
+{%- if GTM_ID and GTM_ID != blank -%}
+  <!-- GTM head loader -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.__GTM_ID = '{{ GTM_ID }}'; // debug: check in console
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':Date.now(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','{{ GTM_ID }}');
+  </script>
+<meta name="market-country" content="{{ localization.country.iso_code }}">
+<meta name="market-language" content="{{ localization.language.iso_code }}">
+<script>
+  (function () {
+    var m = document.querySelector('meta[name="market-country"]');
+    if (!m || !m.content) return;
+    // 180 days, path=/ so checkout can read it
+    document.cookie = "market_country=" + m.content + "; Max-Age=15552000; Path=/";
+  })();
+</script>
+
+  <!-- Body noscript (to be injected right after <body>) -->
+  <template id="gtm-noscript">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ GTM_ID }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  </template>
+{%- endif -%}
+{%- if varify -%}
+<!-- Varify.io® code for Woolroom {{country}}-->
+<script>
+  window.varify = window.varify || {};
+  window.varify.iid = {{varify}};
+</script>
+<script src="https://app.varify.io/varify.js" defer></script>
+{%- endif -%}
+{%- if customer -%}
+<script>
+  (function () {
+    function onReady(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f);}
+    onReady(function () {
+      var hasConsent = window.__hasClarityConsent === true; // replace with your CMP signal
+      if (hasConsent && window.clarity) {
+        var id = "{{ customer.id }}"; // Shopify numeric customer id
+        // Only the required parameter:
+        window.clarity("identify", String(id));
+        // Optional: keep the tag for filtering as well (non-PII)
+        window.clarity("set", "shopifyCustomerId", String(id));
+      }
+    });
+  })();
+</script>
+
+{%- endif -%}

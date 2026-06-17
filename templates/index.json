@@ -1,0 +1,1132 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "usp_bar_xQzWAt": {
+      "type": "usp-bar",
+      "blocks": {
+        "usp_EEGUkt": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "truck-cream",
+            "usp_icon_size": 32,
+            "text": "Free Shipping & Returns*",
+            "url": "shopify://pages/delivery-information"
+          }
+        },
+        "usp_zg8XQW": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "organic-cream",
+            "usp_icon_size": 32,
+            "text": "Wool ID® Traceability",
+            "url": "shopify://pages/wool-id"
+          }
+        },
+        "usp_4TnBHt": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "half-moon-cream",
+            "usp_icon_size": 32,
+            "text": "Sleep Trials",
+            "url": "shopify://pages/sleep-trials"
+          }
+        },
+        "usp_GC4nxz": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "stars-icon-cream",
+            "usp_icon_size": 32,
+            "text": "Trusted by Customers",
+            "url": "https://uk.trustpilot.com/review/thewoolroom.com"
+          }
+        }
+      },
+      "block_order": [
+        "usp_EEGUkt",
+        "usp_zg8XQW",
+        "usp_4TnBHt",
+        "usp_GC4nxz"
+      ],
+      "name": "USP Bar",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#eadccb",
+        "autoplay_delay": 5
+      }
+    },
+    "ss_hero_26_3r4qna": {
+      "type": "ss-hero-26",
+      "blocks": {
+        "heading_A3URKT": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h1>Save up to 35%</h1>",
+            "heading_custom": false,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 46,
+            "heading_size_mobile": 30,
+            "heading_height": 130,
+            "heading_mt": 16,
+            "heading_mt_mobile": 6,
+            "heading_color": "#3c4043"
+          }
+        },
+        "text_xBwgGY": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Refresh your bedtime this spring, and save big</p><p>on your best sleep yet with our Spring Sale.</p>",
+            "text_custom": true,
+            "text_font": "montserrat_n5",
+            "text_size": 16,
+            "text_size_mobile": 14,
+            "text_height": 130,
+            "text_mt": 2,
+            "text_mt_mobile": 0,
+            "text_color": "#3c4043"
+          }
+        },
+        "button_R6R7b4": {
+          "type": "button",
+          "settings": {
+            "button": "Shop Now",
+            "button_url": "shopify://collections/best-sellers",
+            "button_custom": false,
+            "button_font": "josefin_sans_n4",
+            "button_size": 14,
+            "button_size_mobile": 12,
+            "button_height": 90,
+            "button_padding_vertical": 20,
+            "button_padding_vertical_mobile": 8,
+            "button_padding_horizontal": 40,
+            "button_padding_horizontal_mobile": 8,
+            "button_radius": 0,
+            "button_border_thickness": 1,
+            "button_mt": 20,
+            "button_mt_mobile": 10,
+            "button_style": "non_outline",
+            "button_color": "#ffffff",
+            "button_hover_color": "#ffffff",
+            "button_bg_color": "#3c4043",
+            "button_bg_hover_color": "#769990",
+            "button_border_color": "#121212",
+            "button_border_hover_color": "#121212"
+          }
+        },
+        "reference_FdtzdM": {
+          "type": "reference",
+          "settings": {
+            "title": "35% Off Bedding Bundles",
+            "text": "Save big when you bundle up",
+            "url": "shopify://collections/wool-bedding-bundles"
+          }
+        },
+        "reference_VnyYWA": {
+          "type": "reference",
+          "settings": {
+            "title": "25% Off Mattresses",
+            "text": "Save on all naturally-filled mattresses",
+            "url": "shopify://collections/wool-mattresses"
+          }
+        },
+        "reference_mwFNeF": {
+          "type": "reference",
+          "settings": {
+            "title": "Up to 30% Off Linens",
+            "text": "Spruce up your bedroom this spring",
+            "url": "shopify://collections/mariana-flax-cotton-blend-collection"
+          }
+        }
+      },
+      "block_order": [
+        "heading_A3URKT",
+        "text_xBwgGY",
+        "button_R6R7b4",
+        "reference_FdtzdM",
+        "reference_VnyYWA",
+        "reference_mwFNeF"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media (max-width: 767px) {.hero-body-template--25102983463297__ss_hero_26_3r4qna {background-image: url(\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mobile-header-test-size.webp?v=1773708133\") !important; background-size: cover; background-position: inherit; background-repeat: no-repeat; } .hero-body-template--25102983463297__ss_hero_26_3r4qna > img {display: none !important; }}"
+      ],
+      "name": "SPRING SALE",
+      "settings": {
+        "layout_height": "fixed_height",
+        "layout_fixed_height": 600,
+        "layout_fixed_height_mobile": 520,
+        "main_width": 50,
+        "content_align": "left",
+        "content_align_mobile": "center",
+        "content_vertical_align": "end",
+        "layout_bg_type": "image",
+        "bg_video_url": "",
+        "image_overlay": 0.1,
+        "reference_block_width": 360,
+        "reference_block_padding_horizontal": 16,
+        "reference_block_padding_horizontal_mobile": 20,
+        "reference_block_padding_vertical": 14,
+        "reference_block_padding_vertical_mobile": 20,
+        "reference_block_radius": 4,
+        "reference_block_border_thickness": 0,
+        "reference_align": "left",
+        "reference_align_mobile": "left",
+        "autoplay": true,
+        "autoplay_delay": 5,
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 17,
+        "title_size_mobile": 15,
+        "title_height": 130,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 16,
+        "text_size_mobile": 13,
+        "text_height": 150,
+        "text_mt": 6,
+        "text_mt_mobile": 6,
+        "dots_size": 10,
+        "dots_size_mobile": 10,
+        "dots_show_desktop": true,
+        "dots_show_mobile": true,
+        "title_color": "#3f3f3f",
+        "text_color": "#3f3f3f",
+        "reference_block_bg_color": "#ffffff",
+        "reference_block_border_color": "#121212",
+        "dots_color": "#497463",
+        "image_overlay_color": "#121212",
+        "background_color": "#497463",
+        "background_gradient": "",
+        "border_color": "#121212",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": true,
+        "content_width": 1100,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": false
+      }
+    },
+    "ss_countdown_timer_1_VwLekW": {
+      "type": "ss-countdown-timer-1",
+      "blocks": {
+        "text_gxcME7": {
+          "type": "text",
+          "settings": {
+            "heading": "<p><strong>SPRING SALE ENDS SOON!</strong></p>",
+            "color": "#f1ede5",
+            "font_size": 37,
+            "richtext": "<p>Don't miss out on your chance to<strong> save up to 35%</strong> off this spring, <br/>plus an <strong>additional 10% off</strong> when you join our mailing list</p>",
+            "richtext_color": "#f1ede5",
+            "richtext_font_size": 21
+          }
+        },
+        "button_79HCrz": {
+          "type": "button",
+          "settings": {
+            "button_text": "Shop Sale",
+            "button_link": "shopify://collections/best-sellers",
+            "color": "#3f3f3f",
+            "background_color": "#f1ede5",
+            "button_border_color": "#f1ede5",
+            "border_radius": 0,
+            "font_size": 18,
+            "button_border_thickness": 0
+          }
+        },
+        "timer_tTcDzx": {
+          "type": "timer",
+          "settings": {
+            "year": "2026",
+            "month": "04",
+            "day": "14",
+            "hour": "10",
+            "minute": "59",
+            "hide_timer_on_completed": false,
+            "timer_completed_text": "",
+            "color": "#ffffff",
+            "days_text": "Days",
+            "hours_text": "Hours",
+            "minutes_text": "Minutes",
+            "seconds_text": "Seconds"
+          }
+        }
+      },
+      "block_order": [
+        "text_gxcME7",
+        "button_79HCrz",
+        "timer_tTcDzx"
+      ],
+      "name": "SS - countdown timer 1",
+      "settings": {
+        "full_width": true,
+        "height": "450px",
+        "height_mobile": "500px",
+        "image": "shopify://shop_images/Spring-Sale-NEding.webp",
+        "no_image_bg_color": "#ffffff",
+        "blur": false,
+        "overlay_opacity": 0,
+        "overlay_color": "#000000",
+        "image_mobile": "shopify://shop_images/Spring-Sale-NEding.webp",
+        "border_radius": 0,
+        "lazy_load": true,
+        "background-color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "media_banner_timed_APWab9": {
+      "type": "media-banner-timed",
+      "blocks": {
+        "image_Vy4n3L": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:bottom h:middle",
+            "desktop_content_position": "v:middle h:left",
+            "image_overlay_opacity": 0,
+            "image_overlay_color": "#000000",
+            "text_color": "#f1ede5",
+            "text_color_mobile": "#f1ede5",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-left",
+            "heading": "Cracking Easter Deals",
+            "heading_tag": "h1",
+            "text_size_mobile": 33,
+            "text_size_desktop": 42,
+            "description": "Save up to 35% off this Easter weekend and  enjoy a sleep like no other this spring.",
+            "sub_title": "",
+            "button_1_label": "Shop Now",
+            "button_1_style": "button button--secondary",
+            "button_1_link": "shopify://collections/best-sellers",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_Vy4n3L"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media screen and (min-width: 750px) {.section-media-banner .text--center.text--desktop-left .image-banner__description {max-width: 80%; }}"
+      ],
+      "name": "Timed Hero Media Banner",
+      "settings": {
+        "publish_at": "",
+        "unpublish_at": "",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-33-43",
+        "desktop_image_ratio": "ratio--17-7"
+      }
+    },
+    "key_features_xUUkLF": {
+      "type": "key-features",
+      "blocks": {
+        "key_feature_yXfdkW": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "half-moon-cream",
+            "title": "Sleep, Naturally Better",
+            "short_description": "Wool works in harmony with your body, regulating temperature and keeping you comfortable through every season. Upgrade to deeper, healthier sleep with once-a-year savings.",
+            "long_description": ""
+          }
+        },
+        "key_feature_7xMm9Y": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "organic-cream",
+            "title": "Sustainable Comfort",
+            "short_description": "Made from 100% renewable, biodegradable wool, our bedding is a choice you can feel good about. With exclusive savings, sleeping responsibly has never been so rewarding.",
+            "long_description": ""
+          }
+        },
+        "key_feature_d8nxfE": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "handcrafted-cream",
+            "title": "Crafted to Last",
+            "short_description": "Expertly made with uncompromising quality, our bedding delivers lasting luxury and comfort. Now’s your chance to invest in better sleep - for less.",
+            "long_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "key_feature_yXfdkW",
+        "key_feature_7xMm9Y",
+        "key_feature_d8nxfE"
+      ],
+      "custom_css": [
+        ".key-features__list__item__content {text-align: center;}",
+        ".key-features__list__item__icon {margin: auto !important;}",
+        ".key-features__list__item {display: block; /* reset any inline or flex styles */}",
+        "#ua-icon-key-features-icon-3 {display: block; margin: 0 auto 1rem auto; /* center icon, add space below */}",
+        "#ua-icon-key-features-icon-3 img.icon__image {width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: contain; /* or \"cover\" if you want it to fully fill the box */}"
+      ],
+      "name": "Key Features",
+      "settings": {
+        "title": "Three Reasons to Upgrade Your Sleep with Woolroom",
+        "bg_color": "#ffffff",
+        "fg_color": "#3f3f3f",
+        "margin_top_mobile": 50,
+        "margin_bottom_mobile": 50,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "margin_top_desktop": 50,
+        "margin_bottom_desktop": 50,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "columns_desktop": 3
+      }
+    },
+    "ua_category_carousel_rEQnTj": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_JmQU9g": {
+          "type": "category",
+          "settings": {
+            "title": "Bundles",
+            "description": "Save big on the soundest sleep with our Wool Bedding Bundles! Now 35% off.",
+            "link_label": "Shop Bundles",
+            "url": "shopify://collections/wool-bedding-bundles",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_KVJnQt": {
+          "type": "category",
+          "settings": {
+            "title": "Mattresses",
+            "description": "Handcrafted wool mattresses for healthier, deeper night's sleep. 25% off this spring.",
+            "link_label": "Shop Mattresses",
+            "url": "shopify://collections/artisan-mattresses",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_cr7AYp": {
+          "type": "category",
+          "settings": {
+            "title": "Beds & Divans",
+            "description": "All wool upholstered beds, divans and headboards are now 25% off.",
+            "link_label": "Shop Beds & Divans",
+            "url": "shopify://collections/upholstered-divans-headboards-beds",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_iJ6rmU": {
+          "type": "category",
+          "settings": {
+            "title": "Duvets",
+            "description": "The Ultimate Sleep Sanctuary — Chemical-Free, Hypoallergenic. 25% off all duvets.",
+            "link_label": "Shop Duvets",
+            "url": "shopify://collections/wool-duvets",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_z6Uq9a": {
+          "type": "category",
+          "settings": {
+            "title": "Pillows",
+            "description": "Lay your head on luxury with wool pillows. 25% off each, or buy more and save more!",
+            "link_label": "Shop Pillows",
+            "url": "shopify://collections/wool-pillows",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_XfrYPQ": {
+          "type": "category",
+          "settings": {
+            "title": "Mattress Toppers",
+            "description": "Soften your sleep space with temperature-regulating wool mattress toppers. 25% off.",
+            "link_label": "Shop Mattress Toppers",
+            "url": "shopify://collections/wool-mattress-toppers",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_xYycpi": {
+          "type": "category",
+          "settings": {
+            "title": "Mattress Protectors",
+            "description": "Protect your sleep - without compromising comfort. 25% off all protectors.",
+            "link_label": "Shop Mattress Protectors",
+            "url": "shopify://collections/wool-mattress-protectors",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_FV4gaU": {
+          "type": "category",
+          "settings": {
+            "title": "Bed Linen",
+            "description": "Beautifully soft, all natural linen, designed to style your sleep. Save up to 30%.",
+            "link_label": "Shop Linen",
+            "url": "shopify://collections/bed-linen",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "category_JmQU9g",
+        "category_KVJnQt",
+        "category_cr7AYp",
+        "category_iJ6rmU",
+        "category_z6Uq9a",
+        "category_XfrYPQ",
+        "category_xYycpi",
+        "category_FV4gaU"
+      ],
+      "name": "Sleep Event - UK",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Spring Sleep Essentials",
+        "description": "<p>Sleep products designed to conquer the changing seasons, enhance sleep quality and revitalise your health and well-being.</p>",
+        "button_text": "Shop All Categories",
+        "button_style": "button button--outline",
+        "button_link": "shopify://collections/best-sellers",
+        "items_to_show": 8,
+        "whole_card_link": true
+      }
+    },
+    "ua_category_carousel_P8ELF4": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_HVgnzw": {
+          "type": "category",
+          "settings": {
+            "title": "Bundles",
+            "description": "Save big on the soundest sleep possible with our Wool Bedding Bundles! Now 30% off.",
+            "link_label": "Shop Bundles",
+            "url": "shopify://collections/wool-bedding-bundles",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_HDWNwz": {
+          "type": "category",
+          "settings": {
+            "title": "Mattresses",
+            "description": "Handcrafted wool mattresses for healthier, deeper night's sleep. 20% off all mattresses.",
+            "link_label": "Shop Mattresses",
+            "url": "shopify://collections/artisan-mattresses",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_FHyayb": {
+          "type": "category",
+          "settings": {
+            "title": "Beds & Divans",
+            "description": "A solid foundation for a solid sleep. Our wool upholstered beds, divans and headboards are now 20% off.",
+            "link_label": "Shop Beds & Divans",
+            "url": "shopify://collections/upholstered-divans-headboards-beds",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_CfEmjt": {
+          "type": "category",
+          "settings": {
+            "title": "Duvets",
+            "description": "The Ultimate Sleep Sanctuary — Chemical-Free, Hypoallergenic. 20% off all duvets.",
+            "link_label": "Shop Duvets",
+            "url": "shopify://collections/wool-duvets",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_K4tGNj": {
+          "type": "category",
+          "settings": {
+            "title": "Pillows",
+            "description": "Lay your head on luxury with our traceable wool pillows today + Buy more and save more!",
+            "link_label": "Shop Pillows",
+            "url": "shopify://collections/wool-pillows",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_JUMQfG": {
+          "type": "category",
+          "settings": {
+            "title": "Mattress Toppers",
+            "description": "Soften your sleep space with temperature-regulating wool mattress toppers. 20% off all toppers.",
+            "link_label": "Shop Mattress Toppers",
+            "url": "shopify://collections/wool-mattress-toppers",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_qXQMg8": {
+          "type": "category",
+          "settings": {
+            "title": "Mattress Protectors",
+            "description": "Protect your sleep, naturally - without compromising comfort. 20% off all protectors.",
+            "link_label": "Shop Mattress Protectors",
+            "url": "shopify://collections/wool-mattress-protectors",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_jMABe4": {
+          "type": "category",
+          "settings": {
+            "title": "Bed Linen",
+            "description": "Beautifully soft, all natural bed linen, designed to style your sleep. Save 15% off all linens.",
+            "link_label": "Shop Linen",
+            "url": "shopify://collections/bed-linen",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "category_HVgnzw",
+        "category_HDWNwz",
+        "category_FHyayb",
+        "category_CfEmjt",
+        "category_K4tGNj",
+        "category_JUMQfG",
+        "category_qXQMg8",
+        "category_jMABe4"
+      ],
+      "disabled": true,
+      "name": "Spring - UK",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Spring Sleep Essentials",
+        "description": "<p>Sleep products designed to conquer the changing seasons, enhance sleep quality and revitalise your health and well-being.</p>",
+        "button_text": "Shop All Categories",
+        "button_style": "button button--outline",
+        "button_link": "shopify://collections/best-sellers",
+        "items_to_show": 8,
+        "whole_card_link": true
+      }
+    },
+    "split_media_content_yJaFKh": {
+      "type": "split-media-content",
+      "blocks": {
+        "caption_fnbyV7": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 8,
+            "caption": "DISCOVER WHY THE RIGHT WOOL MAKES ALL THE DIFFERENCE"
+          }
+        },
+        "title_PYfRR8": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "The Right Breed for the Right Need.",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_Ujtkyc": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "The secret to better sleep starts with choosing the right fibre. We select British breeds with the ideal micron and staple length to naturally regulate temperature, manage moisture and provide lasting comfort.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_A6HNJ8": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<strong>Explore how breed choice shapes performance, and why it matters for your bedding.</strong>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_WNp8QP": {
+          "type": "button",
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "shopify://blogs/learning/not-all-wool-is-grown-equal",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_fnbyV7",
+        "title_PYfRR8",
+        "text_Ujtkyc",
+        "text_A6HNJ8",
+        "button_WNp8QP"
+      ],
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--59-45",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 46,
+        "media_overlay_color": "#ffffff",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_JbHhch": {
+      "type": "split-media-content",
+      "blocks": {
+        "caption_PpQLhB": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 8,
+            "caption": "DISCOVER WHY THE RIGHT WOOL MAKES ALL THE DIFFERENCE"
+          }
+        },
+        "title_YBFQYR": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "The Right Breed for the Right Need.",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_ytchJh": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "The secret to better sleep starts with choosing the right fibre. We select British breeds with the ideal micron and staple length to naturally regulate temperature, manage moisture and provide lasting comfort.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_f4yCiQ": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<strong>Explore how breed choice shapes performance, and why it matters for your bedding.</strong>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_XGwDiq": {
+          "type": "button",
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "shopify://blogs/learning/not-all-wool-is-grown-equal",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_PpQLhB",
+        "title_YBFQYR",
+        "text_ytchJh",
+        "text_f4yCiQ",
+        "button_XGwDiq"
+      ],
+      "disabled": true,
+      "name": "Split Media content - US",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--59-45",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 46,
+        "media_overlay_color": "#ffffff",
+        "content_alignment": "left"
+      }
+    },
+    "ua_product_carousel_mjaiPT": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop Our Best-Sellers",
+        "description": "<p>Up to 30% Off our most-loved Deluxe and Artisan ranges.</p>",
+        "button_text": "Shop all Bestsellers",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "shopify://collections/best-sellers",
+        "products": "{{ metaobjects.product_carrousels[\"uk-homepage-best-sellers\"].list.value }}",
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "split_media_content_tX69tz": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_kninCj": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Wool Revealed as Best Bedding Fibre",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_AV7hfG": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Brand new research conducted by British Wool and the International Wool Textile Organisation has revealed that wool is the ultimate fibre for temperature regulation and moisture management while we sleep. Let's get tucked into the findings.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_RfWccL": {
+          "type": "button",
+          "settings": {
+            "button_text": "Read the Report",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/bangor-university-research",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_kninCj",
+        "text_AV7hfG",
+        "button_RfWccL"
+      ],
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--59-45",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "cta_banners_ay8Yfm": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_im8zjV": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/temperature_regulating_93c47d38-ca57-451a-9a24-7d32949367b1.png",
+            "title": "Temperature Regulating & Breathable",
+            "text": "<p>Wool is naturally moisture wicking and temperature regulating, keeping you cool at night for better sleep. Research shows wool increases regenerative sleep by 25%.</p>",
+            "button_label": "Find Your Comfort",
+            "button_style": "button button--outline",
+            "url": "shopify://blogs/learning/temperature-regulating-bedding"
+          }
+        },
+        "banner_eMTe9Y": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Ethical-Sourcing-us-Homepage-Block-2025.webp",
+            "title": "Ethically Sourced & Non-Toxic",
+            "text": "<p>All of our wool is the highest quality, sustainable and responsibly sourced from happy, healthy animals through our traceable wool program as well as meeting Oeko-Tex standards for non-toxic safety.</p>",
+            "button_label": "Trace the Journey",
+            "button_style": "button button--outline",
+            "url": "shopify://pages/our-certifications"
+          }
+        },
+        "banner_chYcCq": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Naturally_Hypoallergenic.png",
+            "title": "Naturally Hypoallergenic",
+            "text": "<p>If you are an allergy sufferer, wool is your new best friend. Wool is scientifically-proven to be resistant to dust mites and other micro-bacterial build-up, making it naturally hypoallergenic.</p>",
+            "button_label": "Uncover Better Sleep",
+            "button_style": "button button--outline",
+            "url": "shopify://blogs/learning/hypoallergenic-bedding"
+          }
+        }
+      },
+      "block_order": [
+        "banner_im8zjV",
+        "banner_eMTe9Y",
+        "banner_chYcCq"
+      ],
+      "custom_css": [
+        "p {color: #3f3f3f;}",
+        "h3 {color: #3f3f3f;}"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_title": "",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "100%",
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 820,
+        "desktop_force_full_width": true,
+        "background_color": "#ffffff"
+      }
+    },
+    "cta_banners_3dqcbg": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_cG6d6M": {
+          "type": "banner",
+          "settings": {
+            "title": "The Home of Washable Wool Bedding",
+            "text": "<p>Experience the perfect blend of practicality, comfort, and sustainability with Woolroom’s machine washable bedding collections.</p>",
+            "button_label": "Learn More",
+            "button_style": "button button--outline",
+            "url": "shopify://pages/the-home-of-machine-washability"
+          }
+        },
+        "banner_3WcbhA": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/New-Presenting-Clean-Sleep.jpg",
+            "title": "Presenting the Clean Sleep Report",
+            "text": "<p>Experience the perfect blend of practicality, comfort, and sustainability with Woolroom’s machine washable bedding collections.</p>",
+            "button_label": "Learn More",
+            "button_style": "button button--outline",
+            "url": "shopify://pages/the-clean-sleep-report"
+          }
+        },
+        "banner_YfM3JG": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/oeko-tex-feature-new.jpg",
+            "title": "Proudly Certified by OEKO-TEX",
+            "text": "<p>Experience the perfect blend of practicality, comfort, and sustainability with Woolroom’s machine washable bedding collections.</p>",
+            "button_label": "Learn More",
+            "button_style": "button button--outline",
+            "url": "shopify://pages/our-certifications"
+          }
+        }
+      },
+      "block_order": [
+        "banner_cG6d6M",
+        "banner_3WcbhA",
+        "banner_YfM3JG"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_title": "",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "100%",
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 1920,
+        "desktop_force_full_width": true,
+        "background_color": "#ffffff"
+      }
+    },
+    "ua_article_carousel_cgeEz": {
+      "type": "ua_article_carousel",
+      "name": "Article Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Wool ID® Traceable Wool Programme",
+        "description": "<p>Behind every product is a Wool ID® farmer – dedicated to quality, animal welfare, and protecting the planet for future generations.</p>",
+        "button_text": "Learn More",
+        "link_to_blog": false,
+        "button_style": "button",
+        "button_link": "shopify://pages/wool-id",
+        "articles": "wool-i-ds",
+        "blog": "",
+        "article_tag": "",
+        "show_related_articles": false,
+        "items_to_show": 9
+      }
+    },
+    "custom_liquid_eddp6B": {
+      "type": "custom-liquid",
+      "name": "Klaviyo Customer Script",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "{% if customer %}\n  <script>\n    klaviyo.identify({\n      email: \"{{ customer.email | escape }}\",\n      first_name: \"{{ customer.first_name | escape }}\",\n      last_name: \"{{ customer.last_name | escape }}\"\n    }).then(function() {\n      console.log(\"Identify has been completed\");\n    });\n  </script>\n{% endif %}"
+      }
+    },
+    "faqs_DLKC8q": {
+      "type": "faqs",
+      "blocks": {
+        "faq_QeWG6J": {
+          "type": "faq",
+          "settings": {
+            "title": "Frequently Asked Questions",
+            "content": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Consectetur adipiscing elit quisque faucibus ex sapien vitae. Ex sapien vitae pellentesque sem placerat in id. Placerat in id cursus mi pretium tellus duis. Pretium tellus duis convallis tempus leo eu aenean.</p>",
+            "button_text": "Read More",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_Yb7xtg": {
+          "type": "faq",
+          "settings": {
+            "title": "Frequently Asked Questions",
+            "content": "",
+            "button_text": "Read More",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_KDn8GJ": {
+          "type": "faq",
+          "settings": {
+            "title": "Frequently Asked Questions",
+            "content": "",
+            "button_text": "Read More",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_QeWG6J",
+        "faq_Yb7xtg",
+        "faq_KDn8GJ"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#E3D3C1",
+        "title": "FAQs",
+        "description": "<p>Here you can add your FAQ content.</p>",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    }
+  },
+  "order": [
+    "usp_bar_xQzWAt",
+    "ss_hero_26_3r4qna",
+    "ss_countdown_timer_1_VwLekW",
+    "media_banner_timed_APWab9",
+    "key_features_xUUkLF",
+    "ua_category_carousel_rEQnTj",
+    "ua_category_carousel_P8ELF4",
+    "split_media_content_yJaFKh",
+    "split_media_content_JbHhch",
+    "ua_product_carousel_mjaiPT",
+    "split_media_content_tX69tz",
+    "cta_banners_ay8Yfm",
+    "cta_banners_3dqcbg",
+    "ua_article_carousel_cgeEz",
+    "custom_liquid_eddp6B",
+    "faqs_DLKC8q"
+  ]
+}

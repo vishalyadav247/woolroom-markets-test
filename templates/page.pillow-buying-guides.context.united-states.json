@@ -1,0 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.pillow-buying-guides.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_36JGHk": {
+      "settings": {},
+      "blocks": {
+        "content_TVVt8U": {
+          "settings": {
+            "content": "<p>Choosing the best type of pillow can be tricky — as it depends on your preferences. What is your usual sleeping position? How often do you like to wash your pillow? These are all things to think about before settling on a choice of pillow. You’ve also got to consider other factors such as your personal health, any allergies you suffer from or environmental impact. So if you’re wondering how to choose a pillow that ticks all the right boxes, read our wool pillow buying guide below.</p><h1>Pillow Buying Guide: Why Wool?</h1><p>At Woolroom, we’re proud to be the first — and only — <a href=\"/blogs/news/the-benefits-of-traceable-wool\" target=\"_blank\" title=\"The Benefits of Traceable Wool\"><span style=\"text-decoration:underline\"><strong>traceable wool</strong></span></a> bedding company in the US. This means that all of our wool can be traced right back to the farm it came from, and is ethically sourced from a flock of happy sheep that are nurtured and cared for by our wool keepers. Because of this, our wool pillows have a variety of qualities that benefit your health, comfort and wellbeing, including:</p><ul><li>Made from biodegradable, sustainable and renewable materials</li><li>Long life durability</li><li>Naturally flame retardant</li><li>Temperature regulating</li><li>100% British wool</li><li>Naturally hypoallergenic</li><li>Delivered in environmentally friendly packaging</li></ul><p>If you’re settled on a wool pillow but need more advice on which one suits you best, our pillow buying guide will tell you everything you need to know about the types of pillows available at Woolroom.</p>"
+          }
+        }
+      }
+    }
+  }
+}

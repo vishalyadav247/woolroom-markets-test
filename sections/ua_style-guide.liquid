@@ -1,0 +1,983 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+{{ 'collapsible-content.css' | asset_url | stylesheet_tag }}
+<style>
+
+  .section-{{ section.id }}-padding {
+    padding: var(--space-16) 0;
+  }
+  .style-guide-grids .grid > * {
+    padding: var(--space-3) 0;
+    font-size: var(--text-size-xs);
+    text-align: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .style-guide-grids .grid > * {
+      padding: var(--space-2) 0;
+    }
+  }
+
+  .bg-base-brand {
+    background-color: rgb(var(--color-base-dark));
+  }
+
+  .spaced-section{
+    margin-bottom: var(--space-4);
+  }
+
+  .color-title {
+    font-size: var(--text-size-base);
+  }
+
+  .color-box {
+    display: block;
+    border: 1px solid rgb(var(--color-base-dark));
+    height: 144px;
+    margin-top: var(--space-2);
+  }
+
+  .color-info {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--text-size-s);
+    line-height: var(--leading-looser);
+    margin-top: var(--space-12);
+  }
+
+  .icon-block {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    outline: 1px solid rgb(var(--color-border));
+    padding-bottom: 100%;
+    position: relative;
+  }
+
+  .icon-block svg {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .icon-block svg#shopLogo {
+    max-width: 100%;
+    padding: 0 20px;
+  }
+
+  .icon-block span {
+    position: absolute;
+    bottom: var(--space-12);
+  }
+
+  .sidebar-nav {
+    height: 50vh;
+    padding: var(--space-12) 0 var(--space-12) var(--space-16);
+    position: sticky;
+    top: var(--space-24);
+  }
+
+  .sidebar-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+  }
+
+  .sidebar-nav li {
+    list-style-type: none;
+  }
+
+  .sidebar-nav a {
+    color: rgb(var(--color-link-text));
+    text-decoration: none;
+  }
+
+  toggle.navigation-toggle {
+    margin: var(--space-8);
+    margin-left: var(--space-16);
+  }
+
+  toggle.navigation-toggle:has(#hide-navigation:checked) + .grid .sidebar-nav {
+    display: none;
+  }
+
+  toggle.navigation-toggle:has(#hide-navigation:checked) + .grid .grid--tablet-colspan-9.grid--desktop-colspan-10 {
+    grid-column-end: span 12;
+  }
+</style>
+
+
+<div class="section-{{ section.id }}-padding grid grid--12-col">
+
+
+  <div class="page-width rte grid--colspan-12 grid--tablet-colspan-12 grid--desktop-colspan-12">
+    <h1 class="main-page-title page-title h1">
+      Woolroom Style Guide
+    </h1>
+
+    <hr>
+    <h2 id="colour-scheme">Colour Scheme</h2>
+    <hr>
+    <br>
+    <div class="grid grid--2-col grid--desktop-4-col">
+
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Dark </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-dark),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-dark),1)</span>
+          <span>0,0,0</span>
+          <span>#000000</span>
+        </div>
+      </div>
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Light </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-light),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-light),1)</span>
+          <span>255,255,255</span>
+          <span>{{shop.brand.colors.primary[0].background | color_to_rgb }}</span>
+        </div>
+      </div>
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Text </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-text),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-text),1)</span>
+          <span>0,0,0</span>
+          <span>#000000</span>
+        </div>
+      </div>
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Brand </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-brand),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-brand),1)</span>
+          <span>61,82,77</span>
+          <span>#3D524D</span>
+        </div>
+      </div>
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Brand Secondary </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-brand-secondary),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-brand-secondary),1)</span>
+          <span>118,153,144</span>
+          <span>#769990</span>
+        </div>
+      </div>
+
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Brand Tertiary </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-brand-tertiary),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-brand-tertiary),1)</span>
+          <span>176,188,163</span>
+          <span>#B0BCA3</span>
+        </div>
+      </div>
+
+
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Brand Quaternary </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-brand-quaternary),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-brand-quaternary),1)</span>
+          <span>227,211,193</span>
+          <span>#E3D3C1</span>
+        </div>
+      </div>
+
+
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Brand Quinary </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-brand-quinary),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-brand-quinary),1)</span>
+          <span>188,174,155</span>
+          <span>#BCAE9B</span>
+        </div>
+      </div>
+
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Brand Septenary </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-brand-septenary),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-brand-septenary),1)</span>
+          <span>63,63,63</span>
+          <span>#3F3F3F</span>
+        </div>
+      </div>
+
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Brand Septenary Light </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-brand-septenary-light),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-brand-septenary-light),1)</span>
+          <span>251,250,248</span>
+          <span>#FBFAF8</span>
+        </div>
+      </div>
+
+      <div class="grid__item">
+        <span class="color-title"> Colour Base Brand Septenary Stroke </span>
+        <span class="color-box" style="background-color: rgba(var(--color-base-brand-septenary-stroke),1);"></span>
+        <div class="color-info">
+          <span>rgba(var(--color-base-brand-septenary-stroke),1)</span>
+          <span>242,239,232</span>
+          <span>#F2EFE8</span>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <h2 id="typography">Typography</h2>
+    <hr>
+    <h1 class="h1">{{ settings.h1_size | times: 10 | round }} XL PRIMARY HEADING</h1>
+    <p class="text-lead">Intro paragraph if required eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</p>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim <a href="#">simple text link</a>.</p>
+    <figure>
+      <img src="https://placehold.co/1000x800" alt="A random image" />
+      <figcaption>
+        Figcaption if required.
+      </figcaption>
+    </figure>
+
+    <h2>{{ settings.h2_size | times: 10 | round }} L SECONDARY HEADING</h2>
+    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+    <blockquote>
+      <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.</p>
+      <cite>
+        Person who said something
+      </cite>
+    </blockquote>
+    <p>Eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+
+    <h3>{{ settings.h3_size | times: 10 | round }} M TERTIARY HEADING</h3>
+    <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur?</p>
+    <ul>
+      <li>Quis autem vel eum iure reprehenderit</li>
+      <li>Reprehenderit qui in ea voluptate velit esse quam nihil</li>
+      <li>Molestiae consequatur, vel illum qui dolorem</li>
+      <li>Eum fugiat quo voluptas nulla pariatur?</li>
+    </ul>
+    <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
+
+    <h4>{{ settings.h4_size | times: 10 | round }} S QUATERNARY TITLE</h4>
+    <p>Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
+    <div class="responsive-table">
+      <table>
+        <tr>
+          <th>Table Heading #1</th>
+          <th>Table Heading #2</th>
+          <th>Table Heading #3</th>
+          <th>Table Heading #4</th>
+          <th>Table Heading #5</th>
+        </tr>
+        <tr>
+          <td>Nam libero tempore</td>
+          <td>Cum soluta nobis est</td>
+          <td>Et aut officiis debitis</td>
+          <td>Eligendi optio cumque</td>
+          <td>Omnis voluptas assumenda</td>
+        </tr>
+        <tr>
+          <td>Nihil impedit quo minus id quod</td>
+          <td>maxime placeat facere possimus</td>
+          <td>Omnis voluptas assumenda</td>
+          <td>Et aut officiis debitis</td>
+          <td>Temporibus autem quibusdam</td>
+        </tr>
+        <tr>
+          <td>Est omnis dolor repellendus</td>
+          <td>Temporibus autem quibusdam</td>
+          <td>Et aut officiis debitis</td>
+          <td>Eligendi optio cumque</td>
+          <td>Nam libero tempore</td>
+        </tr>
+      </table>
+    </div>
+
+    <h5>{{ settings.h3_size | times: 10 | round }} XS QUINARY TITLE</h5>
+    <p>Aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.</p>
+
+    <h6>{{ settings.h3_size | times: 10 | round }} XXS SENARY TITLE</h6>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+
+
+    <hr>
+    <h2 id="form-styling">Form Styling</h2>
+    <hr>
+    <form class="form">
+      <div class="field">
+        <input class="field__input" id="field__input" type="text" placeholder="Placeholder Text" />
+        <label class="field__label" for="field__input">
+          Input Label
+        </label>
+      </div>
+
+      <div class="field">
+        <input class="field__input" id="field__input-required" type="text" placeholder="Placeholder Text" required />
+        <label class="field__label" for="field__input-required">
+          Required Field*
+        </label>
+        <p class="form-note" id="field__input-required-error"></p>
+      </div>
+
+      <div class="field">
+        <input class="field__input" id="field__input-required" type="text" placeholder="Placeholder Text" value="Entered Value" />
+        <label class="field__label" for="field__input-required">
+          Entered Input
+        </label>
+        <p class="form-note" id="field__input-required-error"></p>
+      </div>
+
+      <div class="field field--disabled">
+        <input class="field__input" id="field__input-required" type="text" placeholder="Placeholder Text" disabled />
+        <label class="field__label" for="field__input-required">
+          Disabled Input
+        </label>
+        <p class="form-note" id="field__input-required-error"></p>
+      </div>
+
+      <div class="field field--with-error">
+        <input class="field__input" id="field__input-invalid" type="text" placeholder="Placeholder Text" required />
+        <label class="field__label" for="field__input-invalid">
+        Error Label
+        </label>
+      </div>
+
+      <p class="form__message form__message--error" id="field__input-invalid-error">
+        Inline error message is required.
+      </p>
+
+      <div class="grid grid--2-col grid--tablet-2-col">
+        <div class="grid__item field">
+          <input class="field__input" id="field__input-half-1" type="text" placeholder="Placeholder Text" />
+          <label class="field__label" for="field__input-half-1">
+            Input Label
+          </label>
+        </div>
+        <div class="grid__item field">
+          <input class="field__input" id="field__input-half-2" type="text" placeholder="Placeholder Text" />
+          <label class="field__label visibility-hidden" for="field__input-half-2">
+            Input Label
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <textarea class="field__input" id="form-textarea" placeholder="Placeholder Text" oninput="window.textareaAutoResize(this)"></textarea>
+          <label class="field__label" for="form-textarea">
+          Textarea Label
+        </label>
+      </div>
+
+      <div class="field field--disabled">
+        <textarea class="field__input" id="form-textarea" placeholder="Placeholder Text" disabled></textarea>
+          <label class="field__label" for="form-textarea">
+          Disabled Textarea
+        </label>
+      </div>
+
+      <div class="field select">
+        <select class="select__select" id="select__select">
+          <option selected disabled>Select option</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+        {% render 'icon-caret' %}
+        <label class="field__label" for="select__select">
+          Select
+        </label>
+      </div>
+
+      <div class="field select field--disabled">
+        <select class="select__select" id="select__select-disabled" disabled>
+          <option selected disabled>Disabled Select</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+        {% render 'icon-caret' %}
+        <label class="field__label" for="select__select">
+          Disabled Select
+        </label>
+      </div>
+      <hr>
+
+      <fieldset>
+        <legend class="h3">Checkboxes</legend>
+
+        <div class="grid grid--2-col">
+
+          <div class="grid__item form-checkbox">
+            <input
+              id="form-check-1"
+              type="checkbox"
+              name="form-check-1"
+              checked
+            >
+            <label class="checkbox" for="form-check-1">
+              {% render 'icon-checkbox' %}
+              <span>Checked Input</span>
+            </label>
+          </div>
+
+          <div class="grid__item form-checkbox">
+            <input
+              id="form-check-2"
+              type="checkbox"
+              name="form-check-3"
+              checked
+              disabled
+            >
+            <label class="checkbox" for="form-check-2">
+              {% render 'icon-checkbox' %}
+              <span>Disabled Checked Input</span>
+            </label>
+          </div>
+
+          <div class="grid__item form-checkbox">
+            <input
+              id="form-check-3"
+              type="checkbox"
+              name="form-check-2"
+            >
+            <label class="checkbox" for="form-check-3">
+              {% render 'icon-checkbox' %}
+              <span>Un-Checked Input</span>
+            </label>
+          </div>
+
+          <div class="grid__item form-checkbox">
+            <input
+              id="form-check-4"
+              type="checkbox"
+              name="form-check-2"
+              disabled
+            >
+            <label class="checkbox" for="form-check-4">
+              {% render 'icon-checkbox' %}
+              <span>Disabled Un-Checked Input</span>
+            </label>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="h3">Radios</legend>
+
+        <div class="grid grid--2-col">
+          <div class="grid__item form-checkbox">
+            <input
+              id="form-radio-1"
+              type="radio"
+              name="form-radio-1"
+              checked
+            >
+            <label class="radio" for="form-radio-1">
+              {% render 'icon-radio' %}
+              <span>Checked Input</span>
+            </label>
+          </div>
+
+          <div class="grid__item form-checkbox">
+            <input
+              id="form-radio-2"
+              type="radio"
+              name="form-radio-2"
+              checked
+              disabled
+            >
+            <label class="radio" for="form-radio-2">
+              {% render 'icon-radio' %}
+              <span>Disabled Checked Input</span>
+            </label>
+          </div>
+
+          <div class="grid__item form-checkbox">
+            <input
+              id="form-radio-3"
+              type="radio"
+              name="form-radio-1"
+            >
+            <label class="radio" for="form-radio-3">
+              {% render 'icon-radio' %}
+              <span>Un-Checked Input</span>
+            </label>
+          </div>
+
+          <div class="grid__item form-checkbox">
+            <input
+              id="form-radio-4"
+              type="radio"
+              name="form-radio-1"
+              disabled
+            >
+            <label class="radio" for="form-radio-4">
+              {% render 'icon-radio' %}
+              <span>Disabled Un-Checked Input</span>
+            </label>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <hr>
+
+      <h4 class="h3">Buttons normal</h4>
+      <div class="grid grid--1-col grid--tablet-2-col">
+        <button class="grid__item button button--full-width" type="submit">Primary Button</button>
+        <button class="grid__item button button--secondary button--full-width" type="button">Secondary Button</button>
+      </div>
+      <br>
+      <h4 class="h3">Buttons Large</h4>
+      <div class="grid grid--1-col grid--tablet-2-col">
+        <button class="grid__item button button--large button--full-width" type="submit">Primary Button Large</button>
+        <button class="grid__item button button--secondary button--large button--full-width" type="button">Secondary Button Large</button>
+      </div>
+      <br>
+      <h4 class="h3">Buttons with icon normal</h4>
+      <div class="grid grid--1-col grid--tablet-2-col">
+        <button class="grid__item button button--full-width" type="submit">
+          {% render 'ua_icon'
+            id: "ua-icon-1",
+            icon: shop.metaobjects.icon['customer-service'],
+            height: "20px",
+            width: "20px",
+            img_size: "200",
+            class: "extra-class",
+            svg_color: "rgb(var(--color-base-light))",
+            margin: '0px 16px 3px 0px'
+          %}
+          <span>Primary Button Icon</span>
+        </button>
+        <button class="grid__item button button--secondary button--full-width" type="button">
+          {% render 'ua_icon'
+            id: "ua-icon-2",
+            icon: shop.metaobjects.icon['customer-service'],
+            height: "20px",
+            width: "20px",
+            img_size: "200",
+            class: "extra-class",
+            svg_color: "rgb(var(--color-base-dark))",
+            hover_svg_color: "rgb(var(--color-base-light))",
+            margin: '0px 16px 3px 0px'
+            %}
+          <span>Secondary Button Icon</span>
+        </button>
+      </div>
+      <br>
+      <h4 class="h3">Buttons with icon large</h4>
+      <div class="grid grid--1-col grid--tablet-2-col">
+        <button class="grid__item button button--large button--full-width" type="submit">
+          {% render 'ua_icon'
+            id: "ua-icon-1",
+            icon: shop.metaobjects.icon['customer-service'],
+            height: "20px",
+            width: "20px",
+            img_size: "200",
+            class: "extra-class",
+            svg_color: "rgb(var(--color-base-light))",
+            margin: '0px 16px 3px 0px'
+          %}
+          <span>Primary Button L Icon</span>
+        </button>
+        <button class="grid__item button button--secondary button--large button--full-width" type="button">
+          {% render 'ua_icon'
+            id: "ua-icon-2",
+            icon: shop.metaobjects.icon['customer-service'],
+            height: "20px",
+            width: "20px",
+            img_size: "200",
+            class: "extra-class",
+            svg_color: "rgb(var(--color-base-dark))",
+            hover_svg_color: "rgb(var(--color-base-light))",
+            margin: '0px 16px 3px 0px'
+            %}
+          <span>Secondary Button L Icon</span>
+        </button>
+      </div>
+      <br>
+      <br>
+      <h4 class="h3">Links</h4>
+      <div class="grid grid--1-col grid--tablet-2-col">
+        <div class="grid__item">
+          <a href="/" class="button-link">Default Button Link (no size class)</a>
+        </div>
+        <div class="grid__item">
+          <a href="/" class="button-link button-link--small">Small Button Link</a>
+        </div>
+        <div class="grid__item">
+          <a href="/" class="button-link button-link--medium">Medium Button Link</a>
+        </div>
+        <div class="grid__item">
+          <a href="/" class="button-link button-link--large">Large Button Link</a>
+        </div>
+      </div>
+      <br>
+      <br>
+      <h4 class="h3">Underline Hover Effect</h4>
+      <div class="grid grid--1-col grid--tablet-2-col">
+        <div class="grid__item">
+        <a href="/" class="animated--underline ">
+          This is underline hover effect. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatibus.
+        </a>
+      </div>
+      </div>
+      <br>
+
+    </form>
+
+    <hr>
+    <h2 id="small-text">SMALL TEXT</h2>
+    <hr>
+    <p><small>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</small></p>
+
+    <hr>
+    <h2 id="badges">BADGES</h2>
+    <hr>
+    <div class="grid grid--1-col">
+      <div class="badge-wrapper grid__item">
+        <span class="badge">New Drop</span>
+        <span class="badge">Bestseller</span>
+        <span class="badge">Coming Soon</span>
+        <span class="badge sold-out">Sold Out</span>
+        <span class="badge sale">Sale</span>
+      </div>
+    </div>
+
+    <hr>
+    <h2 id="collapsible-content">COLLAPSIBLE CONTENT</h2>
+    <hr>
+
+    <collapsible-content class="collapsible-content" id="collapsible-content-1">
+      <button slot="header" class="collapsible-content__header">
+        <p class="collapsible-content__title">What type of wool is used in this matterss?</p>
+        <span class="collapsible-content__icon">
+          {% render 'icon-plus' %}
+        </span>
+      </button>
+      <div class="collapsible__content">
+        <div>
+          <p>100% Merino wool sourced from the finest flocks in Uruguay. This wool is sustainable and renewable because it is sourced from naturally regenerating sheep, making it an eco-friendly material that reduces the environmental impact.</p>
+          <p>All wool has come from reputable sources that do not - and have not ever – used the practice of Mulesing.</p>
+          <a href="/" class="button">Primary Button</a>
+        </div>
+      </div>
+    </collapsible-content>
+    <collapsible-content class="collapsible-content" id="collapsible-content-1">
+      <button slot="header" class="collapsible-content__header">
+        <p class="collapsible-content__title">What type of wool is used in this matterss?</p>
+        <span class="collapsible-content__icon">
+          {% render 'icon-plus' %}
+        </span>
+      </button>
+      <div class="collapsible__content">
+        <div>
+          <p>100% Merino wool sourced from the finest flocks in Uruguay. This wool is sustainable and renewable because it is sourced from naturally regenerating sheep, making it an eco-friendly material that reduces the environmental impact.</p>
+          <p>All wool has come from reputable sources that do not - and have not ever – used the practice of Mulesing.</p>
+          <a href="/" class="button">Primary Button</a>
+        </div>
+      </div>
+    </collapsible-content>
+    <collapsible-content class="collapsible-content" id="collapsible-content-1">
+      <button slot="header" class="collapsible-content__header">
+        <p class="collapsible-content__title">What type of wool is used in this matterss?</p>
+        <span class="collapsible-content__icon">
+          {% render 'icon-plus' %}
+        </span>
+      </button>
+      <div class="collapsible__content">
+        <div>
+          <p>100% Merino wool sourced from the finest flocks in Uruguay. This wool is sustainable and renewable because it is sourced from naturally regenerating sheep, making it an eco-friendly material that reduces the environmental impact.</p>
+          <p>All wool has come from reputable sources that do not - and have not ever – used the practice of Mulesing.</p>
+          <a href="/" class="button">Primary Button</a>
+        </div>
+      </div>
+    </collapsible-content>
+
+    <hr>
+    <h2 id="icons">Icons</h2>
+    <hr>
+    <h4>Brand</h4>
+    <div class="grid grid--2-col grid--tablet-3-col grid--desktop-6-col grid--outline-gapless">
+    <div class="grid__item icon-block">
+        {% render 'icon-logo' %}
+        <span>Logo</span>
+      </div>
+    </div>
+    <br>
+    <h4>General</h4>
+    <div class="grid grid--2-col grid--tablet-3-col grid--desktop-6-col grid--outline-gapless">
+      <div class="grid__item icon-block">
+        {% render 'icon-menu' %}
+        <span>Menu</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-bag' %}
+        <span>Bag</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-account' %}
+        <span>Account</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-search' %}
+        <span>Search</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-cross' %}
+        <span>Cross</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-minus' %}
+        <span>Minus</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-plus' %}
+        <span>Plus</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-chevron-left' %}
+        <span>Chevron Left</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-chevron-right' %}
+        <span>Chevron Right</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-chevron-up' %}
+        <span>Chevron Usep</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-chevron-down' %}
+        <span>Chevron Down</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-filter' %}
+        <span>Filters</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-world' %}
+        <span>World</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-heart' %}
+        <span>Heart</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-arrow' %}
+        <span>Arrow</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-chat' %}
+        <span>Chat</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-size' %}
+        <span>Size</span>
+      </div>
+    </div>
+    <br>
+    <h4>Social</h4>
+    <div class="grid grid--2-col grid--tablet-3-col grid--desktop-6-col grid--outline-gapless">
+      <div class="grid__item icon-block">
+        {% render 'icon-facebook' %}
+        <span>Facebook</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-pinterest' %}
+        <span>Pinterest</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-youtube' %}
+        <span>YouTube</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-instagram' %}
+        <span>Instagram</span>
+      </div>
+      <div class="grid__item icon-block">
+        {% render 'icon-tiktok' %}
+        <span>TikTok</span>
+      </div>
+    </div>
+
+    <hr>
+    <h2 id="grid-system">Grid System</h2>
+    <hr>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <div class="style-guide-grids">
+        <br>
+      <h3 class="h3">1 column</h3>
+      <div class="grid grid--1-col">
+        <div class="grid__item color-white bg-base-brand">Column</div>
+        <div class="grid__item color-white bg-base-brand">Column</div>
+      </div>
+      <br>
+      <h3 class="h3">2 columns</h3>
+      <div class="grid grid--2-col">
+        {% for i in (1..2) %}
+          <div class="grid__item color-white bg-base-brand">Column</div>
+        {% endfor %}
+        <div class="grid__item color-white bg-base-brand">Column</div>
+      </div>
+      <br>
+      <h3 class="h3">3 columns</h3>
+      <div class="grid grid--3-col">
+        {% for i in (1..3) %}
+          <div class="grid__item color-white bg-base-brand">Column</div>
+        {% endfor %}
+        <div class="grid__item color-white bg-base-brand">Column</div>
+      </div>
+      <br>
+      <h3 class="h3">4 columns</h3>
+      <div class="grid grid--4-col">
+        {% for i in (1..4) %}
+          <div class="grid__item color-white bg-base-brand">
+            <span class="hide-desktop">C</span>
+            <span class="hide-mobile hide-tablet">Column</span>
+          </div>
+        {% endfor %}
+        <div class="grid__item color-white bg-base-brand">
+          <span class="hide-desktop">C</span>
+          <span class="hide-mobile hide-tablet">Column</span>
+        </div>
+      </div>
+      <br>
+      <h3 class="h3">5 columns</h3>
+      <div class="grid grid--5-col">
+        {% for i in (1..5) %}
+          <div class="grid__item color-white bg-base-brand">
+            <span class="hide-desktop">C</span>
+            <span class="hide-mobile hide-tablet">Column</span>
+          </div>
+        {% endfor %}
+        <div class="grid__item color-white bg-base-brand">
+          <span class="hide-desktop">C</span>
+          <span class="hide-mobile hide-tablet">Column</span>
+        </div>
+      </div>
+      <br>
+      <h3 class="h3">6 columns</h3>
+      <div class="grid grid--6-col grid--1-col-tablet-down">
+        {% for i in (1..6) %}
+          <div class="grid__item color-white bg-base-brand">
+            <span class="hide-desktop">C</span>
+            <span class="hide-mobile hide-tablet">Column</span>
+          </div>
+        {% endfor %}
+        <div class="grid__item color-white bg-base-brand">
+          <span class="hide-desktop">C</span>
+          <span class="hide-mobile hide-tablet">Column</span>
+        </div>
+      </div>
+      <br>
+      <h3 class="h3">12 columns</h3>
+      <div class="grid grid--4-col grid--tablet-8-col grid--desktop-12-col">
+        {% for i in (1..12) %}
+          <div class="grid__item color-white bg-base-brand">C</div>
+        {% endfor %}
+        <div class="grid__item color-white bg-base-brand">C</div>
+      </div>
+      <br>
+      <h3 class="h3">24 columns</h3>
+      <div class="grid grid--4-col grid--tablet-8-col grid--desktop-24-col">
+        {% for i in (1..24) %}
+          <div class="grid__item color-white bg-base-brand">C</div>
+        {% endfor %}
+        <div class="grid__item color-white bg-base-brand">C</div>
+      </div>
+      <br>
+      <h3 class="h3">Spanning columns (24 cols)</h3>
+      <div class="grid grid--4-col grid--tablet-8-col grid--desktop-24-col">
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-24">C</div>
+
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-2">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-22">C</div>
+
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-3">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-18">C</div>
+        <div class="grid__item  color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-3">C</div>
+
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-4">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-12">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-4">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-4">C</div>
+
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-4">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+
+        {% liquid
+          for i in (1..24)
+            capture color
+              assign modulo_result = i | modulo: 4
+              if modulo_result == 0
+                echo "color-base-dark"
+              else
+                assign modulo_result = i | modulo: 3
+                if modulo_result == 0
+                  echo  "color-base-error-red"
+                  else
+                    assign modulo_result = i | modulo: 2
+                    if modulo_result == 0
+                      echo "color-teal-green"
+                      else
+                        echo "color-lighter-text"
+                    endif
+                endif
+              endif
+            endcapture
+
+            echo '<div class="grid__item ' | append: color | append: '">C</div>'
+          endfor
+        %}
+      </div>
+
+      <h3 class="h3">Spanning Rows (24 cols)</h6>
+      <div class="grid grid--4-col grid--tablet-8-col grid--desktop-24-col">
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-24">C</div>
+
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-2 grid--rowspan-2">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-22">C</div>
+
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-3">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-19 grid--rowspan-4">C</div>
+
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-3">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-2">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-2">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-3">C</div>
+
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-4">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+        <div class="grid__item color-white bg-base-brand grid--colspan-2 grid--tablet-colspan-4 grid--desktop-colspan-5">C</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+  ]
+}
+{% endschema %}

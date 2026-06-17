@@ -1,0 +1,180 @@
+{%- liquid
+    comment
+        Values:
+
+            with product as product_item // this is the current product object
+            meta_namespace: // the namespace of the metafields - default should be "custom"
+            product_group_meta_collection: // the metafield key - this is the main group object containing collection and identification data
+            product_group_meta_list: // the metafield key - this is the main group object containing collection and identification data
+            product_group_item_metafield: // the Metafield key - this sets product group element, for example a colour reference "Blue"
+            show_product_group: // true/false to show the product group
+            show_swatch_title: // true/false to display the group title, Eg. "Color"
+            context: // set the context the product group is used in. PDP or product card, for example. Defaults to PDP.
+            product_group_display_limit: // limit the amout of swatches visible on product card
+
+        Example Usage:
+
+        { % render 'ua_product-group'
+            with product as product_item,
+            show_product_group: true,
+            show_swatch_title: true,
+            context: 'product-card',
+            product_group_display_limit: 1
+        % }
+    endcomment
+
+    assign context = context | default: 'pdp'
+
+    assign meta_namespace = 'custom'
+    assign product_group_type_meta = 'product_group_type'
+    assign product_group_meta_list = 'product_group'
+    assign product_group_meta_collection = 'product_group_collection'
+    assign product_group_item_metafield =  'product_group_swatch'
+    assign product_group_item_object =  'product_swatch'
+    assign product_group_thumbnail =  'product_group_enable_thumbnail'
+
+    assign product_group = product_item.metafields[meta_namespace][product_group_meta_list].value
+
+    assign product_group_type = product_item.metafields[meta_namespace][product_group_type_meta].value
+    assign product_group_collection = product_item.metafields[meta_namespace][product_group_meta_collection].value.products
+    assign product_group_enable_thumbnail = product_item.metafields[meta_namespace][product_group_thumbnail].value
+
+    if product_group_collection != null
+        assign product_group = product_group_collection
+    endif
+
+    assign product_group_size = 0
+    assign product_group_display_limit = product_group_display_limit
+
+    for product_group_item in product_group
+        assign product_group_size = product_group_size | plus: 1
+    endfor
+
+    if product_group_display_limit == 0
+        assign show_product_group = false
+    endif
+
+-%}
+<script src="{{ 'ua_product-group.js' | asset_url }}" defer="defer"></script>
+
+{%- if product_group != blank and show_product_group == true -%}
+    {%- liquid
+        assign product_group_item_current_swatch_title = product_item.metafields[meta_namespace][product_group_item_object].value.swatch_name | downcase | strip
+        assign randomNumber = "now" | date: "%N" | modulo: 99 | plus: 1
+
+        capture product_group_class
+            if product_group_enable_thumbnail == true
+                echo ' product-group--thumbnail'
+            endif
+        endcapture
+    -%}
+
+    <product-group class="{{ product_group_class }}" id="group-{{ randomNumber }}-{{ section.id }}" data-section="{{ section.id }}" data-url="{{ product_item.url }}" data-selected-type="{%- unless product_group_type == blank %}{{ product_group_type | capitalize }}: {% endunless -%}{{ product_group_item_current_swatch_title | capitalize }}" {{ block.shopify_attributes }}>
+        <span class="product-group__title">
+            {%- unless product_group_type == blank %}
+                <span class="product-group__title-type">{{ product_group_type | capitalize }}</span>
+            {% endunless -%}
+            <span class="product-group__title-value"><span class="js-selected-color">{{ product_group_item_current_swatch_title | capitalize }}</span></span>
+        </span>
+        {% capture swatch_elements %}
+            {%- unless product_group_size < 2 -%}
+                {% assign swatch_counter = 0 %}
+                {%- for product_group_item in product_group -%}
+                {%- liquid
+
+                    assign product_group_item_swatch_object = product_group_item.metafields[meta_namespace][product_group_item_object].value
+
+                    if product_group_enable_thumbnail == true
+                        assign product_image = product_group_item.images | where: 'alt', 'portrait' | first
+                        if product_image == blank
+                            assign product_image = product_group_item.featured_media
+                        endif
+                        assign product_image = product_image | image_url: height: 64 | image_tag: preload: true
+                    endif
+                -%}
+
+                {%- if product_group_item_swatch_object != blank or product_image != blank -%}
+
+                    {%- liquid
+                        assign product_group_item_swatch_type = product_group_type | downcase
+                        assign product_group_item_swatch_title = product_group_item_swatch_object.swatch_name | strip | capitalize
+                        assign product_group_item_swatch_value = product_group_item_swatch_object.swatch_color
+                        assign product_group_item_swatch_image = product_group_item_swatch_object.swatch_image
+                        assign product_group_item_available = false
+
+                        if product_group_item_swatch_image
+                            assign image_url = product_group_item_swatch_image | image_url: width: 50
+                            assign swatch_value = 'background-image: url(' | append: image_url | append: ');'
+                        elsif product_group_item_swatch_value
+                            assign swatch_value = 'background: ' | append: product_group_item_swatch_object.swatch_color | append: ';'
+                        else
+                            assign swatch_value =  'background-color: #ffffff;'
+                        endif
+
+
+                        assign product_group_colour_type = false
+                        if product_group_item_swatch_type == 'colour' or product_group_item_swatch_type == 'color' or product_group_item_swatch_type == 'shade'
+                            assign product_group_colour_type = true
+                        endif
+
+                        if product_group_item.available
+                            assign product_group_item_available = true
+                        endif
+
+                        if product_group_item_swatch_title.size > 8
+                            assign has_large_otion_title = true
+                        endif
+
+                        assign product_group_link_title = product_group_item.title | append: ' - ' | append: product_group_item_swatch_title
+
+                        capture swatch_class
+                            if product_group_size != 2 and swatch_counter >= product_group_display_limit
+                                echo ' additional-item'
+                            endif
+
+                            if context == 'product-card' and product_group_item.id == product_item.id
+                                echo ' current-swatch'
+                            endif
+                        endcapture
+
+
+                    -%}
+
+                    <product-group-swatch
+                        data-section="{{ section.id }}"
+                        data-color-title="{{ product_group_item_swatch_title }}"
+                        data-product-title=""
+                        data-product-id="{{ product_group_item.id }}"
+                        data-product-handle="{{ product_group_item.handle }}"
+                        data-product-url="{{ product_group_item.url }}"
+                        data-product-color="{{ product_group_item_swatch_title }}"
+                        title="{{ product_group_item_swatch_title }}"
+                        class="{{ swatch_class }}"
+
+                    >
+                        <a href="{{ product_group_item.url }}"
+                            class="product-group--item{% unless product_group_colour_type %} product-group--item-variant{% endunless %}{% if product_group_item.id == product_item.id %} current{% endif %}{% unless product_group_item_available %} unavailable{% endunless %}{% if product_thumbnail != blank %} group--thumbnail{% endif %}"
+                            {% if product_group_colour_type %}style="{{ swatch_value }}"{% endif %}
+                            title="{{ product_group_link_title | capitalize }}"
+                            data-swatchtype="{%- unless product_group_item_swatch_type == blank %}{{ product_group_item_swatch_type | capitalize }}{% endunless -%}"
+                            data-swatchvalue="{%- unless product_group_item_swatch_title == blank %}{{ product_group_item_swatch_title | capitalize }}{% endunless -%}"
+                        >
+                            {%- liquid
+                                if product_image != blank
+                                    echo product_image
+                                endif
+                            -%}
+                            <span class="visually-hidden">
+                                {{ product_group_item_swatch_title }}
+                            </span>
+                        </a>
+                    </product-group-swatch>
+                {%- endif -%}
+                {%- endfor -%}
+            {%- endunless -%}
+        {% endcapture %}
+        <div class="product-form__input product-group {% if has_large_otion_title %}product-group--large-option-title{% endif %}">
+            {{ swatch_elements }}
+        </div>
+    </product-group>
+{%- endif -%}

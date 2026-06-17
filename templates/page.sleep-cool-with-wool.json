@@ -1,0 +1,432 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_BVhW7N": {
+      "type": "media-banner",
+      "blocks": {
+        "video_34Dtep": {
+          "type": "video",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:right",
+            "video_mobile": "shopify://files/videos/sleep-cool-with-wool-video.mp4",
+            "video_desktop": "shopify://files/videos/sleep-cool-with-wool-video.mp4",
+            "video_description": "",
+            "image_overlay_opacity": 33,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "Did You Know?",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "wool is scientifically proven to keep you cool when it's hot and warm when it's not",
+            "sub_title": "",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_34Dtep"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-1",
+        "desktop_image_ratio": "ratio--3-1"
+      }
+    },
+    "rich_text_N9FPxD": {
+      "type": "rich-text",
+      "blocks": {
+        "content_HVRBmU": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>At Woolroom, we understand the challenges of hot weather and the impact it can have on your sleep quality. When the temperature rises, getting a comfortable night's sleep becomes crucial for your well-being and productivity.</p><p></p><p>We believe that everyone deserves a sanctuary where they can escape the heat and experience the rejuvenating power of a peaceful sleep, and our range of innovative wool products are carefully designed to combat the heat, harnessing the natural benefits of wool to regulate temperature and wick away moisture</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_HVRBmU"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_eqmDLG": {
+      "type": "rich-text",
+      "blocks": {
+        "content_3xWXf8": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 0,
+            "content": "<h2>Save on Warm Weather Heroes</h2>"
+          }
+        }
+      },
+      "block_order": [
+        "content_3xWXf8"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "cta_banners_e3i6hp": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_MWDHrA": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Standen-Mattress-7.jpg",
+            "title": "Breathable Wool Mattresses",
+            "text": "<p>With natural breathability and moisture-wicking properties, our wool mattresses help prevent overheating, so you can say goodbye to restless nights and hello to deeper, healthier sleep.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        },
+        "banner_M7CFDR": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/0102ORGGOTSWASHDUVWARM_5.jpg",
+            "title": "Summer Friendly Wool Duvets",
+            "text": "<p>The perfect solution for a comfortable and cool night's sleep during the summer months. Say goodbye to restless nights and hello to blissful slumber, night after night.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_MWDHrA",
+        "banner_M7CFDR"
+      ],
+      "custom_css": [
+        ".cta-banner-card__info__text {text-align: center !important;}",
+        ".media {--ratio-desktop: 100% !important; --ratio-mobileile: 100% !important;}"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 10,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 820,
+        "background_color": "#f1ede5"
+      }
+    },
+    "cta_banners_UzPzhW": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_UkfTCm": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/0103DELWASHPROTECTOR-Pillow-5_69222590-54e5-4957-8ef4-c0dfd9647f69.jpg",
+            "title": "Temperature-Regulating Pillows",
+            "text": "<p>Carefully crafted using premium, traceable British wool fibres, these luxurious pillows possess remarkable temperature-regulating properties.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        },
+        "banner_JTBmqx": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/0104DELWASHEXTRADEEPPROTECTOR-Protector-6.jpg",
+            "title": "Washable Wool Mattress Protectors",
+            "text": "<p>These mattress protectors are a game-changer when it comes to maintaining a cool and comfortable sleep environment during hot weather.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_UkfTCm",
+        "banner_JTBmqx"
+      ],
+      "custom_css": [
+        ".cta-banner-card__info__text {text-align: center !important;}",
+        ".media {--ratio-desktop: 100% !important; --ratio-mobileile: 100% !important;}"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 10,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 820,
+        "background_color": "#f1ede5"
+      }
+    },
+    "featured_articles_etUqrd": {
+      "type": "featured-articles",
+      "blocks": {
+        "article_Yy7aan": {
+          "type": "article",
+          "settings": {
+            "article": "learning/whats-the-best-cooling-pillow"
+          }
+        },
+        "article_Nkmbjw": {
+          "type": "article",
+          "settings": {
+            "article": "learning/how-to-keep-cool-at-night"
+          }
+        },
+        "article_iq8xyq": {
+          "type": "article",
+          "settings": {
+            "article": "learning/does-body-temperature-rise-while-sleeping"
+          }
+        }
+      },
+      "block_order": [
+        "article_Yy7aan",
+        "article_Nkmbjw",
+        "article_iq8xyq"
+      ],
+      "name": "Featured Articles",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "",
+        "description": "",
+        "featured_blog": ""
+      }
+    },
+    "rich_text_WyJ3a9": {
+      "type": "rich-text",
+      "blocks": {
+        "content_KkHEJH": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 0,
+            "content": "<h2>Does this all sound too good to be true?</h2>"
+          }
+        },
+        "content_LdLnF6": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Read from 17,000+ customers who are enjoying a more comfortable night's sleep</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_KkHEJH",
+        "content_LdLnF6"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "custom_liquid_Y8gxzj": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<!-- TrustBox widget - Carousel -->\n<div class=\"trustpilot-widget\" data-locale=\"en-GB\" data-template-id=\"53aa8912dec7e10d38f59f36\" data-businessunit-id=\"59b869070000ff0005ab0598\" data-style-height=\"140px\" data-style-width=\"100%\" data-stars=\"4,5\" data-review-languages=\"en\" data-font-family=\"Montserrat\" data-text-color=\"#262626\">\n  <a href=\"https://uk.trustpilot.com/review/thewoolroom.com\" target=\"_blank\" rel=\"noopener\">Trustpilot</a>\n</div>\n<!-- End TrustBox widget -->"
+      }
+    },
+    "blog_article_grid_Rbp87V": {
+      "type": "blog-article-grid",
+      "name": "Blog article grid",
+      "settings": {
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "items_per_page": 15
+      }
+    },
+    "split_media_content_HqmYPF": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_FiNKJa": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Risk Free Sleep Trials",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_p3kRga": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Experience sleep the way it should be with Woolroom’s extended trials on our wool bedding, mattresses, and toppers, so you can find the perfect match for your sleep needs.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_zr88je": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "If you’re not completely satisfied, simply return your product for a refund — no questions asked.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_aPxJbP": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button-link button-link--medium",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_FiNKJa",
+        "text_p3kRga",
+        "text_zr88je",
+        "button_aPxJbP"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 25,
+        "section_margin_bottom_desktop": 25,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Sustainability-1-us.jpg",
+        "image_desktop": "shopify://shop_images/Sustainability-1-us.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "ua_product_carousel_YiJeeN": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 10,
+        "section_margin_bottom_desktop": 40,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Keep Cool with Our Top Picks...",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [],
+        "collection": "wool-mattress-protectors",
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_BVhW7N",
+    "rich_text_N9FPxD",
+    "rich_text_eqmDLG",
+    "cta_banners_e3i6hp",
+    "cta_banners_UzPzhW",
+    "featured_articles_etUqrd",
+    "rich_text_WyJ3a9",
+    "custom_liquid_Y8gxzj",
+    "blog_article_grid_Rbp87V",
+    "split_media_content_HqmYPF",
+    "ua_product_carousel_YiJeeN"
+  ]
+}

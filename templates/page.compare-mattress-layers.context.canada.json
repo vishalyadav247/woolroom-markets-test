@@ -1,0 +1,66 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.compare-mattress-layers.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "rich_text_bEDkmt": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_V7axeN": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 0,
+            "content": "<p>When it comes to enhancing your sleep, the right mattress accessory can make all the difference. Whether you're looking to extend the life of your mattress, add a layer of plush comfort, or regulate your sleeping temperature naturally, Woolroom has a solution designed for you. </p><p>Not sure which one best suits your needs? In this comparison guide, we’ll break down the key differences between our mattress protectors, pads, and toppers - so you can choose the ideal layer for your healthiest, most restorative sleep yet.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_V7axeN"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "product_compare_pqMKf6": {
+      "settings": {
+        "default_product": "{{ metaobjects.compare_products[\"copy-of-mattress-protectors-pads-toppers-ca\"].default.value }}",
+        "product_list": "{{ metaobjects.compare_products[\"copy-of-mattress-protectors-pads-toppers-ca\"].comparison_list.value }}"
+      },
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_bEDkmt",
+    "product_compare_pqMKf6",
+    "ua_content_carousel_byBqWz",
+    "usp_bar_L76Az7",
+    "split_media_content_L7kjrL",
+    "ua_product_carousel_N6hjwA",
+    "ua_article_carousel_KprMJG",
+    "faqs_4mcijY"
+  ]
+}

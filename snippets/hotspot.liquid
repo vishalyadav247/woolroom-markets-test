@@ -1,0 +1,103 @@
+{%- doc -%}
+  @description Renders a hotspot on top of the media within a Split Media Content section
+
+  @param {object} [hotspot] - The hotspot object
+  @param {string} [id] - A unique ID for the hotspot
+  @param {string} [hotspot_type] - The type of the hotspot, 'tooltip' or 'side_info'
+  @param {number} [index] - The index of the hotspot in the list
+  @example
+  {%- render 'hotspot', hotspot: hotspot -%}
+{%- enddoc -%}
+
+{%- if hotspot -%}
+  {{- 'hotspot.css' | asset_url | stylesheet_tag -}}
+
+  {%- style -%}
+    #{{ id }} {
+      transform: translate(-50%, -50%);
+      top: {{ hotspot.settings.position_y }}%;
+      left: {{ hotspot.settings.position_x }}%;
+    }
+  {%- endstyle -%}
+
+  <hot-spot
+    id="{{- id -}}"
+    class="hotspot__container "
+    data-content-type="{{- hotspot.settings.content_type -}}"
+    {% if hotspot.settings.content_product %}
+      data-product="{{- hotspot.settings.content_product -}}"
+    {% endif %}
+  >
+    <div class="hotspot hotspot--{{ hotspot_type }}">
+      <button class="hotspot__content">
+        {%- assign icon_id = id | append: '-icon' -%}
+        {%-
+          render 'ua_icon',
+            id: icon_id,
+            icon: hotspot.settings.icon,
+            class: 'hotspot__content__icon',
+            width: '14px',
+            height: '14px',
+            img_size: 14
+        -%}
+        <div class="hotspot__content__label">
+          {%- if hotspot_type == 'side-info' -%}
+            {{ index }}
+          {%- else -%}
+            {{- hotspot.settings.label -}}
+          {%- endif -%}
+        </div>
+      </button>
+    </div>
+
+    {%- unless hotspot_type == 'side-info' -%}
+      <template id="{{- id -}}-content">
+        {%- if hotspot.settings.content_type == 'text' -%}
+          {{- hotspot.settings.content_text -}}
+        {%- elsif hotspot.settings.content_type == 'product' -%}
+          <div class="hotspot__product">
+            <img
+              src="{{- hotspot.settings.content_product.featured_image | image_url: width: 124 -}}"
+              alt="{{- hotspot.settings.content_product.featured_image.alt | escape -}}"
+              width="62"
+              height="62"
+              loading="lazy"
+            >
+            <div class="hotspot__product__info">
+              <span class="hotspot__product__title">
+                {{- hotspot.settings.content_product.title -}}
+              </span>
+              {%-
+                render 'price',
+                  product: hotspot.settings.content_product,
+                  use_variant: true,
+                  price_class: 'hotspot__product__price'
+              -%}
+              <a
+                href="{{- hotspot.settings.content_product.url -}}"
+                class="hotspot__product__link"
+              >
+                {{- 'products.product.view_product' | t -}}
+              </a>
+
+            </div>
+          </div>
+        {%- endif -%}
+
+        <button class="hotspot__close" type="button">
+          {%-
+            render 'ua_icon',
+              id: icon_id,
+              icon: shop.metaobjects.icon['times'],
+              class: 'hotspot__close__icon',
+              width: '12px',
+              height: '12px',
+              img_size: 12
+          -%}
+        </button>
+      </template>
+    {%- endunless -%}
+  </hot-spot>
+
+  <script src="{{ 'hotspot.js' | asset_url }}" defer></script>
+{%- endif -%}

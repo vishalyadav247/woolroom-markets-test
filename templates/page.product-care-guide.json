@@ -1,0 +1,485 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#3f3f3f",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/truly-machine-washable.jpg",
+        "image_mobile": "shopify://shop_images/BLOG_INLINE_IMAGE_1366X768_32.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 55,
+        "image_overlay_color": "#3f3f3f",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_inThrP": {
+      "type": "rich-text",
+      "blocks": {
+        "content_4VCGj6": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 0,
+            "block_margin_bottom": 0,
+            "content": "<p>Quick Links</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_4VCGj6"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 20,
+        "section_margin_bottom_desktop": 1,
+        "section_margin_top_mobile": 20,
+        "section_margin_bottom_mobile": 1,
+        "desktop_max_width": 820,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "quick_category_links_UbnFVe": {
+      "type": "quick-category-links",
+      "blocks": {
+        "quick_link_aTYH9t": {
+          "type": "quick_link",
+          "settings": {
+            "text": "Pillow Care",
+            "url": "shopify://blogs/learning/care-for-wool-pillows"
+          }
+        },
+        "quick_link_mMaQjP": {
+          "type": "quick_link",
+          "settings": {
+            "text": "Duvet Care",
+            "url": "shopify://blogs/learning/can-you-wash-a-wool-duvet"
+          }
+        },
+        "quick_link_g8VmK9": {
+          "type": "quick_link",
+          "settings": {
+            "text": "Mattress Care",
+            "url": "shopify://blogs/learning/how-to-clean-a-mattress"
+          }
+        },
+        "quick_link_FMxYwY": {
+          "type": "quick_link",
+          "settings": {
+            "text": "Blanket Care",
+            "url": "shopify://blogs/learning/care-for-wool-blankets"
+          }
+        }
+      },
+      "block_order": [
+        "quick_link_aTYH9t",
+        "quick_link_mMaQjP",
+        "quick_link_g8VmK9",
+        "quick_link_FMxYwY"
+      ],
+      "custom_css": [],
+      "name": "Quick Category Links",
+      "settings": {
+        "collections": [],
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "link_type": "button",
+        "border_top": false,
+        "border_bottom": true,
+        "border_color": "#f2efe8"
+      }
+    },
+    "rich_text_kHfWJi": {
+      "type": "rich-text",
+      "blocks": {
+        "content_zD8pJU": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Wool Care Guides</h2><p>Clear, expert advice on caring for your <strong>wool bedding</strong> — so it stays fresh and comfortable. Wool is naturally low-maintenance and designed for modern living.</p><h2>Start Here: Caring for Wool Is Simpler Than You Think</h2><p>It has unique natural properties that make it easy to care for when you know what to do.</p><ul><li>Naturally regulates temperature and moisture</li><li>Resists odours, bacteria, and dust mites</li><li>Requires far less washing than synthetic bedding</li></ul><p>New to wool care? Start with our general principles before diving into product‑specific guidance.<br/><br/><a href=\"/blogs/learning/wool-care-maintenance\" target=\"_blank\" title=\"General Wool Care and Maintenance\">Read our general wool care principles</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_zD8pJU"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "key_features_wLBmDR": {
+      "type": "key-features",
+      "blocks": {
+        "key_feature_JNhwEQ": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "green-temp-reg",
+            "title": "Wool is Naturally Stain Resistant",
+            "short_description": "The natural protective layer on wool fibres helps <strong>repel moisture and dirt</strong> on contact. As a result, spills are less likely to be absorbed and become permanent stains.",
+            "long_description": ""
+          }
+        },
+        "key_feature_RtHLCB": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "machine-washable-sage",
+            "title": "Wool Naturally Needs Less Washing",
+            "short_description": "Thanks to its natural <strong>odour-resistant</strong> properties, wool clothing doesn’t need to be washed as often. Fewer washes help <strong>save time, water, and energy</strong>, lowering everyday household costs",
+            "long_description": ""
+          }
+        },
+        "key_feature_i3yf36": {
+          "type": "key_feature",
+          "settings": {
+            "icon": "fibres-sage",
+            "title": "Wool is Resistant to Creasing",
+            "short_description": "Wool fibres have a natural spring-like structure that allows them to flex and recover after movement. This gives wool bedding and garments <strong>built-in wrinkle resistance</strong> and long-lasting <strong>shape retention</strong>.",
+            "long_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "key_feature_JNhwEQ",
+        "key_feature_RtHLCB",
+        "key_feature_i3yf36"
+      ],
+      "name": "Key Features",
+      "settings": {
+        "title": "Wool's Natural Qualities",
+        "bg_color": "#ffffff",
+        "fg_color": "#3f3f3f",
+        "margin_top_mobile": 24,
+        "margin_bottom_mobile": 24,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "margin_top_desktop": 48,
+        "margin_bottom_desktop": 48,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "columns_desktop": 3
+      }
+    },
+    "ss_masonry_grid_4NPWUB": {
+      "type": "ss-masonry-grid",
+      "blocks": {
+        "custom_endBkP": {
+          "type": "custom",
+          "settings": {
+            "column_width": 2,
+            "row_width": 1,
+            "title": "<h3>Pillows</h3>",
+            "text": "<p>An organic wool pillow has many benefits for your sleep quality. Learn how to clean a pillow and how to care for wool pillows with these tips.</p>",
+            "button": "Read the Wool Pillow Care Guide",
+            "button_url": "shopify://blogs/learning/care-for-wool-pillows",
+            "bg_type": "image",
+            "image": "shopify://shop_images/BLOG_INLINE_IMAGE_1366X768_19.png",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        },
+        "custom_3hDnFt": {
+          "type": "custom",
+          "settings": {
+            "column_width": 2,
+            "row_width": 1,
+            "title": "<h3>Duvets</h3>",
+            "text": "<p>Nervous about washing wool duvets? Don't be. It couldn't be simpler once you follow our guide on how to wash a wool duvet in three easy steps.</p>",
+            "button": "Read the Wool Duvet Care Guide",
+            "button_url": "shopify://blogs/learning/can-you-wash-a-wool-duvet",
+            "bg_type": "image",
+            "image": "shopify://shop_images/0102ORGGOTSWASHDUVLIGHT-Duvet-2_4559e846-c1cd-4836-8178-e41189011025.jpg",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        },
+        "custom_9RW6Bd": {
+          "type": "custom",
+          "settings": {
+            "column_width": 2,
+            "row_width": 1,
+            "title": "<h3>Mattresses</h3>",
+            "text": "<p>Keep your mattress feeling fresh with our tips on how to clean a mattress naturally. Give your sleep environment a second thought.</p>",
+            "button": "Read the Wool Mattress Care Guide",
+            "button_url": "shopify://blogs/learning/how-to-clean-a-mattress",
+            "bg_type": "image",
+            "image": "shopify://shop_images/Hebridean-Mattress-New-Main.jpg",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        },
+        "custom_drWzYq": {
+          "type": "custom",
+          "settings": {
+            "column_width": 2,
+            "row_width": 1,
+            "title": "<h3>Blankets & Throws</h3>",
+            "text": "<p>Read our guide on how to learn more about how to clean woollen blankets and other helpful tips for keeping your blanket looking and feeling fresh.</p>",
+            "button": "Read the Wool Blanket Care Guide",
+            "button_url": "shopify://blogs/learning/care-for-wool-blankets",
+            "bg_type": "image",
+            "image": "shopify://shop_images/1_4558e559-4ccc-4ae0-8232-026cc6167345.png",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "custom_endBkP",
+        "custom_3hDnFt",
+        "custom_9RW6Bd",
+        "custom_drWzYq"
+      ],
+      "name": "SS - Masonry Grid",
+      "settings": {
+        "heading": "<h2>Choose Your Care Guide</h2>",
+        "heading_custom": false,
+        "heading_font": "josefin_sans_n4",
+        "heading_size": 40,
+        "heading_size_mobile": 30,
+        "heading_height": 150,
+        "heading_align": "center",
+        "heading_align_mobile": "center",
+        "items_gap": 20,
+        "items_gap_mobile": 20,
+        "items_mt": 16,
+        "row_height": 300,
+        "row_height_mobile": 200,
+        "block_padding_vertical": 20,
+        "block_padding_vertical_mobile": 20,
+        "block_padding_horizontal": 16,
+        "block_padding_horizontal_mobile": 16,
+        "block_radius": 8,
+        "block_border_thickness": 1,
+        "block_overlay": 0.4,
+        "content_padding_vertical": 20,
+        "content_padding_vertical_mobile": 10,
+        "content_padding_horizontal": 40,
+        "content_padding_horizontal_mobile": 10,
+        "content_radius": 8,
+        "content_border_thickness": 1,
+        "content_bg_opacity": 0.4,
+        "block_align": "center",
+        "block_align_mobile": "center",
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 24,
+        "title_size_mobile": 20,
+        "title_height": 120,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 16,
+        "text_size_mobile": 14,
+        "text_height": 140,
+        "text_mt": 16,
+        "price_custom": false,
+        "price_font": "josefin_sans_n4",
+        "price_size": 24,
+        "price_size_mobile": 20,
+        "price_height": 100,
+        "price_mt": 16,
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 16,
+        "button_size_mobile": 12,
+        "button_height": 100,
+        "button_mt": 16,
+        "button_padding_vertical": 16,
+        "button_padding_horizontal": 24,
+        "button_radius": 8,
+        "button_border_thickness": 0,
+        "block_bg_color": "#ffffff",
+        "block_border_color": "rgba(0,0,0,0)",
+        "content_bg_color": "rgba(0,0,0,0)",
+        "content_border_color": "rgba(0,0,0,0)",
+        "title_color": "#ffffff",
+        "text_color": "#ffffff",
+        "price_color": "#ffffff",
+        "button_color": "#ffffff",
+        "button_hover_color": "#ffffff",
+        "button_bg_color": "#3f3f3f",
+        "button_bg_hover_color": "#000000",
+        "button_border_color": "#000000",
+        "button_border_hover_color": "#000000",
+        "heading_color": "#3f3f3f",
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 160,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "rich_text_4kixcq": {
+      "type": "rich-text",
+      "blocks": {
+        "content_NCzfLp": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 0,
+            "content": "<h2>Designed To Last — When Cared For Properly</h2><p>Woolroom products are made using natural wool fibers selected for breathability, durability, and comfort. Following the right care guidance helps preserve performance and extend product life.</p><h2>Continue Exploring</h2><p>Looking for more advice or inspiration?</p><ul><li>Visit individual product pages for tailored care instructions</li><li>Explore our <a href=\"/blogs/learning\" title=\"Learning\"><strong>Learning Centre</strong></a> for deeper insights into wool, sleep, and sustainability</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "content_NCzfLp"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_YqfpYe": {
+      "type": "rich-text",
+      "blocks": {
+        "content_FQX9Ee": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Need Help Buying?</h2><p>Check out a selection of our buying guides via the link below.</p><p><a href=\"/pages/buying-guides\" title=\"Buying Guides\">View All Buying Guides</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_FQX9Ee"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_tnpxhV": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop our Best Sellers",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [],
+        "collection": "best-sellers",
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_inThrP",
+    "quick_category_links_UbnFVe",
+    "rich_text_kHfWJi",
+    "key_features_wLBmDR",
+    "ss_masonry_grid_4NPWUB",
+    "rich_text_4kixcq",
+    "rich_text_YqfpYe",
+    "ua_product_carousel_tnpxhV"
+  ]
+}

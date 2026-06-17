@@ -1,0 +1,201 @@
+.slideshow {
+  position: relative;
+  display: block;
+  overflow-y: hidden;
+}
+
+.slideshow__slides {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.slideshow__slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slideshow indicator styling */
+slideshow-indicators {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  z-index: 10;
+  bottom: var(--padding-sections-mobile);
+  margin: 0 auto;
+  display: flex;
+  --slideshow-nav-width: var(--space-4);
+  --slideshow-nav-height: 5px;
+  /* transition: width 0.3s ease-in; */
+}
+
+slideshow-indicators ul {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+  display: flex;
+  gap: var(--space-4);
+}
+
+slideshow-indicators button:not(.slide-nav) {
+  width: var(--slideshow-nav-width);
+  height: var(--slideshow-nav-height);
+  appearance: none;
+  border: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  cursor: pointer;
+  position: relative;
+  background: none;
+  border-radius: 0;
+  /* transition: width 0.3s ease-in; */
+}
+
+slideshow-indicators button:not(.slide-nav)::before {
+  content: "";
+  height: var(--slideshow-nav-height);
+  width: var(--slideshow-nav-width);
+  border-radius: var(--space-4);
+  background: rgba(var(--color-base-light), 0.4);
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+slideshow-indicators button:not(.slide-nav)::after {
+  content: "";
+  /* max-width: var(--delay-progress); */
+  height: var(--slideshow-nav-height);
+  background: rgba(var(--color-base-light), 0.4);
+  /* transition: opacity ease-in 200ms; */
+  width: var(--slideshow-nav-width);
+  border-radius: var(--space-4);
+  position: absolute;
+  inset: 0;
+  /* opacity: 0; */
+  max-width: unset;
+  margin: auto auto auto 0;
+}
+
+.slideshow slideshow-indicators .active button:not(.slide-nav)::after {
+  background: rgba(var(--color-base-light), 1);
+}
+
+slideshow-indicators button.slide-nav {
+  appearance: none;
+  border: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  cursor: pointer;
+  position: relative;
+  background: none;
+  margin: 0 var(--space-12);
+  height: var(--space-12);
+  padding: var(--space-1);
+  width: var(--space-12);
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-content: center;
+  justify-content: center;
+  color: rgb(var(--color-base-light));
+  /* opacity: 1; */
+}
+
+slideshow-indicators button.slide-nav svg {
+  width: var(--space-12);
+  height: var(--space-12);
+}
+
+slideshow-indicators button.slide-nav svg path {
+  fill: rgb(var(--color-base-light));
+}
+
+slideshow-indicators button.slide-nav:hover svg path {
+  fill: rgb(var(--color-base-light));
+}
+
+slideshow-indicators img {
+  width: var(--space-4);
+
+  height: var(--space-4);
+  object-fit: cover;
+  transform: scale(1);
+  border-radius: 50%;
+  border: 1px solid rgb(var(--color-base-light));
+  opacity: 0;
+  animation: loadInImage 1s forwards;
+  animation-delay: 350ms;
+}
+
+.slideshow button:not(.slide-nav)::after,
+.slideshow li:not(.active) button:not(.slide-nav)::after {
+}
+
+.slideshow button:not(.slide-nav) {
+  transition: all 0.3s ease-in;
+}
+.slideshow button:not(.slide-nav)::after {
+  transition: all 0.3s ease-in;
+}
+.slideshow .active button:not(.slide-nav) {
+  opacity: 1;
+  width: 78px;
+  transition: all 0.3s ease-in;
+}
+.slideshow .active button:not(.slide-nav)::after {
+  opacity: 1;
+  width: 78px;
+  transition: all 0.3s ease-in;
+}
+
+.slideshow .active button:not(.slide-nav)::after {
+  opacity: 1;
+}
+
+slideshow-indicators.light-mode {
+  /* filter: invert(1); */
+}
+
+slideshow-indicators.light-mode button:not(.slide-nav)::before {
+  background-color: rgba(var(--color-base-light), 1);
+}
+
+slideshow-indicators.light-mode button:not(.slide-nav)::after {
+  background-color: rgb(var(--color-base-light));
+}
+
+slideshow-indicators.light-mode button.slide-nav {
+  color: rgb(var(--color-base-light));
+}
+
+slideshow-indicators.light-mode img {
+  border: 1px solid rgb(var(--color-base-light));
+}
+
+@media (min-width: 550px) {
+  slideshow-indicators {
+    left: var(--padding-sections-desktop);
+    right: var(--padding-sections-desktop);
+    bottom: var(--space-16);
+  }
+
+  slideshow-indicators ul {
+    gap: var(--space-4);
+  }
+  slideshow-indicators button:not(.slide-nav) {
+    width: var(--slideshow-nav-width);
+    height: var(--slideshow-nav-height);
+  }
+}
+
+/* End of slideshow indicators styling */

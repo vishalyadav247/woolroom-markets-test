@@ -1,0 +1,145 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "mobile-menu": {
+      "custom_css": [
+        ".mobilemenu ul.menu-drawer__menu.has-submenu.list-menu.list-unstyled > li.menu-drawer__list-item.menu-drawer__list-item--link:first-child > a.menu-drawer__menu-item {/* why: isolate Black Friday link only */ color: #ffffff !important; background-color: #ba2f2a; display: flex; align-items: center; padding: var(--space-8) 0;}"
+      ],
+      "settings": {
+        "menu": "main-menu-ca-mobile",
+        "submenu": "secondary-menu-ca"
+      },
+      "blocks": {}
+    },
+    "announcement-bar": {
+      "disabled": true,
+      "settings": {
+        "announcement_bg": "#ba2f2a",
+        "font_weight": "--font-weight-normal",
+        "announcement_bar_link": "shopify://collections/black-friday-offers",
+        "link_title_text": "Link to Black Friday Landing Page"
+      },
+      "blocks": {
+        "announcement_m7MTz": {
+          "type": "announcement",
+          "disabled": false,
+          "settings": {
+            "text_mobile": "<p><strong>BLACK FRIDAY SALE - UP TO 50% OFF</strong></p>",
+            "text_desktop": "<p><strong>BLACK FRIDAY SALE - OUR LOWEST PRICES OF THE YEAR!</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_m7MTz"
+      ]
+    },
+    "custom_liquid_TRCJX4": {
+      "disabled": false,
+      "settings": {
+        "custom_liquid": "{% assign announcement = shop.metaobjects.announcement_bar[\"announcement-bar-ca\"] %}\n{{ announcement.sami_labels_code }}"
+      },
+      "blocks": {}
+    },
+    "header-secondary-menu": {
+      "settings": {
+        "secondary_menu": "secondary-menu-ca"
+      },
+      "blocks": {}
+    },
+    "ua_header": {
+      "custom_css": [],
+      "settings": {
+        "menu": "main-menu-ca"
+      },
+      "blocks": {
+        "layout_0_UhDTCj": {
+          "settings": {
+            "imageLink1Heading": "",
+            "button_1_label": "",
+            "imageLink1LinkUrl": "",
+            "imageLink1Image": null
+          }
+        },
+        "layout_0_rpUnD": {
+          "type": "layout-0",
+          "disabled": false,
+          "settings": {
+            "paragraph-5cf23eaa8f4f2a23f76d0981db6ed825": null,
+            "title": "Wool Mattresses",
+            "header-bdcfef038c07741509b341929c027a34": null,
+            "imageLink1Heading": "Build your own Bedding",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Button label",
+            "imageLink1LinkUrl": "shopify://collections/all",
+            "imageLink1Image": null,
+            "image_alt": ""
+          }
+        },
+        "layout_0_Tih6c": {
+          "type": "layout-0",
+          "disabled": false,
+          "settings": {
+            "paragraph-5aa1b5bfe1686040b5b1acc484024c68": null,
+            "title": "Bed Sheets",
+            "header-c89c73b006a73ec40c74e96ce709da2c": null,
+            "imageLink1Heading": "",
+            "button_1_style": "button button--primary",
+            "button_1_label": "",
+            "imageLink1LinkUrl": "",
+            "imageLink1Image": null,
+            "image_alt": ""
+          }
+        },
+        "layout_0_kREDy": {
+          "type": "layout-0",
+          "disabled": false,
+          "settings": {
+            "paragraph-e435cd662987df15606b421d79a18b5b": null,
+            "title": "Wool Blankets & Throws",
+            "header-a38935ca9ff0f9a1a646979189727c40": null,
+            "imageLink1Heading": "Build your own Bedding",
+            "button_1_style": "button button--primary",
+            "button_1_label": "Button label",
+            "imageLink1LinkUrl": "shopify://collections/all",
+            "imageLink1Image": null,
+            "image_alt": ""
+          }
+        },
+        "layout_0_gUBAV": {
+          "type": "layout-0",
+          "disabled": false,
+          "settings": {
+            "paragraph-62e6ade9aed62c96c95078d72f1174f8": null,
+            "title": "Sale",
+            "header-89831a95f3de5e05c94bb528334d4114": null,
+            "imageLink1Heading": "",
+            "button_1_style": "button button--primary",
+            "button_1_label": "",
+            "imageLink1LinkUrl": "shopify://collections/all",
+            "imageLink1Image": null,
+            "image_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "layout_0_UhDTCj",
+        "layout_0_rpUnD",
+        "layout_0_Tih6c",
+        "layout_0_kREDy",
+        "layout_0_gUBAV"
+      ]
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'quick-category-links.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'quick-category-links.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'quick-category-links.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'quick-category-links.css' | asset_url }}"></noscript>
+{% endif %}
+
+{%- liquid
+  assign section_class = 'quick-category-links--' | append: section.settings.link_type
+  if section.settings.border_top
+    assign section_class = section_class | append: ' quick-category-links--border-top'
+  endif
+  if section.settings.border_bottom
+    assign section_class = section_class | append: ' quick-category-links--border-bottom'
+  endif
+
+  assign button_class = ''
+  if section.settings.link_type == 'button'
+    assign button_class = 'button button--secondary'
+  elsif section.settings.link_type == 'text'
+    assign button_class = 'button-link'
+  endif
+
+  assign show_section = false
+  assign collection_list = section.settings.collections
+  assign is_collection = false
+
+  if collection_list and collection_list.size > 0
+    # Use collections from the section setting when present
+    assign is_collection = true
+    assign show_section = true
+  elsif section.blocks.size > 0
+    # Fall back to manual quick link blocks when no collections are configured
+    assign collection_list = section.blocks
+    assign is_collection = false
+    assign show_section = true
+  endif
+
+  assign loading_type = 'lazy'
+  if section.index <= 2
+    assign loading_type = 'eager'
+  endif
+-%}
+
+{% if show_section %}
+  <div
+    class="quick-category-links {{ section_class }}"
+    style="
+      --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+      --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+      --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+      --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+      --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --border-color:{{ section.settings.border_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    "
+  >
+    <div class="quick-category-links-wrapper page-width">
+      {% for block in collection_list %}
+        {%- liquid
+          if is_collection
+            assign collection = block
+            assign block_url = collection.url
+            assign block_image = collection.metafields.custom.image
+            if block_image == blank
+              assign block_image = collection.image
+            endif
+            assign block_text = collection.metafields.custom.title
+            if block_text == blank
+              assign block_text = collection.title
+            endif
+          else
+            assign block_url = block.settings.url
+            assign block_image = block.settings.image
+            assign block_text = block.settings.text
+          endif
+        -%}
+
+        <a
+          class="quick-category-link quick-category-link--{{ section.settings.link_type }}"
+          href="{{ block_url }}"
+          title="{{ block_text }}"
+        >
+          {%- if block_image != blank and section.settings.link_type == 'image' -%}
+            <div
+              class="quick-category-link__image"
+            >
+              {{ block_image | image_url: width: '113px' | image_tag: loading: loading_type }}
+            </div>
+          {%- endif -%}
+
+          <div class="quick-category-link__text {{ button_class }}">
+            <span>{{ block_text }}</span>
+            {% if section.settings.link_type != 'button' %}
+              <span
+                class="quick-category-link__text--bold-space"
+                aria-hidden="true"
+                role="presentation"
+              >
+                {{- block_text -}}
+              </span>
+            {% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Quick Category Links",
+  "tag": "section",
+  "class": "section section--quick-catagory-links",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections",
+      "info": "Collections to display (this will override section blocks)."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FBFAF8"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Foreground Color",
+      "default": "#3f3f3f"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "select",
+      "id": "link_type",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image With Text"
+        },
+        {
+          "value": "button",
+          "label": "Button"
+        },
+        {
+          "value": "text",
+          "label": "Text Link"
+        }
+      ],
+      "default": "image",
+      "label": "Quick Links Type"
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "default": true,
+      "label": "Show Top Border"
+    },
+    {
+      "type": "checkbox",
+      "id": "border_bottom",
+      "default": true,
+      "label": "Show Bottom Border"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#F2EFE8",
+      "visible_if": "{{ section.settings.border_top or section.settings.border_bottom }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quick_link",
+      "name": "Quick Link",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Link text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quick Category Links",
+      "category": "Media and Content"
+    }
+  ]
+}
+{% endschema %}

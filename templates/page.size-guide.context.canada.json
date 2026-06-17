@@ -1,0 +1,176 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.size-guide.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "rich_text_KDcwnh": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_yTiRQw": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Merino Sleepwear Size Guide</h2><p>Whether you’re purchasing our Classic wool pillows, Deluxe Washable Wool Pillows or one of our Organic Washable Pillows, there are three sizes available. See the chart below for the exact pillow sizes, so you can choose the best fit for your bed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_yTiRQw"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "custom_liquid_kG3kQ": {
+      "type": "custom-liquid",
+      "disabled": false,
+      "settings": {
+        "header-049fd0c9f4ff8ceadb225ec5798043b2": null,
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "header-788e19fdcaacd1ebe9ab6598ccc27c4e": null,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<table style=\"margin: 0 auto; width: 820px; text-align: center; border-collapse: collapse; border-bottom: 2px solid #ccc; font-family: 'Montserrat', sans-serif; color: #3f3f3f;\">\n  <thead>\n    <tr style=\"background-color: #769990; color: #f1ede5;\">\n      <th style=\"padding: 10px; text-align: center;\"></th>\n      <th style=\"padding: 10px; text-align: center;\">UK Size Equivalent</th>\n      <th style=\"padding: 10px; text-align: center;\">US Size Equivalent</th>\n      <th style=\"padding: 10px; text-align: center;\">Bust (IN)</th>\n      <th style=\"padding: 10px; text-align: center;\">Waist (IN)</th>\n      <th style=\"padding: 10px; text-align: center;\">Hip (IN)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">XS</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">6 - 8</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">2 - 4</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">33</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">28</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">37</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">S</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">10 - 12</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">6 - 8</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">35</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">30</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">39</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">M</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">12 - 14</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">8 - 10</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">37</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">32</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">41</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">L</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">14 - 16</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">10 - 12</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">39</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">34</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">43</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">XL</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">16 - 18</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">12 - 14</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">41</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">36</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">45</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">XXL</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">18 - 20</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">14 - 16</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">43</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">38</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">47</td>\n    </tr>\n  </tbody>\n</table>"
+      },
+      "blocks": {},
+      "block_order": [],
+      "name": "t:sections.custom-liquid.presets.name"
+    },
+    "rich_text_DHUPf3": {
+      "settings": {},
+      "blocks": {
+        "content_3zVfWD": {
+          "settings": {
+            "content": "<h2>Woolroom Size Guides</h2><p>Ready to harness the benefits of wool bedding for a better night’s sleep? <br/>We’ve put together this bedding and mattress size guide to help you find the perfect fit for your bed.</p>"
+          }
+        }
+      }
+    },
+    "rich_text_EXP8PM": {
+      "settings": {},
+      "blocks": {
+        "content_gh6pnH": {
+          "settings": {
+            "content": "<h2>Mattress Sizing Guide</h2><p>Our fantastic collection of natural mattresses are available in most standard US mattress sizes: Twin, Twin XL, Full, Queen, King and California King, and filled with beautiful British Wool. Use the chart below to find your perfect mattress.</p>"
+          }
+        }
+      }
+    },
+    "custom_liquid_99b9dR": {
+      "settings": {
+        "custom_liquid": "<table style=\"margin: 0 auto; width: 820px; text-align: center; border-collapse: collapse; border-bottom: 2px solid #ccc; font-family: 'Montserrat', sans-serif; color: #3f3f3f;\">\n  <thead>\n    <tr style=\"background-color: #769990; color: #f1ede5;\">\n      <th style=\"padding: 10px; text-align: center;\">Mattress Size (US)</th>\n      <th style=\"padding: 10px; text-align: center;\">Dimensions (Inches)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Twin</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W39 x L75</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Twin XL</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W39 x L80</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Full</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W54 x L75</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Queen</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W60 x L80</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">King</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W76 x L80</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">California King</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W72 x L84</td>\n    </tr>\n  </tbody>\n</table>"
+      },
+      "blocks": {}
+    },
+    "rich_text_YwcrdU": {
+      "settings": {},
+      "blocks": {
+        "content_Ny4Vfq": {
+          "settings": {
+            "content": "<p>With our mattresses, we can make bespoke sizes tailored to your specific requirements. Simply call us on 888 513 1092 or email customercare@thewoolroom.comand our team of experts will be able to help.</p>"
+          }
+        }
+      }
+    },
+    "rich_text_kLpNRK": {
+      "settings": {},
+      "blocks": {
+        "content_AKiG8a": {
+          "settings": {
+            "content": "<h2>Comforter Size Guide</h2><p>A comforter is a very personal choice – a number of our customers like to oversize their comforters, whereas most simply match their comforter to their bed size. Our wool comforters are available in standard US sizes. Use the size guide below to choose the right one for you.</p>"
+          }
+        }
+      }
+    },
+    "custom_liquid_WMXWNL": {
+      "settings": {
+        "custom_liquid": "<table style=\"margin: 0 auto; width: 820px; text-align: center; border-collapse: collapse; border-bottom: 2px solid #ccc; font-family: 'Montserrat', sans-serif; color: #3f3f3f;\">\n  <thead>\n    <tr style=\"background-color: #769990; color: #f1ede5;\">\n      <th style=\"padding: 10px; text-align: center;\">Comforter Size (US)</th>\n      <th style=\"padding: 10px; text-align: center;\">Dimensions (Inches)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Twin</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W66 x L86</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Queen/Full</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W86 x L86</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">King</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W100 x L90</td>\n    </tr>\n  </tbody>\n</table>"
+      },
+      "blocks": {}
+    },
+    "rich_text_aqz4kw": {
+      "settings": {},
+      "blocks": {
+        "content_FFGJ8a": {
+          "settings": {
+            "content": "<h2>Mattress Protectors, Pads & Toppers Size Guide</h2><p>We would always recommend covering your mattress with a layer of wool. This will allow even your existing mattress to breathe and will help you keep cool when it’s hot, and warm when it’s not. Not only does it regulate your body temperature, it’ll also protect your mattress and keep it in tip top condition for longer. See the table below for mattress protector, pad & topper sizes.</p>"
+          }
+        }
+      }
+    },
+    "custom_liquid_NcWNjA": {
+      "settings": {
+        "custom_liquid": "<table style=\"margin: 0 auto; width: 820px; text-align: center; border-collapse: collapse; border-bottom: 2px solid #ccc; font-family: 'Montserrat', sans-serif; color: #3f3f3f;\">\n  <thead>\n    <tr style=\"background-color: #769990; color: #f1ede5;\">\n      <th style=\"padding: 10px; text-align: center;\">Mattress Size (US)</th>\n      <th style=\"padding: 10px; text-align: center;\">Dimensions (Inches)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Twin</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W39 x L75</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Twin XL</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W39 x L80</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Full</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W54 x L75</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Queen</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W60 x L80</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">King</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W76 x L80</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">California King</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W72 x L84</td>\n    </tr>\n  </tbody>\n</table>"
+      },
+      "blocks": {}
+    },
+    "rich_text_nNNYqb": {
+      "settings": {},
+      "blocks": {
+        "content_zmBKXq": {
+          "settings": {
+            "content": "<h2>Wool Pillow Size Guide</h2><p>Whether you’re purchasing our Classic wool pillows, Deluxe Washable Wool Pillows or one of our Organic Washable Pillows, there are three sizes available. See the chart below for the exact pillow sizes, so you can choose the best fit for your bed.</p>"
+          }
+        }
+      }
+    },
+    "custom_liquid_HRFDxT": {
+      "settings": {
+        "custom_liquid": "<table style=\"margin: 0 auto; width: 820px; text-align: center; border-collapse: collapse; border-bottom: 2px solid #ccc; font-family: 'Montserrat', sans-serif; color: #3f3f3f;\">\n  <thead>\n    <tr style=\"background-color: #769990; color: #f1ede5;\">\n      <th style=\"padding: 10px; text-align: center;\">Pillow Size (US)</th>\n      <th style=\"padding: 10px; text-align: center;\">Dimensions (Inches)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Standard</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W20 x L26</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Queen</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W20 x L30</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">King</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W20 x L36</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">V-Pillow</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">30 x 30 x 11</td>\n    </tr>\n    <tr>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">Body Pillow</td>\n      <td style=\"padding: 10px; border-bottom: 1px solid #ddd;\">W54 x L20</td>\n    </tr>\n  </tbody>\n</table>"
+      },
+      "blocks": {}
+    },
+    "rich_text_WyX9Nm": {
+      "settings": {},
+      "blocks": {
+        "content_PWHW4F": {
+          "settings": {
+            "content": "<p>Should this size guide not tell you what you need to know, don’t hesitate to give us a call on +1 855 255 4136 or send an email to customercare@thewoolroom.comfor more information</p>"
+          }
+        }
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_qxYjNc",
+    "rich_text_DHUPf3",
+    "rich_text_EXP8PM",
+    "custom_liquid_99b9dR",
+    "rich_text_YwcrdU",
+    "rich_text_kLpNRK",
+    "custom_liquid_WMXWNL",
+    "rich_text_aqz4kw",
+    "custom_liquid_NcWNjA",
+    "rich_text_nNNYqb",
+    "custom_liquid_HRFDxT",
+    "rich_text_KDcwnh",
+    "custom_liquid_kG3kQ",
+    "rich_text_WyX9Nm"
+  ]
+}

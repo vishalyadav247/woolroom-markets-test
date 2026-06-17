@@ -1,0 +1,71 @@
+{{ 'ua_size-guide-dialog.css' | asset_url | stylesheet_tag }}
+
+<button class="button button--full-width button--link" onclick="open_dialog()">
+  Size & Fit
+</button>
+
+<dialog id="size-guide-dialog" onclick="close_dialog()">
+
+  <div class="dialog-close-bar">
+    <button class="button dialog-close" onclick="close_dialog()">
+      {%- render 'icon-close', class: '' -%}
+    </button>
+  </div>
+
+  <div class="dialog-content" onclick="clicked_dialog_content(event)">
+
+    {% for item in product.metafields.custom.size_guide_content.value %}
+
+      {% liquid 
+        assign show_gender_switch = false
+        assign show_units_switch = false
+        if item.content contains 'size-guide-gender-womens' and item.content contains 'size-guide-gender-mens'
+          assign show_gender_switch = true
+        endif
+        if item.content contains 'size-guide-units-cm' and item.content contains 'size-guide-units-inches'
+          assign show_units_switch = true
+        endif
+      %}
+
+      <div class="dialog-switch-group
+        {% if show_gender_switch %} show-gender-switch{% endif %}
+        {% if show_units_switch %} show-unit-switch{% endif %}">
+        <h2>
+          {{ item.title }}
+        </h2><br>
+        {% if show_gender_switch %}
+          <input class="radio" name="{{ item.handle }}-gender" id="{{ item.handle }}-womens" value="womens" type="radio" checked />
+          <label for="{{ item.handle }}-womens">Womens</label>
+          <input class="radio" name="{{ item.handle }}-gender" id="{{ item.handle }}-mens" value="mens" type="radio" />
+          <label for="{{ item.handle }}-mens">Mens</label>
+        {% endif %}
+        {% if show_units_switch %}
+          <input class="radio" name="{{ item.handle }}-units" id="{{ item.handle }}-cm" value="centimeters" type="radio" checked />
+          <label for="{{ item.handle }}-cm">cm</label>
+          <input class="radio" name="{{ item.handle }}-units" id="{{ item.handle }}-in" value="inches" type="radio" />
+          <label for="{{ item.handle }}-in">in</label>
+        {% endif %}
+
+        <div class="size-guide-content">
+        {{ item.content }}
+        </div>
+      </div>
+
+    {% endfor %}
+  </div>
+  
+</dialog>
+<script>
+  function open_dialog() {
+    document.getElementById('size-guide-dialog').showModal();
+    document.body.classList.add('overflow-hidden');
+  }
+  function close_dialog() {
+    document.getElementById('size-guide-dialog').close();
+    document.body.classList.remove('overflow-hidden');
+  }
+  function clicked_dialog_content(e) {
+    // Prevent clicks anywhere on the dialog but not the curtain from closing it
+    e.stopPropagation();
+  }
+</script>

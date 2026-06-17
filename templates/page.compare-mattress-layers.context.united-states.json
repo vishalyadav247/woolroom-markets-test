@@ -1,0 +1,79 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.compare-mattress-layers.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "category_hero_banner_zRMTGJ": {
+      "settings": {
+        "alignment_desktop": "center",
+        "image_desktop": "shopify://shop_images/US-organic-wool-protector-image-2.jpg",
+        "image_mobile": "shopify://shop_images/US-organic-wool-protector-image-2.jpg"
+      }
+    },
+    "rich_text_fif38F": {
+      "blocks": {
+        "content_YyKjeL": {
+          "settings": {
+            "content": "<p>When it comes to enhancing your sleep, the right mattress accessory can make all the difference. Whether you're looking to extend the life of your mattress, add a layer of plush comfort, or regulate your sleeping temperature naturally, Woolroom has a solution designed for you. </p><p>Not sure which one best suits your needs? In this comparison guide, we’ll break down the key differences between our mattress protectors, pads, and toppers - so you can choose the ideal layer for your healthiest, most restorative sleep yet.</p>"
+          }
+        }
+      },
+      "settings": {
+        "desktop_max_width": 1000
+      }
+    },
+    "product_compare_pqMKf6": {
+      "settings": {
+        "default_product": "{{ metaobjects.compare_products[\"mattress-protectors-pads-toppers-us\"].default.value }}",
+        "product_list": "{{ metaobjects.compare_products[\"mattress-protectors-pads-toppers-us\"].comparison_list.value }}"
+      }
+    },
+    "split_media_content_L7kjrL": {
+      "settings": {
+        "image_mobile": "shopify://shop_images/100-night-sleep-trial-topper-split-block_1.jpg",
+        "image_desktop": "shopify://shop_images/100-night-sleep-trial-topper-split-block_1.jpg",
+        "content_alignment": "left"
+      }
+    },
+    "ua_product_carousel_N6hjwA": {
+      "settings": {
+        "title": "Our Best-Selling Mattress Protectors, Pads & Toppers",
+        "products": [
+          "deluxe-washable-wool-mattress-protector-us",
+          "deluxe-washable-wool-waterproof-mattress-protector",
+          "organic-washable-wool-mattress-protector-us",
+          "deluxe-wool-mattress-pad",
+          "organic-wool-mattress-pad",
+          "the-wooly-mattress-topper",
+          "the-latex-wooly-topper"
+        ],
+        "collection": ""
+      }
+    },
+    "ua_article_carousel_KprMJG": {
+      "settings": {
+        "description": "<p>We're all on a journey for better sleep. That starts with understanding what type of bedding is best. We have the research and sleep science to help you make the right decision.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_fif38F",
+    "product_compare_pqMKf6",
+    "split_media_content_L7kjrL",
+    "ua_product_carousel_N6hjwA",
+    "ua_article_carousel_KprMJG",
+    "faqs_4mcijY"
+  ]
+}

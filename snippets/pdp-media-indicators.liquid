@@ -1,0 +1,154 @@
+{% liquid
+  assign show_indicators = true
+  assign media_items_size = product.media.size
+  if media_items_size == 2
+    assign check_for_portrait_item = product.media | where: 'alt', 'portrait' | first | json
+    if check_for_portrait_item
+      comment
+        Dont show indicators if there is only one image showing
+      endcomment
+      assign show_indicators = false
+    endif
+  endif
+%}
+{%- if show_indicators %}
+  <style>
+    carousel-indicators {
+      position: sticky;
+      height: 40vh;
+      width: fit-content;
+      z-index: 3;
+      padding: var(--space-16) var(--space-12);
+      margin-bottom: -40vh;
+      bottom: 0;
+      transform: translateY(-35vh);
+      display: none;
+    }
+
+    carousel-indicators ul {
+      padding: 0;
+      list-style: none;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      justify-content: center;
+    }
+
+    carousel-indicators button {
+      width: var(--space-4);
+      height: var(--space-4);
+      appearance: none;
+      border: none;
+      border-radius: 50%;
+      overflow: hidden;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      transition: opacity 200ms ease;
+      cursor: pointer;
+      background: rgba(0, 0, 0);
+      backdrop-filter: blur(32px);
+      opacity: 0.5;
+    }
+
+    carousel-indicators li.active button {
+      opacity: 1
+    }
+
+    carousel-indicators button:hover {
+      transform: scale(1.25);
+    }
+
+    carousel-indicators img {
+      width: var(--space-16);
+      height: var(--space-16);
+      object-fit: cover;
+      transform: scale(1);
+      border-radius: 50%;
+      border: 1px solid rgb(var(--color-base-dark));
+      opacity: 0;
+      animation: loadInImage 1s forwards;
+      animation-delay: 350ms;
+    }
+
+    @media screen and (max-width: 750px) {
+      carousel-indicators {
+        display: flex;
+        width: 100vw;
+        position: fixed;
+        bottom: 3.2rem;
+        margin: 0;
+        height: initial;
+        padding: var(--space-8);
+        transform: initial;
+      }
+
+      carousel-indicators ul {
+        flex-direction: row;
+        width: 100%;
+      }
+
+      carousel-indicators img {
+        display: none;
+      }
+
+      carousel-indicators button {
+        border: 1px solid rgb(var(--color-base-dark));
+      }
+
+      carousel-indicators li.active button,
+      carousel-indicators li.active:hover button,
+      carousel-indicators li:hover button {
+        transform: initial;
+        background: rgb(var(--color-base-dark));
+      }
+
+      carousel-indicators li:hover button {
+        background: initial;
+      }
+
+      carousel-indicators button {
+        width: 5px;
+        height: 5px;
+      }
+
+      carousel-indicators ul {
+        gap: var(--space-4);
+      }
+    }
+
+    @media (min-width: 750px) {
+      carousel-indicators {
+        display: flex;
+      }
+    }
+  </style>
+
+  <carousel-indicators data-target-el="#Slider-Gallery-{{ section.id }}{{ id_append }}" data-ajax-content="pdp-gallery-indicators">
+    <ul>
+      {% assign indicator_index = 1 %}
+      {%- for media in product.media -%}
+        {%- liquid
+          assign lc_media_alt = media.alt | downcase
+          if lc_media_alt contains 'portrait'
+            continue
+          endif
+
+          assign variant_image = false
+          if section.settings.hide_variants and variant_images contains media.src or variant_images contains media.id
+            assign variant_image = true
+          endif
+
+          unless media.id == product.selected_or_first_available_variant.featured_media.id
+            echo '<li>'
+              echo '<button class="pdp-media-indicators__button" type="button" aria-label="View image ' | append: indicator_index | append: ' in list."></button>'
+            echo '</li>'
+
+            assign indicator_index = indicator_index | plus: 1
+          endunless
+        -%}
+      {%- endfor -%}
+    </ul>
+  </carousel-indicators>
+{% endif -%}

@@ -1,0 +1,502 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'section-rich-text.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'section-rich-text.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'section-rich-text.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'section-rich-text.css' | asset_url }}"></noscript>
+{% endif %}
+
+<div
+  class="rich-text section--colors section--margins{% if section.settings.background_color != "#ffffff" %} section--margins-padding{% endif %}"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --background-color: {{ section.settings.background_color }};
+    --max-width: {{ section.settings.desktop_max_width }}px;
+    --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --text-align-desktop: {{ section.settings.alignment_desktop }};
+    --text-align-mobile: {{ section.settings.alignment_mobile }};
+  "
+>
+  <div class="rich-text__content section--max-width page-width">
+    {%- for block in section.blocks -%}
+      <div
+        class="rich-text__block rich-text__block--{{ block.type }}"
+        style="
+          margin-top: {{ block.settings.block_margin_top }}px;
+          margin-bottom: {{ block.settings.block_margin_bottom }}px;
+        "
+      >
+        {%- case block.type -%}
+          {%- when 'image' -%}
+            {% for i in (1..2) %}
+              {%- liquid
+                if forloop.index == 1
+                  assign image = block.settings.image_desktop
+                else
+                  assign image = block.settings.image_mobile
+                endif
+              -%}
+              <div
+                class="
+                  rich-text__image-container
+                  {% if forloop.index == 1 and block.settings.image_mobile != blank %}
+                    small-hide
+                  {% elsif forloop.index == 2 %}
+                    medium-hide large-up-hide
+                  {% endif %}
+                "
+              >
+                <img
+                  srcset="
+                    {%- if image.width >= 165 -%}{{ image | image_url: width: 165 }} 165w,{%- endif -%}
+                    {%- if image.width >= 360 -%}{{ image | image_url: width: 360 }} 360w,{%- endif -%}
+                    {%- if image.width >= 535 -%}{{ image | image_url: width: 535 }} 535w,{%- endif -%}
+                    {%- if image.width >= 750 -%}{{ image | image_url: width: 750 }} 750w,{%- endif -%}
+                    {%- if image.width >= 1070 -%}{{ image | image_url: width: 1070 }} 1070w,{%- endif -%}
+                    {%- if image.width >= 1500 -%}{{ image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                    {{ image | image_url }} {{ image.width }}w
+                  "
+                  src="{{ image | image_url: width: 750 }}"
+                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+                  alt=""
+                  width="{{ image.width }}"
+                  height="{{ image.height }}"
+                >
+              </div>
+            {% endfor %}
+
+          {%- when 'content' -%}
+            <div class="rte">
+              {{ block.settings.content }}
+            </div>
+
+          {%- when 'content_truncated' -%}
+            {% render 'read-more',
+              copy: block.settings.content,
+              character_limit: block.settings.truncate_description_length,
+              is_rich_text: true,
+              inline_truncated: true
+            %}
+
+          {%- when 'buttons' -%}
+            <div class="rich-text__buttons">
+              <a href="{{ block.settings.button_url }}" class="{{ block.settings.button_style }}">
+                {%- if block.settings.button_icon_1 != blank -%}
+                  {% render 'ua_icon',
+                    icon: block.settings.button_icon_1,
+                    height: '16px',
+                    width: '16px',
+                    img_size: '16px',
+                    svg_color: 'inherit',
+                    margin: '0 16px 0 0'
+                  %}
+                {%- endif -%}
+                <span>{{ block.settings.button_text }}</span>
+              </a>
+              {%- if block.settings.button_text_2 != blank -%}
+                <a href="{{ block.settings.button_url_2 }}" class="{{ block.settings.button_style_2 }}">
+                  {%- if block.settings.button_icon_2 != blank -%}
+                    {% render 'ua_icon',
+                      icon: block.settings.button_icon_2,
+                      height: '16px',
+                      width: '16px',
+                      img_size: '16px',
+                      svg_color: 'inherit',
+                      margin: '0 16px 0 0'
+                    %}
+                  {%- endif -%}
+                  <span>{{ block.settings.button_text_2 }}</span>
+                </a>
+              {%- endif -%}
+            </div>
+
+          {%- when 'custom_liquid' -%}
+            <div class="custom-liquid">
+              {{ block.settings.custom_liquid }}
+            </div>
+
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.rich-text.name",
+  "tag": "section",
+  "class": "section section--rich-text",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "Desktop: Content Width",
+      "min": 600,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 820
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Text Color",
+      "default": "#3f3f3f"
+    },
+    {
+      "type": "select",
+      "id": "alignment_desktop",
+      "label": "Desktop: Text Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "alignment_mobile",
+      "label": "Mobile: Text Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "range",
+          "id": "block_margin_top",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 8,
+          "label": "Block Margin Top"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_bottom",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 8,
+          "label": "Block Margin Bottom"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "content_truncated",
+      "name": "Truncated content",
+      "settings": [
+        {
+          "type": "range",
+          "id": "block_margin_top",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 8,
+          "label": "Block Margin Top"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_bottom",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 8,
+          "label": "Block Margin Bottom"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "range",
+          "id": "truncate_description_length",
+          "label": "Truncate threshhold",
+          "min": 50,
+          "max": 800,
+          "step": 10,
+          "default": 400
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "range",
+          "id": "block_margin_top",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 16,
+          "label": "Block Margin Top"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_bottom",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 16,
+          "label": "Block Margin Bottom"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop: Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile: Image",
+          "info": "If no image is selected, the desktop image will be used on mobile."
+        }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "Buttons",
+      "settings": [
+        {
+          "type": "range",
+          "id": "block_margin_top",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 24,
+          "label": "Block Margin Top"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_bottom",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 24,
+          "label": "Block Margin Bottom"
+        },
+        {
+          "type": "header",
+          "content": "Button 1 Settings"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "default": "button",
+          "options": [
+            {
+              "value": "button",
+              "label": "t:settings_schema.global.settings.button_style.options__1.label"
+            },
+            {
+              "value": "button button--secondary",
+              "label": "t:settings_schema.global.settings.button_style.options__2.label"
+            },
+            {
+              "value": "button button--outline",
+              "label": "t:settings_schema.global.settings.button_style.options__3.label"
+            },
+            {
+              "value": "button button--outline button--secondary",
+              "label": "t:settings_schema.global.settings.button_style.options__4.label"
+            }
+          ]
+        },
+        {
+          "label": "Icon",
+          "id": "button_icon_1",
+          "type": "metaobject",
+          "metaobject_type": "icon"
+        },
+        {
+          "type": "header",
+          "content": "Button 2 Settings"
+        },
+        {
+          "type": "text",
+          "id": "button_text_2",
+          "label": "Button 2 Text",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_url_2",
+          "label": "Button 2 URL"
+        },
+        {
+          "type": "select",
+          "id": "button_style_2",
+          "label": "Button 2 Style",
+          "default": "button",
+          "options": [
+            {
+              "value": "button",
+              "label": "t:settings_schema.global.settings.button_style.options__1.label"
+            },
+            {
+              "value": "button button--secondary",
+              "label": "t:settings_schema.global.settings.button_style.options__2.label"
+            },
+            {
+              "value": "button button--outline",
+              "label": "t:settings_schema.global.settings.button_style.options__3.label"
+            },
+            {
+              "value": "button button--outline button--secondary",
+              "label": "t:settings_schema.global.settings.button_style.options__4.label"
+            }
+          ]
+        },
+        {
+          "label": "Icon",
+          "id": "button_icon_2",
+          "type": "metaobject",
+          "metaobject_type": "icon"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "range",
+          "id": "block_margin_top",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 8,
+          "label": "Block Margin Top"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_bottom",
+          "min": 0,
+          "max": 64,
+          "step": 4,
+          "unit": "px",
+          "default": 8,
+          "label": "Block Margin Bottom"
+        },
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom Liquid Code"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rich-text.presets.name",
+      "category": "Media and Content"
+    }
+  ]
+}
+{% endschema %}

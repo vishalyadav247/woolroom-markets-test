@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "europe"
+  },
+  "parent": "page.sleep-trials.json",
+  "sections": {
+    "rich_text_ftw3px": {
+      "settings": {},
+      "blocks": {
+        "content_d7mnK9": {
+          "settings": {
+            "content": "<h3>Why do I need to buy a Woolroom mattress protector?</h3><p>We can only offer a sleep trial for our mattresses when they're purchased and used alongside one of our Deluxe Washable or Organic Washable mattress protectors. This is so we can guarantee that your all-new natural mattress is being covered with the finest wool, ensuring maximum performance.</p><p>Other bedding types can hinder the performance of your lovely new mattress, so we require the purchase and use of a Deluxe Washable or Organic Washable mattress Protector alongside your mattress to guarantee that no external factors are impacting its performance.</p><p><strong>(Please note: The mattress protector has to be the same size as the mattress)</strong></p><h3>When does my 100 Night Sleep Trial start?</h3><p>Your 100 Night Sleep Trial will be effective as of the date of delivery and will be valid for 100 nights. Unfortunately, we cannot delay the trial, even if you have not yet slept on it due to other commitments (I.e. holidays, room not yet decorated or other another reason).</p><h3>How do I care for my wool mattress?</h3><p>It is recommended that you rotate and turn your mattress every week for the first 12 weeks of its life. After the initial 12 week period, we would recommend turning your mattress with every season (note: our mattresses can be very heavy. Please seek assistance when turning your mattress).</p><p>Try and air your mattress on a weekly basis. Simply leave your bedlinen turned back for a few hours each time and allow air to circulate around and through the mattress.</p><p>Treat stains and spills immediately by using dry towels. Do not use detergents or chemical cleaners as this may bleach or disintegrate the fabric.</p><p>Never attempt to roll or fold your mattress. It has been designed and constructed for use only in a flat position.</p><h3>Are there any exclusions?</h3><p>Due to their bespoke nature, we are unable to offer our sleep trial on non-standard sized mattresses. The definition of non-standard sized is any size that is not featured in the product listing.</p><p>Please note: 100 Night Sleep Trials are only available for customers within the Mainland UK.</p><h3>Do you offer a free returns service?</h3><p>As standard for all mattress orders, we offer a free collection service for with our partners, Rhenus. Our customer care team will then handle your return from that point onwards to ensure a swift collection is achieved and your money refunded. There are no charges for this collection and your order will be refunded in full minus the cost of your protector.</p><h3>How do I exchange my mattress?</h3><p>To initiate the exchange of your mattress if you qualify for the 100 night trial, please get in contact with our customer service team via email - info@thewoolroom.com</p><p><strong>Please note: You will not receive a new 100 Night Trial on the exchanged mattress</strong></p>"
+          }
+        }
+      }
+    },
+    "split_media_content_4hdejT": {
+      "settings": {},
+      "blocks": {
+        "text_CRFffC": {
+          "settings": {
+            "text": "We offer a 100 Night Sleep Trial on any of our mattresses (excluding junior and nursery mattresses) when bought and used with the same size Woolroom mattress protector."
+          }
+        }
+      }
+    }
+  }
+}

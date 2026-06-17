@@ -1,0 +1,406 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/classic-pillow-hypoallergenic-image.jpg",
+        "image_mobile": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_36JGHk": {
+      "type": "rich-text",
+      "blocks": {
+        "content_TVVt8U": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Choosing the best type of pillow can be tricky – as it depends on your preferences. What is your usual sleeping position? How often do you like to wash your pillow? These are all things to think about before settling on a choice of pillow. You’ve also got to consider other factors such as your personal health, any allergies you suffer from or environmental impact. So if you’re wondering how to choose a pillow that ticks all the right boxes, read our wool pillow buying guide below.</p><h2>Pillow Buying Guide: Why Wool?</h2><p>At Woolroom, we’re proud to be the first <a href=\"/pages/wool-id\" target=\"_blank\" title=\"Wool ID® - Traceable Wool Program\"><span style=\"text-decoration:underline\"><strong>traceable wool</strong></span></a> bedding company in the UK. This means that all of our wool can be traced right back to the farm it came from, and is ethically sourced from a flock of happy sheep that are nurtured and cared for by our wool keepers. Because of this, our wool pillows have a variety of qualities that benefit your health, comfort and wellbeing, including:</p><ul><li>Made from biodegradable, sustainable and renewable materials</li><li>Long life durability</li><li>Naturally flame retardant</li><li>Temperature regulating</li><li>100% British wool</li><li>Naturally hypoallergenic</li><li>Delivered in environmentally friendly packaging</li></ul><p>If you’re settled on a wool pillow but need more advice on which one suits you best, our pillow buying guide will tell you everything you need to know about the types of pillows available at Woolroom.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_TVVt8U"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_3KDK8d": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_hRLKBm": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "How To Choose A Pillow From Woolroom",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_FbcMV6": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Our selection of Classic, Deluxe Washable, Organic Washable and Natural Latex pillows are perfect for tailoring to everyone’s specific sleep needs.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_hRLKBm",
+        "text_FbcMV6"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/pillow-Buying-Guide.jpg",
+        "image_desktop": "shopify://shop_images/pillow-Buying-Guide.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_jnRy6B": {
+      "type": "rich-text",
+      "blocks": {
+        "content_YQnhcg": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Classic Wool Pillow</h2><p>Made from 100% British wool, this high-quality wool-filled pillow is perfect for the ‘just right’ sleepers. With a simple, classic design and a standard level of firmness, our <a href=\"/products/classic-wool-pillow-1\" target=\"_blank\" title=\"Classic Wool Pillow\"><span style=\"text-decoration:underline\"><strong>Classic Pillow</strong></span></a> offers the right level of support to help you doze off peacefully.</p><p>Looking for something more adaptable? Continue with our pillow buying guide and find out more about our adjustable, machine washable deluxe pillow below.</p>"
+          }
+        },
+        "custom_liquid_Dt4HEp": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<table class=\"responsive-table\">\n    <tr>\n        <th>Available Sizes</th>\n        <td><br>          Standard (48 x 74CM)<br>          King (48 x 90CM)<br>        </td>\n    </tr>\n    <tr>\n        <th>Firmness Level</th>\n        <td>Medium</td>\n    </tr>\n    <tr>\n        <th>Adjustable</th>\n        <td>No</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mould Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>No</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>No</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>No</td>\n    </tr>\n</table>"
+          }
+        }
+      },
+      "block_order": [
+        "content_YQnhcg",
+        "custom_liquid_Dt4HEp"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_tJWiyP": {
+      "type": "rich-text",
+      "blocks": {
+        "content_QDEXQq": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Deluxe Washable Wool Pillow</h2><p>Filled with wool balls that allow you to adjust the firmness, our <a href=\"/products/deluxe-washable-wool-pillow\" target=\"_blank\" title=\"Deluxe Washable Wool Pillow\"><span style=\"text-decoration:underline\"><strong>Deluxe Adjustable Pillow</strong></span></a> is also machine washable and made from 100% traceable British wool. Simply open them up, fluff up the balls and your pillow is as good as new! With traceable wool, you can source your bedding right back to the farm the wool was came from. So when you invest in one of our deluxe wool pillows, you’re not only investing in your health, but the environment, too.</p>"
+          }
+        },
+        "custom_liquid_hhbHwV": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<table class=\"responsive-table\">\n    <tr>\n        <th>Available Sizes</th>\n        <td><br>        Standard (48 x 74CM)<br>        King (48 x 90CM)<br>        EU (60 x 60CM)<br>      </td>\n    </tr>\n    <tr>\n        <th>Firmness Level</th>\n        <td>Softer, flatter or firmer – it’s up to you!</td>\n    </tr>\n    <tr>\n        <th>Adjustable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mould Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>No</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>Yes</td>\n    </tr>\n</table>"
+          }
+        }
+      },
+      "block_order": [
+        "content_QDEXQq",
+        "custom_liquid_hhbHwV"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_A7rM3R": {
+      "type": "rich-text",
+      "blocks": {
+        "content_wGkGVq": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Searching for something with an added slice of comfort? Find out more about our world's first traceable, organic washable collection below.</p><h2>Organic Washable Wool Pillow</h2><p>For lavishly comfortable pillows that are not only soft but equally supportive, take a look at our luxurious <a href=\"/products/organic-washable-wool-pillow-1\" target=\"_blank\" title=\"Organic Washable Wool Pillow\"><span style=\"text-decoration:underline\"><strong>Organic Washable Pillow</strong></span></a> collection. Made with British traceable wool fibers and 100% organic cotton fabric, these world’s first organic washable pillows are fully customizable for a guaranteed sleep worth dreaming about. The wool used in our Organic Washable collection can be traced right back to the farm that it was sourced from, and is ethically produced from a flock of happy sheep that are both nurtured and cared for by farmers. At Woolroom, we are committed to using eco-friendly materials at every step. Fully GOTS-certified, our Organic Washable bedding collection is the ultimate solution to clean sleep, leaving you feeling more comfortable and ready for sleep.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_wGkGVq"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_9zCLJe": {
+      "type": "rich-text",
+      "blocks": {
+        "custom_liquid_QqDfqQ": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<table class=\"responsive-table\">\n    <tr>\n        <th>Available Sizes</th>\n        <td><br>        Standard (48 x 74CM)<br>        King (48 x 90CM)<br>      </td>\n    </tr>\n    <tr>\n        <th>Firmness Level</th>\n        <td>Medium</td>\n    </tr>\n    <tr>\n        <th>Adjustable</th>\n        <td>No</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mould Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>Yes</td>\n    </tr>\n</table>"
+          }
+        }
+      },
+      "block_order": [
+        "custom_liquid_QqDfqQ"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_3EtRex": {
+      "type": "rich-text",
+      "blocks": {
+        "content_RhHMkh": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Natural Latex Wool Pillow</h2><p>Fora soft yet supportive feel take a look at our luxurious <a href=\"/products/natural-latex-washable-wool-pillow-standard\" target=\"_blank\" title=\"Natural Latex Washable Wool Pillow - Standard\"><strong>Natural Latex Pillow</strong></a><strong>. </strong>Hand-crafted from traceable & machine washable British wool combined with an organic cotton outer cover then filled with the finest talalay latex core for exceptional comfort and buoyant support. Talalay latex pillows provide uplifting support to your neck and bottomless pressure relief for your head. When you rest your head on a Talalay pillow, your head and neck will be cradled as the pillow conforms to you, giving you a more buoyant feel.</p>"
+          }
+        },
+        "custom_liquid_Bg9HfV": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<table class=\"responsive-table\">\n    <tr>\n        <th>Available Sizes</th>\n        <td><br>        Standard (48 x 74CM)<br>      </td>\n    </tr>\n    <tr>\n        <th>Firmness Level</th>\n        <td>Medium</td>\n    </tr>\n    <tr>\n        <th>Adjustable</th>\n        <td>No — Solid Natural Latex Core Filling</td>\n    </tr>\n    <tr>\n        <th>Hypoallergenic</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Temperature Regulating</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Flame Retardant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Mould Resistant</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Sustainable/Renewable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Traceable</th>\n        <td>Yes</td>\n    </tr>\n    <tr>\n        <th>Organic</th>\n        <td>No</td>\n    </tr>\n    <tr>\n        <th>Machine Washable</th>\n        <td>Yes — Outer Cover</td>\n    </tr>\n</table>"
+          }
+        }
+      },
+      "block_order": [
+        "content_RhHMkh",
+        "custom_liquid_Bg9HfV"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_WU9nPY": {
+      "type": "rich-text",
+      "blocks": {
+        "content_xbRTwi": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Still not made up your mind? Our pillow buying guide continues below with some extra tips for finding the perfect pillow.</p><h1>What Is The Best Cooling Pillow For Night Sweats?</h1><p>Wool makes for the perfect cooling pillow for night sweats. With the Woolroom range of organic, natural wool pillows, you can expect a breathable material that not only reduces overheating, but draws excess moisture away from your face and neck.</p><h1>What Is The Best Pillow For Allergies?</h1><p>Nobody likes irritating allergies coming to the surface late at night. But what is the best pillow for allergies and alleviating the symptoms? Our entire range of wool pillows is made from 100% British wool, so is hypoallergenic, having been stamped with the seal of approval from Allergy UK.</p><p>With our hypoallergenic pillows, the natural wool filling is effective at repelling dust mites and fungal spores, leaving you with an allergy eased sleep, night after night. You can learn more about choosing the best bedding for allergies in our <a href=\"/blogs/learning-center\" target=\"_blank\" title=\"Learning\"><span style=\"text-decoration:underline\"><strong>Le</strong></span><span style=\"text-decoration:underline\">arning hub</span></a>.</p><h1>Which Pillow Is Good For Health?</h1><p>Helping our customers to achieve healthy sleep is a priority for us. That’s why everything in our collection puts your health first. From the natural organic properties of the wool fibers, to the breathable temperature control that wool offers, our entire <a href=\"/collections/wool-bedding\" target=\"_blank\" title=\"Wool Bedding\"><span style=\"text-decoration:underline\"><strong>collection of bedding</strong></span></a> is built to enhance your sleeping environment. What’s more, sleeping with wool bedding can help you to gain up to 25% more deep regenerative sleep – allowing you to wake up feeling refreshed and well-rested every morning.</p><h1>What Is The Best Type Of Pillow For My Sleeping Position?</h1><p>The best type of pillow for you depends on your sleeping position. This will tell you what level of firmness to opt for when deciding on a pillow. If you sleep on your side, you’ll find that a firmer pillow should offer the right level of support for you. If you’re a back sleeper, you’ll find that a pillow with a little less firmness works better. Or if you sleep on your front, you can get away with a much softer pillow. For most of us, a standard size rectangular pillow does the job. For that added luxury and comfort, our pillows are all available in Queen and King size. Or, for a pillow that offers a giant hug, why not take a look at our <a href=\"/products/deluxe-v-shaped-washable-wool-pillow\" target=\"_blank\" title=\"Deluxe V-Shaped Washable Wool Pillow\"><span style=\"text-decoration:underline\"><strong>Deluxe V-Shaped Pillow</strong></span></a>?</p><p>After reading our pillow buying guide, you should now know how to choose the right pillow for you. Browse natural <a href=\"/collections/natural-wool-pillows\" target=\"_blank\" title=\"Natural Wool Pillows\"><span style=\"text-decoration:underline\"><strong>wool-filled pillows</strong></span></a> that are all designed to help you get a better night’s slumber.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_xbRTwi"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ua_product_carousel_mHXmBE": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop Our Wool Pillow Collection",
+        "description": "",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [
+          "classic-wool-pillow-us",
+          "deluxe-washable-wool-pillow-us",
+          "natural-latex-pillow-with-wool-cover",
+          "v-shaped-washable-wool-pillow",
+          "washable-wool-body-pillow-us",
+          "deluxe-washable-pillow-protector",
+          "extra-wool-for-washable-pillows-us",
+          "deluxe-outer-pillow-cover",
+          "organic-washable-wool-pillow-us",
+          "organic-extra-wool-for-washable-pillows",
+          "organic-v-shaped-washable-wool-pillow-us",
+          "organic-washable-wool-pillow-cover-clearance"
+        ],
+        "collection": "",
+        "products_to_show": 12
+      }
+    },
+    "rich_text_YqfpYe": {
+      "type": "rich-text",
+      "blocks": {
+        "content_FQX9Ee": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Looking For More Buying Guides?</h2><p>Check out a selection of other buying guides via the link below.</p><p><a href=\"/pages/buying-guides\" title=\"Buying Guides\">Back To All Buying Guides</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_FQX9Ee"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_36JGHk",
+    "split_media_content_3KDK8d",
+    "rich_text_jnRy6B",
+    "rich_text_tJWiyP",
+    "rich_text_A7rM3R",
+    "rich_text_9zCLJe",
+    "rich_text_3EtRex",
+    "rich_text_WU9nPY",
+    "ua_product_carousel_mHXmBE",
+    "rich_text_YqfpYe"
+  ]
+}

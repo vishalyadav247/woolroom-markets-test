@@ -1,0 +1,613 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_timed_EXGJwE": {
+      "type": "media-banner-timed",
+      "blocks": {
+        "image_3pVdxc": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:left",
+            "image_mobile": "shopify://shop_images/Christmas_Bedding_Arinta_Alamond_315-Recovered-portrait-ezgif.com-crop_1.gif",
+            "image_desktop": "shopify://shop_images/Christmas_Bedding_Arinta_Alamond_315-Recovered-ezgif.com-crop_1.gif",
+            "image_overlay_opacity": 5,
+            "image_overlay_color": "#000000",
+            "text_color": "#f1ede5",
+            "text_color_mobile": "#f1ede5",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-left",
+            "heading": "Wrap Up Christmas in <strong>Luxury </strong>Comfort",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 40,
+            "description": "Wrap up Christmas in luxury comfort with natural wool bedding from Woolroom. Discover beautifully crafted duvets, pillows and mattress toppers that are warm, breathable and hypoallergenic. Perfect for cosy winter nights and thoughtful, sustainable gifts for the whole family.",
+            "sub_title": "Christmas at the Woolroom",
+            "button_1_label": "Gift Guide",
+            "button_1_style": "button button--secondary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_3pVdxc"
+      ],
+      "name": "Timed Hero Media Banner",
+      "settings": {
+        "publish_at": "",
+        "unpublish_at": "",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-34-57",
+        "desktop_image_ratio": "ratio--2-1"
+      }
+    },
+    "quick_category_links_mzyfji": {
+      "type": "quick-category-links",
+      "blocks": {
+        "quick_link_9J9j6n": {
+          "type": "quick_link",
+          "settings": {
+            "text": "Gifts under £150",
+            "url": "shopify://collections/gifts-under-150"
+          }
+        },
+        "quick_link_xcHhaU": {
+          "type": "quick_link",
+          "settings": {
+            "text": "Gifts under £500",
+            "url": "shopify://collections/gifts-under-500"
+          }
+        },
+        "quick_link_zkPzwA": {
+          "type": "quick_link",
+          "settings": {
+            "text": "Gifts under £1000",
+            "url": "shopify://collections/gifts-under-1000"
+          }
+        }
+      },
+      "block_order": [
+        "quick_link_9J9j6n",
+        "quick_link_xcHhaU",
+        "quick_link_zkPzwA"
+      ],
+      "name": "Quick Category Links",
+      "settings": {
+        "collections": [],
+        "background_color": "#994744",
+        "foreground_color": "#3f3f3f",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "link_type": "button",
+        "border_top": true,
+        "border_bottom": true,
+        "border_color": "#994744"
+      }
+    },
+    "ua_category_carousel_fBHM67": {
+      "type": "ua_category_carousel",
+      "blocks": {
+        "category_aCKNbf": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Christmas_Bedding_Arinta_Alamond_395.jpg",
+            "title": "Gifts for the Cold Sleeper",
+            "description": "",
+            "link_label": "",
+            "url": "shopify://collections/wool-bedding-bundles",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_pnyWci": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/hot-sleepers.jpg",
+            "title": "Gifts for the Hot Sleeper",
+            "description": "",
+            "link_label": "",
+            "url": "shopify://collections/wool-duvets",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_cCHd8V": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Copy_of_Christmas_Bedding_Arinta_Alamond_463.jpg",
+            "title": "Gifts for the Late Risers",
+            "description": "",
+            "link_label": "",
+            "url": "shopify://collections/wool-pillows",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_gCpcF6": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Copy_of_Ready-WOOLROOM_THROW_040_B1-2.jpg",
+            "title": "Gifts for the Sofa Snugglers",
+            "description": "",
+            "link_label": "",
+            "url": "shopify://collections/wool-mattress-toppers",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        },
+        "category_aRMJzH": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Copy_of_5855_WOOLROOM_DAY10494.jpg",
+            "title": "Gifts for the Tiny Sleeper",
+            "description": "",
+            "link_label": "",
+            "url": "shopify://collections/wool-mattress-protectors",
+            "media_overlay_opacity": 100,
+            "media_overlay_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "category_aCKNbf",
+        "category_pnyWci",
+        "category_cCHd8V",
+        "category_gCpcF6",
+        "category_aRMJzH"
+      ],
+      "name": "Category Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Best Selling Gifts",
+        "description": "",
+        "button_text": "",
+        "button_style": "button",
+        "button_link": "",
+        "items_to_show": 12,
+        "whole_card_link": true
+      }
+    },
+    "split_media_content_jHrHFp": {
+      "type": "split-media-content",
+      "blocks": {
+        "caption_Qx3rP9": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": "Christmas Competition"
+          }
+        },
+        "title_4JhPex": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Wake up to the Cosiest Christmas Yet!",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_La4dfi": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<p>We’re giving you the chance to win the <em>Ultimate Festive Morning Bundle </em>- a beautifully curated collection of products designed to make your slow winter mornings feel extra special.</p><p></p><p>Enter by midnight 16th December for your chance to win. Good luck!</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_cXEMML": {
+          "type": "button",
+          "settings": {
+            "button_text": "Enter Now",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/sign-up",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_Qx3rP9",
+        "title_4JhPex",
+        "multiline_richtext_La4dfi",
+        "button_cXEMML"
+      ],
+      "disabled": true,
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Win-Competition-Hamper.jpg",
+        "image_desktop": "shopify://shop_images/Win-Competition-Hamper.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 0,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "ua_product_carousel_PwdVb6": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop Best Sellers",
+        "description": "<p>Sleep products designed to conquer the changing seasons, enhance sleep quality and revitalise your health and well-being.</p>",
+        "button_text": "Shop all Bestsellers",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "shopify://collections/best-sellers",
+        "products": "{{ metaobjects.product_carrousels[\"uk-homepage-best-sellers\"].list.value }}",
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "split_media_content_QWLqjM": {
+      "type": "split-media-content",
+      "blocks": {
+        "hotspot_ErrVQk": {
+          "type": "hotspot",
+          "settings": {
+            "hotspot_type": "tooltip",
+            "padding_top": 0,
+            "padding_bottom": 32,
+            "icon": "shop",
+            "label": "Chartwell Divan",
+            "content_type": "product",
+            "content_text": "",
+            "content_product": "chartwell-upholstered-divan-dark-grey",
+            "position_y": "85",
+            "position_x": "55"
+          }
+        },
+        "hotspot_eW9Q4J": {
+          "type": "hotspot",
+          "settings": {
+            "hotspot_type": "tooltip",
+            "padding_top": 0,
+            "padding_bottom": 32,
+            "icon": "shop",
+            "label": "Apple Herringbone Throw",
+            "content_type": "product",
+            "content_text": "",
+            "content_product": "herringbone-shetland-wool-throw-apple",
+            "position_y": "48",
+            "position_x": "55"
+          }
+        },
+        "hotspot_kYU8t6": {
+          "type": "hotspot",
+          "settings": {
+            "hotspot_type": "tooltip",
+            "padding_top": 0,
+            "padding_bottom": 32,
+            "icon": "shop",
+            "label": "Rose Mariana Linen",
+            "content_type": "product",
+            "content_text": "<p>Shop this product</p>",
+            "content_product": "mariana-linen-blend-set-rose",
+            "position_y": "45",
+            "position_x": "25"
+          }
+        },
+        "caption_awXd7h": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_HfQEkp": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Festive Favourites",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#f1ede5"
+          }
+        },
+        "text_VdxjBT": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Spruce up your Christmas sleep space with our festive accessories.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#f1ede5"
+          }
+        },
+        "button_VUN7mT": {
+          "type": "button",
+          "settings": {
+            "button_text": "Shop Now",
+            "button_style": "button button--secondary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_ErrVQk",
+        "hotspot_eW9Q4J",
+        "hotspot_kYU8t6",
+        "caption_awXd7h",
+        "title_HfQEkp",
+        "text_VdxjBT",
+        "button_VUN7mT"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#994744",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-40-60",
+        "image_mobile": "shopify://shop_images/recoloured-hat-xmas.jpg",
+        "image_desktop": "shopify://shop_images/recoloured-hat-xmas.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "ua_product_carousel_XbBFgE": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Top Picks for Christmas Gifts",
+        "description": "",
+        "button_text": "Shop all Bestsellers",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "shopify://collections/best-sellers",
+        "products": "{{ metaobjects.product_carrousels[\"uk-top-picked-gifts\"].list.value }}",
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "17643258375f4be1e5": {
+      "type": "apps",
+      "settings": {}
+    },
+    "cta_banners_VVHDRX": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_r4EzTw": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/1075_WOOLROOM_DORSET2021.jpg",
+            "title": "Wool ID® Traceability",
+            "text": "<p>Behind every product is a Wool ID® farmer – dedicated to quality, animal welfare, and protecting the planet for future generations.</p>",
+            "button_label": "Find out more",
+            "button_style": "button button--outline button--secondary",
+            "url": "shopify://pages/wool-id"
+          }
+        },
+        "banner_VCRmpF": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/washing-xmas.jpg",
+            "title": "The Home of Machine Washability",
+            "text": "<p>We spent 10 years perfecting our machine washable bedding to ensure it doesn't lose any Woolroom quality after each wash.</p>",
+            "button_label": "find out more",
+            "button_style": "button button--outline button--secondary",
+            "url": "shopify://pages/the-home-of-machine-washability"
+          }
+        },
+        "banner_jNwDfg": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Copy_of_Christmas_Bedding_Arinta_Alamond_564.jpg",
+            "title": "Sleep Trials",
+            "text": "<p>Experience sleep the way it should be with Woolroom’s extended trials on our bedding bundles, mattresses, and toppers, so you can find the perfect match for your sleep needs.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": "shopify://pages/sleep-trials"
+          }
+        }
+      },
+      "block_order": [
+        "banner_r4EzTw",
+        "banner_VCRmpF",
+        "banner_jNwDfg"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_title": "About the Woolroom",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "66.66%",
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 1920,
+        "desktop_force_full_width": true,
+        "background_color": "#fbfaf8"
+      }
+    },
+    "featured_articles_KKaTzP": {
+      "type": "featured-articles",
+      "blocks": {
+        "article_dGpaTP": {
+          "type": "article",
+          "settings": {
+            "article": "learning/2025-holiday-gift-guide-for-him"
+          }
+        },
+        "article_9tDHM4": {
+          "type": "article",
+          "settings": {
+            "article": "learning/bedding-gifts-ideas"
+          }
+        },
+        "article_dG48kt": {
+          "type": "article",
+          "settings": {
+            "article": "learning/the-ultimate-cozy-gift-guide-for-her"
+          }
+        }
+      },
+      "block_order": [
+        "article_dGpaTP",
+        "article_9tDHM4",
+        "article_dG48kt"
+      ],
+      "name": "Featured Articles",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "",
+        "description": "",
+        "featured_blog": ""
+      }
+    },
+    "media_banner_B3bVMk": {
+      "type": "media-banner",
+      "blocks": {
+        "image_BtRRiB": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/christmas-bell-desktop-2.jpg",
+            "image_desktop": "shopify://shop_images/christmas-bell-desktop-3.jpg",
+            "image_overlay_opacity": 0,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "",
+            "sub_title": "",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_BtRRiB"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 10,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-viewport-height",
+        "desktop_image_ratio": "ratio--6-1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_timed_EXGJwE",
+    "quick_category_links_mzyfji",
+    "ua_category_carousel_fBHM67",
+    "split_media_content_jHrHFp",
+    "ua_product_carousel_PwdVb6",
+    "split_media_content_QWLqjM",
+    "ua_product_carousel_XbBFgE",
+    "17643258375f4be1e5",
+    "cta_banners_VVHDRX",
+    "featured_articles_KKaTzP",
+    "media_banner_B3bVMk"
+  ]
+}

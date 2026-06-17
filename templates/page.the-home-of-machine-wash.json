@@ -1,0 +1,306 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "<p>Woolroom introduced machine washability for wool in 2008, when we worked with industry innovators to develop a process for the at-home washing of wool.</p>",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/home-machine-washability-UK-hero.jpg",
+        "image_mobile": "shopify://shop_images/home-machine-washability-UK-hero.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 50,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_E8yypf": {
+      "type": "rich-text",
+      "blocks": {
+        "content_PVgE9T": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>The Pioneers of Truly Machine Washable Wool Bedding</h2><p>When it comes to bedding, we know that comfort and cleanliness are key. While wool bedding has long been praised for its natural temperature control, hypoallergenic properties, and breathability, it has had a reputation for difficult care. Since 2008, Woolroom has been the ONLY wool bedding on the market that is truly washable.</p><h3>The Process of Making Wool Machine Washable</h3><p>To make wool genuinely machine washable, it must go through a special treatment to the fibers. Otherwise, while you can wash other wool bedding brands, over time, fibers will shrink, break down, and not return to form.</p><p>At Woolroom, we've worked with fiber and textile industry leaders using the latest technology and research to develop a new, innovative process that removes and adapts the outer scales on the fibers themselves.</p><p>This new way of wool fiber processing that enables wool to be machine washable does not reduce fiber quality over time. And enables the wool to keep its shape over a lifetime of washes, eliminating the risk of shrinking, misshaping, or even disintegrating. All of which happen without proper treatment during processing.</p><h3>How is Woolroom's Wasahble wool bedding different from other brands?</h3><p>Unlike many other brands that skip this step entirely OR substitute non-wool fibers to a blend to help the wool product return to shape post-wash, our process is done without the use of additives, synthetics, bleaches, or chemicals. Plus, our wool bedding is filled with 100% British wool, using the organic cotton quilted outer to keep filling in-place. </p><p>No plant-based binders, non-wool fibers, blends or additives are ever used. </p><p>Furthermore, Woolroom’s dedication to sustainability and eco-friendly practices means we’ve worked with leading textile researchers to make sure this fiber treatment that enables washability could be completed without the use of synthetics or chemicals. Water and wool only. </p><p>This step in our fiber processing prior to manufacturing ensures that our bedding is not only easy to care for but also maintains its quality wash after wash. Plus, adheres to our high standard for natural, non-toxic sleep.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_PVgE9T"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "video_Fn6Qzy": {
+      "type": "video",
+      "name": "t:sections.video.presets.name",
+      "settings": {
+        "heading": "",
+        "mobile_hide": false,
+        "section_margin_top_desktop": 5,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "heading_size": "h1",
+        "enable_video_looping": false,
+        "video": "shopify://files/videos/wool-washing-video.mp4",
+        "video_mobile": "shopify://files/videos/wool-washing-video.mp4",
+        "show_video_controls": false,
+        "autoplay_video": true,
+        "use_desktop_as_mobile": false,
+        "fix_video_ratio": false,
+        "fix_video_ratio_mobile": false,
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "description": "",
+        "full_width": false
+      }
+    },
+    "cta_banners_T6igbT": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_Ry66RE": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/mwb-deluxe.jpg",
+            "title": "Deluxe Washable Collection",
+            "text": "<p>Woolroom utilises a cutting-edge technology known as the Feltstop shrinkwash process, to change the game in the world of wool bedding to make the wool fiber truly machine washable. <br/><br/>This process involves treating the wool fibers with an aqueous chlorine solution to remove the scales off the wool fiber. This allows the fibers to glide over each other when washed and agitated, ensuring the bedding and wool within returns to its shape (and doesn’t felt). The result is a bedding material that maintains its softness, and breathability while being easy to clean. The above process is Oeko-Tex Class 100 certified for maximum safety.<br/><br/></p>",
+            "button_label": "Shop Deluxe Washable",
+            "button_style": "button button--primary",
+            "url": "shopify://collections/deluxe-washable-bedding-bundles"
+          }
+        },
+        "banner_YHQPkd": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/mwb-organic.jpg",
+            "title": "Organic Washable Collection",
+            "text": "<p>Woolroom are the only provider in the world offering a truly machine washable organically certified wool bedding collection that meets the strictest of standards.<br/><br/>Our organic wool is gently bathed in a big tank filled with pure water and natural minerals. Oxygen is then blown through the tank mixing the solution together allowing the fibers to absorb this solution. As a result, the fibers become bendy and springy which makes them more malleable when agitated stopping the fibers catching and contracting. Once washed, due to the new properties of the wool this prevents shrinkage and felting when machine washed.<br/><br/></p>",
+            "button_label": "Shop Organic Washable",
+            "button_style": "button button--primary",
+            "url": "shopify://collections/organic-washable-bedding-bundles"
+          }
+        }
+      },
+      "block_order": [
+        "banner_Ry66RE",
+        "banner_YHQPkd"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 820,
+        "desktop_force_full_width": true,
+        "background_color": "#fbfaf8"
+      }
+    },
+    "rich_text_xqkcTJ": {
+      "type": "rich-text",
+      "blocks": {
+        "content_NhWkdm": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>The Woolroom Difference</h2><p>Wool bedding is renowned for its exceptional properties. It naturally regulates temperature, transports away moisture, and provides a cosy and comfortable sleep environment. However, the care and maintenance of wool products has traditionally been perceived as problematic.</p><p>We recognised this concern and decided to bridge the gap between luxury and practicality. It took us decades to perfect the process of making machine washable wool for use in wide-width bedding, so you can buy with confidence knowing that you can simply machine wash it to freshen up, <br/>or clean any coffee, or breakfast spillages.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_NhWkdm"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "split_media_content_rzL6aA": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_iqXHUe": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Why Washable Wool Bedding?",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_3E4rME": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Wool bedding offers numerous benefits, but over time, it can accumulate dirt, and odours from the wear and tear of everyday life – particularly on the outer cotton covers. This is particularly concerning for those with allergies or asthma. The ability to regularly wash your bedding ensures a clean and healthy sleep environment, which is essential for overall well-being.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_iqXHUe",
+        "text_3E4rME"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#e3d3c1",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/washing-basket-duvet.jpg",
+        "image_desktop": "shopify://shop_images/washing-basket-duvet.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_PwFkzb": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_wMxL6b": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Certified by OEKO-TEX®",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_dHQzYi": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "At Woolroom, we are thrilled to announce a ground-breaking achievement in our commitment to providing you with the highest quality, natural sleep.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_R37DWx": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We are now officially certified by OEKO-TEX® Standard 100, making us the first and only wool bedding retailer to hold this prestigious certification on all of our bedding products.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_wMxL6b",
+        "text_dHQzYi",
+        "text_R37DWx"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#e3d3c1",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Oeko-tex-woolroom-US.webp",
+        "image_desktop": "shopify://shop_images/Oeko-tex-woolroom-US.webp",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_E8yypf",
+    "video_Fn6Qzy",
+    "cta_banners_T6igbT",
+    "rich_text_xqkcTJ",
+    "split_media_content_rzL6aA",
+    "split_media_content_PwFkzb"
+  ]
+}

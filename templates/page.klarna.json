@@ -1,0 +1,159 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "Shop Now, Pay Later With Klarna",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "image_mobile": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_wfqPf9": {
+      "type": "rich-text",
+      "blocks": {
+        "image_xPi6Dc": {
+          "type": "image",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 16,
+            "image_desktop": "shopify://shop_images/Klarna-How-Woolroom.jpg",
+            "image_mobile": "shopify://shop_images/Klarna-How-Woolroom.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_xPi6Dc"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "component_details_64HbaU": {
+      "type": "component-details",
+      "blocks": {
+        "tab_drGA3a": {
+          "type": "tab",
+          "settings": {
+            "title": "Shop now. Pay later with Klarna.",
+            "content": "<h2>How it works</h2><p>We’re excited to announce we have partnered with Klarna to bring you new ways to pay at checkout. It’s a safe and simple way to get the stuff you want, when you want it.</p><h2>Payment information</h2><p><strong>Pay in 30 days</strong></p><p>Try your stuff at home and decide which items you want to keep. Make your payment in full 30 days after your purchase is shipped. No upfront payments, no interest, and no fees.<br/><br/><strong>Pay in 3 interest-free instalments</strong></p><p>Shop today and split purchases into 3 equal interest-free instalments. Zero interest and never any fees. Simply enter your card details and automatic payments are taken every 30 days.<br/><br/><strong>Pay online or in the app </strong></p><p>Review your latest purchases and make payments in the Klarna app or online.</p><ul><li>Download the Klarna app: <a href=\"https://www.klarna.com/app\">https://www.klarna.com/app</a></li><li>Log in online: <a href=\"https://app.klarna.com/login\">https://app.klarna.com/login</a>.</li><li>Chat with customer service: <a href=\"https://www.klarna.com/uk/customer-service/\">https://www.klarna.com/uk/customer-service/</a></li></ul><p><strong>Safe and secure</strong></p><p>With Klarna, you are always covered through Klarna’s Buyer Protection policy. Modern safeguards protect your information to prevent unauthorized purchases.<br/><br/><strong>Frequently asked questions </strong></p><p>Visit our FAQ (<a href=\"https://www.klarna.com/uk/customer-service/\">https://www.klarna.com/uk/customer-service/</a>) page to find out more about using Klarna.<br/><br/><strong>About Klarna</strong></p><p>At Klarna, we have a relentless focus on creating the best shopping experience in the world. We believe payments are so much more than just a way to send money. That’s why our smooth payment methods give you more time, control and joy so you can focus on the things you love.</p><ul><li>90 million shoppers are using Klarna.</li><li>200,000 retailers are working with us worldwide.</li><li>We’ve been powering online checkouts for 15 years.</li></ul>",
+            "custom_liquid": "",
+            "additional_content": "",
+            "default_active": false
+          }
+        },
+        "tab_tr3BiK": {
+          "type": "tab",
+          "settings": {
+            "title": "Pay in 30 Days",
+            "content": "<h2>Pay in 30 Days | Frequently Asked Questions</h2><p><strong>Who is Klarna? </strong></p><p>Klarna is a Swedish payment service provider that takes end-to-end responsibility for your payment. Klarna is the provider of smooth payments to more than 200,000 online stores. Over 85 million consumers worldwide have trusted Klarna to securely handle their payments.<br/><br/>How does Pay later in 30 days work?</p><p>Once your order is confirmed, you'll receive an email with payment instructions within two days from Klarna. You'll then have 30 days to try on your order and only pay when you’re happy. Complete the payment online, at your convenience, with no extra cost. You can pay via credit or debit card in Klarna.app or by logging into www.klarna.com/uk?..</p><p>Am I eligible for Pay later in 30 days?</p><p>To use Pay later in 30 days you must be at least 18. Whilst this option is widely promoted, Pay later in 30 days is subject to your financial circumstances. When choosing Pay later in 30 days, our assessment will not affect your credit rating.</p><p>How can I increase my chances of being accepted for Pay later in 30 days?</p><p>Klarna is unique and offers Pay later in 30 days based on a number of factors such as the order value, previous order history and item availability. If you are 18 or over, you can improve your chances of being offered Pay later in 30 days by ensuring you provide your full name and accurate address details and shipping to your registered billing address. All orders are assessed individually. Just because you have had Pay later in 30 days before does not mean it will be offered for every order and in turn, as it is denied does not mean it will be denied for all future orders.</p><p>Will a credit search take place against me?</p><p>Klarna may run so-called unrecorded enquiries (or soft credit searches) that do not affect credit scoring and are only visible to you and Klarna, but not visible to other lenders. Neither Klarna nor Woolroom run credit searches against you that could impact your credit rating.</p><p>Why have I not been offered Pay later in 30 days?</p><p>Although Pay later in 30 days is widely promoted it is not always universally available. The Pay later in 30 days method is automatically generated by algorithms that are dependent upon a number of factors including amount of order, the online store, previous order history and item availability. Alternatively, you are able to complete your order by paying by credit or debit card at the checkout.</p><p>What are my payment options with Klarna?</p><p>You can pay with debit or credit card immediately in the checkout or take advantage of our Pay later in 30 days payment option, where you can pay for the goods once you have received them via credit card or debit card. You can always monitor your outstanding payments in the Klarna app.</p><p>What happens if I cancel or return my order?</p><p>As soon as Woolroom have accepted your cancellation/return, then Klarna will cancel the statement or refund your payment. The return will be reflected in the Klarna app immediately.</p><p>What happens if I don’t pay for my order?</p><p>Payment is due 30 days after the item is shipped. To help you pay on time, we'll alert you two days before payment is due – you'll receive a push notification from the Klarna app or email reminders to pay – and, if very late, we’ll also send you a text or letter, too. Your credit score will not be impacted by using Klarna’s ‘Paylater in 30 days’ products even if you have failed to pay on time.</p><p>I have been asked to go to the Klarna site. Is this correct?</p><p>If you have chosen to Pay later in 30 days, Klarna will send you an email with further details on how to pay. Your email will contain a link to Klarna where you can settle your payment with your credit or debit card. You are always able to view payments instructions in the Klarna app.</p><p>What do I need to provide when I make a purchase?</p><p>If you want to make a purchase with Klarna you need to provide your name, address and email address. For some orders you may need to provide your mobile number or date of birth, too. All information will be sent to your email address, including payment reminders and links to your online statements. It's very important that you give us the correct details, as otherwise you will not receive the payment information.</p><p>Is my payment information safe?</p><p>Payment information is processed securely by Klarna. No card details are transferred to or held by Woolroom. All transactions take place via connections secured with the latest industry standard security protocols.</p><p>Can I pay before the due date?</p><p>You can pay for your order at any point after you receive the email from Klarna with the details of your payment on. Just follow the instructions on this email or in the Klarna app to pay for your order.</p><p>Have you received my payment?</p><p>If you pay by card, Woolroom will confirm your order right away. If paying by Pay later in 30 days, Klarna will send you a payment confirmation to the email address that you have used for your order. If you have made a payment but not received the payment confirmation, you can always check the status of your order and payments by logging in to the Klarna app or ?www.klarna.com?/uk..</p><p>What happens to my statement, when I've returned the goods?</p><p>Once Woolroom has received the return (partial or full) and you have received their confirmation of this, an updated statement will be sent to you by Klarna if you've made a partial return. With a full return, your statement will be closed. You are always able to monitor the status of your order in the Klarna app.</p><p>I've received a statement, but I've not yet received my goods.</p><p>You have 30 days to pay, so you don’t need to pay right away. If your due date is near and there is no sign of your goods, please call Woolroom to check on delivery. You can also contact Klarna’s Customer Service so that we can postpone the due date on your payment or put the order on hold in the Klarna app while you wait for the goods to arrive.</p><p>I have cancelled my order. How long will it take until I receive my refund?</p><p>As soon as the store has registered your cancellation or your return, the refund will be processed within 5 business days.</p><p>I have asked for a refund. How will I be refunded?</p><p>If you have paid for your order with a card, the refund will be made back to the same card. If you have not paid the statement yet, then the refund will reduce the statement or cancel it completely.</p><p>I haven’t received an email with my statement/payment information.</p><p>If you do not have your statement number to hand you can log into the Klarna app or at www.klarna.com/uk, where you will find all of your orders and be able to make payments.</p><p>I still have questions regarding payment, how can I get in touch?</p><p>Visit Klarna app ?Klarna’s Customer Service page? for a full list of FAQ’s, live chat and telephone options.</p>",
+            "custom_liquid": "",
+            "additional_content": "",
+            "default_active": false
+          }
+        },
+        "tab_AdXfej": {
+          "type": "tab",
+          "settings": {
+            "title": "Pay in 3",
+            "content": "<p><strong>Who is Klarna? </strong></p><p>Klarna is a Swedish payment service provider that takes end-to-end responsibility for your payment. Klarna is the provider of smooth payments to more than 200,000 online stores. Over 85 million consumers worldwide have trusted Klarna to securely handle their payments.<br/><br/>How does Pay later in 3 interest-free instalments work?</p><p>Pay later in 3 interest-free instalments will allow you to spread the cost of your purchase over 3 equal payments. The payment for each instalment will automatically be collected from the debit or credit card you entered at checkout. Your first instalment will be collected when your order is confirmed by Woolroom and instalments 2 and 3 are scheduled 30 and 60 days later, respectively. You can always monitor your payments’ schedule in the <a href=\"https://apps.apple.com/gb/app/klarna/id1115120118\">Klarna app</a>.</p><p>Am I eligible for Pay later in 3 interest-free instalments?</p><p>To use Pay later in 3 interest-free instalments you must be at least 18. Whilst this option is widely promoted, Pay later in 3 interest-free instalments is subject toyour financial circumstances. When choosing Pay later in 3 interest-free instalments, our assessment will not affect your credit rating.</p><p>How can I increase my chances of being accepted for Pay later in 3 interest-free instalments?</p><p>Klarna is unique and offers Pay later in 3 interest-free instalments based on a number of factors such as the order value, previous order history and item availability. If you are 18 or over, you can improve your chances of being offered Pay later in 3 interest-free instalments by ensuring you provide your full name andaccurate address details and shipping to your registered billing address. All orders are assessed individually. Just because you have been accepted for a Klarnapayment method before does not mean it will be offered for every order and in turn, as it is denied does not mean it will be denied for all future orders.</p><p>What do I need to provide when I make a purchase?</p><p>If you want to make a purchase with Klarna using Pay later in 3 interest-free instalments, you'll need to provide your mobile phone number, email address, current billing address and a debit or card card. The mobile number is required in case we need to reach you. All communications will be sent to your email address. It's very important that you give us the correct details, as otherwise you will not receive your payment schedule and any updated order information.</p><p>Will a credit search take place against me?</p><p>Klarna may run so-called unrecorded enquiries (or soft credit searches) that do not affect credit scoring and are only visible to you and Klarna, but not visible toother lenders. Neither Klarna nor Woolroom run credit searches against you that could impact your credit rating.</p><p>Why have I not been offered Pay later in 3 interest-free instalments?</p><p>Although Pay later in 3 interest-free instalments is widely promoted it is not always universally available. The Pay later in 3 interest-free instalments payment optionis automatically generated by algorithms that are dependent upon a number of factors including address details, cardholder details, amount of order, the onlinestore, previous order history and item availability.</p><p>What are my payment options with Klarna?</p><p>Payment for your Pay later in 3 interest-free instalments will automatically be collected from the debit or credit card you entered at checkout. The first payment istaken when the order is confirmed. The second and third instalments are collected 30 and 60 days, respectively, after the first instalment. You can always monitoryour payments’ schedule in the Klarna app.</p><p>What happens if I cancel or return my order?</p><p>As soon as Woolroom have accepted your cancellation/return, Klarna will cancel any future scheduled payments as well as refund any amounts due. The return will be reflected in the Klarna app immediately.</p><p>What happens if I don’t pay for my order?</p><p>Klarna will automatically attempt to collect your payment for your Pay later in 3 interest-free instalments purchase at Woolroom from the debit or credit card you entered at checkout. If we are unable to collect your payment on the scheduled due date Klarna will make one further attempt to automatically collect payment two days later. Should this last payment attempt fail, Klarna will issue you a statement for the full outstanding order amount which will become payable 15 days later. Klarna shall notify you when a payment is due two days in advance of attempting to collect your payment and you can always monitor the due date in Klarna app at your convenience. Your credit score will not be impacted by using Klarna’s ‘Pay later in 3 instalments’ product even if you have failed to pay on time.</p><p>I have been asked to go to the Klarna site. Is this correct?</p><p>You can view all of your Klarna purchases and payment schedule in the Klarna app or by logging onto Klarna.com/uk.</p><p>Is my payment information safe?</p><p>Payment information is processed securely by Klarna. No card details are transferred to or held by Woolroom. All transactions take place via connections secured with the latest industry standard security protocols.</p><p>Can I pay before the due date?</p><p>Yes. Just go to the Klarna app or log onto Klarna.com/uk and pay off early.</p><p>Have you received my payment?</p><p>Klarna will notify you via email and push notification from the Klarna app when a payment is due and when this has successfully been collected, or in the unlikely event of your payment failing. If a payment has been collected but you have not received payment confirmation, you can always check the status of your order and payments in the Klarna app or by logging in at <a href=\"https://www.klarna.com/uk/\">www.klarna.com/uk</a>.</p><p>What happens to my statement, when I've returned the goods?</p><p>Once Woolroom has received the return (partial or full) and you have received their confirmation of this, an updated statement with an adjusted payment schedule will be sent to you by Klarna if you've made a partial return. With a full return, we shall refund any payments collected and cancel any future scheduled payments. You are always able to monitor the status of your order in the Klarna app.</p><p>I've received a statement, but I've not yet received my goods.</p><p>In the event that your goods have not been received please call Woolroom to check on your order and delivery status. You can also contact Klarna’s Customer Service so that we can postpone the due date on your payment or put the order on hold in the Klarna app while you wait for the goods to arrive.</p><p>I have cancelled my order. How long will it take until I receive my refund?</p><p>As soon as the store has registered your cancellation or your return, the refund will be processed within 5-7 business days.</p><p>I have asked for a refund. How will I be refunded?</p><p>Refunds shall be issued back to the debit or credit card which was originally entered at checkout.</p><p>I haven’t received an email with my statement/payment information.</p><p>You can log in the Klarna app or at <a href=\"https://www.klarna.com/uk/\">klarna</a>, where you will find all of your orders and payment schedule information.</p><p>I still have questions regarding payment, how can I get in touch?</p><p>Visit Klarna app or ?Klarna’s Customer Service page? for a full list of FAQ’s, live chat and telephone options.</p>",
+            "custom_liquid": "",
+            "additional_content": "",
+            "default_active": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_drGA3a",
+        "tab_tr3BiK",
+        "tab_AdXfej"
+      ],
+      "name": "Details Section",
+      "settings": {
+        "background_color": "#ffffff",
+        "text_color": "#3f3f3f",
+        "margin_top_mobile": 50,
+        "margin_bottom_mobile": 50,
+        "margin_top_desktop": 50,
+        "margin_bottom_desktop": 50,
+        "layout_style_desktop": "full_width",
+        "layout_ratio_desktop": ""
+      }
+    },
+    "newsletter_4fTaUe": {
+      "type": "newsletter",
+      "name": "Newsletter Signup",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 0,
+        "layout": "content_layout",
+        "background_color": "#769990",
+        "text_color": "#ffffff",
+        "left_content": "",
+        "newsletter_consent": "By subscribing, you agree to receive marketing emails from us. You can unsubscribe at any time.",
+        "right_content": "",
+        "button_label": "",
+        "button_style": "button button--primary",
+        "button_link": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_wfqPf9",
+    "component_details_64HbaU",
+    "newsletter_4fTaUe"
+  ]
+}

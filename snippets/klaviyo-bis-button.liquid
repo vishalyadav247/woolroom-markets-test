@@ -1,0 +1,26 @@
+{% liquid
+  assign product_options = ''
+
+  for option in product.options_with_values
+    for value in option.values
+      if value.selected
+        assign product_options = product_options | append: value.name
+      endif
+    endfor
+    if forloop.last == false
+      assign product_options = product_options | append: ' / '
+    endif
+  endfor
+%}
+
+<klayvio-modal-trigger
+  id="klayvio-modal-trigger-{{ section.id }}"
+  class="notify-klaivyo-wrapper {%  if is_bis_hidden %} hidden{% endif %}"
+  data-product-id="{{ product.id }}"
+  data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
+  data-product-title="{{ product.title }} / {{ product_options }}"
+>
+  <div class="klaviyo-back-in-stock-button button button--full-width button--large button--primary">
+    {{ 'general.klaviyo_bis.klaviyo_bis_button' | t }}
+  </div>
+</klayvio-modal-trigger>

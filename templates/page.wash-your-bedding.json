@@ -1,0 +1,264 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/woolroom-allergies-bedding-US-BLOG-hero.jpg",
+        "image_mobile": "shopify://shop_images/woolroom-allergies-bedding-US-BLOG-hero.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_6CyRMq": {
+      "type": "rich-text",
+      "blocks": {
+        "content_z4Lepn": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Woolroom washable wool bedding offers a unique combination of comfort, sustainability, and convenience, making it easy to care for and maintain. Unlike traditional wool bedding, which typically requires dry cleaning or special washing instructions, Woolroom bedding can be washed at home in a regular washing machine. Making it a great option for those wanting to enjoy the benefits of wool bedding without the hassle of special care restrictions.</p><p><strong>Here's a quick and easy guide to washing Woolroom's washable wool bedding:</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_z4Lepn"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ss_feature_1_DQqpL3": {
+      "type": "ss-feature-1",
+      "blocks": {
+        "image_pB9EP7": {
+          "type": "image",
+          "settings": {
+            "feature_title": "",
+            "feature_text": "<p>Check the care label: Before machine washing your Woolroom bedding check the care label for any specific instructions and the weight of the product is not over your machine's capacity.</p>",
+            "feature_image": "{{ metaobjects.icon.one.image.value }}",
+            "feature_url": "",
+            "hide_image": false
+          }
+        },
+        "image_PmWc3y": {
+          "type": "image",
+          "settings": {
+            "feature_title": "",
+            "feature_text": "<p>Pre-treat stains: If there are any stains on your wool bedding, pre-treat them with a stain remover or a mixture of water and mild detergent. Allow the pre-treatment to sit for a few minutes before washing.</p>",
+            "feature_image": "{{ metaobjects.icon.two.image.value }}",
+            "feature_url": "",
+            "hide_image": false
+          }
+        },
+        "image_tGg7XH": {
+          "type": "image",
+          "settings": {
+            "feature_title": "",
+            "feature_text": "<p>Select the wool wash setting to wool or delicate setting and adjust the temperature to 30-40 degrees if this does not happen automatically.</p><p>The spin cycle should be on the slowest setting and use a gentle enzyme-free detergent (you can get specific wool detergents or own Wool Wash).</p>",
+            "feature_image": "{{ metaobjects.icon.three.image.value }}",
+            "feature_url": "",
+            "hide_image": false
+          }
+        },
+        "image_D9TF6E": {
+          "type": "image",
+          "settings": {
+            "feature_title": "",
+            "feature_text": "<p>Avoid using fabric softeners: Fabric softeners can damage the materials in your wool bedding, so it is best to avoid using them.</p>",
+            "feature_image": "{{ metaobjects.icon.four.image.value }}",
+            "feature_url": "",
+            "hide_image": false
+          }
+        },
+        "image_kTHRqC": {
+          "type": "image",
+          "settings": {
+            "feature_title": "",
+            "feature_text": "<p>Air dry: Once the wash cycle is complete, remove your wool bedding and air dry. Avoid using a dryer, as the heat can damage the materials and alter the shape of the products.</p>",
+            "feature_image": "{{ metaobjects.icon.five.image.value }}",
+            "feature_url": "",
+            "hide_image": false
+          }
+        }
+      },
+      "block_order": [
+        "image_pB9EP7",
+        "image_PmWc3y",
+        "image_tGg7XH",
+        "image_D9TF6E",
+        "image_kTHRqC"
+      ],
+      "name": "SS - Feature #1",
+      "settings": {
+        "feature_row": 3,
+        "feature_row_mobile": 2,
+        "feature_gap": 20,
+        "feature_gap_mobile": 20,
+        "feature_padding_horizontal": 0,
+        "feature_padding_vertical": 0,
+        "feature_radius": 16,
+        "feature_border_thickness": 0,
+        "feature_shadow": false,
+        "feature_heading_custom": false,
+        "feature_heading_font": "josefin_sans_n4",
+        "feature_heading_size": 16,
+        "feature_heading_size_mobile": 16,
+        "feature_heading_height": 130,
+        "feature_heading_mt": 8,
+        "feature_text_custom": false,
+        "feature_text_font": "montserrat_n4",
+        "feature_text_size": 14,
+        "feature_text_size_mobile": 14,
+        "feature_text_height": 130,
+        "feature_text_mt": 4,
+        "feature_icon_size": 42,
+        "feature_icon_size_mobile": 42,
+        "feature_bg": "#ffffff",
+        "feature_border_color": "#000000",
+        "feature_shadow_color": "#000000",
+        "feature_heading_color": "#000000",
+        "feature_text_color": "#3f3f3f",
+        "feature_icon_color": "#000000",
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 16,
+        "padding_bottom": 16,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 120,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "rich_text_pNGeLA": {
+      "type": "rich-text",
+      "blocks": {
+        "content_VemjYf": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><strong>How is Woolrooms wool machine washable?</strong></p><p>Woolroom Deluxe and Organic washable wool bedding collections go through a special \"Superwash\" process. During the Superwash process, our Deluxe Washable collection is treated with an aqueous chlorine solution and the Organic Collection uses a recently launched GOTS certified mineral solution to remove the tiny scales on the surface of the wool fibre that normally cause it to felt and shrink. Once the process is complete the trace of the solution is less than you find in drinking water, ensuring you a clean and chemical free sleep environment.</p><p><strong>The benefits of Superwash for wool are more than just making the wool washable.</strong></p><ol><li>Softness: Superwash wool often feels softer and smoother than untreated wool because the process removes the tiny scales on the surface of the fibre that can cause itching and irritation.</li><li>Durability: Superwash wool is less prone to pilling, fading, and shrinking than untreated wool, making it more durable.</li><li>Eco friendly: Superwash wool biodegrades three times faster than untreated wool.</li></ol><p><strong>So why does non-washable wool shrink? </strong></p><p>Heat, water, and agitation during the washing process can cause the keratin proteins in wool to change and where the scales on the fibres will interlock and bind closer together and this leads to felting, and shrinking of the wool. This is why a cool water, gentle wool wash cycle or hand wash, using a wool friendly detergent which is enzyme free is recommended to avoid excessive agitation of the wool fibres. Excessive agitation can also be caused by setting the washing machine spin too higher speed or using too vigorous a wash . It the friction created between the wool fibres as the drum rotates, that causes the wools fibres to rub against each other and become entangled. </p><p><strong>Always read the label </strong></p><p>If a wool product has not gone through a Superwash or our new Organic process then it simply cannot be machine washed. No ifs or buts. To avoid your product shrinking always read the label and follow the care instructions provided with your individual product or ask the manufacturer if the wool has been through the Superwash process.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_VemjYf"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "expandable_key_features_nExbp9": {
+      "type": "expandable-key-features",
+      "name": "Expandable Key Features",
+      "settings": {
+        "background_color": "#ffffff",
+        "text_color": "#262626",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "layout_style_desktop": "full_width",
+        "tab_alignment": "start",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0
+      }
+    },
+    "ua_product_carousel_iGcyaG": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Shop wool Bedding",
+        "description": "<p>Welcome to your new way of sleeping! Our natural bedding range is designed to be cosy and warm, but not too hot, helping you get a healthy night's sleep. You'll find duvets, pillows, mattress protectors, toppers and more; all made from British wool and encased in natural cotton.</p>",
+        "button_text": "",
+        "link_to_collection": false,
+        "button_style": "button",
+        "button_link": "",
+        "products": [],
+        "collection": "wool-bedding",
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_6CyRMq",
+    "ss_feature_1_DQqpL3",
+    "rich_text_pNGeLA",
+    "expandable_key_features_nExbp9",
+    "ua_product_carousel_iGcyaG"
+  ]
+}

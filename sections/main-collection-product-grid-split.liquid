@@ -1,0 +1,405 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'template-collection.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-loading-overlay.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-card.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-price.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+{% else %}
+  <link
+    href="{{ 'template-collection.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-loading-overlay.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-card.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-price.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}"></noscript>
+{% endif %}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    margin-top: {{ section.settings.section_margin_top_mobile }}px;
+    margin-bottom: {{ section.settings.section_margin_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      margin-top: {{ section.settings.section_margin_top_desktop }}px;
+      margin-bottom: {{ section.settings.section_margin_bottom_desktop }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% liquid
+  assign disable_layout_toggle = true
+
+  assign paginate_products_per_page = section.settings.products_per_page
+
+  for item in collection.products
+    assign product_type = item.type | downcase
+    if product_type contains 'feature'
+      assign paginate_products_per_page = paginate_products_per_page | plus: 1
+    endif
+  endfor
+
+  assign split_collections_list = section.settings.split_collections
+  if section.settings.split_collections_market != blank
+    assign split_collections_list = section.settings.split_collections_market
+  endif
+
+  assign show_default_collection = false
+  if split_collections_list == blank
+    assign show_default_collection = true
+  endif
+%}
+
+{%- if show_default_collection -%}
+  {%- render 'main-collection-product-grid' -%}
+{% else %}
+<div class="section-{{ section.id }}-padding">
+  {% for split_collection in split_collections_list %}
+    {%- liquid
+      assign split_type = split_collection.split_type
+      assign product_type = split_collection.product_type
+
+      assign loop_collection = collection
+      if split_collection.collection.value != blank and split_type == 'collection'
+        assign loop_collection = split_collection.collection.value
+      endif
+      assign loop_products = loop_collection.products
+      if split_type == 'products'
+        assign loop_products = split_collection.products.value
+        assign loop_collection = false
+      endif
+    -%}
+
+    <div class="split-collection page-width">
+      <div class="split-collection__heading">
+        <h2 class="split-collection__title h1">{{ split_collection.title }}</h2>
+        <div class="split-collection__description">
+          {{ split_collection.description | metafield_tag }}
+        </div>
+      </div>
+
+      <div
+        class="
+          product-grid-container
+          {% if disable_layout_toggle != true %} grid-regular-view{% endif %}
+        "
+        id="ProductGridContainer"
+      >
+        {%- if loop_products.size == 0 -%}
+          <div class="collection collection--empty" id="product-grid" data-id="{{ section.id }}">
+            <div class="loading-overlay"></div>
+            <div class="title-wrapper center">
+              <h2 class="title title--primary">
+                {{ 'sections.collection_template.empty' | t -}}
+              </h2>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="collection">
+            <div class="loading-overlay"></div>
+
+            <ul
+              id="product-grid-{{ forloop.index }}"
+              data-id="{{ section.id }}"
+              class="grid product-grid grid--tablet-2-col grid--desktop-3-col grid--large-4-col"
+            >
+              {% assign loopCount = 0 %}
+              {% assign divisor = 4 %}
+
+              {% assign loopCountMobile = 0 %}
+              {% assign divisorMobile = 2 %}
+
+              {% assign featureCountAll = 0 %}
+              {% assign featureCountTrue = 0 %}
+
+              {%- for product in loop_products -%}
+                {%- liquid
+                  assign show_product = true
+
+                  if split_type == 'tag' or split_type == 'type'
+                    assign show_product = false
+                    if split_type == 'type'
+                      if product.type == split_collection.product_type
+                        assign show_product = true
+                      endif
+                    elsif split_type == 'tag'
+                      for tag in product.tags
+                        if tag == split_collection.product_type
+                          assign show_product = true
+                          break
+                        endif
+                      endfor
+                    endif
+                  endif
+
+                  unless show_product
+                    continue
+                  endunless
+
+                  assign lazy_load = false
+                  assign collection_feature = false
+                  assign collection_feature_product = false
+                  assign collection_feature_check = 'feature'
+                  assign product_type = product.type | downcase
+
+                  assign feature_type = product.metafields.custom.feature_type | downcase | default: 'mixed'
+                  assign feature_layout = product.metafields.custom.feature_layout | downcase | default: 'double'
+
+                  if forloop.index > 4
+                    assign lazy_load = true
+                  endif
+
+                  # loop count for features
+                  if loopCount < divisor
+                    assign loopCount = loopCount | plus: 1
+                  endif
+
+                  if loopCountMobile < divisorMobile
+                    assign loopCountMobile = loopCountMobile | plus: 1
+                  endif
+
+                  if product_type contains 'feature'
+                    assign collection_feature = true
+                    assign featureCountTrue = featureCountTrue | plus: 1
+
+                    if featureCountAll == 0
+                      assign featureCountAll = featureCountAll | plus: 3
+                    else
+                      assign featureCountAll = featureCountAll | plus: 4
+                    endif
+
+                    if featureCountAll >= loop_products.size
+                      assign featureCountAll = loop_products.size | minus: featureCountTrue
+                    endif
+                  endif
+
+                  assign feature_layout_direction = 'column'
+                  assign layout_type = 'double-col'
+                  assign layout_type_mobile = 'double-col-mobile'
+
+                  if product_type contains 'row'
+                    assign feature_layout_direction = 'row'
+                  endif
+
+                  if loopCount == divisor
+                    assign layout_type = 'single-col'
+                    assign feature_layout_direction = 'column'
+                  endif
+
+                  if loopCountMobile == divisorMobile
+                    assign layout_type_mobile = 'single-col-mobile'
+                  endif
+
+                  if feature_layout == 'single'
+                    assign feature_layout_direction = 'column'
+                    assign layout_type = 'single-col'
+                    assign layout_type_mobile = 'single-col-mobile'
+                  endif
+
+                  if feature_layout == 'fullwidth'
+                    assign layout_type = 'full-col'
+                    assign layout_type_mobile = 'double-col-mobile'
+                  endif
+
+                  if layout_type == 'full-col' and product_type == 'feature'
+                    if loopCount > 1
+                      assign layout_type = 'double-col'
+                    endif
+                    if loopCount == 4
+                      assign layout_type = 'single-col'
+                    endif
+                  endif
+
+                  if layout_type == 'double-col' and product_type == 'feature'
+                    assign divisor = 3
+                  endif
+
+                  if layout_type == 'single-col' and product_type == 'feature'
+                    assign divisor = 4
+                  endif
+
+                  if layout_type_mobile == 'double-col-mobile' and product_type == 'feature'
+                    assign divisorMobile = 1
+                  endif
+
+                  if layout_type_mobile == 'single-col-mobile' and product_type == 'feature'
+                    assign divisorMobile = 2
+                  endif
+
+                  if product.type contains collection_feature_check
+                    assign collection_feature_product = true
+                  endif
+                -%}
+
+                {% if collection_feature_product == true and loop_collection.handle != 'all' %}
+                  <li
+                    class="grid__item grid__item--feature {{ layout_type }} {{ layout_type_mobile }}"
+                    style="--mobile-position: {{ featureCountAll }};"
+                  >
+                    {% render 'ua_card-feature',
+                      card_feature: product,
+                      media_aspect_ratio: settings.product_card_image_ratio,
+                      show_secondary_image: settings.show_secondary_image,
+                      lazy_load: lazy_load,
+                      section_id: section.id,
+                      feature_type: feature_type,
+                      layout_type: layout_type,
+                      layout_type_mobile: layout_type_mobile
+                    %}
+                  </li>
+                {% elsif collection_feature_product == false %}
+                  {% unless loop_collection.handle == 'all' and collection_feature %}
+                    {% assign collection_feature_image = blank %}
+
+                    {%- for media in product.media -%}
+                      {% if media.media_type == 'image' and media.alt contains 'collection-feature :' %}
+                        {% assign collection_feature_image = media %}
+                        {% break %}
+                      {% endif %}
+                    {%- endfor -%}
+
+                    <li class="grid__item{% if collection_feature_product == true and collection_feature_image != blank %}{% unless loop_collection.handle == 'all' %} grid__item--feature {{ layout_type }} {{ layout_type_mobile }}{% endunless %}{% endif %}">
+                      {% render 'card-product',
+                        card_product: product,
+                        media_aspect_ratio: settings.product_card_image_ratio,
+                        show_product_gallery: settings.show_product_gallery,
+                        show_secondary_image: settings.show_secondary_image,
+                        show_vendor: section.settings.show_vendor,
+                        show_rating: section.settings.show_rating,
+                        lazy_load: lazy_load,
+                        show_quick_add: settings.enable_quick_add,
+                        section_id: section.id,
+                        collection_feature_product: collection_feature_product,
+                        collection_feature_image: collection_feature_image,
+                        layout_type: layout_type
+                      %}
+                    </li>
+                  {% endunless %}
+                {% endif %}
+                {% liquid
+                  if loopCount == divisor
+                    assign loopCount = 0
+                    assign divisor = 4
+                  endif
+
+                  if loopCountMobile == divisorMobile
+                    assign loopCountMobile = 0
+                    assign divisorMobile = 2
+                  endif
+                %}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Collection Grid Split",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "header",
+      "content": "Split Collections",
+      "info": "If the metaobject list for the market is blank, the default metaobject list will be used."
+    },
+    {
+      "type": "metaobject_list",
+      "metaobject_type": "split_collection",
+      "id": "split_collections_market",
+      "label": "Split Collections (market specific)"
+    },
+    {
+      "type": "metaobject_list",
+      "metaobject_type": "split_collection",
+      "id": "split_collections",
+      "label": "Split Collections"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Grid Split"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+{%- liquid
+
+  capture shop_logo
+    render 'icon-logo'
+  endcapture
+-%}
+
+<span class="header__heading">
+  <a href="{{ routes.root_url }}" class="{{ class }} link link--text focus-inset">
+    {%- if shop_logo != blank -%}
+      <div class="header__heading-logo-wrapper">
+        {{ shop_logo }}
+      </div>
+    {%- else -%}
+      <span class="h2">{{ shop.name }}</span>
+    {%- endif -%}
+  </a>
+</span>

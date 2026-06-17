@@ -1,0 +1,102 @@
+{% liquid
+  assign item_upsells = item.product.metafields.custom.upsells.value
+  assign upsell_products = upsell.upsell_products.value
+%}
+<div class="cart-item-upsells">
+  {% liquid
+    assign item_index = 0
+    for upsell in item_upsells
+      assign item_index = item_index | plus: 1
+      assign upsell_products_size = upsell.upsell_products.value.size
+      if upsell_products_size > 1
+        continue
+      endif
+    endfor
+  %}
+  {% for upsell in item_upsells %}
+    {% liquid
+      assign upsell_products = upsell.upsell_products.value
+      assign upsell_products_size = 0
+      assign upsell_variant = null
+      for upsell_product in upsell_products
+        if forloop.index == 1
+          assign upsell_variant = upsell_product
+        endif
+        assign upsell_products_size = upsell_products_size | plus: 1
+      endfor
+      if upsell_products_size > 1
+        continue
+      endif
+
+      # check if there is an item in cart that has same property called "_upsell_unique_id" is the same as this item property
+      # named "_product_unique_id"
+      assign associated_upsell_in_cart = false
+      assign line_item_index = null
+
+      for cart_item in cart.items
+        if cart_item.properties._upsell_unique_id == item.properties._product_unique_id
+          assign handleized_one = cart_item.properties._upsell_title | handleize | remove: 'amp-'
+          assign handleized_two = upsell.title | handleize | remove: 'amp-'
+          if handleized_one == handleized_two
+            assign associated_upsell_in_cart = true
+            assign line_item_index = cart_item.index | plus: 1
+            assign line_item_key = cart_item.key
+            break
+          endif
+        endif
+      endfor
+    %}
+    {% if upsell_variant != null %}
+      <div class="cart-item-upsell">
+        <div class="form-checkbox">
+          <input
+            class="cart-item-upsell__checkbox"
+            data-upsell-id="{{ upsell_variant.id }}"
+            data-product-unique-id="{{ item.properties._product_unique_id }}"
+            data-upsell-title="{{ upsell.title }}"
+            data-upsell-index="{{ line_item_index }}"
+            data-item-index="{{ item.index | plus: 1 }}"
+            data-upsell-key="{{ line_item_key }}"
+            id="cart-item-upsell-checkbox-{{ forloop.index }}-{{ item.properties._product_unique_id }}"
+            type="checkbox"
+            name="[id]"
+            value="{{ upsell_variant.id }}"
+            name="cart-item-upsell-checkbox-{{ forloop.index }}-{{ item.properties._product_unique_id }}"
+            {% if associated_upsell_in_cart %}
+              checked
+            {% endif %}
+          >
+          <label
+            class="cart-item-upsell__checkbox"
+            for="cart-item-upsell-checkbox-{{ forloop.index }}-{{ item.properties._product_unique_id }}"
+          >
+            <div class="cart-item-upsell__checkbox-wrapper">
+              <div class="checkbox">
+                {% render 'icon-checkbox' %}
+              </div>
+              <span class="cart-item-upsell__checkbox-label">
+                {{ 'sections.cart.upsell.checkbox_label' | t }}
+              </span>
+            </div>
+            <div class="cart-item-upsell__content">
+              {%
+                render 'ua_icon',,
+                icon: upsell.icon.value,
+                height: '32px',
+                width: '32px',
+                img_size: 32,
+                margin: '0px 0px 0px 0px'
+              %}
+              <div class="cart-item-upsell__content-text">
+                <p class="cart-item-upsell__title">{{ upsell.title }} - {{ upsell_variant.price | money }}</p>
+                <p class="cart-item-upsell__description">{{ upsell.description }}</p>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+    {% endif %}
+    {% assign associated_upsell_in_cart = false %}
+    {% assign line_item_index = null %}
+  {% endfor %}
+</div>

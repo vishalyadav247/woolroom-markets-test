@@ -1,0 +1,738 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/our-certifications-hero-desktop.jpg",
+        "image_mobile": "shopify://shop_images/our-certifications-hero-mobile.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--3-1",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_miBzwy": {
+      "type": "rich-text",
+      "blocks": {
+        "content_HcQCW4": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>At Woolroom we let our certifications do the talking. They're not just stamps of approval; they're assurances of quality, safety, and reliability.</h2><p>In a sea of options, certifications stand out as beacons of trust, giving you peace of mind as you make your purchasing decisions. Our products meet rigorous standards set by experts. They cover everything from performance and sustainability to health and safety, ensuring that what you're buying is top-notch in every way.</p><p>And it's not just about you — it's about holding manufacturers and suppliers accountable too. Certifications foster transparency and accountability, making sure everyone plays by the rules and delivers on their promises. So, next time you see that little seal of approval, know that it's not just a symbol — it's a guarantee of trust, credibility, and integrity in the market.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_HcQCW4"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "split_media_content_V6eX8y": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_bET9HR": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Traceable British Wool",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_WPnJq8": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "Woolroom are proud to offer a traceability programme known as Wool ID® to capture both transparency and traceability in a unique wool assurance scheme which traces the movement of wool from farm gate to shop front. This visibility within the supply chain ensures compliance with safety, sustainability and animal welfare requirements.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_fVnFrP": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "You’ll can scan a QR code on the swing tag attached to the product and it will show you the group of farmers that have contributed to an exceptional night’s sleep.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_wzhNNi": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/wool-id",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_bET9HR",
+        "text_WPnJq8",
+        "text_fVnFrP",
+        "button_wzhNNi"
+      ],
+      "name": "Traceable British Wool",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Wool-ID-Certifications-US-SB.jpg",
+        "image_desktop": "shopify://shop_images/Wool-ID-Certifications-US-SB.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_enrriw": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_m6FemN": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "British Wool - Shepherds Crook",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_KB37Gb": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "The British Wool approval confirms a product is made with genuine British wool grown by British sheep farmers so you know you are buying a sustainable, ethical and responsibly sourced product.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_cHzDqR": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "To obtain the logo, each product is vetted through the entire supply chain to ensure that it meets the criteria for the Shepherd’s Crook mark. We hold the highest certification there is through the Authentic Traceable British Wool certification as well as the Authentic Traceable Organic British Wool for our 100% organic collection of products.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_Q6Ayj4": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "https://www.britishwool.org.uk/",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_m6FemN",
+        "text_KB37Gb",
+        "text_cHzDqR",
+        "button_Q6Ayj4"
+      ],
+      "name": "British Wool - Shepherds Crook",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/british-wool-certifications-SB-US-updated.jpg",
+        "image_desktop": "shopify://shop_images/british-wool-certifications-SB-US-updated.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_NYtkU9": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_zBB4Ue": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Global Organic Textile Standard (GOTS)",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_X7HP7b": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "The Global Organic Textile Standard (GOTS) is recognized as the world's leading processing standard for textiles made from organic fibres. It defines high-level environmental criteria along the entire organic textiles supply chain and requires compliance with social criteria as well.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_a8wkEM": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Woolroom’s farms, production facilities, Organic Washable Bedding and Arinta bed linen collection are all GOTS Certified (License Number: GOTS-11413).",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_QrQt9q": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "https://global-standard.org/find-suppliers-shops-and-inputs/certified-suppliers/database/search_result/34556",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_zBB4Ue",
+        "text_X7HP7b",
+        "text_a8wkEM",
+        "button_QrQt9q"
+      ],
+      "disabled": true,
+      "name": "GOTS",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/GOTS-certifications-SB-US.jpg",
+        "image_desktop": "shopify://shop_images/GOTS-certifications-SB-US.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_kPxG6K": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_jzgeEg": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Allergy UK",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_anqMpA": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "We are proud to be the only natural sleep solution to hold the Allergy UK Seal of Approval on all our products.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_mKqWwq": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Wool is a game-changer for allergy prone sleepers. It's free from irritants and chemicals, providing a natural remedy for allergy related sleep issues. Due to its moisture management capabilities, wool keeps your bedding dry, creating an inhospitable environment for dust mites, mould, and bacteria. This makes wool a standout choice compared to other bedding alternatives",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_NmipEN": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_jzgeEg",
+        "text_anqMpA",
+        "text_mKqWwq",
+        "button_NmipEN"
+      ],
+      "name": "Allergy UK",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/allergy-uk-split-block-US.jpg",
+        "image_desktop": "shopify://shop_images/allergy-uk-split-block-US.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "bottom",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_KGwAwe": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_pB9HrD": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "OEKO-TEX® Class 100 Certified",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_jTN6f3": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "All of our bedding is now officially certified by OEKO-TEX® Standard 100, making us the first and only wool bedding retailer to hold this prestigious certification.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_AmmdHD": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "OEKO-TEX® STANDARD 100 is a label for textiles tested for harmful substances. It sets the benchmark for textile safety, from yarn to finished product. Every item bearing the STANDARD 100 label is certified as having passed safety tests for the presence of harmful substances.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_kipYMF": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://blogs/learning/proudly-certified-by-oeko-tex-standard-100",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_pB9HrD",
+        "text_jTN6f3",
+        "text_AmmdHD",
+        "button_kipYMF"
+      ],
+      "name": "OEKO-TEX® Class 100 Certified",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/OEKO-certifications-US-SB.jpg",
+        "image_desktop": "shopify://shop_images/OEKO-certifications-US-SB.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_jyjF8p": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_jhaqKM": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Free from Harmful VOCs",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_gwHmTR": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "We worked with the Bio Composites centre at Bangor University to test one of our Wool Mattresses in order to understand if our natural mattresses omit any VOC’s and if they were harmful.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_tLVLCq": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "The test findings were that all Woolroom mattresses are made with the same Woolroom cover fabric (ticking) and natural fillings and such all can be classed as “Free from harmful VOC’s”",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_JpR4zE": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "shopify://blogs/learning/switch-to-chemical-free-bedding",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_jhaqKM",
+        "text_gwHmTR",
+        "text_tLVLCq",
+        "button_JpR4zE"
+      ],
+      "name": "Free from Harmful VOCs",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/bangor-certifications-US-LP.jpg",
+        "image_desktop": "shopify://shop_images/bangor-certifications-US-LP.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "bottom",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_i6XXGD": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_JViRVQ": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Woolmark",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_jrMDWU": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "The Woolmark certification is a quality assurance label that signifies that textiles are made from 100% pure new wool and meet strict quality, durability, and performance standards. The symbol is a stylised skein of wool. At Woolroom, we are proud to be Woolmark certified, as it is widely recognised in the textile industry.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_3hctHy": {
+          "type": "button",
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "https://www.woolmark.com/",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_JViRVQ",
+        "text_jrMDWU",
+        "button_3hctHy"
+      ],
+      "name": "Woolmark",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/woolmark-certifications-US-SB.jpg",
+        "image_desktop": "shopify://shop_images/woolmark-certifications-US-SB.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "faqs_K3zRa6": {
+      "type": "faqs",
+      "blocks": {
+        "faq_xgK6rp": {
+          "type": "faq",
+          "settings": {
+            "title": "How does a product become GOTS certified?",
+            "content": "<p>To be certified, products must meet high standards regarding organic fiber content, chemical use, and ecological and social criteria. The entire process is verified by independent, accredited certifiers, ensuring that all aspects of production adhere to the stringent requirements set out by GOTS.</p><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_4DzjRM": {
+          "type": "faq",
+          "settings": {
+            "title": "What are the environmental and social benefits of GOTS certification?",
+            "content": "<p>GOTS certified textiles ensure minimal impact on the environment by restricting the use of hazardous chemicals and encouraging wastewater treatment and responsible waste management. Socially, the certification supports fair labor practices and workers' rights, aiming to improve working conditions and livelihoods throughout the supply chain<br/><br/></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_QdeTfx": {
+          "type": "faq",
+          "settings": {
+            "title": "How does OEKO-TEX® testing work?",
+            "content": "<p>The testing process includes checking for regulated and non-regulated substances that could be harmful to human health. This extensive testing covers all ways a substance can be absorbed (skin, mouth, breathing) and often exceeds international standards</p><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_3744rW": {
+          "type": "faq",
+          "settings": {
+            "title": "What does it mean for British wool to be traceable?",
+            "content": "<p>Certified traceability requires tracking through the entire production chain. Each stage of the wool processing—from shearing, cleaning, and carding, to spinning, dyeing, and finishing—is recorded. This ensures that the wool maintains its integrity and quality throughout the entire process.</p><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_P7WgMJ": {
+          "type": "faq",
+          "settings": {
+            "title": "How do you receive the Allergy UK Seal of Approval?",
+            "content": "<p>This seal is awarded after rigorous scientific testing to ensure that products meet strict criteria to benefit people with allergies. This endorsement reassures consumers about product safety, particularly for those concerned with allergies, making it easier to choose suitable products for their needs. For people with several allergies, sensitivities, and medical conditions, this is a critical seal for peace of mind.</p><p></p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_xgK6rp",
+        "faq_4DzjRM",
+        "faq_QdeTfx",
+        "faq_3744rW",
+        "faq_P7WgMJ"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#e3d3c1",
+        "title": "FAQs",
+        "description": "<p>Here you can add your FAQ content.</p>",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    },
+    "expandable_key_features_rrr6DK": {
+      "type": "expandable-key-features",
+      "blocks": {
+        "tab_cCBzhL": {
+          "type": "tab",
+          "settings": {
+            "icon": "queens-award",
+            "title": "Queens Award for Enterprise",
+            "content": "<p>In 2021, we were awarded the Queens Award for Enterprise. Recognised as the most prestigious business award in the UK, this award was resented to Woolroom by King Charles</p>",
+            "image": "shopify://shop_images/QA-SB-certifications-update-UK.webp",
+            "default_active": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_cCBzhL"
+      ],
+      "custom_css": [
+        "#ua-icon-expandable-key-features__tab__icon- {min-height: 85px;}"
+      ],
+      "name": "Queens Award",
+      "settings": {
+        "background_color": "#ffffff",
+        "text_color": "#3f3f3f",
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 50,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 50,
+        "layout_style_desktop": "full_width",
+        "tab_alignment": "center",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 50,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 50
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_miBzwy",
+    "split_media_content_V6eX8y",
+    "split_media_content_enrriw",
+    "split_media_content_NYtkU9",
+    "split_media_content_kPxG6K",
+    "split_media_content_KGwAwe",
+    "split_media_content_jyjF8p",
+    "split_media_content_i6XXGD",
+    "faqs_K3zRa6",
+    "expandable_key_features_rrr6DK"
+  ]
+}

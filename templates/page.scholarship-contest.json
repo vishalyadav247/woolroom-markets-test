@@ -1,0 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "disabled": true,
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/US-woolroom-difference-image-desktop.jpg",
+        "image_mobile": "shopify://shop_images/Homepage-Comforter-Image-US-2025.webp",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_MTbPe8": {
+      "type": "rich-text",
+      "blocks": {
+        "content_kXhBGJ": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p><a href=\"https://www.thewoolroom.com/us/\">www.thewoolroom.com</a>, a leading wool bedding and mattress retailer is pleased to announce they will be holding a “National Scholarship Contest”. The essay winner selected will receive a $1500 scholarship for the following semester. The founder of Woolroom (Chris Tattersall, MA (hons) at St. Andrews University) understands the value of a quality education to creating and developing a successful career. Chris appreciates hard work and ambition and believes that money should never become an obstacle when working towards one’s lifetime ambitions.<br/></p><h4>WHO IS ELIGIBLE?</h4><p>Any current, full-time student at an accredited two-year or four-year American university or college is welcome to apply to the Scholarship Program. There is no age nor specified major requirement.<br/></p><h4>HOW TO APPLY:</h4><p>1. Select your preferred social media outlet(s): Blog, Facebook, Instagram, Twitter, or YouTube.<br/><br/>2. Answer the following prompt:<br/><br/><strong>“Sleep is that golden chain that ties health and our bodies together.” – Thomas DekkerWhat does this mean to you and can you relate to it personally?</strong>3. You may post on more than one social media outlet or your blog page. You can choose to post a short essay or a video.<br/><br/>4. If you choose to write a short essay, it must be a maximum of 500 words.<br/><br/>5. A video must be a maximum of 2-minutes in length.<br/><br/>6. Any pictures posted must be original.<br/><br/>7. Post your entries on YOUR blog accounts or social media and follow instructions for each platform as described below:<br/></p><ul><li>Blog: At the end of you blog article, paste this clickable link: <a href=\"https://www.thewoolroom.com/us/\">www.thewoolroom.com</a> then email us a link to the blog page you posted your entry on.</li><li>Facebook: copy and paste this before your essay: @Woolroom</li><li>Instagram: after you post your video, mention <strong>@woolroom</strong> in your comments</li><li>YouTube: in your video description, add this clickable link: <a href=\"https://www.thewoolroom.com/us/\">www.thewoolroom.com</a></li></ul><p>We encourage you to share your posts as traction created through likes, shares or comments may be used as one of the determining factors in judging.<br/><br/>Submit a signed a signed content contribution agreement tocustomercare@thewoolroom.comand MUST include the following:</p><ul><li>Full name</li><li>Email Address and Phone number</li><li>Your school, major, and graduation date.</li><li>Your ID number and address to Financial Aid office where check will be delivered to</li><li>(IMPORTANT) Links to the posts you made in different social media platform</li></ul><p><strong>In order for your entry to be eligible, ALL guidelines must be met.</strong></p><h4>DEADLINE FOR SUBMISSION:</h4><p>The essay submission deadline is 12:00 midnight EST August 15th for the Fall semester and January 5th for the Spring semester.<br/></p><h4>AWARD AMOUNT:</h4><p>Two gifts totalling<strong>$3000</strong>will be awarded annually. Each semester (spring and fall), one recipient will receive a<strong>$1,500</strong>scholarship to the institution of their choice. The scholarship will be sent directly to the school’s financial aid office.<br/><br/>As an added bonus, a custom bedding set of choice will also be awarded to the successful winner. This will be customized to them based on their individual needs with a value of up to $1,490.<br/></p><h4>SELECTION PROCESS AND NOTIFICATION:</h4><p>Submissions will be reviewed by a panel of independent judges. The winner will be announced on August 31st and January 25th on the Woolroom website, Woolroom social media pages and through a PR announcement. The winner will also be notified via email or phone.<br/></p><h4>ADDITIONAL DETAILS:</h4><p>The scholarship funds awarded are to be used for tuition and books only. Once awarded, a check will be written to the recipient’s enrolled school and credited for academic costs. The scholarship is non-renewable and is only good for a one-semester cycle. Recipients are only eligible to receive the scholarship once during their lifetime.<br/></p><h4>QUESTIONS?</h4><p>Any questions on the scholarship essay contest can be directed to: customercare@thewoolroom.com<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_kXhBGJ"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_A6LJGn": {
+      "type": "rich-text",
+      "blocks": {
+        "content_F3HCWD": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Sorry, this page isn't available in your country.</p>"
+          }
+        },
+        "buttons_8x8CeA": {
+          "type": "buttons",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 24,
+            "button_text": "Home",
+            "button_url": "/",
+            "button_style": "button",
+            "button_icon_1": "",
+            "button_text_2": "",
+            "button_url_2": "",
+            "button_style_2": "button",
+            "button_icon_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_F3HCWD",
+        "buttons_8x8CeA"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#FFFFFF",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_MTbPe8",
+    "rich_text_A6LJGn"
+  ]
+}

@@ -1,0 +1,487 @@
+{%- comment -%}
+Values:
+
+    section_type: 'carousel'
+    full_width: Cards scroll to the edge of the screen
+    columns_desktop: Number of columns on desktop
+    overflow_desktop: 'exact', 'half', 'quarter' - How much of the next card should show
+    columns_mobile: Number of columns on mobile
+    overflow_mobile: 'exact', 'half', 'quarter' - How much of the next card should show
+
+{%- endcomment -%}
+
+{%- liquid
+  # This snippet may be rendered from a Carousel section
+  # Cards can come from a variety of sources
+  # From collection (Product Recommendations section or Carousel section)
+  # Product blocks added in the customizer (Carousel section)
+  # Content blocks added in the customizer (Carousel section)
+
+  # Determine how many cards to show based on settings in customizer
+  # Get that number of cards in array, skipping feature products that are used on collection pages
+
+  # Calculate --main-width - the width of the central body content
+  # Use --main-width to calculate card widths and feature card width (fixed card on the left)
+
+  # Output slider
+  assign hide_title = section.settings.hide_title
+  # Feature card enabled
+  assign feature_card_enabled = feature_card_enabled | default: false
+  if feature_image == blank or feature_heading == blank
+    # False if no content
+    assign feature_card_enabled = false
+  endif
+
+  # Limit the number of cards to show
+  assign max_cards_to_output = products_to_show | default: 4
+
+  # Sources for cards - recommendations, collection, blocks
+
+  # Build an array of cards
+  # https://ellodave.dev/blog/article/advanced-liquid-arrays/
+  if cards == blank
+    assign cards = null | sort
+
+    # Cards from a collection
+    assign cards_found = 0
+    if section_collection != blank
+      for product in section_collection.products
+
+        # Skip any feature products - They are for use on collection pages
+        assign product_type = product.type | downcase
+        if product_type contains "feature"
+          continue
+        endif
+
+        # Check for limit
+        if cards_found < max_cards_to_output
+          assign card = product | sort
+          assign cards = cards | concat: card
+          assign cards_found = cards_found | plus: 1
+        else
+          break
+        endif
+      endfor
+    endif
+
+    # Products or content cards picked in the customizer
+    assign cards_found = 0
+    if section_collection == blank and section.blocks.size > 0
+      for block in section.blocks
+
+        case block.type
+        when 'product_block'
+
+          # Skip any feature products - They are for use on collection pages
+          assign product_type =  block.settings.product.type | downcase
+          if product_type contains "feature"
+            continue
+          endif
+
+          # Check for limit
+          if cards_found < max_cards_to_output
+            assign card = block | sort
+            assign cards = cards | concat: card
+            assign cards_found = cards_found | plus: 1
+          else
+            break
+          endif
+
+        when 'content_block'
+
+          # Check for limit
+          if cards_found < max_cards_to_output
+            assign card = block | sort
+            assign cards = cards | concat: card
+            assign cards_found = cards_found | plus: 1
+          else
+            break
+          endif
+
+        when 'category'
+
+          # Check for limit
+          if cards_found < max_cards_to_output
+            assign card = block | sort
+            assign cards = cards | concat: card
+            assign cards_found = cards_found | plus: 1
+          else
+            break
+          endif
+
+        endcase
+      endfor
+    elsif section_products != blank
+      # Products picked in the customizer
+      for product in section.settings.products
+
+        # Skip any feature products - They are for use on collection pages
+        assign product_type = product.type | downcase
+        if product_type contains "feature"
+          continue
+        endif
+
+        # Check for limit
+        if cards_found < max_cards_to_output
+          assign card = product | sort
+          assign cards = cards | concat: card
+          assign cards_found = cards_found | plus: 1
+        else
+          break
+        endif
+      endfor
+    endif
+  endif
+
+  # Cards fit on mobile
+  assign cards_fit_mobile = false
+  if cards.size <= columns_mobile
+    assign cards_fit_mobile = true
+  endif
+
+  # Cards fit on desktop
+  assign cards_fit_tablet = false
+  assign cards_size  = cards.size
+  # The feature card takes the space of one card
+  if cards_size <= columns_tablet
+    assign cards_fit_tablet = true
+  endif
+
+  # Cards fit on desktop
+  assign cards_fit_desktop = false
+  assign cards_size  = cards.size
+  # The feature card takes the space of one card
+  if cards_size <= columns_desktop
+    assign cards_fit_desktop = true
+  endif
+
+  if columns_tablet == blank
+    assign columns_tablet = columns_desktop
+  endif
+  if overflow_tablet == blank
+    assign overflow_tablet = overflow_desktop
+  endif
+
+  assign columns_desktop_adjusted = columns_desktop
+  # How much of the next card to show on desktop
+  case overflow_desktop
+  when 'quarter'
+    assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.25
+  when 'half'
+    assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.5
+  when 'three-quarter'
+    assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.75
+  endcase
+
+  assign columns_tablet_adjusted = columns_tablet
+  # How much of the next card to show on tablet
+  case overflow_tablet
+  when 'quarter'
+    assign columns_tablet_adjusted = columns_tablet_adjusted | plus: 0.25
+  when 'half'
+    assign columns_tablet_adjusted = columns_tablet_adjusted | plus: 0.5
+  when 'three-quarter'
+    assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.75
+  endcase
+
+  assign columns_mobile_adjusted = columns_mobile
+  # How much of the next card to show on mobile
+  case overflow_mobile
+  when 'quarter'
+    assign columns_mobile_adjusted = columns_mobile_adjusted | plus: 0.25
+  when 'half'
+    assign columns_mobile_adjusted = columns_mobile_adjusted | plus: 0.5
+  when 'three-quarter'
+    assign columns_desktop_adjusted = columns_desktop_adjusted | plus: 0.75
+  endcase
+
+  # feature_card_enabled
+  # max_cards_to_output
+  # cards
+  # cards_found
+  # card
+  # more_in_collection
+  # show_carousel
+  # full_width
+  # cards_fit_mobile
+  # cards_fit_desktop
+  # columns_desktop_adjusted
+  # overflow_desktop
+  # columns_mobile
+  # overflow_mobile
+  # hide_carousel
+
+-%}
+
+{%- style -%}
+
+  /* When not full width carousel calculates its width as just 100% of its container */
+  .section-{{ section.id }} {
+    --main-width: 100%;
+  }
+
+  .section-{{ section.id }} ul.slider{
+    display: flex;
+  }
+
+  {% if full_width or feature_card_enabled %}
+
+    /* Full width carousel is viewport width and has to calculate how much to pad from the left and right to match the page-width */
+    .section-{{ section.id }} {
+      --main-width: calc(100vw - var(--page-padding-mobile) *  2);
+    }
+    @media (min-width:750px) {
+      .section-{{ section.id }} {
+        --main-width: calc(100vw - var(--page-padding-mid) *  2);
+      }
+    }
+    @media (min-width:1200px) {
+      .section-{{ section.id }} {
+        --main-width: calc( 100vw - var(--page-padding-mid) *  2 );
+      }
+    }
+
+  {% endif %}
+
+  /* Mobile */
+  .section-{{ section.id }} {
+    --margin-left: var(--padding-sections-tablet);
+  }
+
+  .section-{{ section.id }} ul.slider li.grid__item {
+    width: 100%;
+    max-width: calc(( var(--main-width) - var(--grid-mobile-horizontal-spacing) * {{ columns_mobile | minus: 1 }} ) / {{ columns_mobile_adjusted }} );
+  }
+
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }} .slider-component--cards-fit-mobile ul.slider {
+      width: var(--main-width-fit);
+    }
+
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .slider-component--cards-fit-mobile ul.slider li.grid__item {
+      max-width: calc(( var(--main-width-fit) - var(--grid-mobile-horizontal-spacing) * {{ columns_mobile | minus: 1 }} ) / {{ columns_mobile }} );
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    /* Tablet */
+    .section-{{ section.id }} {
+      --margin-left: var(--padding-sections-tablet);
+    }
+
+    .section-{{ section.id }} ul.slider li.grid__item {
+      width: 100%;
+      max-width: calc(( var(--main-width) - var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }} ) / {{ columns_tablet_adjusted }} );
+    }
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .slider-component--cards-fit-tablet ul.slider {
+      width: var(--main-width-fit);
+    }
+
+    .section-{{ section.id }} .slider-component--cards-fit-tablet ul.slider li.grid__item {
+      max-width: calc(( var(--main-width-fit) - var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }} ) / {{ columns_tablet }} );
+    }
+
+    /* Feature card - grid column widths  */
+    .section-{{ section.id }} .carousel__feature-wrap {
+      display: grid;
+      grid-template-columns: calc(( var(--main-width) - (var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }})) / {{ columns_tablet_adjusted }}) 1fr;
+    }
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .carousel__feature-wrap.carousel__feature-wrap--cards-fit-tablet {
+      display: grid;
+      grid-template-columns: calc(( var(--main-width) - (var(--grid-desktop-horizontal-spacing) * {{ columns_tablet | minus: 1 }})) / {{ columns_tablet }}) 1fr;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    /* Desktop */
+    .section-{{ section.id }} {
+      --margin-left: var(--padding-sections-tablet);
+    }
+
+    .section-{{ section.id }} ul.slider li.grid__item {
+      width: 100%;
+      max-width: calc(( var(--main-width) - var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }} ) / {{ columns_desktop_adjusted }} );
+    }
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .slider-component--cards-fit-desktop ul.slider {
+      width: var(--main-width-fit);
+    }
+
+    .section-{{ section.id }} .slider-component--cards-fit-desktop ul.slider li.grid__item {
+      max-width: calc(( var(--main-width-fit) - var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }} ) / {{ columns_desktop }} );
+    }
+
+    /* Feature card - grid column widths  */
+    .section-{{ section.id }} .carousel__feature-wrap {
+      display: grid;
+      grid-template-columns: calc(( var(--main-width) - (var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }})) / {{ columns_desktop_adjusted }}) 1fr;
+    }
+    /* Cards fit - override fractional overflow */
+    .section-{{ section.id }} .carousel__feature-wrap.carousel__feature-wrap--cards-fit-desktop {
+      display: grid;
+      grid-template-columns: calc(( var(--main-width-fit) - (var(--grid-desktop-horizontal-spacing) * {{ columns_desktop | minus: 1 }})) / {{ columns_desktop }}) 1fr;
+    }
+  }
+{%- endstyle -%}
+<div class="carousel isolate section-{{ section.id }} {% if hide_carousel %}hidden{% endif %}"
+    style="
+      --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+      --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+      --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+      --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+      --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --main-width: calc(100% - var(--margin-left));
+      --main-width-fit: calc(100% - calc(var(--margin-left) * 2));
+    "
+  >
+  <div class="collection carousel__container">
+
+    <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width collection__title--desktop-slider">
+      <div class="collection__title__text">
+        {%- if section.settings.title != blank -%}
+          <h2 class="title">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section_description != blank or show_description and section_collection.description != empty -%}
+          <div class="collection__description">{%- if show_description -%}{{ section_collection.description }}{%- else -%}{{ section_description }}{% endif %}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if section_button_label != blank -%}
+        <a class="collection__title__button {{ section_button_class | default: 'button button--primary' }}{% unless top_button_mobile %} small-hide{% endunless %}"
+          href="{{ section_button_link | downcase }}"
+          aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section_collection.title }}"
+        >
+          <span>{{ section_button_label }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="slider-buttons-parent">
+      {% if feature_card_enabled %}
+      <div class="carousel__feature-wrap page-width {% if full_width %}slider-component-full-width{% endif %}
+        {% if cards_fit_desktop %} carousel__feature-wrap--cards-fit-desktop{% endif %}">
+        <div class="carousel__feature {% if feature_copy_color == 'light' %} slide--light-text{% endif %}">
+          {%- render 'ua_carousel-feature',
+            columns_desktop: columns_desktop,
+            columns_mobile: columns_mobile,
+            feature_image: feature_image,
+            feature_heading: feature_heading,
+            feature_url: feature_url
+            -%}
+        </div>
+      {% endif %}
+
+      {%- if section_type == 'carousel' %}
+        <slider-component data-reset_scroll="true"
+                          id="Slider-parent-{{ section.id }}"
+                          class="{% if full_width %}slider-component-full-width{% else %}page-width{% endif %}
+                                {% if cards_fit_desktop %}slider-component--cards-fit-desktop{% endif %}
+                                 {% if cards_fit_tablet %}slider-component--cards-fit-tablet{% endif %}
+                                {% if cards_fit_mobile %}slider-component--cards-fit-mobile{% endif %}">
+
+          <ul id="Slider-{{ section.id }}"
+              class="slider grid product-grid contains-card contains-card--product
+                    {% if settings.card_style == 'standard' %} contains-card--standard{% endif %}
+                    slider slider--desktop slider--tablet" role="list" aria-label="{{ 'general.slider.name' | t }}">
+            {%- for card in cards limit: max_cards_to_output -%}
+
+              {%- case card.type -%}
+                {%- when 'article' -%}
+                  {%- assign card_type = article -%}
+                  <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item
+                {%- when 'product_block' -%}
+                  <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide {% if block.settings.copy_color == 'light' %} slide--light-text{% endif %}">
+                    {%- render 'card-product',
+                      card_product: card.settings.product,
+                      media_aspect_ratio: settings.product_card_image_ratio,
+                      show_secondary_image: show_secondary_image,
+                      show_vendor: false,
+                      show_rating: false,
+                      show_quick_add: enable_quick_add,
+                      section_id: section.id
+                    -%}
+                  </li>
+
+                {%- when 'content_block' -%}
+                  <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide{% if card.settings.copy_color == 'light' %} slide--light-text{% endif %} carousel__image-slide {% if card.settings.image == blank %} carousel--no-image{% endif %}">
+                    {%- render 'ua_carousel-image-slide' block: card -%}
+                  </li>
+
+                {%- when 'category' -%}
+                  <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide{% if card.settings.copy_color == 'light' %} slide--light-text{% endif %} carousel__image-slide {% if card.settings.image == blank %} carousel--no-image{% endif %}">
+                    {%- render 'ua_carousel-category-slide' block: card -%}
+                  </li>
+
+                {%- else -%}
+                  {%- if card_type == 'article' -%}
+                    <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide">
+                      {% render 'article-card', card_article: card, date_bottom: true %}
+                    </li>
+                  {%- else -%}
+                    <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide">
+                      {% render 'card-product',
+                        card_product: card,
+                        media_aspect_ratio: settings.product_card_image_ratio,
+                        show_secondary_image: show_secondary_image,
+                        show_vendor: false,
+                        show_rating: false,
+                        show_quick_add: enable_quick_add,
+                        section_id: section.id
+                      %}
+                    </li>
+                  {%- endif -%}
+              {%- endcase -%}
+
+            {%- endfor -%}
+          </ul>
+
+          <slideshow-indicators data-target-el="#Slider-parent-{{ section.id }}" class="slider-buttons" style="--slider-buttons-color: rgb(var(--color-foreground));">
+            <button type="button" class="slider-button slider-button--prev slide-nav" name="previous" aria-label="{{ 'general.slider.previous_slide' | t }}" aria-controls="Slider-{{ section.id }}">
+              {% render 'icon-chevron-left' class: 'medium-hide large-up-hide' %}
+              {% render 'icon-arrow-left' class: 'small-hide' %}
+              <span class="small-hide">{{ 'general.slider.previous_slide' | t }}</span>
+            </button>
+
+            <ul>
+              {%- for card in cards limit: max_cards_to_output -%}
+                {%- liquid
+                  echo '<li>'
+                    echo '<button class="pdp-media-indicators__button" type="button" aria-label="View slide ' | append: forloop.index0 | append: ' in list.">'
+                      echo '<span class="visually-hidden">View slide ' | append: forloop.index | append: ' in list.</span>'
+                    echo '</button>'
+                  echo '</li>'
+                -%}
+              {%- endfor -%}
+            </ul>
+
+            <button type="button" class="slider-button slider-button--next slide-nav" name="next" aria-label="{{ 'general.slider.next_slide' | t }}" aria-controls="Slider-{{ section.id }}">
+              <span class="small-hide">{{ 'general.slider.next_slide' | t }}</span>
+              {% render 'icon-arrow-right' class: 'small-hide' %}
+              {% render 'icon-chevron-right' class: 'medium-hide large-up-hide' %}
+            </button>
+          </slideshow-indicators>
+
+        </slider-component>
+      {%- endif %}
+
+      {% if feature_card_enabled %}
+      </div>
+      {% endif %}
+    </div>
+
+    {%- if section_button_label != blank and top_button_mobile != true -%}
+      <div class="center medium-hide large-up-hide">
+        <a class="carousel__bottom-button {{ section_button_class | default: 'button button--primary' }}"
+          href="{{ section_button_link }}"
+          aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section_collection.title }}"
+        >
+          <span>{{ section_button_label }}</span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.returns-and-refunds.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_x7zJP": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_zxb3G": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>If you don't love your Woolroom products when they arrive with you then you can send it back hassle-free for an exchange or refund following the steps below. If you don't find it to be the purest, coziest and most beautiful item in your home - simply send it back. We are so confident that it will be perfect, that we offer a 30, 60 and 100 night sleep trial on selected products. Returns for online purchases are processed within 14 days of receipt at our returns center however this is usually much quicker.</p><p><a href=\"https://www.thewoolroom.com/us/us-sleep-guarantees/\" target=\"_blank\"><strong>Discover our sleep trials here &gt;</strong></a></p><p><strong>How To Return or Exchange an Order</strong></p><p>For all returns (Excluding Hawaii and Alaska), we offer a returns service via FedEx, USPS, UPS, Canada Post or Load Up (Mattresses only). Please take note of the return or exchange procedure below and how you will obtain your return label:</p><p></p><p>1) Click <a href=\"https://the-woolroom.myshopify.com/apps/redo/returns-portal/login\">here </a>to start your return or exchange. This will need to be done within the designated return window of 14 days for individual products (excludes items eligible for a sleep trial where applicable), 60 nights on our bedding bundles and 100 nights on our mattresses/toppers. Please note that used items cannot be returned unless they are eligible for the 30, 60 and 100 night sleep trials or if found to be faulty.<br/><br/><br/><br/>2) If you purchased checkout+ return protection, you will be provided a free return shipping label once your return or exchange is approved. If you decided to opt-out of the return protection, you will be responsible for returning items to our returns center at your expense. You can obtain a paid for label through the link above.<br/><br/><br/><br/>3) Your return label will be sent via email in a PDF format for you to print off and attach to the outside of the box. This will take place within 2 working days once your return or exchange has been approved. <br/><br/><br/><br/>4) Once we receive confirmation of the return a refund will then take place back into the account that it was paid with. This will be processed within 14 days of receipt at our returns center, however this is usually processed much quicker. We recommend when dropping off the parcel(s) to obtain a tracking receipt to speed up the process of the return.</p><p>5) If an exchange is chosen then you will receive the instructions for this service via email.</p><p><strong>Return Terms and Conditions</strong></p><p>1.1<br/><br/>Orders may be cancelled at any time prior to processing at our distribution center with the exception of mattresses and toppers. These cannot be cancelled at any point after ordering.<br/><br/><br/><br/>PLEASE NOTE: Orders cannot be cancelled after processing and any orders that are shipped where failed delivery takes place or if there is a refusal of the items then a charge of 50% will be incurred to return the goods back to us as the sender. This will be taken from the credit of the order.<br/><br/><br/><br/>1.2<br/><br/>If you are not entirely satisfied with your purchase, you may return your order within 14 days of receipt, starting on the day the goods were received. We will be happy to offer you an exchange or refund, provided that the goods are returned complete, in original unused condition (except for products eligible for 30, 60 and 100 Night Sleep Trials) and in their original packaging. Please follow the steps above highlighting this return process. We recommend that you obtain proof of postage when returning goods, as we cannot accept responsibility for goods lost in transit. All returns whether used or unused must be returned with the product securely packaged in the original box with all bags and tags present. Failure to do so may result in a refusal of your return.<br/><br/><br/><br/>Please note: Mattresses and Toppers cannot be returned under the 100 Night Sleep Trial without the purchase and use of a Deluxe or Organic Washable Wool Mattress Protector. If a return is required for either of these two items then you will be responsible for shipping the item back to our facility within 7 days of receipt, and there will be a 50% restocking fee taken from the refund. The item must be unused, in the original packaging and not damaged in any way. Failure to meet this criteria will result in the item being refused on delivery.<br/><br/><br/><br/>1.3<br/><br/>If you have opened any boxes to examine the goods this must have been done without damaging the packaging in any way, as the packaging is specifically designed for the goods and is deemed to be part of the goods. We reserve the right to refuse all returns which fall outside of these requirements.<br/><br/><br/><br/>1.4<br/><br/>For all returns (Excluding Hawaii and Alaska), we offer a returns service via FedEx, USPS, Canada Post or Load Up (Mattresses only). Please take note of the return procedure above and how you will obtain your return shipping label. <br/><br/><br/><br/>1.5<br/><br/>If you return the whole order, where the goods are not faulty, we will not refund the shipping charge or any additional charges as this part of our service to you has been completed.<br/><br/><br/><br/>1.6<br/><br/>Faulty goods returned to us will be refunded in full, including:<br/><br/><br/><br/>1.6.1<br/><br/>A refund of the shipping charges for sending the goods to you; and<br/><br/><br/><br/>1.6.2<br/><br/>The cost incurred by you in returning the goods to us. For this we will require a receipt of postage. <br/><br/><br/><br/>1.7<br/><br/>For reasons of health, safety and hygiene, we are unable to refund or replace any of our goods (except for products eligible for 30 and 60 Night Sleep Trials) which are intended to be used in contact with skin, which have been returned in a used condition, including but not limited to, removed from their original packaging, stained, covered with human hair or animal hair, smell of perfume or any other odour, different box, or missing or damaged internal packaging. This provision does not affect your statutory rights or apply to goods that are faulty. Returns under our sleep trials are still required to be returned in an acceptable state with no damage to the product, box or packaging.<br/><br/><br/><br/>1.8<br/><br/>Please take care to read goods care information labels, as we will not give a refund for, or exchange, goods that have been damaged when cleaning, ironing or in the wash.<br/><br/><br/><br/>1.9<br/><br/>We offer an exchange service. If you have ordered the incorrect item(s) or wish to change your item(s) then you will be required to re-order the new item(s) through the returns portal above. You will then need to follow the return instructions above to return your item(s) for an exchange.<br/><br/><br/><br/>1.10<br/><br/>To cancel a contract, you must inform us within the seven-day period, of your decision to cancel, and include your order reference. Such cancellation must be either:<br/><br/><br/><br/>1.10.1<br/><br/>in writing to:<br/><br/>woolroom Inc, 251 Little Falls Drive, Wilmington, DE, 19808; or<br/><br/><br/><br/>1.10.2<br/><br/>by email to:customercare@thewoolroom.com<br/><br/><br/><br/>1.11<br/><br/>If you cancel your order in accordance with this section, your payment for the order will be refunded in full within 14 days.<br/><br/><br/><br/>1.12<br/><br/>This provision does not affect your statutory rights.<br/><br/><br/><br/></p><p> </p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_zxb3G"
+      ],
+      "name": "US Redo"
+    },
+    "rich_text_ERrxW": {
+      "type": "rich-text",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_K987N": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>If you don't love your Woolroom products when they arrive with you then you can send it back for free following the steps below. If you don't find it to be the purest, coziest and most beautiful item in your home - simply send it back. We are so confident that it will be perfect, that we offer a 30, 60 and 100 night sleep trial on selected products. Returns for online purchases are processed within 30 days of receipt at our returns center however this is usually much quicker.</p><p><a href=\"https://web.archive.org/web/20250815150917/https://www.thewoolroom.com/us/us-sleep-guarantees/\" target=\"_blank\"><span style=\"text-decoration:underline\"><strong>Discover our sleep trials here &gt;</strong></span></a></p><h2>How To Return an Order</h2><p>For all returns (Excluding Hawaii and Alaska), we offer a free returns service via FedEx, Canada Post or Load Up (Mattresses only). Please take note of the return procedure below and how you will obtain your free returns label:<br/><br/>1) You will need to contact our customer service team via email to customercare@thewoolroom.comto notify of the return, the order number and the reason for returning the item(s). This will need to be done within the designated return window of 14 days for individual products (excludes items elgible for a sleep trial where applicable), 60 nights on our bedding sets and 100 nights on our mattresses/toppers. Please note that used items cannot be returned unless they are eligible for the 30, 60 and 100 night sleep trials or if found to be faulty.<br/><br/>2) Our customer care team will then send you an editable PDF returns form to complete with the relevant order details. This will need to be completed and emailed back tocustomercare@thewoolroom.combefore step 3 takes place.<br/><br/>3) Our customer care team will then generate a free returns label with FedEx or Canada Post which will then be sent via email in a PDF format for you to print off and attach to the box.<br/><br/>4) Once we receive confirmation of the return a refund will then take place back into the account that it was paid with. This will be processed within 30 days of receipt at our returns center however is usually processed much quicker. We recommend when dropping off the parcel(s) to obtain a tracking receipt to speed up the process of the return.<br/></p><h2>Return Terms and Conditions</h2><p>1.1<br/>Orders may be cancelled at any time prior to processing at our distribution center with the exception of mattresses and toppers. These cannot be cancelled at any point after ordering.<br/><br/>PLEASE NOTE: Orders cannot be cancelled after processing and any orders that are shipped where failed delivery takes place or if there is a refusal of the items then a charge of 50% will be incurred to return the goods back to us as the sender. This will be taken from the credit of the order.<br/><br/>1.2<br/>If you are not entirely satisfied with your purchase, you may return your order for free within 14 days of receipt, starting on the day the goods were received. We will be happy to offer you an exchange or refund, provided that the goods are returned complete, in original unused condition (except for products eligible for 30, 60 and 100 Night Sleep Trials) and in their original packaging. Please follow the steps above highlighting this return process. We recommend that you obtain proof of postage when returning goods, as we cannot accept responsibility for goods lost in transit. All returns whether used or unused must be returned with the product securely packaged in the original box with all bags and tags present. Failure to do so may result in a refusal of your return.<br/><br/>Please note: Mattresses and Toppers cannot be returned under the 100 Night Sleep Trial without the purchase of a Deluxe or Organic Washable Wool Mattress Protector. If a return is required for either of these two items then you will be responsible for shipping the item back to our facility within 7 days of receipt, and there will be a 50% restocking fee taken from the refund. The item must be unused, in the original packaging and not damaged in any way. Failure to meet this criteria will result in the item being refused on delivery.<br/><br/>1.3<br/>If you have opened any boxes to examine the goods this must have been done without damaging the packaging in any way, as the packaging is specifically designed for the goods and is deemed to be part of the goods. We reserve the right to refuse all returns which fall outside of these requirements.<br/><br/>1.4<br/>For all returns within the mainland United States, we offer a free returns service via FedEx, Canada Post or LoadUp (mattresses only). Returns from Alaska, Hawaii, or any other non-mainland U.S. region are excluded from this free returns service and may be subject to additional charges. Please take note of the return procedure above and how you will obtain your free return shipping label. Mattresses or Toppers that are not part of the 100 night trial are not covered under our free return policy.<br/><br/>1.5<br/>If you return the whole order, where the goods are not faulty, we will not refund the shipping charge or any additional charges as this part of our service to you has been completed.<br/><br/>1.6<br/>Faulty goods returned to us will be refunded in full, including:<br/><br/>1.6.1<br/>A refund of the shipping charges for sending the goods to you; and<br/><br/>1.6.2<br/>The cost incurred by you in returning the goods to us. For this we will require a receipt of postage. We will send you a free returns shipping label for this to take place so there should be no need to send them back via your own method.<br/><br/>1.7<br/>For reasons of health, safety and hygiene, we are unable to refund or replace any of our goods (except for products eligible for 30 and 60 Night Sleep Trials) which are intended to be used in contact with skin, which have been returned in a used condition, including but not limited to, removed from their original packaging, stained, covered with human hair or animal hair, smell of perfume or any other odour, different box, or missing or damaged internal packaging. This provision does not affect your statutory rights or apply to goods that are faulty. Returns under our sleep trials are still required to be returned in an acceptable state with no damage to the product, box or packaging.<br/><br/>1.8<br/>Please take care to read goods care information labels, as we will not give a refund for, or exchange, goods that have been damaged when cleaning, ironing or in the wash.<br/><br/>1.9<br/>We do not offer an exchange service. If you have ordered the incorrect item(s) or wish to change your item(s) then you will be required to re-order the new item(s) online. You will then need to follow the return instructions above to return your item(s) for a refund.<br/><br/>1.10<br/>To cancel a contract, you must inform us within the seven-day period, of your decision to cancel, and include your order reference. Such cancellation must be either:<br/><br/>1.10.1<br/>in writing to:<br/>woolroom Inc, 251 Little Falls Drive, Wilmington, DE, 19808; or<br/><br/>1.10.2<br/>by email to:customercare@thewoolroom.com<br/><br/>1.11<br/>If you cancel your order in accordance with this section, your payment for the order will be refunded in full within 30 days.<br/><br/>1.12<br/>This provision does not affect your statutory rights.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_K987N"
+      ],
+      "name": "US and CA no Redo"
+    },
+    "rich_text_aLYqif": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_6jEj9U": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_jdXe7",
+    "rich_text_aLYqif",
+    "rich_text_6jEj9U",
+    "rich_text_x7zJP",
+    "rich_text_ERrxW"
+  ]
+}

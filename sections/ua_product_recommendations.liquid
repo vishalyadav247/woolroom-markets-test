@@ -1,0 +1,210 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'component-card.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-price.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'ua_carousel.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'ua_carousel.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-slider.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-slider.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'template-collection.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'slideshow.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'slideshow.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% else %}
+  <link
+    href="{{ 'component-card.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-price.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'ua_carousel.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'ua_carousel.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-slider.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-slider.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'template-collection.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'template-collection.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'slideshow.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'slideshow.css' | asset_url }}"></noscript>
+{% endif %}
+
+{% render 'ua_carousel_recommendations',
+  section_type: 'carousel',
+  full_width: true,
+  columns_desktop: 3,
+  overflow_desktop: 'half',
+  columns_tablet: 2,
+  overflow_tablet: 'quarter',
+  columns_mobile: 1,
+  overflow_mobile: 'quarter',
+  show_secondary_image: false,
+  enable_quick_add: settings.enable_quick_add,
+  show_view_all: false,
+  products_to_show: section.settings.products_to_show,
+  section_description: section.settings.description,
+  recommended_collection: section.settings.recommended_collection
+%}
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "tag": "section",
+  "class": "section section--carousel  section--product-carousel section--recommended-carousel",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Margins"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "header",
+      "content": "Copy"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FBFAF8"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Foreground Color",
+      "default": "#3f3f3f"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Product recommendations",
+      "label": "t:sections.carousel.settings.title.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_title",
+      "label": "Hide custom title",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.carousel.settings.description.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recommended_tab",
+      "label": "t:sections.carousel.settings.show_recommended_tab.label",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "recommended_collection",
+      "label": "Recomendations Collection",
+      "info": "Overrides the default recommendations"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recent_tab",
+      "label": "t:sections.carousel.settings.show_recent_tab.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8,
+      "label": "t:sections.carousel.settings.products_to_show.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Recommendations",
+      "category": "Carousels"
+    }
+  ]
+}
+{% endschema %}

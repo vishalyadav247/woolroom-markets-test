@@ -1,0 +1,518 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/Mattress-Tips-hero-desktop.jpg",
+        "image_mobile": "shopify://shop_images/Mattress-Tips-hero-desktop.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_XUdi4r": {
+      "type": "rich-text",
+      "blocks": {
+        "content_x7eEUH": {
+          "type": "content",
+          "name": "US",
+          "disabled": true,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We spend a third of our lifetime sleeping – so why settle for anything less than perfect? If you’re wondering where to buy bedding, our wool bedding buying guides will help you find everything you need for a healthy, happy sleep; from the mattress and comforter to the pillows and mattress topper.<br/></p><p>Whether you need some advice about duvet weight or you’re a bit stuck on what qualities to look for in your mattress, you can make the most of your lie in with our collection of bedding buying guides. Covering allergies, heat control and sustainability – as well as useful sizing guides – your great night’s sleep starts here, with Woolroom.</p>"
+          }
+        },
+        "content_aLxMXc": {
+          "type": "content",
+          "name": "UK",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We spend a third of our lifetime sleeping – so why settle for anything less than perfect? If you’re wondering where to buy bedding, our wool bedding buying guides will help you find everything you need for a healthy, happy sleep; from the mattress and duvet to the pillows and mattress topper.<br/></p><p>Whether you need some advice about duvet weight or you’re a bit stuck on what qualities to look for in your mattress, you can make the most of your lie in with our collection of bedding buying guides. Covering allergies, heat control and sustainability – as well as useful sizing guides – your great night’s sleep starts here, with Woolroom.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_x7eEUH",
+        "content_aLxMXc"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "split_media_content_GaVPnb": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_CLXiK3": {
+          "type": "title",
+          "name": "Duvet Buying Guide",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Duvet Buying Guide",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_CqF96j": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Wondering how to choose a Duvet? Have a look at our comforter buying guide for advice on everything from luxury comforters to washable organic comforters.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_XPamUc": {
+          "type": "button",
+          "settings": {
+            "button_text": "Read Duvet Buying Guide",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/duvet-buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_CLXiK3",
+        "text_CqF96j",
+        "button_XPamUc"
+      ],
+      "name": "Duvet Buying Guide",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 20,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 20,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/comforter-buying-guide-us-SB.jpg",
+        "image_desktop": "shopify://shop_images/comforter-buying-guide-us-SB.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_bMNxfk": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_EzhT3m": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Pillow Buying Guide",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_AfXKnM": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Searching for new pillows? Our pillow buying guide will help to point you in the right direction, offering advice on the different types of pillows available at Woolroom, from Classic and Deluxe to Organic Washable. or even our latex options.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_9Rk8YX": {
+          "type": "button",
+          "settings": {
+            "button_text": "Read Pillow Buying Guide",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/pillow-buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_EzhT3m",
+        "text_AfXKnM",
+        "button_9Rk8YX"
+      ],
+      "name": "Pillow Buying Guide",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 20,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 20,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/pillow-buying-us-SB.jpg",
+        "image_desktop": "shopify://shop_images/pillow-buying-us-SB.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_4WKaUP": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_dVHicx": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Mattress Protectors Buying Guide",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_K3xmcU": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Investing in a mattress protector is the perfect way to complement your bedding, giving you an enhanced sleeping experience. Need advice on how a protector could help you? Find answers to your questions with our mattress protector buying guide.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_epnjAJ": {
+          "type": "button",
+          "settings": {
+            "button_text": "Read Protector Buying Guide",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/mattress-protectors-buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_dVHicx",
+        "text_K3xmcU",
+        "button_epnjAJ"
+      ],
+      "name": "Mattress Protector & Toppers Buying Guides",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 20,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 20,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/pads-buying-guide-us.jpg",
+        "image_desktop": "shopify://shop_images/pads-buying-guide-us.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_EetgBU": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_EXJDzM": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Mattress Toppers Buying Guide",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_Uw8bPG": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Whether you want extra softness, better support, or cooler nights, a quality topper can transform how your bed feels—without replacing your mattress. Explore our mattress topper buying guide to find the perfect match for your comfort needs and sleep style.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_bDUz4T": {
+          "type": "button",
+          "settings": {
+            "button_text": "Read Topper Buying Guide",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/mattress-toppers-buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_EXJDzM",
+        "text_Uw8bPG",
+        "button_bDUz4T"
+      ],
+      "name": "Mattress Protector & Toppers Buying Guides",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 20,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 20,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/topper-depth.jpg",
+        "image_desktop": "shopify://shop_images/topper-depth.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_bEPWWp": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_VWxGTR": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Mattress Buying Guide",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_bmrtHL": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Looking to buy a new mattress? Don't know which option to go for? Find out everything you need to know in our guide, from filling and comfort levels to sizes and materials.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_WPCecb": {
+          "type": "button",
+          "settings": {
+            "button_text": "Read Mattress Buying Guide",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/mattress-buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_VWxGTR",
+        "text_bmrtHL",
+        "button_WPCecb"
+      ],
+      "name": "Mattress Buying Guide",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 20,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 20,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/mattress-buying-guide-CB-US.jpg",
+        "image_desktop": "shopify://shop_images/mattress-buying-guide-CB-US.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "split_media_content_ak8x9n": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_3pcQTF": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Bedding Bundle Buying Guide",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_9XMpYY": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Why choose between a pillow, comforter or protector, pad or topper when you can have it all?All of our wool bedding bundles include a unique range of bedding that you can tailor to your own sleeping habits and lifestyle preferences. Discover soothing, sleep-enhancing benefits with our natural bedding bundles.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_zBRTGJ": {
+          "type": "button",
+          "settings": {
+            "button_text": "Read Bundles Buying Guide",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/bedding-bundles-buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_3pcQTF",
+        "text_9XMpYY",
+        "button_zBRTGJ"
+      ],
+      "name": "Bedding Bundle Buying Guide",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 20,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Bedding-bundle-SB.jpg",
+        "image_desktop": "shopify://shop_images/Bedding-bundle-SB.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_NJhTrL": {
+      "type": "rich-text",
+      "blocks": {
+        "content_fkqtqf": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Where to Buy Bedding</h2><p>When it comes to finding the right bedding, research is key. After all, you’ll want to make sure you’re investing in good-quality bedding that makes a difference to your sleep.</p><p>Everyone has their own unique relationship with sleep. Some people are hot sleepers, while others tend to feel a chill at night. Some prefer a firm, durable sleep environment, and some are more inclined to choose beautifully soft bedding that gives them a warm hug. The trick to finding the perfect bedding is to find out what works for you.</p><p>Of course, when you’re trying to create your ideal sleeping conditions, you’ll want to know where to buy bedding sets that truly enhance your sleep. Luckily, there is a fiber that’s 100% natural, sustainable, controls your body heat and offers a host of unbeatable benefits. And that fiber is wool!</p><p>Not only is it a scientific fact that wool delivers 25% more stage regenerative sleep, but there are plenty of other things that this wonderful material does to give you the best sleep environment possible:</p><p><strong>Temperature control</strong></p><p>Wool naturally helps to regulate temperature. If it’s cool, you’ll feel warm and if it’s warm, you’ll feel cool. This simple but life-changing benefit keeps sheep stay happy in the field, and keeps you happy while you sleep.</p><p><strong>Moisture managing</strong></p><p>Not only does wool keep you at the optimal temperature, but it actually draws moisture away from your body, preventing that clammy feeling that is oh so familiar to a person who suffers from night sweats or hot flashes.</p><p><strong>Completely sustainable</strong></p><p>Our drive to work with environmentally friendly materials is always at the forefront of our minds. As wool is a renewable, sustainable and biodegradable fiber, choosing wool bedding is a step in the right direction towards a healthier planet.</p><p>A material can only be truly biodegradable if it has the right chemical structure to allow it to break down easily. Wool has an amazing ability to naturally biodegrade over time, decomposing into soil in just a matter of months. This in turn releases nutrients back into the earth, and keeps our mattresses far away from the landfill crisis.</p><p><strong>Hypoallergenic</strong></p><p>Because of this ability to wick moisture and humidity away into the atmosphere, wool bedding creates an ideal sleep environment where dust mites and mold simply can’t survive – making wool bedding an ideal choice for asthma sufferers and those who are prone to feeling stuffy and wheezy at night.</p><p><strong>Better bed sharing</strong></p><p>Thanks to its thermoregulating properties, wool bedding can create a little microclimate around you as you sleep. This means you’ll be able to comfortably sleep under the same comforter as your partner, even if you tend to sleep at different temperatures.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_fkqtqf"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_XUdi4r",
+    "split_media_content_GaVPnb",
+    "split_media_content_bMNxfk",
+    "split_media_content_4WKaUP",
+    "split_media_content_EetgBU",
+    "split_media_content_bEPWWp",
+    "split_media_content_ak8x9n",
+    "rich_text_NJhTrL"
+  ]
+}

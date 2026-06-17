@@ -1,0 +1,440 @@
+{% comment %}theme-check-disable UndefinedObject{% endcomment %}
+
+<link
+  href="{{ 'section-footer.css' | asset_url }}"
+  rel="preload"
+  as="style"
+  onload="this.rel='stylesheet'"
+  fetchpriority="low"
+>
+<noscript><link rel="stylesheet" href="{{ 'section-footer.css' | asset_url }}"></noscript>
+
+<link
+  href="{{ 'component-accordion.css' | asset_url }}"
+  rel="preload"
+  as="style"
+  onload="this.rel='stylesheet'"
+  fetchpriority="low"
+>
+<noscript><link rel="stylesheet" href="{{ 'component-accordion.css' | asset_url }}"></noscript>
+
+<link
+  href="{{ 'collapsible-content.css' | asset_url }}"
+  rel="preload"
+  as="style"
+  onload="this.rel='stylesheet'"
+  fetchpriority="low"
+>
+<noscript><link rel="stylesheet" href="{{ 'collapsible-content.css' | asset_url }}"></noscript>
+
+<link
+  href="{{ 'component-newsletter.css' | asset_url }}"
+  rel="preload"
+  as="style"
+  onload="this.rel='stylesheet'"
+  fetchpriority="low"
+>
+<noscript><link rel="stylesheet" href="{{ 'component-newsletter.css' | asset_url }}"></noscript>
+
+<link
+  href="{{ 'component-list-menu.css' | asset_url }}"
+  rel="preload"
+  as="style"
+  onload="this.rel='stylesheet'"
+  fetchpriority="low"
+>
+<noscript><link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}"></noscript>
+
+<link
+  href="{{ 'component-list-payment.css' | asset_url }}"
+  rel="preload"
+  as="style"
+  onload="this.rel='stylesheet'"
+  fetchpriority="low"
+>
+<noscript><link rel="stylesheet" href="{{ 'component-list-payment.css' | asset_url }}"></noscript>
+
+<link
+  href="{{ 'component-list-social.css' | asset_url }}"
+  rel="preload"
+  as="style"
+  onload="this.rel='stylesheet'"
+  fetchpriority="low"
+>
+<noscript><link rel="stylesheet" href="{{ 'component-list-social.css' | asset_url }}"></noscript>
+
+{%- if section.settings.enable_country_selector or section.settings.enable_language_selector -%}
+  <link
+    href="{{ 'component-localization-form.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-localization-form.css' | asset_url }}"></noscript>
+{%- endif -%}
+
+<style>
+  .footer {
+    background-color: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+  }
+
+  .footer .shop-logo path {
+    fill: {{ section.settings.text_color }};
+  }
+</style>
+
+{%- assign link_list_count = 0 -%}
+
+<footer
+  class="footer"
+  style="
+    --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+  "
+>
+  <div class="footer__content-top">
+    <div class="footer__blocks-wrapper grid grid--1-col grid--tablet-2-col">
+      <div class="footer-block grid__item">
+        {%- render 'ua_logo', class: 'footer__logo' -%}
+
+        {%- if section.settings.content != blank -%}
+          <div class="footer__text-content">
+            <div class="rte">
+              {{ section.settings.content }}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.additional_logo != blank -%}
+          <div class="footer__additional-logo small-hide">
+            <img
+              src="{{ section.settings.additional_logo | img_url: '' }}"
+              alt="{{ section.settings.additional_logo.alt | escape }}"
+              height="100"
+              width="auto"
+              loading="lazy"
+            >
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div
+        class="grid grid--1-col grid--desktop-3-col grid__item footer-block--menu {% if link_list_count == 1 %} footer-block--menu__first{% endif %}{% if block.settings.menu_style == "accordion" or block.settings.menu_style == "accordion_mobile" %} footer-block--menu-accordion {% if block.settings.remove_top_margin_mobile == true %} footer-block--menu-accordion-touch-mt0 {% endif %} {% if block.settings.remove_bottom_margin_mobile == true %} footer-block--menu-accordion-touch-mb0 {% endif %}{% endif %}"
+        {{ block.shopify_attributes }}
+      >
+        {%- for link in section.settings.menu.links -%}
+          {% liquid
+            assign link_list_count = link_list_count | plus: 1
+          %}
+          {%- if link.links.size > 0 -%}
+            {% render 'ua_collapsible-menu-content',
+              menu_style: 'accordion_mobile',
+              show_content: false,
+              title: link.title,
+              hide_header: false,
+              menu_linklist: link.links,
+              additional_classes: 'grid__item',
+              animated_underline: true,
+              icon_type: 'chevron'
+            %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.additional_logo != blank -%}
+        <div class="footer__additional-logo medium-hide large-up-hide">
+          <img
+            src="{{ section.settings.additional_logo | img_url: '' }}"
+            alt="{{ section.settings.additional_logo.alt | escape }}"
+            height="100"
+            width="auto"
+            loading="lazy"
+          >
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="footer__content-bottom">
+    <div class="footer__content-bottom__wrapper">
+      {%- liquid
+        assign has_social_icons = true
+        if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
+          assign has_social_icons = false
+        endif
+
+        if section.settings.show_social_icons and has_social_icons
+          render 'social-icons', socials_alignment_desktop: block.settings.socials_alignment_desktop, socials_alignment_touch: block.settings.socials_alignment_touch
+        endif
+      -%}
+
+      <div class="footer__copyright caption">
+        <small class="copyright__content animated--underline"
+          >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
+        </small>
+
+        {%- if section.settings.additional_menu.links -%}
+          <ul class="policies list-unstyled">
+            {%- for link in section.settings.additional_menu.links -%}
+              {% assign link_title_dc = link.title | downcase %}
+              {% if link_title_dc contains '| cookies_button' %}
+                <li>
+                  <small class="copyright__content">
+                    <p style="cursor: pointer; margin: 0;" class="animated--underline" onClick="Cookiebot.renew();">
+                      {{- link.title | split: '|' | first -}}
+                    </p>
+                  </small>
+                </li>
+              {% else %}
+                <li>
+                  <small class="copyright__content">
+                    <a class="animated--underline" href="{{ link.url }}">{{ link.title }}</a>
+                  </small>
+                </li>
+              {% endif %}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="footer-block__details-content rte {% if block.settings.text_alignment_desktop %} desktop-{{ block.settings.text_alignment_desktop }}{% endif %} {% if block.settings.text_alignment_mobile %} mobile-{{ block.settings.text_alignment_mobile }}{% endif %}">
+        {{ block.settings.subtext }}
+      </div>
+    </div>
+
+    <div class="footer__content-bottom__wrapper">
+      {%- if section.settings.show_payment_icons -%}
+        <div class="footer__payment-icons">
+          <ul class="payment-icons list-unstyled">
+            {% for type in shop.enabled_payment_types %}
+              <li class="payment-icon">
+                {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      <div class="footer__localization">
+        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+          <localization-form>
+            {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
+              <div class="no-js-hidden">
+                <p class="visually-hidden" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</p>
+                {%- render 'country-localization', localPosition: 'FooterCountry', show_flag: true -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        {% endif %}
+
+        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+          <localization-form>
+            {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
+              <div class="no-js-hidden">
+                <p class="visually-hidden" id="FooterLanguageLabel">{{ 'localization.language_label' | t }}</p>
+                {%- render 'language-localization',
+                  localPosition: 'FooterLanguage',
+                  show_flag: false,
+                  iso_names: true
+                -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    {%- comment -%} Set mobile only accordions to be open from desktop so content is visible {%- endcomment -%}
+    function showMobileOnlyAccordionsContent() {
+      const detailDiv = document.querySelectorAll("details.accordion--mobile-only");
+      detailDiv.forEach((el) => {
+        el.setAttribute("open","");
+      })
+    }
+
+    {%- comment -%} On resize check if window is desktop and open up all mobile only accordions{%- endcomment -%}
+    window.addEventListener("resize", (e) => {
+      const windowWidth = window.innerWidth;
+      if (windowWidth >= 990) {
+        showMobileOnlyAccordionsContent();
+      }
+    });
+
+    {%- comment -%} On load check if window is desktop size and open up all mobile only accordions{%- endcomment -%}
+    if (window.innerWidth >= 990) {
+      showMobileOnlyAccordionsContent();
+    }
+  })
+</script>
+
+{%- if section.settings.enable_country_selector or section.settings.enable_language_selector -%}
+  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if request.page_type == 'index' -%}
+  {% capture url_with_locale %}{{ shop.url }}{% unless localization.language.root_url == "/" %}{{ localization.language.root_url }}{% endunless %}{% endcapture %}
+
+  {%- assign country_name = localization.country.name -%}
+  {% case country_name %}
+    {% when "Canada" %}
+      {%- assign addr_street = settings.ca_address_street -%}
+      {%- assign addr_city = settings.ca_address_city -%}
+      {%- assign addr_county = settings.ca_address_county -%}
+      {%- assign addr_postcode = settings.ca_address_postcode -%}
+      {%- assign addr_country = "CA" -%}
+    {% when "United States" %}
+      {%- assign addr_street = settings.us_address_street -%}
+      {%- assign addr_city = settings.us_address_city -%}
+      {%- assign addr_county = settings.us_address_county -%}
+      {%- assign addr_postcode = settings.us_address_postcode -%}
+      {%- assign addr_country = "US" -%}
+    {% else %}
+      {%- assign addr_street = settings.uk_address_street -%}
+      {%- assign addr_city = settings.uk_address_city -%}
+      {%- assign addr_county = settings.uk_address_county -%}
+      {%- assign addr_postcode = settings.uk_address_postcode -%}
+      {%- assign addr_country = "GB" -%}
+  {% endcase %}
+  
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "url": {{ url_with_locale | json }},
+      "description": {{ shop.description | json }},
+      "logo": "{{ 'logo.svg' | asset_url }}",
+      "image": "{{ 'logo.svg' | asset_url }}",
+      "sameAs": [
+        {%- for social_icon in section.settings.social_icons -%}
+          {{ social_icon.url.value | json }}
+          {%- if forloop.last == false -%},{% endif -%}
+        {%- endfor -%}
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ addr_street }}",
+        "addressLocality": "{{ addr_city }}",
+        "addressRegion": "{{ addr_county }}",
+        "postalCode": "{{ addr_postcode }}",
+        "addressCountry": "{{ addr_country }}"
+      },
+      "telephone": "{{shop.phone | replace_first: '0', '+44'}}",
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": ["GB"],
+        "returnPolicyCountry": "GB",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 14,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+        "refundType": "https://schema.org/FullRefund"
+      },
+      "foundingDate": "2008-09-23T00:00:00.000Z"
+    }
+  </script>
+
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "blocks": [],
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.footer.settings.background_color.label",
+      "default": "#3C4043"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "t:sections.footer.settings.foreground_color.label",
+      "default": "#ffffff"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:sections.footer.settings.content.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "additional_logo",
+      "label": "t:sections.footer.settings.additional_logo.label"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.footer.settings.menu.label"
+    },
+    {
+      "type": "link_list",
+      "id": "additional_menu",
+      "label": "t:sections.footer.settings.additional_menu.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_icons",
+      "default": true,
+      "label": "t:sections.footer.settings.show_social_icons.label"
+    },
+    {
+      "type": "metaobject_list",
+      "metaobject_type": "social_link",
+      "id": "social_icons",
+      "label": "t:sections.footer.settings.social_icons.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "default": true,
+      "label": "t:sections.footer.settings.show_payment_icons.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__3.content",
+      "info": "t:sections.footer.settings.header__4.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_country_selector.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__5.content",
+      "info": "t:sections.footer.settings.header__6.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_language_selector.label"
+    }
+  ],
+  "default": {}
+}
+{% endschema %}

@@ -1,0 +1,53 @@
+{% doc %}
+  Renders a text that on click will smooth scroll to the element with the id passed in.
+
+  @param {string} text - The text to be displayed in the link.
+  @param {string} [section_id] - The section id to scroll to.
+  @param {string} [section_class] - The section class to scroll to.
+  @param {string} [scroll_offset] - The offset to be used when scrolling (default: 100).
+  @param {string} [scroll_duration] - The duration of the scroll animation in milliseconds (default: 500).
+  @param {string} [scroll_easing] - Easing function "linear" or "easeInOutCubic" or "easeOutQuad" or "easeInQuad" to be used for the scroll animation (default: 'easeOutQuad').
+
+  the scroll animation (default: 'easeInOutCubic').
+
+  @example
+  {% render 'smooth-scroll-link', text: 'Scroll to Section', section_id: 'section-id' %}
+{% enddoc %}
+
+{% style %}
+  .smooth-scroll-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-base-text);
+  }
+
+  .smooth-scroll-link__anchor {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: inherit;
+    text-decoration: none;
+    font-size: var(--text-size-xs);
+    font-weight: var(--font-weight-medium);
+  }
+  .smooth-scroll-link__anchor .icon {
+    height: var(--space-7);
+    width: var(--space-7);
+  }
+{% endstyle %}
+
+<script src="{{ 'smooth-scroll-link.js' | asset_url }}" defer="defer"></script>
+
+<smooth-scroll-link
+  class="smooth-scroll-link animated--underline"
+  data-scroll-to="{{ section_id }}"
+  data-scroll-to-class="{{ section_class }}"
+  data-scroll-offset="{{ scroll_offset | default: 100 }}"
+  data-scroll-duration="{{ scroll_duration | default: 500 }}"
+  data-scroll-easing="{{ scroll_easing | default: 'easeOutQuad' }}"
+>
+  <a href="#{{ section_id }}" class="smooth-scroll-link__anchor">
+    {{ text }}
+    {% render 'icon-chevron-down' %}
+  </a>
+</smooth-scroll-link>

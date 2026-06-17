@@ -1,0 +1,285 @@
+{% doc %}
+  This snippet renders upsells on the product detail page (PDP) using the metafields defined in the product.
+
+  @param {string} section_id - The ID of the section where this snippet is used.
+  @param {string} product_form_id - The ID of the product form to which the upsells are related.
+  @param {string} form_unique_id - A unique identifier for the form, used to differentiate multiple forms on the same page.
+  @param {object} upsells - An array of upsell product IDs to be displayed.
+  @param {object} upsells_links - An array of upsell links to be displayed.
+
+  @example
+  {% render 'pdp-upsells', section_id: section.id, upsells: product.metafields.custom.upsells.value %}
+{% enddoc %}
+
+<script src="{{ 'pdp-upsell.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+
+{% liquid
+  assign id = 'pdp-upsells' | append: section_id
+  assign item_index = 0
+
+  assign market_has_at_least_one_upsell = false
+  for upsell in upsells
+    assign upsell_products = upsell.upsell_products.value
+    assign upsell_products_size = 0
+    for upsell_product in upsell_products
+      assign upsell_products_size = upsell_products_size | plus: 1
+    endfor
+    if upsell_products_size > 0
+      assign market_has_at_least_one_upsell = true
+    endif
+  endfor
+%}
+{% if market_has_at_least_one_upsell %}
+  <div id="{{ id }}" class="pdp_upsells">
+    {% for upsell in upsells %}
+      {% liquid
+        assign id = 'pdp-upsell-' | append: section_id | append: '-' | append: forloop.index
+        assign title = upsell.title | default: 'Upsell Product'
+        assign short_description = upsell.short_description | default: 'No short description available.'
+        assign description = upsell.description | default: 'No description available.'
+        assign icon = upsell.icon.value
+        assign open_by_default = upsell.open_by_default.value | default: false
+        assign accordion_button_text = upsell.accordion_button_text.value
+        assign accordion_button_text_open = upsell.accordion_button_text_open.value | default: accordion_button_text
+        assign upsell_products = upsell.upsell_products.value
+        assign button_text = upsell.button_text.value | default: 'View Upsell Products'
+        assign button_url = upsell.button_collection.value.url | default: '#'
+        assign checkbox_label_text = upsell.checkbox_label_text.value
+        assign upsell_products_size = 0
+        assign type = 'multiple'
+        for upsell_product in upsell_products
+          assign upsell_products_size = upsell_products_size | plus: 1
+        endfor
+        if upsell_products_size <= 1
+          assign type = 'single'
+          assign upsell_id = null
+          assign upsell_variant = null
+          for upsell_product in upsell_products
+            if forloop.index > 1
+              break
+            endif
+            assign upsell_id = upsell_product.id
+            assign upsell_variant = upsell_product
+          endfor
+        endif
+
+        # to not show if variant is not available
+        if type == 'single' and upsell_variant.available == false
+          continue
+        endif
+
+        # to not show if variant is not available
+        if type == 'single' and upsell_id == null
+          continue
+        endif
+      %}
+      <pdp-upsell data-type="{{ type }}" class="pdp_upsell">
+        <div class="pdp_upsell--header">
+          <div>
+            {% render 'ua_icon',
+              id: id,
+              icon: icon,
+              height: '40px',
+              width: '40px',
+              img_size: '100',
+              svg_color: 'rgb(var(--color-base-dark))',
+              margin: '0px 0px 0px 0px'
+            %}
+
+            <div class="pdp_upsell--content">
+              <h3 class="pdp_upsell--title text-body">{{ title }}</h3>
+              <p class="pdp_upsell--description">
+                {{ short_description | default: 'No description available.' }}
+              </p>
+            </div>
+          </div>
+          <div>
+            <button class="pdp_upsell--accordion-button button-type-{{ type }} {% if open_by_default %} open {% endif %}">
+              <div class="">
+                {% render 'icon-chevron-up' %}
+
+                <span class="button__text {% if open_by_default %} hidden {% endif %}">
+                  {{- accordion_button_text -}}
+                </span>
+                <span class="button__text button__text--open {% if open_by_default == false %} hidden {% endif %}">
+                  {{- accordion_button_text_open -}}
+                </span>
+              </div>
+            </button>
+            {% if type == 'multiple' and upsell_products_size > 1 %}
+              <slideshow-indicators
+                data-target-el="#Slideshow-{{ id }}"
+                data-show-all-dots="true"
+                class="slider-buttons"
+              >
+                <button
+                  class="pdp-media-indicators__button_previous slide-nav"
+                  type="button"
+                  aria-label="View previous slide in list."
+                >
+                  <span class="visually-hidden">View previous slide in list.</span>
+                  {% render 'icon-arrow-left' %}
+                </button>
+                <ul>
+                  {%- for upsell_product in upsell_products -%}
+                    {%- liquid
+                      echo '<li>'
+                      echo '<button class="pdp-media-indicators__button" type="button" aria-label="View slide ' | append: forloop.index0 | append: ' in list.">'
+                      echo '<span class="visually-hidden">View slide ' | append: forloop.index | append: ' in list.</span>'
+                      echo '</button>'
+                      echo '</li>'
+                    -%}
+                  {%- endfor -%}
+                </ul>
+                <button
+                  class="pdp-media-indicators__button_next slide-nav"
+                  type="button"
+                  aria-label="View next slide in list."
+                >
+                  <span class="visually-hidden">View next slide in list.</span>
+                  {% render 'icon-arrow-right' %}
+                </button>
+              </slideshow-indicators>
+            {% endif %}
+          </div>
+        </div>
+        <div class="pdp_upsell--details {% if open_by_default %} open {% endif %}">
+          {% if type == 'single' %}
+            <div>
+              <div class="pdp_upsell--long-description">
+                <p class="">{{ description | newline_to_br }}</p>
+              </div>
+              <div class="pdp-single-product-upsell-checkbox form-checkbox">
+                <input
+                  data-upsell-id="{{ upsell_id }}"
+                  id="pdp-upsell-checkbox-{{ forloop.index }}"
+                  type="checkbox"
+                  name="items[{{ item_index }}][id]"
+                  value="{{ upsell_id }}"
+                  form="{{ product_form_id }}"
+                  name="pdp-upsell-checkbox-{{ forloop.index }}"
+                >
+                <label class="checkbox" for="pdp-upsell-checkbox-{{ forloop.index }}">
+                  {% render 'icon-checkbox' %}
+                  <span>{{ checkbox_label_text }} - {{ upsell_variant.price | money }}</span>
+                </label>
+              </div>
+              <div class="pdp-single-upsell--properties">
+                <input
+                  id="pdp-upsell-unique-id-{{ forloop.index }}"
+                  type="hidden"
+                  name="items[{{ item_index }}][properties][_upsell_unique_id]"
+                  value="{{ form_unique_id }}"
+                  form="{{ product_form_id }}"
+                  disabled
+                >
+                <input
+                  id="pdp-upsell-quantity-{{ forloop.index }}"
+                  type="hidden"
+                  name="items[{{ item_index }}][quantity]"
+                  value="1"
+                  form="{{ product_form_id }}"
+                  disabled
+                >
+                <input
+                  id="pdp-upsell-title-{{ forloop.index }}"
+                  type="hidden"
+                  name="items[{{ item_index }}][properties][_upsell_title]"
+                  value="{{ title }}"
+                  form="{{ product_form_id }}"
+                  disabled
+                >
+              </div>
+            </div>
+            {% assign item_index = item_index | plus: 1 %}
+          {% else %}
+            <div>
+              <slideshow-hero
+                class="slideshow"
+                role="region"
+                id="Slideshow-{{ id }}"
+                aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
+                aria-label="Upsell Carousel"
+                aria-live="polite"
+                aria-atomic="true"
+                data-carousel="{% if upsell_products_size > 1 %}true{% else %}false{% endif %}"
+                {% if upsell_products_size > 1 %}
+                  data-autoplay="false"
+                  data-autoplay-delay="1s"
+                {% endif %}
+              >
+                <ul class="slideshow__slides usp-bar__slides">
+                  {%- for upsell_product in upsell_products -%}
+                    <li class="slideshow__slide">
+                      {% render 'card-product',
+                        card_product: upsell_product.product,
+                        section_id: id,
+                        context: 'product-card',
+                        class: 'custom-class',
+                        image_ratio: '1/1',
+                        lazy_load: false,
+                        img_sizes: '(min-width: 1200px) 33%, 100%',
+                        show_content_border: false
+                      %}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </slideshow-hero>
+              <div class="collection--button">
+                <a
+                  class="button-link"
+                  href="{{ button_url }}"
+                  title="{{ button_text }}"
+                  aria-label="{{ button_text }}"
+                >
+                  {{ button_text }}
+                </a>
+                {% render 'icon-chevron-right' %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </pdp-upsell>
+    {% endfor %}
+
+    {% for upsell in upsells_links %}
+        {% liquid
+      assign id = 'pdp-upsell-' | append: section_id | append: '-link-' | append: forloop.index
+      assign title = upsell.title | default: 'Upsell Link'
+      assign short_description = upsell.short_description | default: 'No short description available.'
+      assign icon = upsell.icon.value
+      assign upsell_link_text = upsell.link_text.value
+      assign upsell_link_url = upsell.link_url.value
+    %}
+    <pdp-upsell data-type="link" class="pdp_upsell pdp_upsell--link">
+      <div class="pdp_upsell--header">
+        <div>
+          {% render 'ua_icon',
+            id: id,
+            icon: icon,
+            height: '40px',
+            width: '40px',
+            img_size: '100',
+            svg_color: 'rgb(var(--color-base-dark))',
+            margin: '0px 0px 0px 0px'
+          %}
+
+          <div class="pdp_upsell--content">
+            <h3 class="pdp_upsell--title text-body">{{ title }}</h3>
+            <p class="pdp_upsell--description">
+              {{ short_description | default: 'No description available.' }}
+            </p>
+
+            <a href="{{ upsell_link_url }}" class="pdp_upsell--accordion-button button-type-{{ type }}">
+              <span>
+                {{ upsell_link_text }}
+              </span>
+              {% render 'icon-chevron-right' %}
+            </a>
+          </div>
+        </div>
+      </div>
+    </pdp-upsell>
+  {% endfor %}
+  </div>
+{% endif %}

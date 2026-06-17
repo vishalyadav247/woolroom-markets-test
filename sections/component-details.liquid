@@ -1,0 +1,305 @@
+{%- liquid
+  assign tabs = section.blocks | where: 'type', 'tab'
+
+  # Default to the first tab as active
+  assign default_active_tab = 0
+
+  # Boolean to check if any of the blocks contain an image
+  assign has_image = false
+
+  # Find the first tab with default_active set to true and use that if set
+  for tab in tabs
+    if tab.settings.image
+      assign has_image = true
+    endif
+
+    if tab.settings.default_active
+      assign default_active_tab = forloop.index0
+      break
+    endif
+  endfor
+
+  if section.settings.background_color == '#ffffff'
+    assign has_extra_padding = false
+  else
+    assign has_extra_padding = true
+  endif
+-%}
+
+{%- style -%}
+  #{{- section.id -}} {
+    margin-top: {{- section.settings.margin_top_mobile | default: 0 -}}px;
+    margin-bottom: {{- section.settings.margin_bottom_mobile | default: 0 -}}px;
+  }
+  #{{ section.id }} * {
+    color: {{- section.settings.text_color -}};
+  }
+
+  {% if section.settings.background_color != "#ffffff" %}
+    #{{- section.id -}} {
+      padding-top: 44px;
+      padding-bottom: 44px;
+      background-color: {{- section.settings.background_color -}};
+    }
+    @media screen and (max-width: 749px) {
+      #{{- section.id -}} {
+
+        padding-top: 22px;
+        padding-bottom: 22px;
+      }
+    }
+  {% endif %}
+
+  @media screen and (min-width: 750px) {
+    #{{- section.id -}} {
+      margin-top: {{- section.settings.margin_top_desktop | default: 0 -}}px;
+      margin-bottom: {{- section.settings.margin_bottom_desktop | default: 0 -}}px;
+      {%- if section.settings.layout_style_desktop == 'two_thirds' -%}
+        max-width: 66.6667%;
+        margin-left: auto;
+        margin-right: auto;
+      {%- endif -%}
+    }
+  }
+{%- endstyle -%}
+
+{%- if tabs.size > 0 -%}
+  {{- 'component-details.css' | asset_url | stylesheet_tag -}}
+
+  <component-details
+    data-details-section="{{- section.id -}}"
+    id="{{- section.id -}}"
+    class="
+      js-pdp-details-section
+      component-details
+      grid
+      grid--12-col
+    "
+    data-has-image="{{- has_image -}}"
+    data-has-extra-padding="{{- has_extra_padding -}}"
+  >
+    <div
+      class="
+        component-details__container
+        page-width
+        rte
+        grid--colspan-12
+        grid--tablet-colspan-12
+        grid--desktop-colspan-12
+      "
+    >
+      <ul class="component-details__tabs">
+        {%- for tab in tabs -%}
+          {%- if tab.settings.title != blank and tab.settings.content != blank -%}
+            {%- liquid
+              assign is_active_tab = false
+
+              if tab.id == tabs[default_active_tab].id
+                assign is_active_tab = true
+              endif
+            -%}
+
+            <li
+              class="
+                component-details__tab {{ section.settings.layout_ratio_desktop }}
+                {% if is_active_tab %}
+                  active
+                {% endif %}
+              "
+            >
+              <header>
+                <h2>{{- tab.settings.title | escape -}}</h2>
+                <div class="component-details__header-line">&nbsp;</div>
+                <button class="component-details__toggle" type="button">
+                  {%- liquid
+                    render 'icon-plus'
+                    render 'icon-minus'
+                  -%}
+                </button>
+              </header>
+
+              <div
+                class="component-details__content__wrapper"
+                style="background-color: {{- section.settings.background_color -}};"
+              >
+                <div class="component-details__content">
+                  <div class="component-details__content__rich-text rte">
+                    {{- tab.settings.content -}}
+                    {%- if tab.settings.custom_liquid -%}
+                      {{- tab.settings.custom_liquid -}}
+                    {%- endif -%}
+                    {%- if tab.settings.additional_content -%}
+                      {{- tab.settings.additional_content -}}
+                    {%- endif -%}
+                  </div>
+
+                  {%- if tab.settings.image -%}
+                    <img
+                      src="{{- tab.settings.image | image_url -}}"
+                      alt="{{- tab.settings.title | escape -}}"
+                      class="component-details__image"
+                    >
+                  {%- endif -%}
+                </div>
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </component-details>
+
+  <script src="{{- 'component-details.js' | asset_url -}}" defer></script>
+{%- endif -%}
+
+{%- schema -%}
+{
+  "name": "Details",
+  "class": "section--component-details",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colour Settings"
+    },
+    {
+      "label": "Background colour",
+      "id": "background_color",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "label": "Text colour",
+      "id": "text_color",
+      "type": "color",
+      "default": "#262626"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "label": "Margin top",
+      "id": "margin_top_mobile",
+      "type": "range",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "label": "Margin bottom",
+      "id": "margin_bottom_mobile",
+      "type": "range",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Settings"
+    },
+    {
+      "label": "Margin top",
+      "id": "margin_top_desktop",
+      "type": "range",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "label": "Margin bottom",
+      "id": "margin_bottom_desktop",
+      "type": "range",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "label": "Layout style",
+      "id": "layout_style_desktop",
+      "type": "select",
+      "default": "full_width",
+      "options": [
+        {
+          "value": "full_width",
+          "label": "Full Width"
+        },
+        {
+          "value": "two_thirds",
+          "label": "Two Thirds"
+        }
+      ]
+    },
+    {
+      "label": "Layout ratio",
+      "id": "layout_ratio_desktop",
+      "type": "select",
+      "default": "",
+      "options": [
+        {
+          "value": "",
+          "label": "40 / 60"
+        },
+        {
+          "value": "component-details__tab--20-80",
+          "label": "20 / 80"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Details Block",
+      "settings": [
+        {
+          "label": "Title",
+          "id": "title",
+          "type": "text",
+          "default": "Details"
+        },
+        {
+          "label": "Content",
+          "id": "content",
+          "type": "richtext",
+          "default": "<p>Enter your details here.</p>"
+        },
+        {
+          "label": "Custom Liquid",
+          "id": "custom_liquid",
+          "type": "liquid"
+        },
+        {
+          "label": "Additional Content",
+          "id": "additional_content",
+          "type": "richtext"
+        },
+        {
+          "label": "Image (optional)",
+          "id": "image",
+          "type": "image_picker"
+        },
+        {
+          "label": "Default to active",
+          "id": "default_active",
+          "type": "checkbox",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Details Section",
+      "category": "Media and Content"
+    }
+  ]
+}
+{%- endschema -%}

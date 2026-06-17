@@ -1,0 +1,183 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'featured-articles.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'featured-articles.css' | asset_url }}" type="text/css" fetchpriority="high">
+  {% assign lazy_load = 'eager' %}
+{% else %}
+  <link
+    href="{{ 'featured-articles.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'featured-articles.css' | asset_url }}"></noscript>
+  {% assign lazy_load = 'lazy' %}
+{% endif %}
+
+<div
+  class="featured-articles section--margins{% if section.settings.background_color != "#ffffff" %} section--margins-padding{% endif %}"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --background-color: {{ section.settings.background_color }};
+    --max-width: {{ section.settings.desktop_max_width }}px;
+    --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+  "
+>
+  <div class="featured-articles__container page-width">
+    {%- if section.settings.title != blank or section.settings.description != blank -%}
+      <div class="featured-articles__header">
+        {%- if section.settings.title != blank -%}
+          <h2 class="featured-articles__title">
+            {{ section.settings.title }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="featured-articles__description rte">
+            {{ section.settings.description }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="featured-articles__grid grid grid--1-col grid--desktop-4-col">
+      {% for block in section.blocks %}
+        {% assign read_more_type = 'link' %}
+        {% if forloop.first %}
+          {% assign read_more_type = 'button' %}
+        {% endif %}
+        {%- assign article = block.settings.article -%}
+        <li class="featured-articles__featured-article{% if forloop.first %} grid--desktop-colspan-2{% endif %}">
+          {% render 'article-card',
+            card_article: article,
+            lazy_load: lazy_load,
+            date_bottom: true,
+            show_read_more: true,
+            read_more_type: read_more_type
+          %}
+        </li>
+      {% endfor %}
+
+      {% if section.blocks.size < 1 and section.settings.featured_blog != blank %}
+        {% for article in section.settings.featured_blog.articles %}
+          {% assign read_more_type = 'link' %}
+          {% if forloop.first %}
+            {% assign read_more_type = 'button' %}
+          {% endif %}
+          <li class="featured-articles__featured-article{% if forloop.first %} grid--desktop-colspan-2{% endif %}">
+            {% render 'article-card',
+              card_article: article,
+              lazy_load: lazy_load,
+              date_bottom: true,
+              show_read_more: true,
+              read_more_type: read_more_type
+            %}
+          </li>
+          {% if forloop.index == 3 %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Articles",
+  "class": "section section--featured-articles",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Foreground Color",
+      "default": "#3f3f3f"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "blog",
+      "id": "featured_blog",
+      "label": "Select Blog"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Select Article"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Articles",
+      "category": "Blog related"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,478 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'blog-article-grid.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'blog-article-grid.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-loading-overlay.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-card.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+{% else %}
+  <link
+    href="{{ 'blog-article-grid.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'blog-article-grid.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-loading-overlay.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}"></noscript>
+
+  <link
+    href="{{ 'component-card.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}"></noscript>
+{% endif %}
+
+{% liquid
+  assign disable_layout_toggle = true
+
+  assign filter_type = 'drawer'
+
+  assign is_vertical_filters = false
+
+  if filter_type == 'vertical'
+    assign is_vertical_filters = true
+  endif
+
+  assign show_layout_toggle = true
+  assign show_large_grid_option = true
+  assign show_med_grid_option = true
+  assign show_small_grid_option = true
+
+  assign paginate_items_per_page = section.settings.items_per_page
+
+  for item in blog.articles
+    assign article_type = item.type | downcase
+    if article_type contains 'feature'
+      assign paginate_items_per_page = paginate_items_per_page | plus: 1
+    endif
+  endfor
+%}
+
+<div
+  class="blog-article-grid section--margins section-{{ section.id }}-padding"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --max-width: {{ section.settings.desktop_max_width }}px;
+  "
+>
+  {%- paginate blog.articles by paginate_items_per_page -%}
+    {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
+    {%- if section.settings.enable_sorting and filter_type == 'vertical' -%}
+      <facet-filters-form class="facets facets-vertical-sort page-width small-hide no-js-hidden">
+        <form class="facets-vertical-form" id="FacetSortForm">
+          <div class="facet-filters sorting caption">
+            <div class="facet-filters__field">
+              <p class="facet-filters__label caption-large text-body">
+                <label for="SortBy">{{ 'articles.facets.sort_by_label' | t }}</label>
+              </p>
+              <div class="select">
+                {%- assign sort_by = blog.sort_by | default: blog.default_sort_by -%}
+                <select
+                  name="sort_by"
+                  class="facet-filters__sort select__select caption-large"
+                  id="SortBy"
+                  aria-describedby="a11y-refresh-page-message"
+                >
+                  {%- for option in blog.sort_options -%}
+                    <option
+                      value="{{ option.value | escape }}"
+                      {% if option.value == sort_by %}
+                        selected="selected"
+                      {% endif %}
+                    >
+                      {{ option.name | escape }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                {% render 'icon-caret' %}
+              </div>
+            </div>
+            <noscript>
+              <button type="submit" class="facets__button-no-js button button--secondary">
+                {{ 'articles.facets.sort_button' | t }}
+              </button>
+            </noscript>
+          </div>
+
+          <div class="article-count-vertical light" role="status">
+            <h2 class="article-count__text text-body">
+              <span id="ProductCountDesktopp">
+                {% liquid
+                  assign results = blog
+                  assign results_results_count = results.results_count
+                  assign results_articles_count = results.articles_count
+                  assign results_all_articles_count = results.all_articles_count
+                  for item in blog.results_count
+                    assign article_type = item.type | downcase
+                    if item.object_type == 'article'
+                      if article_type contains 'feature'
+                        if template contains 'search'
+                          assign results_results_count = results_results_count | minus: 1
+                        else
+                          assign results_articles_count = results_articles_count | minus: 1
+                          assign results_all_articles_count = results_all_articles_count | minus: 1
+                        endif
+                      endif
+                    endif
+                  endfor
+                %}
+
+                {%- if results_results_count -%}
+                  {{ 'templates.search.results_with_count' | t: terms: blog.terms, count: results_results_count }}
+                {%- elsif results_articles_count == results_all_articles_count -%}
+                  {{ 'articles.facets.article_count_simple' | t: count: results_articles_count }}
+                {%- else -%}
+                  {{
+                    'articles.facets.article_count'
+                    | t: article_count: results_articles_count, count: results_all_articles_count
+                  }}
+                {%- endif -%}
+              </span>
+            </h2>
+            <div class="loading-overlay__spinner">
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                class="spinner"
+                viewBox="0 0 66 66"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+              </svg>
+            </div>
+          </div>
+          {% if disable_layout_toggle != true %}
+            {% render 'ua_blog-layout-toggle',
+              show_layout_toggle: show_layout_toggle,
+              is_vertical_filters: is_vertical_filters,
+              show_large_grid_option: show_large_grid_option,
+              show_med_grid_option: show_med_grid_option,
+              show_small_grid_option: show_small_grid_option
+            %}
+          {% endif %}
+        </form>
+      </facet-filters-form>
+    {%- endif -%}
+
+    <div class="{% if filter_type == 'vertical' %} facets-vertical grid grid--2-col grid--tablet-12-col grid--desktop-12-col{% endif %}">
+      {% comment %}
+        {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+        <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+          <aside
+            aria-labelledby="verticalTitle"
+            class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if filter_type != 'vertical' %} page-width{% endif %}
+            {% if filter_type == 'vertical' %} grid--colspan-4 grid--tablet-colspan-2{% endif %}"
+            id="main-blog-filters"
+            data-id="{{ section.id }}"
+          >
+            {% render 'facets',
+              results: blog,
+              enable_filtering: true,
+              enable_blog_filtering: true,
+              enable_article_search: true,
+              disable_layout_toggle: disable_layout_toggle,
+              filter_type: filter_type,
+              paginate: paginate,
+              is_article_filter: true
+            %}
+          </aside>
+      {% endcomment %}
+
+      <div
+        class="
+          article-grid-container
+          {% if disable_layout_toggle != true %} grid-regular-view{% endif %}
+          {% if filter_type == 'vertical' %} grid--colspan-4 grid--tablet-colspan-10{% endif %}
+        "
+        id="ProductGridContainer"
+      >
+        {%- if blog.articles.size == 0 -%}
+          <div class="blog blog--empty page-width" id="article-grid" data-id="{{ section.id }}">
+            <div class="loading-overlay"></div>
+            <div class="title-wrapper center">
+              <h2 class="title title--primary">
+                {{ 'blogs.empty' | t -}}
+                <br>
+                {{ 'blogs.use_fewer_filters_html' | t: link: blog.url, class: 'underlined-link link' }}
+              </h2>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="blog{% if filter_type != 'vertical' %} page-width{% endif %}">
+            <div class="loading-overlay"></div>
+
+            <ul
+              id="article-grid"
+              data-id="{{ section.id }}"
+              class="grid article-grid grid--tablet-2-col grid--desktop-3-col"
+            >
+              {% assign loopCount = 0 %}
+              {% assign divisor = 4 %}
+
+              {% assign loopCountMobile = 0 %}
+              {% assign divisorMobile = 2 %}
+
+              {% assign featureCountAll = 0 %}
+              {% assign featureCountTrue = 0 %}
+
+              {%- for article in blog.articles -%}
+                {%- liquid
+                  assign filtersActive = false
+                  assign lazy_load = false
+                  assign blog_feature = false
+                  assign blog_feature_article = false
+                  assign blog_feature_check = 'feature'
+                  assign article_type = article.type | downcase
+
+                  assign feature_type = article.metafields.custom.feature_type | downcase | default: 'mixed'
+                  assign feature_layout = article.metafields.custom.feature_layout | downcase | default: 'double'
+
+                  for filter in blog.filters
+                    if filter.type == 'price_range'
+                      if filter.min_value.value >= 0 or filter.max_value.value <= filter.range_max
+                        assign filtersActive = true
+                      endif
+                    else
+                      assign activeFilterSize = filter.active_values | size
+                      if activeFilterSize > 0
+                        assign filtersActive = true
+                      endif
+                    endif
+                  endfor
+
+                  if forloop.index > 4
+                    assign lazy_load = true
+                  endif
+
+                  # loop count for features
+                  if loopCount < divisor
+                    assign loopCount = loopCount | plus: 1
+                  endif
+
+                  if loopCountMobile < divisorMobile
+                    assign loopCountMobile = loopCountMobile | plus: 1
+                  endif
+
+                  if article_type contains 'feature'
+                    assign blog_feature = true
+                    assign featureCountTrue = featureCountTrue | plus: 1
+
+                    if featureCountAll == 0
+                      assign featureCountAll = featureCountAll | plus: 3
+                    else
+                      assign featureCountAll = featureCountAll | plus: 4
+                    endif
+
+                    if featureCountAll >= blog.all_articles_count
+                      assign featureCountAll = blog.all_articles_count | minus: featureCountTrue
+                    endif
+                  endif
+
+                  assign feature_layout_direction = 'column'
+                  assign layout_type = 'double-col'
+                  assign layout_type_mobile = 'double-col-mobile'
+
+                  if article_type contains 'row'
+                    assign feature_layout_direction = 'row'
+                  endif
+
+                  if loopCount == divisor
+                    assign layout_type = 'single-col'
+                    assign feature_layout_direction = 'column'
+                  endif
+
+                  if loopCountMobile == divisorMobile
+                    assign layout_type_mobile = 'single-col-mobile'
+                  endif
+
+                  if feature_layout == 'single'
+                    assign feature_layout_direction = 'column'
+                    assign layout_type = 'single-col'
+                    assign layout_type_mobile = 'single-col-mobile'
+                  endif
+
+                  if feature_layout == 'fullwidth'
+                    assign layout_type = 'full-col'
+                    assign layout_type_mobile = 'double-col-mobile'
+                  endif
+
+                  if layout_type == 'full-col' and article_type == 'feature'
+                    if loopCount > 1
+                      assign layout_type = 'double-col'
+                    endif
+                    if loopCount == 4
+                      assign layout_type = 'single-col'
+                    endif
+                  endif
+
+                  if layout_type == 'double-col' and article_type == 'feature'
+                    assign divisor = 3
+                  endif
+
+                  if layout_type == 'single-col' and article_type == 'feature'
+                    assign divisor = 4
+                  endif
+
+                  if layout_type_mobile == 'double-col-mobile' and article_type == 'feature'
+                    assign divisorMobile = 1
+                  endif
+
+                  if layout_type_mobile == 'single-col-mobile' and article_type == 'feature'
+                    assign divisorMobile = 2
+                  endif
+
+                  if article.type contains blog_feature_check
+                    assign blog_feature_article = true
+                  endif
+                -%}
+
+                {% if blog_feature_article == true and filtersActive == false and blog.handle != 'all' %}
+                  <li
+                    class="grid__item grid__item--feature {{ layout_type }} {{ layout_type_mobile }}"
+                    style="--mobile-position: {{ featureCountAll }};"
+                  >
+                    {% render 'ua_card-feature',
+                      card_feature: article,
+                      media_aspect_ratio: settings.article_card_image_ratio,
+                      show_secondary_image: settings.show_secondary_image,
+                      lazy_load: lazy_load,
+                      section_id: section.id,
+                      feature_type: feature_type,
+                      layout_type: layout_type,
+                      layout_type_mobile: layout_type_mobile
+                    %}
+                  </li>
+                {% elsif blog_feature_article == false %}
+                  {% unless blog.handle == 'all' and blog_feature %}
+                    {% assign blog_feature_image = blank %}
+
+                    {%- for media in article.media -%}
+                      {% if media.media_type == 'image' and media.alt contains 'blog-feature :' %}
+                        {% assign blog_feature_image = media %}
+                        {% break %}
+                      {% endif %}
+                    {%- endfor -%}
+
+                    <li class="grid__item{% if blog_feature_article == true and filtersActive == false and blog_feature_image != blank %}{% unless blog.handle == 'all' %} grid__item--feature {{ layout_type }} {{ layout_type_mobile }}{% endunless %}{% endif %}">
+                      {% render 'article-card', card_article: article, lazy_load: lazy_load %}
+                    </li>
+                  {% endunless %}
+                {% endif %}
+                {% liquid
+                  if loopCount == divisor
+                    assign loopCount = 0
+                    assign divisor = 4
+                  endif
+
+                  if loopCountMobile == divisorMobile
+                    assign loopCountMobile = 0
+                    assign divisorMobile = 2
+                  endif
+                %}
+              {%- endfor -%}
+            </ul>
+
+            {% liquid
+              if paginate.pages > 1
+                assign loaded_articles_total = paginate_items_per_page
+                assign total_articles_count = blog.articles_count
+
+                for item in blog.articles
+                  assign article_type = item.type | downcase
+                  if article_type contains 'feature'
+                    assign loaded_articles_total = loaded_articles_total | minus: 1
+                    assign total_articles_count = total_articles_count | minus: 1
+                  endif
+                endfor
+
+                render 'ua_pagination', paginate: paginate, anchor: '', mode: 'paginate', loaded_articles_total: loaded_articles_total, total_articles_count: total_articles_count
+              endif
+            %}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Blog article grid",
+  "class": "section section--blog-article-grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "items_per_page",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 15,
+      "label": "Articles per page"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog article grid",
+      "category": "Blog related"
+    }
+  ]
+}
+{% endschema %}

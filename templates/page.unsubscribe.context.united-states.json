@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "united-states"
+  },
+  "parent": "page.unsubscribe.json",
+  "sections": {
+    "custom_liquid_nq7W7f": {
+      "settings": {
+        "custom_liquid": "<div data-paperform-id=\"smwjfu00\"></div><script>(function() {var script = document.createElement('script'); script.src = \"https://paperform.co/__embed.min.js\"; document.body.appendChild(script); })()</script>"
+      },
+      "blocks": {}
+    }
+  }
+}

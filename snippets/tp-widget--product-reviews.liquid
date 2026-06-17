@@ -1,0 +1,29 @@
+{%- liquid
+  assign trustpilot_buid = settings.trustpilot_business_unit_id
+  assign trustpilot_query_id = product.id
+
+  assign trustpilot_query_id = product.variants | map: 'sku' | join: ','
+
+  assign width = width | default: '124px'
+%}
+
+<!-- TrustBox widget - Product Reviews -->
+<div
+  class="trustpilot-widget"
+  data-locale="en-GB"
+  data-template-id="5763bccae0a06d08e809ecbb"
+  data-token="bd0536fa-f925-4446-b9e6-af6d7e1ef03f"
+  data-businessunit-id="{{ trustpilot_buid }}"
+  data-style-height="700px"
+  data-style-width="100%"
+  data-sku="{{ trustpilot_query_id }}"
+  data-review-languages="en"
+  data-star-color="#219653"
+  data-font-family="Montserrat"
+  data-text-color="#262626"
+  data-no-reviews="show"
+  data-fullwidth="true"
+>
+  <a href="https://www.trustpilot.com/review/" target="_blank" rel="noopener">Trustpilot</a>
+</div>
+<!-- End TrustBox widget -->

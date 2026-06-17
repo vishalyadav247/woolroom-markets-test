@@ -1,0 +1,40 @@
+{%- for block in section.blocks -%}
+  {%- assign market_object_handle = block.settings.market_object.market_handle | handleize -%}
+  {%- if market_object_handle and block.settings.custom_css != blank -%}
+    {%- if localization.market.handle == market_object_handle -%}
+      <style>
+        {{ block.settings.custom_css }}
+      </style>
+      {%- break -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{% schema %}
+{
+  "name": "t:sections.market-specific-css.name",
+  "class": "market-specific-css",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "css_block",
+      "name": "t:sections.market-specific-css.blocks.css_block.name",
+      "settings": [
+        {
+          "type": "metaobject",
+          "metaobject_type": "market",
+          "id": "market_object",
+          "label": "t:sections.market-specific-css.blocks.css_block.settings.market_object.label",
+        },
+        {
+          "type": "textarea",
+          "id": "custom_css",
+          "label": "Custom CSS",
+          "info": "t:sections.market-specific-css.blocks.css_block.settings.custom_css.info"
+        }
+      ]
+    }
+  ],
+  "default": {}
+}
+{% endschema %}

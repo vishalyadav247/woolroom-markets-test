@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.contact.json",
+  "context": {
+    "market": "europe"
+  },
+  "sections": {
+    "contact_form_wRbzhR": {
+      "settings": {
+        "form_title": "Send us a Message",
+        "blocks_title": "Contact Us"
+      },
+      "blocks": {
+        "contact_Jjh3x9": {
+          "settings": {
+            "opening_hours": "Monday - Friday: 09:00am - 00:00am GMT\nSaturday & Sunday - Closed"
+          }
+        },
+        "content_rFi6Cp": {
+          "settings": {
+            "icon": "store",
+            "title": "Visit Us"
+          }
+        },
+        "email_94t7wJ": {
+          "settings": {
+            "copy": ""
+          }
+        },
+        "content_zTq9KL": {
+          "settings": {
+            "title": "Chat with Us",
+            "copy": "Chat with one of our expert sleep associates during our opening times."
+          }
+        },
+        "content_hdzm4": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "icon": "pen",
+            "title": "Write to Us",
+            "copy": "Woolroom Ltd, 33-35 Pillings Road, Oakham, Rutland, LE15 6QF, United Kingdom",
+            "show_live_chat": false
+          }
+        }
+      },
+      "block_order": [
+        "contact_Jjh3x9",
+        "content_rFi6Cp",
+        "email_94t7wJ",
+        "content_zTq9KL",
+        "content_hdzm4"
+      ]
+    }
+  }
+}

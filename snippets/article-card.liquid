@@ -1,0 +1,122 @@
+{% doc %}
+  Article Card Snippet
+
+  @param {object} card_article - The article object to be displayed in the card.
+  @param {boolean} [lazy_load] - Whether to lazy load the product images (default: true).
+  @param {string} [img_sizes] - The sizes attribute for the product image (default: '(min-width: 990px) 30vw, 100vw').
+  @param {boolean} [date_bottom] - Display date at bottom of card.
+  @param {boolean} [show_read_more] - Display 'read more' link to article at bottom of card.
+  @param {string} [read_more_type] - Type of read more link ('button' to show button instead of link).
+
+  @example
+  {% render 'article-card', card_article: article, lazy_load: true, img_sizes: '(min-width: 1200px) 33vw, 100vw' %}
+{% enddoc %}
+
+{% liquid
+  assign article = card_article
+  assign featured_image = article.image
+  assign image_classes = ''
+  assign image_classes = image_classes | append: ' article-card__image'
+  assign img_alt = article.image.alt | default: article.title
+  assign img_lazy_load = 'lazy'
+  assign img_fetch_priority = 'low'
+  assign img_sizes = img_sizes | default: '(min-width: 990px) 30vw, 100vw'
+  if lazy_load == false
+    assign img_lazy_load = 'eager'
+    assign img_fetch_priority = 'high'
+  endif
+
+  assign article_category = article.metafields.custom.category.value.category_name
+  assign author = article.metafields.custom.author.value.full_name
+%}
+
+<a
+  href="{{ article.url }}"
+  class="article-card full-unstyled-link animated--underline--trigger"
+  title="{{ article.title }}"
+>
+  {% if article_category and settings.show_article_card_category %}
+    <div class="article-card__featured_tag">
+      <span class="article-card__featured_tag-text">{{ article_category }}</span>
+    </div>
+  {% endif %}
+  <div class="article-card__media">
+    {% if featured_image %}
+      {{
+        featured_image
+        | image_url: width: featured_image.width
+        | image_tag:
+          loading: img_lazy_load,
+          sizes: img_sizes,
+          widths: '688, 798, 830, 870, 900, 910, 926, 1074, 1246, 1446, 1678, 1946, 2000, 2100, 2258, 2618, 3038, 3526, 4096',
+          fetchpriority: img_fetch_priority,
+          class: image_classes,
+          alt: img_alt,
+          width: featured_image.width,
+          height: featured_image.height
+      }}
+    {% else %}
+      {{ 'image' | placeholder_svg_tag }}
+    {% endif %}
+  </div>
+  <div class="article-card__content">
+    <div class="article-card__meta">
+      {% if article.tags.size > 0 and settings.show_article_tag_badges %}
+        <div class="article-card__tags">
+          {% for tag in article.tags %}
+            {% if tag == article_category %}
+              {% continue %}
+            {% endif %}
+            <span class="article-card__tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {%- unless date_bottom -%}
+        <div class="article-card__author-date">
+          <div class="article-card__date">
+            {{ article.published_at | date: '%d %B %y' }}
+          </div>
+          {% if author %}
+            <div>{{ author }}</div>
+          {% endif %}
+        </div>
+      {%- endunless -%}
+    </div>
+    <p class="h3 article-card__title">
+      <span class="animated--underline">
+        {{ article.title }}
+      </span>
+    </p>
+    {% if article.excerpt != blank %}
+      <div class="article-card__excerpt">
+        {{ article.excerpt | strip_html | truncatewords: 20, '...read more' }}
+      </div>
+    {% endif %}
+    {%- if date_bottom or show_read_more -%}
+      <div class="article-card__bottom">
+        {% if show_read_more %}
+          {% if read_more_type == 'button' %}
+            <span class="article-card__read-more button button--primary small-hide medium-hide">
+              {{ 'blogs.article.read_more' | t }}
+            </span>
+          {% endif %}
+
+          <span class="article-card__read-more link link--secondary{% if read_more_type == 'button' %} large-up-hide{% endif %}">
+            {{ 'blogs.article.read_more' | t }}
+          </span>
+        {%- endif -%}
+
+        {%- if date_bottom -%}
+          <div class="article-card__author-date">
+            <div class="article-card__date">
+              {{ article.published_at | date: '%d %B %y' }}
+            </div>
+            {% if author %}
+              <div>{{ author }}</div>
+            {% endif %}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</a>

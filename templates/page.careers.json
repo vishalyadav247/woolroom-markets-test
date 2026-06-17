@@ -1,0 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "Where changing the world one sleep at a time... you should join us",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "image_mobile": "shopify://shop_images/What_Makes_Woolroom_Different_blog_banner.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_VGbAdw": {
+      "type": "rich-text",
+      "blocks": {
+        "content_6HzzpJ": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Want to jump out of bed and make a difference to the world? Here at Woolroom we strive to improve peoples lives through better sleep, and help the planet by using natural, sustainable fibres. We do the right thing, and don't cut corners.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_6HzzpJ"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 20,
+        "section_margin_bottom_desktop": 20,
+        "section_margin_top_mobile": 20,
+        "section_margin_bottom_mobile": 20,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_tRWaEF": {
+      "type": "rich-text",
+      "blocks": {
+        "content_zHjcCd": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 0,
+            "block_margin_bottom": 8,
+            "content": "<h2>We currently have no vacancies</h2><p><br/>We may not have any vacancies right now, but we’re always on the lookout for passionate individuals who believe in better sleep — for people and the planet. If you think you’ve got what it takes to help us change the world, one sleep at a time, we’d love to hear from you. Drop us a line and tell us a bit about yourself — because the next big opportunity might be just around the corner.<br/><br/>EMAIL: RECRUITMENT@THEWOOLROOM.COM</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_zHjcCd"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_Q8Gjm8": {
+      "type": "rich-text",
+      "blocks": {
+        "content_VfcJVq": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h1>Ecommerce Executive - Global</h1>"
+          }
+        },
+        "content_6DD7c8": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<ul><li><strong>Reporting to</strong> : Ecommerce Manager</li><li><strong>Role</strong> : Permanent</li><li><strong>No of hours</strong> : Full Time – 37.5 hours per week</li><li><strong>Location</strong> : Oakham, Rutland, UK</li><li><strong>Posted: </strong>14/11/2025</li><li><strong>Apply by: </strong> 28/11/2025</li></ul>"
+          }
+        },
+        "buttons_ggFLFJ": {
+          "type": "buttons",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 24,
+            "button_text": "Job Description",
+            "button_url": "https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Ecommerce-Executive-Global.docx?v=1763121976",
+            "button_style": "button",
+            "button_icon_1": "",
+            "button_text_2": "Apply",
+            "button_url_2": "https://uk.indeed.com/job/ecommerce-executive-global-d37e546caf0feb29",
+            "button_style_2": "button",
+            "button_icon_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_VfcJVq",
+        "content_6DD7c8",
+        "buttons_ggFLFJ"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_VGbAdw",
+    "rich_text_tRWaEF",
+    "rich_text_Q8Gjm8"
+  ]
+}

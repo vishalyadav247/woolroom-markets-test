@@ -1,0 +1,23 @@
+{% doc %}
+  Renders a supporting logo image.
+
+  @param {string} context - The context in which the logo is rendered (e.g., 'pdp', 'product-card').
+  @param {object} logo - The logo object containing the image URL and other properties.
+
+  @example
+  {% render 'supporting-logo', context: 'pdp', logo: product.metafields.custom.supporting_logo.value %}
+  {% render 'supporting-logo', context: 'product-card', logo: product.metafields.custom.supporting_logo.value %}
+{% enddoc %}
+
+{% if logo.image %}
+  <div class="supporting-logo {{ context }}">
+    {{
+      logo.image
+      | image_url: width: 176
+      | image_tag: loading: 'lazy', class: 'supporting-logo--image', alt: logo.alt_text
+    }}
+    {% if logo.text %}
+      <span class="supporting-logo--text">{{ logo.text }}</span>
+    {% endif %}
+  </div>
+{% endif %}

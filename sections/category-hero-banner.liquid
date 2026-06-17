@@ -1,0 +1,545 @@
+{% if section.index <= 2 %}
+  <link rel="preload" href="{{ 'split-media-content.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'split-media-content.css' | asset_url }}" type="text/css" fetchpriority="high">
+  <link
+    href="{{ 'category-hero-banner.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'category-hero-banner.css' | asset_url }}"></noscript>
+{% else %}
+  <link
+    href="{{ 'split-media-content.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'split-media-content.css' | asset_url }}"></noscript>
+  <link
+    href="{{ 'category-hero-banner.css' | asset_url }}"
+    rel="preload"
+    as="style"
+    onload="this.rel='stylesheet'"
+    fetchpriority="low"
+  >
+  <noscript><link rel="stylesheet" href="{{ 'category-hero-banner.css' | asset_url }}"></noscript>
+{% endif %}
+
+{%- liquid
+  assign title_content = section.settings.title
+  assign description_content = section.settings.description
+  assign image_content = section.settings.image_desktop
+  if collection.title and title_content == blank
+    assign title_content = collection.title
+  endif
+  if collection.description and description_content == blank
+    assign description_content = collection.description
+  endif
+
+  assign has_content = false
+  if section.settings.title != blank or section.settings.description != blank or section.settings.image != blank
+    assign has_content = true
+  endif
+
+  if section.settings.layout == 'full-width'
+    assign ratio_mobile = section.settings.media_aspect_ratio_mobile | remove: 'ratio--mobile-' | split: '-'
+    assign width_mobile = ratio_mobile[0] | plus: 0
+    assign height_mobile = ratio_mobile[1] | plus: 0
+    if height_mobile == 0
+      assign height_mobile = width_mobile
+    endif
+
+    assign ratio_desktop = section.settings.media_aspect_ratio | remove: 'ratio--' | split: '-'
+    assign width_desktop = ratio_desktop[0] | plus: 0
+    assign height_desktop = ratio_desktop[1] | plus: 0
+    if height_desktop == 0
+      assign height_desktop = width_desktop
+    endif
+  endif
+-%}
+{% style %}
+  {% if section.settings.layout == 'full-width' %}
+    #shopify-section-{{ section.id }} {
+      --mobile-ratio-width: {{ width_mobile }};
+      --mobile-ratio-height: {{ height_mobile }};
+      --desktop-ratio-width: {{ width_desktop }};
+      --desktop-ratio-height: {{ height_desktop }};
+    }
+
+    #shopify-section-{{ section.id }} .category-hero-banner {
+      min-height: calc(100vw * (var(--mobile-ratio-height) / var(--mobile-ratio-width))) !important;
+    }
+
+    @media(min-width: 750px) {
+      #shopify-section-{{ section.id }} .category-hero-banner {
+        min-height: calc(100vw * (var(--desktop-ratio-height) / var(--desktop-ratio-width))) !important;
+      }
+    }
+  {% endif %}
+
+   #shopify-section-{{ section.id }} .breadcrumbs__list {
+    justify-content: {{ section.settings.alignment_mobile }};
+   }
+
+  @media(min-width: 750px) {
+    #shopify-section-{{ section.id }} .breadcrumbs__list {
+      justify-content: {{ section.settings.alignment_desktop }};
+    }
+  }
+{% endstyle %}
+
+{% if has_content %}
+  <div
+    class="category-hero-banner split-media-content{% if section.settings.layout == "full-width" %} split-media-content--image-background{% endif %}"
+    style="
+      --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+      --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+      --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+      --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+      --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+      --desktop-ratio: {{ section.settings.layout }}%;
+    "
+  >
+    <div class="split-media-content__container {% if section.settings.layout == 'full-width' %} split-media-content__container--full-width {% endif %}">
+      <div class="split-media-content__content-wrapper">
+        <div class="split-media-content__text-wrapper">
+          <div class="category-hero-banner__breadcrumbs">
+            {% render 'breadcrumbs' %}
+          </div>
+
+          {% if section.settings.show_aricle_tags and request.page_type == 'article' %}
+            {% assign article_category = article.metafields.custom.category.value.category_name %}
+            <div class="category-hero-banner__article-tags">
+              <div class="article__tags">
+                {% for tag in article.tags %}
+                  {% if tag == article_category %}
+                    {% continue %}
+                  {% endif %}
+                  <span class="article__tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          {%- if title_content != blank -%}
+            <h1 class="image-with-text__heading text--desktop-{{ section.settings.alignment_desktop }} {{ section.settings.alignment_mobile }}">
+              {{ title_content }}
+            </h1>
+          {%- endif -%}
+
+          {%- if description_content != blank -%}
+            <div class="category-hero-banner__description p text--desktop-{{ section.settings.alignment_desktop }} {{ section.settings.alignment_mobile }}">
+              {% render 'read-more',
+                copy: description_content,
+                character_limit: section.settings.truncate_description_length,
+                is_rich_text: true,
+                inline_truncated: true
+              %}
+            </div>
+          {%- endif -%}
+
+          {% if request.page_type == 'article' %}
+            <div class="article-author">
+              <div>
+                <span class="article-author__date">
+                  {{ article.published_at | date: '%B %d, %Y' }}
+                </span>
+                {% if article.metafields.custom.author.value.full_name != blank %}
+                  <span> | </span>
+                  <span class="article-author__name">
+                    {{ article.metafields.custom.author.value.full_name }}
+                  </span>
+                {% endif %}
+              </div>
+              {% if article.metafields.custom.time_to_read != blank %}
+                <div>
+                  <span class="article-author__time-to-read">
+                    Time to read: {{ article.metafields.custom.time_to_read }}
+                  </span>
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {%- if image_content != blank -%}
+        <div class="split-media-content__media-wrapper">
+          <div class="split-media-content__media {% if section.settings.layout != 'full-width' %} {{ section.settings.media_aspect_ratio }} {{ section.settings.media_aspect_ratio_mobile }} {% endif %}">
+            {% liquid
+              assign fetchpriority = 'low'
+              assign lazyload = 'lazy'
+              if section.index <= 2
+                assign lazyload = 'eager'
+                assign fetchpriority = 'high'
+              endif
+
+              assign desktop_image_class = ''
+              assign mobile_image_class = 'hidden'
+
+              if section.settings.image_mobile != blank
+                assign desktop_image_class = 'hide-mobile'
+                assign mobile_image_class = 'hide-tablet hide-desktop'
+              endif
+            %}
+            {{
+              image_content
+              | image_url: width: 2040
+              | image_tag:
+                loading: lazyload,
+                widths: '165, 360, 535, 750, 1070, 1440, 1920, 2560, 3840',
+                class: desktop_image_class,
+                fetchpriority: fetchpriority
+            }}
+            {% if section.settings.image_mobile != blank %}
+              {{
+                section.settings.image_mobile
+                | image_url: width: 750
+                | image_tag:
+                  loading: lazyload,
+                  widths: '165, 360, 535, 750, 1070, 1440, 1920, 2560, 3840',
+                  class: mobile_image_class,
+                  fetchpriority: fetchpriority
+              }}
+            {% endif %}
+          </div>
+          {%- if section.settings.image_overlay_opacity > 0 -%}
+            <div
+              class="split-media-content__overlay"
+              style="
+                --overlay-color: {{ section.settings.image_overlay_color }};
+                opacity: {{ section.settings.image_overlay_opacity }}%;
+              "
+            ></div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Category Hero Banner",
+  "class": "section section-category-hero-banner",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Desktop: Content Ratio",
+      "options": [
+        {
+          "value": "50",
+          "label": "50 / 50"
+        },
+        {
+          "value": "60",
+          "label": "40 / 60"
+        },
+        {
+          "value": "40",
+          "label": "60 / 40"
+        },
+        {
+          "value": "full-width",
+          "label": "Full Width"
+        }
+      ],
+      "default": "50"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FBFAF8"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Foreground Color",
+      "default": "#3f3f3f"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Ttile",
+      "default": "Category Hero Banner"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "truncate_description",
+      "label": "Truncate Description",
+      "info": "If enabled, the description will be truncated to a specified length.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "truncate_description_length",
+      "label": "Truncate Description Length",
+      "min": 50,
+      "max": 1000,
+      "step": 10,
+      "default": 300,
+      "visible_if": "{{ section.settings.truncate_description == true }}"
+    },
+    {
+      "type": "select",
+      "id": "alignment_desktop",
+      "label": "Desktop: Text Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "alignment_mobile",
+      "label": "Mobile: Text Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Images",
+      "info": "Desktop image must be selected for images to render. Desktop image will be used as the fallback for mobile devices if no mobile image is selected."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop: Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile: Image"
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio_mobile",
+      "label": "Mobile: Minimum Aspect Ratio",
+      "options": [
+        {
+          "value": "ratio--mobile-none",
+          "label": "Auto"
+        },
+        {
+          "value": "ratio--mobile-1",
+          "label": "1 / 1"
+        },
+        {
+          "value": "ratio--mobile-2-1",
+          "label": "2 / 1"
+        },
+        {
+          "value": "ratio--mobile-3-1",
+          "label": "3 / 1"
+        },
+        {
+          "value": "ratio--mobile-6-1",
+          "label": "6 / 1"
+        },
+        {
+          "value": "ratio--mobile-16-9",
+          "label": "16 / 9"
+        },
+        {
+          "value": "ratio--mobile-64-27",
+          "label": "64 / 27"
+        },
+        {
+          "value": "ratio--mobile-34-57",
+          "label": "34 / 57"
+        },
+        {
+          "value": "ratio--mobile-59-45",
+          "label": "59 / 45"
+        },
+        {
+          "value": "ratio--mobile-80-106",
+          "label": "80 / 106"
+        },
+        {
+          "value": "ratio--mobile-33-43",
+          "label": "330 / 430"
+        },
+        {
+          "value": "ratio--mobile-446-335",
+          "label": "446 / 335"
+        },
+        {
+          "value": "ratio--mobile-457-610",
+          "label": "457 / 610"
+        }
+      ],
+      "default": "ratio--mobile-2-1"
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio",
+      "label": "Desktop: Minimum Aspect Ratio",
+      "options": [
+        {
+          "value": "ratio--none",
+          "label": "Auto"
+        },
+        {
+          "value": "ratio--1",
+          "label": "1 / 1"
+        },
+        {
+          "value": "ratio--2-1",
+          "label": "2 / 1"
+        },
+        {
+          "value": "ratio--3-1",
+          "label": "3 / 1"
+        },
+        {
+          "value": "ratio--6-1",
+          "label": "6 / 1"
+        },
+        {
+          "value": "ratio--16-9",
+          "label": "16 / 9"
+        },
+        {
+          "value": "ratio--21-5",
+          "label": "21 / 5"
+        },
+        {
+          "value": "ratio--64-27",
+          "label": "64 / 27"
+        },
+        {
+          "value": "ratio--34-57",
+          "label": "34 / 57"
+        },
+        {
+          "value": "ratio--59-45",
+          "label": "59 / 45"
+        },
+        {
+          "value": "ratio--80-106",
+          "label": "80 / 106"
+        },
+        {
+          "value": "ratio--33-43",
+          "label": "330 / 430"
+        },
+        {
+          "value": "ratio--446-335",
+          "label": "446 / 335"
+        },
+        {
+          "value": "ratio--457-610",
+          "label": "457 / 610"
+        }
+      ],
+      "default": "ratio--2-1"
+    },
+    {
+      "type": "range",
+      "id": "image_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "default": 0,
+      "visible_if": "{{ section.settings.image_desktop != blank }}"
+    },
+    {
+      "type": "color",
+      "id": "image_overlay_color",
+      "default": "#000000",
+      "label": "Image overlay color",
+      "visible_if": "{{ section.settings.image_overlay_opacity > 0 }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_aricle_tags",
+      "label": "Show Article tags",
+      "info": "Show only on Article pages",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Hero Banner",
+      "category": "Banners"
+    }
+  ]
+}
+{% endschema %}

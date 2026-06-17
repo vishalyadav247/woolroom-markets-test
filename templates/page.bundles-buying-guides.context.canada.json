@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.bundles-buying-guides.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "rich_text_Wz4XAr": {
+      "settings": {},
+      "blocks": {
+        "content_jVzmjP": {
+          "settings": {
+            "content": "<p>Promising a happy, healthy and natural sleep, all of our wool bedding bundles include a comforter, pillows, and a wool mattress protector. The advantages of choosing to invest in a wool bedding bundle cannot be reiterated enough. With a 3-piece bedding bundle, every element of your sleep environment is working hard to deliver all the sleep-enhancing benefits that wool offers. Need some guidance on how to choose a complete bedding bundle? Find out everything you need to know in our bedding set guide.<br/></p><h3>Wool Bedding Sets</h3><p>Having the right sleeping environment is crucial for getting a good night’s sleep. Your bedding plays a huge part in this, from your mattress and bedsheets to your pillows and comforter. With the average person spending eight hours of their day in bed, the right bedding is an investment in enhancing the quality of your sleep. Without it, you won’t feel as refreshed, energised and fully rested as you could be.</p><p></p><p>With many people now choosing organic and natural bedding as the way forward, wool has become an increasingly popular choice of fibre for a happy, healthy sleep. So, what are the benefits of wool bedding? And what should you be aware of?</p>"
+          }
+        }
+      }
+    },
+    "rich_text_rbgFY9": {
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_iCw87P": {
+      "settings": {},
+      "blocks": {
+        "content_tWbBmi": {
+          "settings": {
+            "content": "<h2>Light, Medium, Warm or All-Season Comforter?</h2><p>If you’re investing in a bedding bundle, you need to ensure that it's the right fit for you. Wondering how to choose between our light, medium, warm and all-season bundles? Find answers to your questions below.</p><p></p><h3>Light</h3><p>Choosing the ‘light’ bundle option is ideal for the warmer months or for those who naturally feel the heat while sleeping. If you suffer with night sweats or hot flashes, a ‘light’ bundle is the way to go.</p><p></p><h3>Medium</h3><p>The ‘medium’ bundle is a happy medium between our light and warm weights. This is the perfect option if you’re looking for a single weight that works efficiently all year round.<br/></p><h3>Warm</h3><p>If you live in a colder state, a cooler house or you just need something to keep you snug during the winter months, the ‘warm’ comforter set is the ideal choice for you. If you’re a naturally cold sleeper, this comforter and pillow set offers a soft, cozy feel, giving you your best night’s sleep yet.</p><p></p><h3>All-Season</h3><p>Available in our Deluxe and Organic Washable bedding bundles, the ‘all-season’ option is truly versatile. With it, you can simply swap the weight of your comforter to suit the season or climate, complete with strong snap buttons to combine and detach each comforter. The ultimate year-round sleep solution!</p><p></p><p>Want to customise your own bundle? Check out our custom bedding bundle builder and create your very own sleep sanctuary with Woolroom.</p><h3>Looking For More Buying Guides?</h3><p>Check out a selection of other buying guides via the link below.</p><p><a href=\"https://www.thewoolroom.com/us/buying-guides-us/\" title=\"Back To All Buying Guides\">Back To All Buying Guides</a></p>"
+          }
+        }
+      }
+    },
+    "rich_text_7T6XpG": {
+      "settings": {},
+      "blocks": {}
+    },
+    "rich_text_YbhCPN": {
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_Wz4XAr",
+    "split_media_content_9QrGYj",
+    "split_media_content_EWPUHA",
+    "rich_text_bYaqUD",
+    "rich_text_rbgFY9",
+    "rich_text_7T6XpG",
+    "rich_text_YbhCPN",
+    "rich_text_iCw87P"
+  ]
+}

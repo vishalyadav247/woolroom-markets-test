@@ -1,0 +1,50 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "category_hero_banner_Hz9QKV": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "50",
+        "background_color": "#FBFAF8",
+        "foreground_color": "#000000",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "Wool Room Collections List",
+        "description": "<p>Use this section to highlight a category or collection with a hero image and text. Use this section to highlight a category or collection with a hero image and text. Use this section to highlight a category or collection with a hero image and text. Use this section to highlight a category or collection with a hero image and text. Use this section to highlight a category or collection with a hero image and text. Use this section to highlight a category or collection with a hero image and text. Use this section to highlight a category or collection with a hero image and text.</p>",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "image_desktop": "shopify://shop_images/Properties_of_wool_thumb_b80c1b32-a2da-47b0-a3b1-51257af62b88.webp",
+        "image_mobile": "shopify://shop_images/Properties_of_wool_thumb_b80c1b32-a2da-47b0-a3b1-51257af62b88.webp",
+        "media_aspect_ratio_mobile": "ratio--mobile-2-1",
+        "media_aspect_ratio": "ratio--16-9",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "title": "",
+        "sort": "alphabetical",
+        "columns_desktop": 4,
+        "columns_mobile": "2"
+      }
+    }
+  },
+  "order": [
+    "category_hero_banner_Hz9QKV",
+    "main"
+  ]
+}

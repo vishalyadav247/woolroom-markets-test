@@ -1,0 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.organic-washable.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "split_media_content_Ar7FMj": {
+      "settings": {},
+      "blocks": {
+        "multiline_richtext_hMBQUp": {
+          "settings": {
+            "text": "<p>We have developed our own traceability program tracking its wool from the finest UK farms through to the finished product, as well as every stage of the manufacturing process. This ensures that there is no blending or mixing in of poorer fibre types or qualities ensuring that every product uses the perfect wool type to ensure the perfect product arrives in your home.</p><p>All Wool ID farms are farm assured and independently audited to ensure the highest standards of care and animal husbandry.Find out more about the <a href=\"/pages/5-freedoms\" title=\"5 Freedoms\">5 Freedoms</a> which all Wool ID farms adhere to.<br/></p>"
+          }
+        }
+      }
+    }
+  }
+}

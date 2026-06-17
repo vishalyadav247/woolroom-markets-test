@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.wholesale.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "rich_text_zBehhq": {
+      "settings": {},
+      "blocks": {
+        "content_xihi4h": {
+          "settings": {
+            "content": "<p>Thank you for your interest in becoming a Woolroom wholesale partner.</p><p>Here at Woolroom we offer a fantastic collection of products that can add a significant benefit to your prospective customers. We already partner with numerous local retail stores, wellness retreats, interior designers as well as hospitality venues.</p>"
+          }
+        }
+      }
+    },
+    "rich_text_a9xRdr": {
+      "settings": {},
+      "blocks": {
+        "content_4fyRtB": {
+          "settings": {
+            "content": "<p>If you are interested in joining us on our journey then simply contact us on the details below and we will be happy to respond to your enquiry with more information on our wholesale partnerships.</p><p></p><p><strong>Email </strong>– customercare@thewoolroom.com<br/></p><p><strong>Phone </strong>– 888 513 1092</p>"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1052 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_cepM3m": {
+      "type": "media-banner",
+      "blocks": {
+        "image_TpqpUe": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/bangor-header.jpg",
+            "image_desktop": "shopify://shop_images/bangor-header.jpg",
+            "image_overlay_opacity": 57,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "Wool Revealed as Best Bedding Fibre in New Bangor University Research",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 33,
+            "description": "Brand new research conducted by British Wool and the International Wool Textile Organisation has revealed that wool is the ultimate fibre for temperature regulation and moisture management while we sleep. Let’s get tucked into the findings.",
+            "sub_title": "29 January, 2026. Author: Chris Tattersall",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_TpqpUe"
+      ],
+      "custom_css": [
+        ".image-banner__description {font-weight: 400;}",
+        "body {background-color: transparent;}",
+        "div {background-color: transparent;}",
+        "p {color: #ffffff; font-size: 18px;}"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-1",
+        "desktop_image_ratio": "ratio--6-1"
+      }
+    },
+    "rich_text_7fP6Um": {
+      "type": "rich-text",
+      "blocks": {
+        "content_PFeXmd": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>What the Research Found: Wool vs Down, Feather and Synthetic</h2><ul><li>Wool duvets have better insulation properties than down, feather and down, and synthetic duvets, meaning wool will keep you warmer at night</li><li>Wool duvets maintain a consistently warmer temperature than other fibre types, meaning wool will keep you warmer over a longer period of time</li><li>Wool duvets transmit significantly more moisture than other fibre types when simulating sweat wicking away from the body</li><li>Wool duvets absorb less moisture than other fibre types and move moisture much faster too, helping to keep you more comfortable as you sleep</li><li>As the experts in wool bedding, we are delighted to see wool emerge as the superior fibre for deep, restorative sleep in comparison to other bedding fibre types and hope this research will have a hugely positive impact on UK wool trade</li></ul><p>Ever woken up in the middle of the night feeling clammy, kicking off the covers only to feel the chill moments later? You aren't alone. This cycle of overheating and cooling is one of the most common causes of disrupted sleep. But what if the problem isn't you, but your duvet?</p><p>New research released by <a href=\"https://www.britishwool.org.uk/\" title=\"https://www.britishwool.org.uk/\">British Wool</a>, and conducted in collaboration with the <a href=\"https://iwto.org/\" title=\"https://iwto.org/\">International Wool Textile Organisation (IWTO)</a> has examined how different duvet fillings perform when it comes to temperature regulation and moisture management.</p><p>The study was carried out at the BioComposites Centre at Bangor University, with funding from the Welsh Government and industry expertise contributed by IWTO members, including our managing director and resident sleep expert Chris Tattersall.</p><p></p>"
+          }
+        },
+        "custom_liquid_Yy3mAR": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 48,
+            "custom_liquid": "<div class=\"video-container\">\n  <video controls preload=\"metadata\" playsinline crossorigin=\"anonymous\" poster=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/vlcsnap-2026-03-26-14h24m27s806.png?v=1774535108\" aria-label=\"Interview about wool bedding research with British Wool\">\n    <source src=\"https://cdn.shopify.com/videos/c/o/v/3777abc939f04476940232095d0ef391.mp4\" type=\"video/mp4\">\n\n    <track \n      src=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Bangor_Captions.vtt?v=1774535406\"\n      kind=\"subtitles\" \n      srclang=\"en\" \n      label=\"English\" \n      default>\n\n    Your browser does not support the video tag.\n  </video>\n</div>"
+          }
+        },
+        "content_R8ijeq": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Methodology</h2><p>The aim of the study? To compare two key components of duvets filled with different materials: </p><ul><li>the thermal performance</li><li>the humidity  response</li></ul><p>The goal was to determine the best bedding fibre of duvets to promote the best sleep.</p><p>The testing was conducted on full-sized single duvets of similar tog ratings (10-10.5 Tog) from products readily available in the UK retail market, composed of the following fillings:</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_PFeXmd",
+        "custom_liquid_Yy3mAR",
+        "content_R8ijeq"
+      ],
+      "custom_css": [
+        "ul,ol {margin-left: 3em; padding-left: 0; list-style-position: outside;}",
+        ".video-container {position: relative; width: 100%; max-width: 900px; /* optional */ margin: 0 auto;}",
+        ".video-container video {width: 100%; height: auto; display: block; border-radius: 8px; /* optional styling */}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ss_masonry_grid_VgcMwq": {
+      "type": "ss-masonry-grid",
+      "blocks": {
+        "custom_3L3Nmr": {
+          "type": "custom",
+          "settings": {
+            "column_width": 1,
+            "row_width": 1,
+            "title": "<h3>Wool</h3>",
+            "text": "",
+            "button": "",
+            "button_url": "",
+            "bg_type": "image",
+            "image": "shopify://shop_images/default_blog_banner.jpg",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        },
+        "custom_J9ECrb": {
+          "type": "custom",
+          "settings": {
+            "column_width": 1,
+            "row_width": 1,
+            "title": "<h3>Synthetic</h3>",
+            "text": "<p>(Polyester)</p>",
+            "button": "",
+            "button_url": "",
+            "bg_type": "image",
+            "image": "shopify://shop_images/polyester-duvet-filling.png",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        },
+        "custom_8Yqw7L": {
+          "type": "custom",
+          "settings": {
+            "column_width": 1,
+            "row_width": 1,
+            "title": "<h3>Feather and Down</h3>",
+            "text": "<p>(85% Feather and 15% Down)</p>",
+            "button": "",
+            "button_url": "",
+            "bg_type": "image",
+            "image": "shopify://shop_images/close-up-of-white-feather-on-blue-background.jpg",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        },
+        "custom_G8R49n": {
+          "type": "custom",
+          "settings": {
+            "column_width": 1,
+            "row_width": 1,
+            "title": "<h3>Down</h3>",
+            "text": "<p>(100% Down)</p>",
+            "button": "",
+            "button_url": "",
+            "bg_type": "image",
+            "image": "shopify://shop_images/feather-3697356_640.jpg",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "controls": false,
+            "hide_bg": false,
+            "content_hover": false,
+            "content_horizontal_align": "center",
+            "content_horizontal_align_mobile": "center",
+            "content_vertical_align": "center",
+            "content_vertical_align_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "custom_3L3Nmr",
+        "custom_J9ECrb",
+        "custom_8Yqw7L",
+        "custom_G8R49n"
+      ],
+      "name": "SS - Masonry Grid",
+      "settings": {
+        "heading": "",
+        "heading_custom": false,
+        "heading_font": "josefin_sans_n4",
+        "heading_size": 40,
+        "heading_size_mobile": 30,
+        "heading_height": 150,
+        "heading_align": "center",
+        "heading_align_mobile": "center",
+        "items_gap": 20,
+        "items_gap_mobile": 20,
+        "items_mt": 16,
+        "row_height": 300,
+        "row_height_mobile": 200,
+        "block_padding_vertical": 20,
+        "block_padding_vertical_mobile": 20,
+        "block_padding_horizontal": 16,
+        "block_padding_horizontal_mobile": 16,
+        "block_radius": 4,
+        "block_border_thickness": 1,
+        "block_overlay": 0.4,
+        "content_padding_vertical": 20,
+        "content_padding_vertical_mobile": 10,
+        "content_padding_horizontal": 40,
+        "content_padding_horizontal_mobile": 10,
+        "content_radius": 8,
+        "content_border_thickness": 1,
+        "content_bg_opacity": 0.4,
+        "block_align": "center",
+        "block_align_mobile": "center",
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 24,
+        "title_size_mobile": 20,
+        "title_height": 120,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 24,
+        "text_size_mobile": 20,
+        "text_height": 100,
+        "text_mt": 16,
+        "price_custom": false,
+        "price_font": "josefin_sans_n4",
+        "price_size": 24,
+        "price_size_mobile": 20,
+        "price_height": 100,
+        "price_mt": 16,
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 16,
+        "button_size_mobile": 14,
+        "button_height": 100,
+        "button_mt": 16,
+        "button_padding_vertical": 16,
+        "button_padding_horizontal": 24,
+        "button_radius": 8,
+        "button_border_thickness": 0,
+        "block_bg_color": "rgba(0,0,0,0)",
+        "block_border_color": "rgba(0,0,0,0)",
+        "content_bg_color": "rgba(0,0,0,0)",
+        "content_border_color": "rgba(0,0,0,0)",
+        "title_color": "#ffffff",
+        "text_color": "#ffffff",
+        "price_color": "#ffffff",
+        "button_color": "#ffffff",
+        "button_hover_color": "#ffffff",
+        "button_bg_color": "#000000",
+        "button_bg_hover_color": "#000000",
+        "button_border_color": "#000000",
+        "button_border_hover_color": "#000000",
+        "heading_color": "#000000",
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 160,
+        "border_thickness": 0,
+        "lazy": true
+      }
+    },
+    "rich_text_mKg4W9": {
+      "type": "rich-text",
+      "blocks": {
+        "content_NLWJiW": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>How Wool Regulates Temperature During Sleep</h2><p>One of our favourite benefits of sleeping with a <a href=\"/collections/wool-duvets\" title=\"Wool Duvets\">wool duvet</a> is its temperature regulating properties – it keeps you warm when it's hot and cool when it's not. But just how well does it perform against its rivals?</p>"
+          }
+        },
+        "image_FcX6DA": {
+          "type": "image",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 16,
+            "image_desktop": "shopify://shop_images/Bangor_University.png",
+            "image_mobile": "shopify://shop_images/Bangor_University.png"
+          }
+        },
+        "content_L3hxGc": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Testing How Well Each Duvet Insulates</h2><p>In the latest Bangor University study, the thermal performance of each bedding fibre was tested using a FOX 300 thermal conductivity meter, which has heated upper and lower plates (think hair straighteners!) </p><p>A 30cm x 30cm sample was cut from each duvet and placed between the heated plates. Each of the samples were conditioned to ensure the same temperature and humidity to begin with. The thermal conductivity was then measured, producing a K-value (or thermal conductivity co-efficient).<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_NLWJiW",
+        "image_FcX6DA",
+        "content_L3hxGc"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "cta_banners_JVByxj": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_CRKfMF": {
+          "type": "banner",
+          "settings": {
+            "title": "Lower K-value",
+            "text": "<p>This means that heat moves more slowly, so the material is a better insulator.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        },
+        "banner_RMeJy3": {
+          "type": "banner",
+          "settings": {
+            "title": "Higher K-value",
+            "text": "<p>This means that heat passes through more easily.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_CRKfMF",
+        "banner_RMeJy3"
+      ],
+      "custom_css": [
+        "h2 {color: #ffffff;}",
+        "P {color: #ffffff;}"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_title": "What is a K-value?",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "100%",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 1920,
+        "desktop_force_full_width": false,
+        "background_color": "#5b7b70"
+      }
+    },
+    "rich_text_TbwwRj": {
+      "type": "rich-text",
+      "blocks": {
+        "content_W9tLM6": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>In simple terms, materials with a lower K-value do a better job of keeping warmth in — which is why K-value is commonly used to compare insulation performance.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_W9tLM6"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ss_stats_2_hMV8GW": {
+      "type": "ss-stats-2",
+      "blocks": {
+        "heading_TWRTpY": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h3>The Insulation Study Below Shows That Wool Is...</h3>",
+            "heading_custom": false,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 36,
+            "heading_size_mobile": 16,
+            "heading_height": 90,
+            "heading_align": "left",
+            "heading_align_mobile": "left",
+            "heading_color": "#3f3f3f"
+          }
+        },
+        "item_8LtmkP": {
+          "type": "item",
+          "settings": {
+            "count_from": "1",
+            "count_to": "25",
+            "suffix": "%",
+            "text": "<p>better insulation than <strong>synthetic duvets</strong></p>"
+          }
+        },
+        "item_PXzR9w": {
+          "type": "item",
+          "settings": {
+            "count_from": "1",
+            "count_to": "30",
+            "suffix": "%",
+            "text": "<p>better insulation than <strong>feather and down duvets</strong></p>"
+          }
+        },
+        "item_Cqw368": {
+          "type": "item",
+          "settings": {
+            "count_from": "1",
+            "count_to": "17",
+            "suffix": "%",
+            "text": "<p>better insulation than <strong>down duvets</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_TWRTpY",
+        "item_8LtmkP",
+        "item_PXzR9w",
+        "item_Cqw368"
+      ],
+      "name": "SS - Stats #2",
+      "settings": {
+        "items_per_row": 3,
+        "items_gap": 30,
+        "items_mt": 22,
+        "items_mt_mobile": 16,
+        "item_padding_horizontal": 32,
+        "item_padding_horizontal_mobile": 26,
+        "item_padding_vertical": 18,
+        "item_padding_vertical_mobile": 12,
+        "item_border_thickness": 1,
+        "item_content_align": "left",
+        "item_content_align_mobile": "left",
+        "count_custom": false,
+        "count_font": "josefin_sans_n4",
+        "count_size": 32,
+        "count_size_mobile": 40,
+        "count_height": 130,
+        "count_speed": 2,
+        "item_width": 56,
+        "item_width_mobile": 100,
+        "item_gap": 30,
+        "item_gap_mobile": 24,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 14,
+        "text_size_mobile": 12,
+        "text_height": 150,
+        "count_color": "#3f3f3f",
+        "text_color": "#3f3f3f",
+        "item_border_color": "#3f3f3f",
+        "background_style": "solid",
+        "background_color": "#ffffff",
+        "background_gradient": "linear-gradient(180deg, #FFFFFF 0%, #F2F2F2 100%)",
+        "border_color": "#3f3f3f",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0
+      }
+    },
+    "split_media_content_gKpYfp": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_G684ff": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h3",
+            "text": "Insulation Results: Wool Outperforms Other Fillings",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_8pifMn": {
+          "type": "multiline_richtext",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<p>With the lowest K-value of all, wool came out as the most efficient insulator, meaning it will keep you warmer than when sleeping under down, synthetic and feather and down duvets. </p><p>Due to the nature of wool fibres, wool duvets tend to be less lofty than other fibre types, and these results demonstrate that wool duvets are better insulators than other fillings, even if they appear thinner than other duvets.<br/></p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_G684ff",
+        "multiline_richtext_8pifMn"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/2_ec79066f-f445-451d-9f46-61abcf563701.jpg",
+        "image_desktop": "shopify://shop_images/2_ec79066f-f445-451d-9f46-61abcf563701.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "bottom",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "rich_text_c6MNQA": {
+      "type": "rich-text",
+      "blocks": {
+        "content_7GGKJc": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 20,
+            "content": "<h2>Testing Temperature Stability Under Overnight Sleep-Like Conditions</h2><p>Thermal performance was also tested over time, replicating a situation in which a person sleeps throughout the night.</p><p>Data loggers were used to measure temperature gradients from a warm side (30 degrees Celsius) to a cold side (10 degrees Celsius) of each duvet over a period of eight hours. The data loggers were positioned just inside the covering material at the top, bottom and in the centre of the duvet. The temperature was logged every minute, with mean values determined for each hour of exposure, for three replicates.<br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_7GGKJc"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 8,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_YJqBkM": {
+      "type": "split-media-content",
+      "blocks": {
+        "title_czYtTN": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Temperature Stability Results: Wool Retains Heat More Consistently than Other Fillings",
+            "text_size": "--text-size-xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_qBadtt": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "The graph shows the temperature of the duvet is significantly higher in the wool sample<strong> (22 degrees Celsius)</strong> than the other three fibre types<strong> (13-15 degrees Celsius).</strong> This means that wool retains more heat, maintaining a more stable temperature than down, feather and down, and synthetic fibres.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "title_czYtTN",
+        "text_qBadtt"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 8,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/6_1ec9d007-0b48-4f4b-8b55-c4ca10c59d4c.jpg",
+        "image_desktop": "shopify://shop_images/6_1ec9d007-0b48-4f4b-8b55-c4ca10c59d4c.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "rich_text_yMB7Q6": {
+      "type": "rich-text",
+      "blocks": {
+        "content_qT8NMp": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Testing How Quickly Duvets Warm</h2><p>In order to find out the speed at which each of the duvets warmed, the study simulated someone getting under the duvet, by logging the temperature of each duvet as a plate gained warmth.</p><p>Temperature readings were recorded every second for five minutes, with data loggers placed at the bottom and centre of the duvets, and results taken from the bottom of the duvet where the sleeper lies.<br/></p>"
+          }
+        },
+        "content_kw63kc": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>How Wool Manages Moisture While You Sleep</h2><p>The second component of the study aimed to test the level of moisture management of different bedding fibres. Thanks to the tiny air pockets in <a href=\"https://www.thewoolroom.com/en-gb/blogs/learning/the-science-behind-wool-natural-temperature-regulation\">the structure of wool fibres</a>, wool is able to wick sweat away from the body at night, making it an excellent fibre for hot sleepers. Let’s find out just how much moisture wool can transport.</p>"
+          }
+        },
+        "content_UzfXTJ": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 8,
+            "content": "<h2>Testing How Well Duvets Manage Moisture </h2><p>In this test, a water bath was filled with water and heated to 37 degrees. The surface of the bath was covered by a sample of each duvet, cut to 35cm x 35cm and fixed using a waterproof sealant to ensure the duvet did not contact the water’s surface.</p><p>After a period of 24 hours, the sample was removed, and the change in weight due to the level of water absorbed was determined. By measuring water loss from the bath, the study was able to identify how well the different fillings allow moisture to ‘breathe’ away.</p><p></p>"
+          }
+        },
+        "content_9JWjhi": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>Moisture Management Results: Wool Holds Less Moisture and Releases More</h3><p>Wool significantly outperformed all other materials, with the lowest amount of moisture held, and the highest amount of moisture transmitted. This shows that a wool duvet will not absorb sweat and will work hardest to transmit this away from your body, allowing for the most comfortable night’s sleep.<br/><br/>When the temperature of the water was raised to 50 degrees Celsius to simulate sweating, the results were even stronger. Wool continued to outperform down, feather and down, and synthetic bedding when it comes to temperature regulation, moving significantly more moisture than other fibres.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_qT8NMp",
+        "content_kw63kc",
+        "content_UzfXTJ",
+        "content_9JWjhi"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_PnchAR": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div style=\"\n  max-width: 1400px;\n  margin: auto;\n  display: flex;\n  gap: 24px;\n  flex-wrap: wrap;\n  font-family: 'Helvetica Neue', sans-serif;\n\">\n\n  <!-- Chart 1 (unchanged) -->\n  <div style=\"flex: 1; min-width: 320px;\">\n    <canvas aria-label=\"Moisture Transmission Chart at 37 Degrees Celcius\" id=\"moistureChart1\"></canvas>\n  </div>\n\n  <!-- Chart 2 (replaced with Alt chart) -->\n  <div style=\"flex: 1; min-width: 320px;\">\n    <canvas id=\"moistureChartAlt\" aria-label=\"Moisture Transmission Chart at 50 Degrees Celcius\"></canvas>\n  </div>\n\n</div>\n\n<script src=\"https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js\"></script>\n\n<script>\nfunction createMoistureChart1(canvasId) {\n  const ctx = document.getElementById(canvasId);\n  if (!ctx) return;\n\n  const existing = Chart.getChart(ctx);\n  if (existing) existing.destroy();\n\n  new Chart(ctx, {\n    type: 'bar',\n    data: {\n      labels: ['Wool', 'Synthetic', 'Feather', 'Down'],\n      datasets: [\n        {\n          label: 'Moisture Transmitted',\n          data: [4.396, 8.011, 17.941, 7.025],\n          backgroundColor: '#d8c6ae',\n          borderSkipped: false,\n          borderRadius: { bottomLeft: 4, bottomRight: 4 }\n        },\n        {\n          label: 'Moisture Held',\n          data: [161.604, 76.989, 86.059, 146.975],\n          backgroundColor: '#f1ece4',\n          borderSkipped: false,\n          borderRadius: { topLeft: 4, topRight: 4 }\n        }\n      ]\n    },\n    options: {\n      responsive: true,\n      animation: { duration: 1500, easing: 'easeOutQuart' },\n      plugins: {\n        legend: {\n          position: 'top',\n          labels: {\n            boxWidth: 12,\n            boxHeight: 12,\n            borderRadius: 6,\n            color: '#333',\n            font: { size: 14 }\n          }\n        },\n        tooltip: {\n          backgroundColor: '#fff',\n          titleColor: '#000',\n          bodyColor: '#000',\n          borderColor: '#ccc',\n          borderWidth: 1\n        }\n      },\n      scales: {\n        x: {\n          stacked: true,\n          grid: { display: false },\n          ticks: { color: '#333', font: { size: 14 } }\n        },\n        y: {\n          stacked: true,\n          beginAtZero: true,\n          title: {\n            display: true,\n            text: 'Moisture (mm)',\n            color: '#333',\n            font: { size: 14 }\n          },\n          ticks: { color: '#333' },\n          grid: { drawBorder: false, color: '#f0f0f0' }\n        }\n      }\n    }\n  });\n}\n\nfunction createMoistureChartAlt(canvasId) {\n  const ctx = document.getElementById(canvasId);\n  if (!ctx) return;\n\n  const existing = Chart.getChart(ctx);\n  if (existing) existing.destroy();\n\n  new Chart(ctx, {\n    type: 'bar',\n    data: {\n      labels: ['Wool', 'Synthetic', 'Feather', 'Down'],\n      datasets: [\n        {\n          label: 'Moisture Held',\n          data: [31.579, 36.662, 52.679, 40.282],\n          backgroundColor: '#d8c6ae',\n          borderSkipped: false,\n          borderRadius: { bottomLeft: 6, bottomRight: 6 }\n        },\n        {\n          label: 'Moisture Transmitted',\n          data: [314.421, 131.388, 125.321, 209.718],\n          backgroundColor: '#f1ece4',\n          borderSkipped: false,\n          borderRadius: { topLeft: 6, topRight: 6 }\n        }\n      ]\n    },\n    options: {\n      responsive: true,\n      animation: { duration: 1500, easing: 'easeOutQuart' },\n      plugins: {\n        legend: {\n          position: 'top',\n          labels: {\n            boxWidth: 12,\n            boxHeight: 12,\n            borderRadius: 6,\n            color: '#333',\n            font: { size: 14 }\n          }\n        },\n        tooltip: {\n          backgroundColor: '#fff',\n          titleColor: '#000',\n          bodyColor: '#000',\n          borderColor: '#ccc',\n          borderWidth: 1\n        }\n      },\n      scales: {\n        x: {\n          stacked: true,\n          grid: { display: false },\n          ticks: { color: '#333', font: { size: 14 } }\n        },\n        y: {\n          stacked: true,\n          beginAtZero: true,\n          title: {\n            display: true,\n            text: 'Moisture (mm)',\n            color: '#333',\n            font: { size: 14 }\n          },\n          ticks: { color: '#333' },\n          grid: { drawBorder: false, color: '#f0f0f0' }\n        }\n      }\n    }\n  });\n}\n\ncreateMoistureChart1('moistureChart1');\ncreateMoistureChartAlt('moistureChartAlt');\n</script>"
+      }
+    },
+    "rich_text_nXKw8M": {
+      "type": "rich-text",
+      "blocks": {
+        "content_zyXqw3": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h3>What Does this Mean?</h3><p>When you are too hot, your body regulates its temperature by sweating, and the evaporation of perspiration cools your body. The faster the moisture can be transported through the duvet and away to the outside air, the more effectively your body’s natural cooling can work</p><p>If moisture movement is slow, this leads to high humidity in the bed and a feeling of hot, clammy and discomfort. The better the moisture buffering and movement, the better it works with your body’s natural cooling. </p><p>If your duvet is working to regulate your temperature, wick sweat and moisture from your body and help you to remain cool, this all means that you are less likely to wake up throughout the night due to discomfort, meaning that you will gain a deeper, more restorative sleep with wool.</p><p></p>"
+          }
+        },
+        "custom_liquid_6wfqU8": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<h3>Holding Moisture</h3>\n\n<table class =\"responsive-table\">\n  <thead>\n    <tr>\n      <th>Comparison</th>\n      <th>@37°C</th>\n      <th>@50°C</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Wool holds less moisture than synthetic</td>\n      <td>45%</td>\n      <td>14%</td>\n    </tr>\n    <tr>\n      <td>Wool holds less moisture than feather</td>\n      <td>75%</td>\n      <td>40%</td>\n    </tr>\n    <tr>\n      <td>Wool holds less moisture than down</td>\n      <td>37%</td>\n      <td>22%</td>\n    </tr>\n  </tbody>\n</table>\n\n<h3>Transporting Moisture</h3>\n\n<table class=\"responsive-table\">\n  <thead>\n    <tr>\n      <th>Comparison</th>\n      <th>@37°C</th>\n      <th>@50°C</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Wool transports more moisture than synthetic</td>\n      <td>110%</td>\n      <td>139%</td>\n    </tr>\n    <tr>\n      <td>Wool transports more moisture than feather</td>\n      <td>88%</td>\n      <td>151%</td>\n    </tr>\n    <tr>\n      <td>Wool transports more moisture than down</td>\n      <td>10%</td>\n      <td>50%</td>\n    </tr>\n  </tbody>\n</table>"
+          }
+        }
+      },
+      "block_order": [
+        "content_zyXqw3",
+        "custom_liquid_6wfqU8"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "ss_stats_2_pejBrC": {
+      "type": "ss-stats-2",
+      "blocks": {
+        "heading_8cjqWz": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Based on Testing at Elevated Temperatures, Wool Duvets Move Moisture:</h2>",
+            "heading_custom": false,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 36,
+            "heading_size_mobile": 14,
+            "heading_height": 130,
+            "heading_align": "left",
+            "heading_align_mobile": "left",
+            "heading_color": "#121212"
+          }
+        },
+        "item_9hhEYx": {
+          "type": "item",
+          "settings": {
+            "count_from": "1",
+            "count_to": "120",
+            "suffix": "%",
+            "text": "<p>quicker at moving moisture than <strong>synthetic duvets</strong></p>"
+          }
+        },
+        "item_kXJNRG": {
+          "type": "item",
+          "settings": {
+            "count_from": "1",
+            "count_to": "153",
+            "suffix": "%",
+            "text": "<p>quicker at moving moisture than<strong> feather and down duvets</strong></p>"
+          }
+        },
+        "item_PTdzmf": {
+          "type": "item",
+          "settings": {
+            "count_from": "1",
+            "count_to": "49",
+            "suffix": "%",
+            "text": "<p>quicker at moving moisture than <strong>down duvets</strong></p>"
+          }
+        },
+        "text_nUW6dn": {
+          "type": "text",
+          "settings": {
+            "text": "<p>*these percentages are based off the 50°C testing </p>",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 12,
+            "text_size_mobile": 12,
+            "text_height": 150,
+            "text_mt": 48,
+            "text_mt_mobile": 32,
+            "text_align": "left",
+            "text_align_mobile": "left",
+            "text_color": "#121212"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8cjqWz",
+        "item_9hhEYx",
+        "item_kXJNRG",
+        "item_PTdzmf",
+        "text_nUW6dn"
+      ],
+      "name": "SS - Stats #2",
+      "settings": {
+        "items_per_row": 3,
+        "items_gap": 24,
+        "items_mt": 40,
+        "items_mt_mobile": 16,
+        "item_padding_horizontal": 48,
+        "item_padding_horizontal_mobile": 0,
+        "item_padding_vertical": 0,
+        "item_padding_vertical_mobile": 12,
+        "item_border_thickness": 1,
+        "item_content_align": "left",
+        "item_content_align_mobile": "left",
+        "count_custom": false,
+        "count_font": "josefin_sans_n4",
+        "count_size": 56,
+        "count_size_mobile": 40,
+        "count_height": 130,
+        "count_speed": 2,
+        "item_width": 120,
+        "item_width_mobile": 100,
+        "item_gap": 24,
+        "item_gap_mobile": 24,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 14,
+        "text_size_mobile": 12,
+        "text_height": 150,
+        "count_color": "#121212",
+        "text_color": "#121212",
+        "item_border_color": "#121212",
+        "background_style": "solid",
+        "background_color": "#ffffff",
+        "background_gradient": "linear-gradient(180deg, #FFFFFF 0%, #F2F2F2 100%)",
+        "border_color": "#121212",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": false,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0
+      }
+    },
+    "rich_text_Pf8QTa": {
+      "type": "rich-text",
+      "blocks": {
+        "content_G3D8fG": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Testing How Quickly Duvets Move Moisture</h2><p>This test aimed to show the speed of transmission of moisture through the duvet. Temperature values were logged every minute, with mean values determined for each hour of exposure over eight hours.</p><h3>Moisture Transmission Results: Wool Moves Moisture Faster than Other Fillings</h3><p>The higher the number, the faster the moisture is transmitted. This means that not only does wool remove more moisture than other fibre types; it does so much faster than other materials.</p>"
+          }
+        },
+        "custom_liquid_y3G6Qm": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "<div style=\"max-width: 700px; margin: auto; font-family: 'Helvetica Neue', sans-serif;\">\n  <canvas id=\"watertransmission\" width=\"600\" height=\"400\" aria-label=\"Moisture Transportation\"></canvas>\n</div>\n\n<script>\n(function () {\n  const script = document.createElement('script');\n  script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js';\n\n  script.onload = function () {\n    const ctx = document.getElementById('watertransmission');\n    if (!ctx) return;\n\n    const existing = Chart.getChart(ctx);\n    if (existing) existing.destroy();\n\n    // Color system\n    const woolPrimary   = '#7a9b8f'; // darker green\n    const woolSecondary = '#c7d4cd'; // lighter green\n\n    const brownPrimary   = '#9a856e'; // darker brown\n    const brownSecondary = '#d2c6b8'; // lighter brown\n\n    new Chart(ctx, {\n      type: 'bar',\n      data: {\n        labels: ['Wool', 'Synthetic', 'Feather', 'Down'],\n        datasets: [\n          {\n            label: '37℃',\n            data: [0.109, 0.055, 0.057, 0.106],\n            backgroundColor: [\n              woolPrimary,    // Wool\n              brownPrimary,   // Synthetic\n              brownPrimary,   // Feather\n              brownPrimary    // Down\n            ],\n            borderRadius: 4\n          },\n          {\n            label: '50℃',\n            data: [0.218, 0.099, 0.086, 0.146],\n            backgroundColor: [\n              woolSecondary,  // Wool\n              brownSecondary,\n              brownSecondary,\n              brownSecondary\n            ],\n            borderRadius: 4\n          }\n        ]\n      },\n      options: {\n        responsive: true,\n        animation: {\n          duration: 1200,\n          easing: 'easeOutQuart'\n        },\n        plugins: {\n          legend: { display: false },\n          tooltip: {\n            backgroundColor: '#fff',\n            titleColor: '#000',\n            bodyColor: '#000',\n            borderColor: '#ccc',\n            borderWidth: 1\n          }\n        },\n        scales: {\n          x: {\n            grid: { display: false },\n            ticks: {\n              color: '#444',\n              font: { size: 14 }\n            }\n          },\n          y: {\n            beginAtZero: true,\n            suggestedMax: 0.25,\n            title: {\n              display: true,\n              text: 'Water transmission rate (ml/min)',\n              color: '#444',\n              font: { size: 14 }\n            },\n            ticks: {\n              stepSize: 0.05,\n              color: '#444'\n            },\n            grid: {\n              drawBorder: false,\n              color: '#eeeeee'\n            }\n          }\n        }\n      }\n    });\n  };\n\n  document.head.appendChild(script);\n})();\n</script>"
+          }
+        },
+        "content_Aw48ey": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 8,
+            "content": "<h2>Bangor of a Sleep Guarantee</h2><p>Discover our dreamy wool duvet range and experience truly life-changing sleep. Explore the duvets below to find the perfect option for you, designed to help you sleep deeper, longer, and more comfortably every night.<br/></p>"
+          }
+        },
+        "image_ne8ay9": {
+          "type": "image",
+          "settings": {
+            "block_margin_top": 20,
+            "block_margin_bottom": 24,
+            "image_desktop": "shopify://shop_images/Bangor-Landing-Page-Image.jpg",
+            "image_mobile": "shopify://shop_images/Bangor-Landing-Page-Image.jpg"
+          }
+        },
+        "content_6n7Gjb": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 8,
+            "content": "<p>To support our Bangor Sleep Guarantee, anyone who orders a Woolroom duvet between <strong>29th January and 1st October receives a 60-night,</strong> no-quibble guarantee. Sleep on it at home and, if it’s not right for you, simply return it.</p>"
+          }
+        },
+        "content_YAN9tz": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 16,
+            "block_margin_bottom": 8,
+            "content": "<p>Our promise is backed by research showing wool outperforms down, feather and down, and polyester in creating the ideal environment for deeper, more restorative sleep. In short, we’re confident in wool and we’re putting our money where our mouth is.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_G3D8fG",
+        "custom_liquid_y3G6Qm",
+        "content_Aw48ey",
+        "image_ne8ay9",
+        "content_6n7Gjb",
+        "content_YAN9tz"
+      ],
+      "custom_css": [
+        ".rich-text .rich-text__block img {max-width: 100% !important; margin: auto;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "cta_banners_A7g3pJ": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_LAwKEU": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-Classic-Bedding-Collection.jpg",
+            "title": "Classic Collection",
+            "text": "<p>sleep naturally with traceable British wool encased in soft cotton. Available in light, medium and warm</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": "shopify://collections/classic-collection"
+          }
+        },
+        "banner_xd8UCM": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-Deluxe-Bedding-Collection.jpg",
+            "title": "Deluxe Washable Collection",
+            "text": "<p>Enjoy comfort and convenience with duvets that are fully machine washable, as well as winners of the Ideal Home Awards 2025.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": "shopify://collections/deluxe-bedding-collection"
+          }
+        },
+        "banner_mjCttd": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-Organic-Wool-Bedding.jpg",
+            "title": "Organic Washable Collection",
+            "text": "<p>Crafted from organic cotton and filled with traceable British wool, this collection offers the only duvets in the world that use certified organic wool and organic cotton and are machine washable.</p>",
+            "button_label": "",
+            "button_style": "button button--outline button--secondary",
+            "url": "shopify://collections/wool-bedding-organic"
+          }
+        }
+      },
+      "block_order": [
+        "banner_LAwKEU",
+        "banner_xd8UCM",
+        "banner_mjCttd"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_title": "",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "100%",
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 820,
+        "desktop_force_full_width": true,
+        "background_color": "#fbfaf8"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_cepM3m",
+    "rich_text_7fP6Um",
+    "ss_masonry_grid_VgcMwq",
+    "rich_text_mKg4W9",
+    "cta_banners_JVByxj",
+    "rich_text_TbwwRj",
+    "ss_stats_2_hMV8GW",
+    "split_media_content_gKpYfp",
+    "rich_text_c6MNQA",
+    "split_media_content_YJqBkM",
+    "rich_text_yMB7Q6",
+    "custom_liquid_PnchAR",
+    "rich_text_nXKw8M",
+    "ss_stats_2_pejBrC",
+    "rich_text_Pf8QTa",
+    "cta_banners_A7g3pJ"
+  ]
+}

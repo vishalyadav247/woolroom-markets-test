@@ -1,0 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "rest-of-world"
+  },
+  "parent": "page.compare-mattresses.json",
+  "sections": {
+    "usp_bar_L76Az7": {
+      "settings": {},
+      "blocks": {
+        "usp_giwWq6": {
+          "settings": {
+            "text": "Handcrafted in the UK"
+          }
+        }
+      }
+    }
+  }
+}

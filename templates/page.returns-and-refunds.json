@@ -1,0 +1,138 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "media_banner_jdXe7": {
+      "type": "media-banner",
+      "blocks": {
+        "image_yFBQky": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:middle h:middle",
+            "image_mobile": "shopify://shop_images/Hypoglycemia-Hero-Mobile.jpg",
+            "image_desktop": "shopify://shop_images/sleep-trials-hero-desktop.jpg",
+            "image_overlay_opacity": 0,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--center",
+            "text_alignment_desktop": "text--desktop-center",
+            "heading": "Returns & Refunds",
+            "heading_tag": "h1",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "",
+            "sub_title": "",
+            "button_1_label": "",
+            "button_1_style": "button button--primary",
+            "button_1_link": "",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_yFBQky"
+      ],
+      "name": "Hero Media Banner",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-16-9",
+        "desktop_image_ratio": "ratio--3-1"
+      }
+    },
+    "rich_text_aLYqif": {
+      "type": "rich-text",
+      "blocks": {
+        "content_bT8y6w": {
+          "type": "content",
+          "disabled": true,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 0,
+            "content": "<h2>Extended Christmas Returns</h2><p>To make gifting easier this festive season, we’ve extended our returns period. Any orders placed from <strong>1st November 2025</strong> can be returned up until <strong>15th January 2026.</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_bT8y6w"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_6jEj9U": {
+      "type": "rich-text",
+      "blocks": {
+        "content_a98zny": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>RIGHTS TO CANCEL, RETURNS, REFUNDS AND EXCHANGES<br/><br/>1.1<br/>Due to the efficiencies of our system, and warehouse we are unable to cancel or amend orders after purchase.<br/><br/>1.2<br/>If you are not entirely satisfied with your purchase, you may return your order for up to fourteen days, starting on the day after the goods were received. We will be happy to offer you an exchange or refund, provided that the goods are returned completely unused, in original condition and in their original packaging (with the exception of Sleep Trial products). This will need to be done within 14 days of receiving the goods and must meet the requirements of section 1.7. We recommend that you obtain proof of postage when returning goods, as we cannot accept responsibility for goods lost in transit.<br/><br/>Under the Consumer Rights Act you have a legal right to reject goods that are of unsatisfactory quality, unfit for purpose or not as described, and get a full refund or an exchange. This right is limited to 30 days from the date you receive your product.<br/><br/><strong>Please note</strong>: Mattresses cannot be returned under the 100 Night Sleep Trial without the purchase of a Deluxe Washable or Organic Washable Wool Mattress Protector. These are non-returnable if not purchased with these Mattress Protectors, even if unused.<br/><br/>1.3<br/>After returning to our warehouse all goods are thoroughly inspected and a refund processed within 30 days of receiving the goods. We endeavour to do so quicker where possible. We reserve the right to refuse all returns which fall outside these requirements.<br/><br/>1.4<br/>We offer a free returns policy for the Mainland UK (excludes Northern Ireland, and some Scottish Islands). In order to provide an easy to use and efficient returns service we are providing you with a link to<a href=\"https://our-returns.dpd.co.uk/WOOL_ROOM_LTD\" target=\"_blank\"> DPD Local’s Pickup Returns Portal</a>. If your returned items are lost or damaged whilst being returned to us, please do not contact DPD Local as your contract for the return is with us and not DPD Local.<br/><br/><a href=\"https://our-returns.dpd.co.uk/WOOL_ROOM_LTD\" target=\"_blank\">Create your return here </a>The returned item(s) will need to be taken to one of the 10,000+ DPD Pick Up Points. Please note: Mattresses, Divans, Bedsteads, Woolly Toppers and Cot Mattresses and Junior Mattresses are not covered by Free Returns. In this case, except where the goods are faulty, you will be required to arrange and pay for the return of goods to us.<br/><br/>1.4.1<br/>Bespoke mattresses, divans, bedsteads and headboards are not eligible for returns as they are made to order<br/><br/>1.5<br/>If you return the whole order, where the goods are not faulty and are not eligible for free returns, we will not refund the delivery charge as this part of our service to you has been completed.<br/><br/>1.6<br/>Faulty goods returned to us will be refunded in full, including:<br/><br/>1.6.1<br/>a refund of the delivery charges for sending the goods to you; and<br/><br/>1.6.2<br/>the cost incurred (if any) by you in returning the goods to us. For this we will require a receipt of postage.<br/><br/>1.7<br/>For reasons of health, safety and hygiene, we are unable to refund or replace any of our goods which are intended to be used in contact with skin, such as all bedding items which have been returned in a used condition, including but not limited to: stainage, covered with human hair or animal hair, smell of perfume or any other odour, different box, or missing or damaged internal packaging. This provision does not affect your statutory rights or apply to goods that are faulty. With the exception of Sleep Trials.<br/><br/>1.8<br/>Please take care to read goods care information labels, as we will not give a refund for, or exchange, goods that have been damaged when cleaning, ironing or in the wash.<br/><br/>1.9<br/>To cancel a contract, you must inform us within the fourteen-day period, of your decision to cancel, and include your order reference. Such cancellation must be either:<br/><br/>1.9.1<br/>in writing to:<br/>woolroom Ltd, 33-35 Pillings Road, Oakham, Rutland, LE15 6QF, England; or<br/><br/>1.9.2<br/>by email to: info@thewoolroom.com<br/><br/>1.9.3<br/>by phone on: 01780 461217<br/><br/>1.10<br/>If you cancel your order in accordance with this section, your payment for the order will be refunded in full within 30 days.<br/><br/>1.11<br/>This provision does not affect your statutory rights.<br/><br/><strong>MAKING RETURNS</strong></p><p>1.12<br/>When returning goods, complete the returns form provided with your delivery and send the product back to us using the returns label* where after receiving our warehouse team will inspect the product to ensure that it fits the requirements for returning. A refund will then be carried out back to the original account used to pay and will be actioned within 30 days. We endeavour to refund quicker where feasible.<br/><a href=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Returns_Form.pdf?v=1753097043\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/Returns_Form.pdf?v=1753097043\">A digital version of the returns form can be found here</a></p><p>2.1<br/>Any goods that have not been packed correctly and have been damaged on return cannot be provided with a refund. In this case the product will be sent back to you at no extra cost.<br/><br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_a98zny"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "media_banner_jdXe7",
+    "rich_text_aLYqif",
+    "rich_text_6jEj9U"
+  ]
+}

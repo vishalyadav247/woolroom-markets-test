@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "europe"
+  },
+  "parent": "page.compare-mattresses.json",
+  "sections": {
+    "usp_bar_L76Az7": {
+      "settings": {},
+      "blocks": {
+        "usp_giwWq6": {
+          "settings": {
+            "text": "Handcrafted in the UK"
+          }
+        }
+      }
+    },
+    "faqs_4mcijY": {
+      "settings": {},
+      "blocks": {
+        "faq_xwARXy": {
+          "settings": {
+            "content": "<p>Follow this <a href=\"/pages/returns-and-refunds\" title=\"Returns and refunds\">link </a>to check your local return rates and find out whether your item is eligible for free returns.</p>"
+          }
+        }
+      }
+    }
+  }
+}

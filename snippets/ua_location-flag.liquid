@@ -1,0 +1,17 @@
+
+{% liquid
+    comment
+        assign src_url = 'global.js' | asset_url
+        assign asset_url = src_url | split: 'global.js' | first
+    endcomment
+
+    assign asset_url = "https://raw.githubusercontent.com/Fostr-io/fostr_assets/main/country_flags/circle/"
+    assign current_location = localization.country.iso_code | downcase
+    assign flag_url = asset_url | append: current_location | append: '-circle.svg'
+%}
+<div class="flag-icon">
+    <svg width="23" height="17" xmlns="http://www.w3.org/2000/svg" aria-labelledby="locationName" role="img">
+        <title id="locationName">Flag of {{ localization.country.name }}</title>
+        <image href="{{ flag_url }}" height="17" width="23" alt="Country flag" loading="lazy" />
+    </svg>
+</div>

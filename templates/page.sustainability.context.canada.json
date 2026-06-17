@@ -1,0 +1,54 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.sustainability.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "cta_banners_xek34k": {
+      "blocks": {
+        "banner_cqh3ad": {
+          "settings": {
+            "image": "shopify://shop_images/Collection-Thumb-wool-comforters.jpg",
+            "button_label": "Shop Wool Wool Comforters",
+            "url": "shopify://collections/wool-comforters"
+          }
+        }
+      },
+      "block_order": [
+        "banner_cqh3ad",
+        "banner_fJzzzq",
+        "banner_iDcMJM"
+      ],
+      "settings": {}
+    },
+    "rich_text_RXqDd6": {
+      "blocks": {
+        "content_GHnGAC": {
+          "settings": {
+            "content": "<h2>Sustainable Delivery for a Cleaner Future</h2><p>Our commitment to sustainability goes right through to when we ship our products to you. </p><p>We’re on a mission to eliminate plastic from our packaging, and our bedding comes in beautiful unbleached calico bags that can be used again and again. </p><p>When we deliver your mattress, we can also take your old one away. Our highly sustainable delivery partner – Rhenus – guarantees that nothing goes into landfill, all packing materials and rubbish is taken away and recycled – and every route is planned to minimise emissions. DPD, our home delivery courier, have also been Carbon Neutral since 2012.</p>"
+          }
+        }
+      },
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_6BABLF",
+    "split_media_content_UWWpyN",
+    "split_media_content_tjChxQ",
+    "rich_text_MtncJU",
+    "rich_text_RXqDd6",
+    "cta_banners_xek34k"
+  ]
+}

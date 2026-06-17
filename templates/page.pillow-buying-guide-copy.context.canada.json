@@ -1,0 +1,57 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "canada"
+  },
+  "parent": "page.pillow-buying-guide-copy.json",
+  "sections": {
+    "rich_text_36JGHk": {
+      "settings": {},
+      "blocks": {
+        "content_8aPKnP": {
+          "settings": {
+            "content": "<p><strong>2. Thermal Regulation – Managing Your ‘Personal Climate’</strong></p><p>Did you know your head is like a radiator? It’s the primary way your body dumps heat to help you fall into a deep sleep.</p><ul><li><strong>The Heat Trap: </strong>Many modern pillows (especially those made of foam or polyester) act like a thermal flask. They trap the heat your head is trying to release.  When you get too hot, your brain nudges you out of deep, <a href=\"/blogs/learning/how-to-fix-sleep-schedules\" target=\"_blank\" title=\"How to Fix Sleep Schedules\"><strong>regenerative REM sleep</strong></a> just enough to make you move or flip the pillow. You might not even remember doing it, but it ruins the quality of your rest.</li><li><strong>The Humidity Factor: </strong>We all lose a little moisture through our skin at night. If your pillow can’t ‘breathe,’ that moisture stays trapped against your skin, making you feel clammy and overheated.</li><li><strong>The Natural Solution: </strong>This is where natural fibers like wool really shine. They don't just sit there - they actively move heat and moisture away from your face. It keeps you at a steady, comfortable temperature all night, so you stay in those deep, restorative sleep stages longer.</li></ul>"
+          }
+        },
+        "content_TVVt8U": {
+          "settings": {
+            "content": "<h1>The Ultimate Pillow Buying Guide: Your Path to Better Sleep</h1><p>It’s well known that we spend a third of our lives with our heads resting on a pillow. Yet, it’s often the most overlooked component of a healthy sleep environment. A pillow isn’t just a soft place to lay your head after a long, hard day – it’s a vital orthopedic tool.</p><h2>The Science of Sleep Quality</h2><p>Think of your pillow as the bridge between your head and your mattress. If that ‘bridge’ is wobbly, the rest of your sleep will be, too. A great pillow has two main jobs to do while you’re snoozing in dreamland.</p>"
+          }
+        }
+      }
+    },
+    "key_features_rPK8Mz": {
+      "settings": {},
+      "blocks": {
+        "key_feature_D6tPRt": {
+          "settings": {
+            "short_description": "When you lay your head down, wool gets to work in making sure your temperature is consistent. It’s the only fiber that can absorb moisture and release it into the air – ideal if you struggle with <a href=\"/blogs/learning/night-sweats-and-sleep\" title=\"Night Sweats and Sleep\"><strong>night sweats or hot flashes</strong></a><strong>.</strong>"
+          }
+        },
+        "key_feature_WwfmKy": {
+          "settings": {
+            "short_description": "Wool’s fibers are naturally crimped. This means they act like a tiny spring. You can sleep on a pillow filled with natural wool night after night, year after year. Unlike a synthetic or feather and down pillow, it won’t lose its loft after a couple of months. In a world of fast homewares, our products are made to last."
+          }
+        }
+      }
+    },
+    "faqs_7PCp4Q": {
+      "settings": {},
+      "blocks": {
+        "faq_MGkAGr": {
+          "settings": {
+            "content": "<p>Wool, as an all-natural fiber, settles slightly after the first few weeks of use, as the fibers nest together. The natural construction of wool means it’ll spring right back. Synthetic fillings, such as polyester, however, clump, which causes them to flatten over time.</p><p> </p>"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{% comment %}
+  Renders a list of product's price (regular, sale)
+
+  Accepts:
+  - product: {Object} Product Liquid object (optional)
+  - use_variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
+  - show_badges: {Boolean} Renders 'Sale' and 'Sold Out' tags if the product matches the condition (optional)
+  - price_class: {String} Adds a price class to the price element (optional)
+  - variant: {Object} Explicit variant to use for pricing display (optional)
+
+  Usage:
+  {% render 'price', product: product %}
+{% endcomment %}
+{%- liquid
+  assign explicit_variant = variant
+
+  if explicit_variant == blank and use_variant
+    assign explicit_variant = product.selected_or_first_available_variant
+  endif
+
+  if explicit_variant != blank
+    assign target = explicit_variant
+  elsif use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign active_variant_for_auxiliary_data = explicit_variant
+  if active_variant_for_auxiliary_data == blank
+    assign active_variant_for_auxiliary_data = product.selected_or_first_available_variant
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+  assign price_difference = target.compare_at_price | minus: target.price | money
+  assign available = target.available | default: false
+  assign money_price = price | money
+  if settings.currency_code_enabled
+    assign money_price = price | money
+  endif
+
+  if target == product and product.price_varies
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+  endif
+
+  ## Bundle Pricing logic START
+  assign has_bundle_items = false
+  assign bundle_price = 0
+  for option in product.options_with_values
+    for value in option.values
+      if value.variant.metafields.custom.bundle_items.value != blank or value.variant.metafields.custom.bundle_items_double.value != blank or value.variant.metafields.custom.bundle_items_quadruple.value != blank
+        assign has_bundle_items = true
+        break
+      endif
+    endfor
+  endfor
+
+  # if bundle exists
+  if has_bundle_items
+    # combine all bundle parts into array of bundle items
+    assign bundle_items_array = null | sort
+    assign bundle_single_items = active_variant_for_auxiliary_data.metafields.custom.bundle_items.value
+    assign bundle_double_items = active_variant_for_auxiliary_data.metafields.custom.bundle_items_double.value
+    assign bundle_quad_items = active_variant_for_auxiliary_data.metafields.custom.bundle_items_quadruple.value
+
+    for item in bundle_single_items
+      assign bundle_item = item | sort
+      assign bundle_items_array = bundle_items_array | concat: bundle_item
+    endfor
+    for item in bundle_double_items
+      for i in (1..2)
+        assign bundle_item = item | sort
+        assign bundle_items_array = bundle_items_array | concat: bundle_item
+      endfor
+    endfor
+    for item in bundle_quad_items
+      for i in (1..4)
+        assign bundle_item = item | sort
+        assign bundle_items_array = bundle_items_array | concat: bundle_item
+      endfor
+    endfor
+  endif
+
+  # Find product bundle discount amount
+  assign shop_bundle_discounts = shop.metafields.woolroom_app.bundles_setup.value.bundles
+  assign bundle_discount_name = product.metafields.custom.bundle_discount_name_new
+  assign bundle_discount_value = 0
+  assign bundle_original_price = 0
+  assign bundle_price = 0
+  assign bundle_save_amount = 0
+  for discount in shop_bundle_discounts
+    if discount.bundleName == bundle_discount_name
+      assign bundle_discount_value = discount.bundleDiscountPercentage | times: 1.00 | divided_by: 100
+      break
+    endif
+  endfor
+
+  # Get original bundle price
+  for item in bundle_items_array
+    assign bundle_item_price = item.compare_at_price | money_without_currency
+    if bundle_item_price == blank or bundle_item_price == 0 or item.compare_at_price <= item.price
+      assign bundle_item_price = item.price | money_without_currency
+    endif
+
+    assign bundle_original_price = bundle_original_price | plus: bundle_item_price | round: 2
+
+    if bundle_discount_value > 0
+      assign bundle_item_save_amount = bundle_item_price | times: bundle_discount_value
+      assign bundle_item_price = bundle_item_price | minus: bundle_item_save_amount
+      assign bundle_price = bundle_price | plus: bundle_item_price | round: 2
+    else
+      assign bundle_price = bundle_price | plus: bundle_item_price | round: 2
+    endif
+  endfor
+
+  assign bundle_price = bundle_price | times: 100.00
+  assign bundle_original_price = bundle_original_price | times: 100.00
+-%}
+{%- unless target == null -%}
+  <div
+    class="
+      price
+      {% if context == "product-card" %} price-product-card {% endif %}
+      {%- if price_class %} {{ price_class }}{% endif -%}
+      {%- if available == false %} price--sold-out {% endif -%}
+      {%- if compare_at_price > price or bundle_original_price > bundle_price %} price--on-sale {% endif -%}
+      {%- if product.price_varies == false and product.compare_at_price_varies %} price--no-compare{% endif -%}
+      {%- if show_badges %} price--show-badge{% endif -%}
+    "
+  >
+    <div class="price__container">
+      {%- comment -%}
+        Explanation of description list:
+          - div.price__regular: Displayed when there are no variants on sale
+          - div.price__sale: Displayed when a variant is a sale
+      {%- endcomment -%}
+      <div class="price__regular">
+        <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+        <span class="price-item price-item--regular">
+          {% if has_bundle_items %}
+            {{ bundle_price | money }}
+          {% else %}
+            {{ money_price }}
+          {% endif %}
+        </span>
+      </div>
+      <div class="price__sale">
+        <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
+        <span class="price-item price-item--sale price-item--last">
+          {% if has_bundle_items %}
+            {{ bundle_price | money }}
+          {% else %}
+            {{ money_price }}
+          {% endif %}
+        </span>
+        {%- unless product.price_varies == false and product.compare_at_price_varies %}
+          <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+          <span>
+            <s class="price-item price-item--regular">
+              {% if has_bundle_items and bundle_discount_name != blank %}
+                {% if context == 'product-card' %}
+                  ({{ bundle_original_price | money }})
+                {% else %}
+                  {{ bundle_original_price | money }}
+                {% endif %}
+              {% elsif has_bundle_items == false %}
+                {% if settings.currency_code_enabled %}
+                  {% if context == 'product-card' %}
+                    ({{ compare_at_price | money }})
+                  {% else %}
+                    {{ compare_at_price | money }}
+                  {% endif %}
+                {% else %}
+                  {% if context == 'product-card' %}
+                    ({{ compare_at_price | money }})
+                  {% else %}
+                    {{ compare_at_price | money }}
+                  {% endif %}
+                {% endif %}
+              {% endif %}
+            </s>
+          </span>
+        {%- endunless -%}
+      </div>
+      <small class="unit-price caption{% if active_variant_for_auxiliary_data.unit_price_measurement == nil %} hidden{% endif %}">
+        <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+        <span class="price-item price-item--last">
+          <span>{{- active_variant_for_auxiliary_data.unit_price | money -}}</span>
+          <span aria-hidden="true">/</span>
+          <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+          <span>
+            {%- if active_variant_for_auxiliary_data.unit_price_measurement.reference_value != 1 -%}
+              {{- active_variant_for_auxiliary_data.unit_price_measurement.reference_value -}}
+            {%- endif -%}
+            {{ active_variant_for_auxiliary_data.unit_price_measurement.reference_unit }}
+          </span>
+        </span>
+      </small>
+    </div>
+    {%- if show_badges -%}
+      <span class="badge price__badge-save">
+        {%- if has_bundle_items and bundle_save_amount > 0 -%}
+          {%- assign bundle_save_money = bundle_save_amount | money %}
+          {{- 'products.product.price_badge_save' | t: price: bundle_save_money -}}
+        {% elsif has_bundle_items == false %}
+          {{- 'products.product.price_badge_save' | t: price: price_difference -}}
+        {% endif -%}
+      </span>
+
+      {% comment %}
+        <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
+          {{ 'products.product.sold_out' | t }}
+        </span>
+      {% endcomment %}
+    {%- endif -%}
+  </div>
+  <div class="sticky-atc-price-save {% if context != 'sticky-atc' %} hidden {% endif %}">
+    {% if has_bundle_items and bundle_save_amount > 0 %}
+      {% assign bundle_save_money = bundle_save_amount | money %}
+      {{- 'products.product.sticky_atc_price_save_msg' | t: save_price: bundle_save_money -}}
+    {% elsif has_bundle_items == false %}
+      {{- 'products.product.sticky_atc_price_save_msg' | t: save_price: price_difference -}}
+    {% endif %}
+  </div>
+{% endunless %}

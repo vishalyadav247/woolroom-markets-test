@@ -1,0 +1,312 @@
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="newsletter section--margins"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    background-color: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+    --newsletter-text-color: {{ section.settings.text_color }};
+  "
+>
+  <div class="page-width newsletter--wrapper newsletter-{{ section.settings.layout }}">
+    {% if section.settings.layout == 'image_layout' %}
+      <div class="newsletter__image">
+        {% if section.settings.image %}
+          {{ section.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy' }}
+        {% else %}
+          {{ 'image' | placeholder_svg_tag }}
+        {% endif %}
+      </div>
+    {% endif %}
+    <div class="newsletter__content--left">
+      {{ section.settings.left_content }}
+      <div class="newsletter__form">
+        {% form 'customer', class: 'newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="newsletter-form__field-wrapper">
+            <div class="field">
+              <input
+                id="NewsletterForm--{{ section.id }}"
+                type="email"
+                name="contact[email]"
+                class="field__input"
+                value="{{ form.email }}"
+                aria-required="true"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="email"
+                {% if form.errors %}
+                  autofocus
+                  aria-invalid="true"
+                  aria-describedby="Newsletter-error--{{ section.id }}"
+                {% elsif form.posted_successfully? %}
+                  aria-describedby="Newsletter-success--{{ section.id }}"
+                {% endif %}
+                placeholder="{{ 'newsletter.label' | t }}"
+                required
+              >
+              <input
+                type="hidden"
+                name="contact[tags]"
+                value="newsletter_signup, {{ localization.market.handle | escape }}"
+              >
+              <label class="field__label" for="NewsletterForm--{{ section.id }}">
+                {{ 'newsletter.label' | t }}
+              </label>
+              <button
+                type="submit"
+                class="button"
+                name="commit"
+                id="Subscribe"
+                aria-label="{{ 'newsletter.button_label_screen_reader' | t }}"
+              >
+                {% render 'icon-arrow-right' %}
+              </button>
+            </div>
+            {% if section.settings.newsletter_consent != blank %}
+              <div class="marketing--wrapper">
+                <p>{{ section.settings.newsletter_consent }}</p>
+              </div>
+            {% endif %}
+            {%- if form.errors -%}
+              <span class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
+                {%- render 'icon-error' -%}
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </span>
+            {%- endif -%}
+            {%- if form.posted_successfully? -%}
+              <span
+                class="newsletter-form__message newsletter-form__message--success form__message"
+                id="Newsletter-success--{{ section.id }}"
+                tabindex="-1"
+                autofocus
+              >
+                {% render 'icon-success' -%}
+                {{- 'newsletter.success' | t }}
+              </span>
+            {%- endif -%}
+
+            {%- if form.errors == null and form.email != blank and form.tags == 'newsletter' -%}
+              <span
+                class="newsletter-form__message newsletter-form__message--success form__message"
+                id="Newsletter-success--{{ section.id }}"
+                tabindex="-1"
+                autofocus
+              >
+                {% render 'icon-success' -%}
+                {{- 'newsletter.already_registered' | t }}
+              </span>
+            {%- endif -%}
+          </div>
+        {% endform %}
+      </div>
+    </div>
+    {% if section.settings.layout == 'content_layout' %}
+      <div class="newsletter__content--right">
+        {{ section.settings.right_content }}
+        {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+          <a
+            href="{{ section.settings.button_link }}"
+            class="{{ section.settings.button_style }}"
+            aria-label="{{ section.settings.button_label }}"
+          >
+            {{ section.settings.button_label }}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Newsletter Signup",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Margins"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "image_layout",
+          "label": "Image Layout"
+        },
+        {
+          "value": "content_layout",
+          "label": "Content Layout"
+        }
+      ],
+      "default": "content_layout"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#769990"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "left_content",
+      "label": "Left Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "newsletter_consent",
+      "label": "Newsletter Consent",
+      "default": "By subscribing, you agree to receive marketing emails from us. You can unsubscribe at any time."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "visible_if": "{{ section.settings.layout == 'image_layout' }}"
+    },
+    {
+      "type": "richtext",
+      "id": "right_content",
+      "label": "Right Content",
+      "visible_if": "{{ section.settings.layout == 'content_layout' }}"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button: Label / Title",
+      "visible_if": "{{ section.settings.layout == 'content_layout' }}"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        {
+          "value": "button button--primary",
+          "label": "Primary Default",
+          "group": "Default"
+        },
+        {
+          "value": "button button--secondary",
+          "label": "Secondary Default",
+          "group": "Default"
+        },
+        {
+          "value": "button button--primary button--large",
+          "label": "Primary Large",
+          "group": "Large"
+        },
+        {
+          "value": "button button--secondary button--large",
+          "label": "Secondary Large",
+          "group": "Large"
+        },
+        {
+          "value": "button-link",
+          "label": "Link Default",
+          "group": "Link"
+        },
+        {
+          "value": "button-link button-link--small",
+          "label": "Link Small",
+          "group": "Link"
+        },
+        {
+          "value": "button-link button-link--medium",
+          "label": "Link Medium",
+          "group": "Link"
+        },
+        {
+          "value": "button-link button-link--large",
+          "label": "Link Large",
+          "group": "Link"
+        }
+      ],
+      "default": "button button--primary",
+      "label": "Button: Style",
+      "visible_if": "{{ section.settings.layout == 'content_layout' }}"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button: Link / URL",
+      "visible_if": "{{ section.settings.layout == 'content_layout' }}"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Newsletter Signup",
+      "category": "Forms"
+    }
+  ]
+}
+{% endschema %}

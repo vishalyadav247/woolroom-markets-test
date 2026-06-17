@@ -1,0 +1,237 @@
+{{ 'breadcrumbs.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'breadcrumbs.js' | asset_url }}"></script>
+
+{%- unless template == 'index' or template == 'cart' or template == 'list-collections' or template == '404' -%}
+  {%- liquid
+    assign t = template | split: '.' | first
+    if collection.handle == blank and t == 'product'
+      if product.metafields.custom.parent_collection.value != blank
+        assign collection = product.metafields.custom.parent_collection.value
+      endif
+    endif
+
+    assign article_category_name = ''
+    assign article_category_handle = ''
+    
+    if article
+      assign article_category_meta = article.metafields.custom.category.value
+      if article_category_meta != blank and article_category_meta.category_name != blank
+        assign article_category_name = article_category_meta.category_name
+        assign article_category_handle = article_category_name | handleize
+      endif
+    endif
+  -%}
+
+  <ua-breadcrumbs class="{{ class }}">
+    <nav class="breadcrumbs breadcrumbs--chevrons" role="navigation" aria-label="breadcrumbs">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ routes.root_url }}">Home</a>
+        </li>
+        {%- case t -%}
+          {%- when 'page' -%}
+            {% render 'icon-chevron-right' %}
+            <li class="breadcrumbs__item">
+              <a class="breadcrumbs__link" href="{{ page.url }}" aria-current="page">{{ page.title }}</a>
+            </li>
+          {%- when 'product' -%}
+            {%- if collection.url -%}
+              {% render 'icon-chevron-right' %}
+              <li class="breadcrumbs__item">
+                {{ collection.title | link_to: collection.url }}
+              </li>
+            {%- endif -%}
+            {% render 'icon-chevron-right' %}
+            <li class="breadcrumbs__item">
+              <a class="breadcrumbs__link" href="{{ product.url }}" aria-current="page">
+                {{- product.title | replace: '--', ' ' -}}
+              </a>
+            </li>
+          {%- when 'collection' and collection.handle -%}
+            {%- if current_tags -%}
+              {% render 'icon-chevron-right' %}
+              <li class="breadcrumbs__item">{{ collection.title | link_to: collection.url }}1111</li>
+              {% render 'icon-chevron-right' %}
+              <li class="breadcrumbs__item">
+                {%- capture tag_url -%}{{ collection.url }}/{{ current_tags | join: "+" }}{%- endcapture -%}
+                <a class="breadcrumbs__link" href="{{ tag_url }}" aria-current="page">
+                  {{- current_tags | join: ' + ' -}}
+                </a>
+              </li>
+            {%- else -%}
+              {% render 'icon-chevron-right' %}
+              <li class="breadcrumbs__item">
+                <a class="breadcrumbs__link" href="{{ collection.url }}" aria-current="page">{{ collection.title }}</a>
+              </li>
+            {%- endif -%}
+          {%- when 'blog' -%}
+            {%- if current_tags -%}
+              {% render 'icon-chevron-right' %}
+              <li class="breadcrumbs__item">
+                {{ blog.title | link_to: blog.url }}
+              </li>
+              {% render 'icon-chevron-right' %}
+              <li class="breadcrumbs__item">
+                {%- capture tag_url -%}{{ blog.url }}/tagged/{{ current_tags | join: "+" }}{%- endcapture -%}
+                <a class="breadcrumbs__link" href="{{ tag_url }}" aria-current="page">
+                  {{- current_tags | join: ' + ' -}}
+                </a>
+              </li>
+            {%- else -%}
+              {% render 'icon-chevron-right' %}
+              <li class="breadcrumbs__item">
+                <a class="breadcrumbs__link" href="{{ blog.url }}" aria-current="page">{{ blog.title }}</a>
+              </li>
+            {%- endif -%}
+          {%- when 'article' -%}
+            {% render 'icon-chevron-right' %}
+            <li class="breadcrumbs__item">
+              {{ blog.title | link_to: blog.url }}
+            </li>
+            {%- if article_category_name != blank and article_category_handle != blank -%}
+              {% render 'icon-chevron-right' %}
+              <li class="breadcrumbs__item">
+                <a class="breadcrumbs__link" href="{{ blog.url }}/tagged/{{ article_category_handle }}?view=filtered">
+                  {{ article_category_name }}
+                </a>
+              </li>
+            {%- endif -%}
+            {% render 'icon-chevron-right' %}
+            <li class="breadcrumbs__item">
+              <a class="breadcrumbs__link" href="{{ article.url }}" aria-current="page">{{ article.title }}</a>
+            </li>
+          {%- when 'search' -%}
+            {% render 'icon-chevron-right' %}
+            <li class="breadcrumbs__item">
+              <a class="breadcrumbs__link" href="{{ request.path }}" aria-current="page">
+                {{ 'templates.search.search_results' | t -}}
+              </a>
+            </li>
+          {%- else -%}
+            {% render 'icon-chevron-right' %}
+            <li class="breadcrumbs__item">
+              <a class="breadcrumbs__link" href="{{ request.path }}" aria-current="page">{{ page_title }}</a>
+            </li>
+        {%- endcase -%}
+      </ol>
+    </nav>
+  </ua-breadcrumbs>
+{%- endunless -%}
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "{{ request.origin }}"
+   }
+
+
+   {%- if request.page_type == 'product' -%}
+
+
+     {%- assign breadcrumb_position = 2 -%}
+
+
+     {%- if collection -%}
+       ,{
+         "@type": "ListItem",
+         "position": 2,
+         "name": {{ collection.title | json }},
+         "item": "{{ request.origin }}{{ collection.url }}"
+       }
+
+
+       {%- assign breadcrumb_position = 3 -%}
+     {%- endif -%}
+
+
+     ,{
+       "@type": "ListItem",
+       "position": {{ breadcrumb_position }},
+       "name": {{ product.title | json }},
+       "item": "{{ request.origin }}{{ product.url }}"
+     }
+
+
+   {%- elsif request.page_type == 'collection' -%}
+
+
+     ,{
+       "@type": "ListItem",
+       "position": 2,
+       "name": {{ collection.title | json }},
+       "item": "{{ request.origin }}{{ collection.url }}"
+     }
+
+
+   {%- elsif request.page_type == 'blog' -%}
+
+
+     ,{
+       "@type": "ListItem",
+       "position": 2,
+       "name": {{ blog.title | json }},
+       "item": "{{ request.origin }}{{ blog.url }}"
+     }
+
+
+   {%- elsif request.page_type == 'article' -%}
+
+
+     ,{
+       "@type": "ListItem",
+       "position": 2,
+       "name": {{ blog.title | json }},
+       "item": "{{ request.origin }}{{ blog.url }}"
+     }
+
+
+     {%- assign article_breadcrumb_position = 3 -%}
+
+
+     {%- if article_category_name != blank and article_category_handle != blank -%}
+
+
+       ,{
+         "@type": "ListItem",
+         "position": 3,
+         "name": {{ article_category_name | json }},
+         "item": "{{ request.origin }}{{ blog.url }}/tagged/{{ article_category_handle }}?view=filtered"
+       }
+
+
+       {%- assign article_breadcrumb_position = 4 -%}
+
+
+     {%- endif -%}
+
+
+     ,{
+       "@type": "ListItem",
+       "position": {{ article_breadcrumb_position }},
+       "name": {{ article.title | json }},
+       "item": "{{ request.origin }}{{ article.url }}"
+     }
+
+
+   {%- elsif request.page_type == 'page' -%}
+
+
+     ,{
+       "@type": "ListItem",
+       "position": 2,
+       "name": {{ page.title | json }},
+       "item": "{{ request.origin }}{{ page.url }}"
+     }
+
+
+   {%- endif -%}
+ ]
+}
+</script>
+

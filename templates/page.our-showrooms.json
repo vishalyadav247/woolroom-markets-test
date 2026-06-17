@@ -1,0 +1,177 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "rich_text_xe4Xrb": {
+      "type": "rich-text",
+      "blocks": {
+        "content_L7V3Xt": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h1>Our Showrooms</h1>"
+          }
+        },
+        "custom_liquid_JwCpJ9": {
+          "type": "custom_liquid",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "custom_liquid": "{% assign now = 'now' | date: \"%s\" %}\n{% assign start = \"2026-04-05 00:00:00 +0000\" | date: \"%s\" %}\n{% assign end = \"2026-04-05 23:59:59 +0000\" | date: \"%s\" %}\n\n{% if now >= start and now <= end %}\n  <p><b>URGENT NOTICE: </b>Unfortunately, our Marlow store is closed today, 5th April 2026.</p>\n{% endif %}"
+          }
+        }
+      },
+      "block_order": [
+        "content_L7V3Xt",
+        "custom_liquid_JwCpJ9"
+      ],
+      "custom_css": [
+        "p {text-align: center;}"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "cta_banners_MywM9C": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_azC9fa": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Oakham-store-illustration-updated-3.webp",
+            "title": "Oakham, Rutland",
+            "text": "<p>Just a couple of miles from Rutland Water, in this traditional English market town you'll find Woolroom Oakham</p>",
+            "button_label": "Visit Woolroom Oakham",
+            "button_style": "button button--primary",
+            "url": "shopify://pages/the-wool-room-oakham"
+          }
+        },
+        "banner_Q8J6Pt": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/marlow-illustration-updated-1.webp",
+            "title": "Marlow, Buckinghamshire",
+            "text": "<p>In this beautiful scenic Buckinghamshire town on the River Thames, you'll find Woolroom Marlow. </p>",
+            "button_label": "Visit Woolroom Marlow",
+            "button_style": "button button--primary",
+            "url": "shopify://pages/the-wool-room-marlow"
+          }
+        },
+        "banner_pndQXx": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/Peak-store-illustration-updated-1.webp",
+            "title": "Peak Village, Derbyshire",
+            "text": "<p>Just a stones throw from the iconic Chatsworth Estate, you'll find Woolroom Peak Village; the largest of our stores.</p>",
+            "button_label": "Visit Woolroom Peak Village",
+            "button_style": "button button--primary",
+            "url": "shopify://pages/the-wool-room-peak-village"
+          }
+        }
+      },
+      "block_order": [
+        "banner_azC9fa",
+        "banner_Q8J6Pt",
+        "banner_pndQXx"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_title": "",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "100%",
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 44,
+        "section_margin_bottom_mobile": 44,
+        "desktop_max_width": 820,
+        "desktop_force_full_width": true,
+        "background_color": "#ffffff"
+      }
+    },
+    "rich_text_hYYFWM": {
+      "type": "rich-text",
+      "blocks": {
+        "content_whJfVF": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Our Stockists</h2><p>Don't have a store near you? Why not check out our stockists.<br/><br/></p>"
+          }
+        },
+        "buttons_GCnXQM": {
+          "type": "buttons",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 24,
+            "button_text": "Click here to see Our Stockists",
+            "button_url": "shopify://pages/our-stockists",
+            "button_style": "button button--outline",
+            "button_icon_1": "",
+            "button_text_2": "",
+            "button_url_2": "",
+            "button_style_2": "button",
+            "button_icon_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_whJfVF",
+        "buttons_GCnXQM"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_xe4Xrb",
+    "cta_banners_MywM9C",
+    "rich_text_hYYFWM"
+  ]
+}

@@ -1,0 +1,127 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.our-certifications.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "split_media_content_dUQAx": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/campaign-for-wool-certification-US-CA.jpg",
+        "image_desktop": "shopify://shop_images/campaign-for-wool-certification-US-CA.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "title_aCcxx": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "The Campaign for Wool",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_qk9hR": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "text": "The Campaign for Wool in Canada is part of a global initiative launched by King Charles III to promote the benefits of wool as a sustainable, biodegradable, and renewable fiber.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_jyq9h": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "In Canada, the campaign supports local farmers, designers, and artisans while raising awareness of wool’s versatility in fashion, interiors, and insulation. It encourages eco-conscious consumers to choose wool for its durability and minimal environmental impact.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_GJfcD": {
+          "type": "button",
+          "disabled": false,
+          "settings": {
+            "button_text": "Find Out More",
+            "button_style": "button button--primary",
+            "button_url": "https://campaignforwool.ca/",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "title_aCcxx",
+        "text_qk9hR",
+        "text_jyq9h",
+        "button_GJfcD"
+      ],
+      "name": "Split Media content"
+    },
+    "split_media_content_KGwAwe": {
+      "settings": {
+        "media_position_desktop": "left"
+      },
+      "blocks": {}
+    },
+    "split_media_content_jyjF8p": {
+      "settings": {
+        "media_position_desktop": "right"
+      },
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_miBzwy",
+    "split_media_content_V6eX8y",
+    "split_media_content_KGwAwe",
+    "split_media_content_NYtkU9",
+    "split_media_content_enrriw",
+    "split_media_content_jyjF8p",
+    "split_media_content_kPxG6K",
+    "split_media_content_i6XXGD",
+    "split_media_content_dUQAx",
+    "faqs_K3zRa6",
+    "expandable_key_features_rrr6DK"
+  ]
+}

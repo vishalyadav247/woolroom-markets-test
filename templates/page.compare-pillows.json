@@ -1,0 +1,330 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "{{ page.content }}",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/Collection-Thumb-deluxe-traceable-pillows.jpg",
+        "image_mobile": "shopify://shop_images/Collection-Thumb-deluxe-traceable-pillows.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "product_compare_pqMKf6": {
+      "type": "product-compare",
+      "name": "Product Compare",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "border_color": "#e3d3c1",
+        "title": "",
+        "copy": "",
+        "truncate_description_length": 100,
+        "default_product": "{{ metaobjects.compare_products[\"compare-products-vlhfmcfw\"].default.value }}",
+        "product_list": "{{ metaobjects.compare_products[\"compare-products-vlhfmcfw\"].comparison_list.value }}"
+      }
+    },
+    "usp_bar_NVQxng": {
+      "type": "usp-bar",
+      "blocks": {
+        "usp_PLya68": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "30-night-sleep-trial",
+            "usp_icon_size": 24,
+            "text": "30 Night Sleep Trial",
+            "url": "shopify://pages/sleep-trials"
+          }
+        },
+        "usp_kzMVQ4": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "truck",
+            "usp_icon_size": 24,
+            "text": "Free Shipping & Returns*",
+            "url": "shopify://pages/delivery-information"
+          }
+        },
+        "usp_iYexzx": {
+          "type": "usp",
+          "settings": {
+            "usp_icon": "stars",
+            "usp_icon_size": 24,
+            "text": "Over 16k+ 5 Star Reviews",
+            "url": "shopify://pages/customer-testimonials"
+          }
+        }
+      },
+      "block_order": [
+        "usp_PLya68",
+        "usp_kzMVQ4",
+        "usp_iYexzx"
+      ],
+      "name": "USP Bar",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "autoplay_delay": 5
+      }
+    },
+    "split_media_content_w6VYEQ": {
+      "type": "split-media-content",
+      "blocks": {
+        "caption_UK8pwV": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_xAGdA6": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "How to Choose the Right Pillow",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_eYmbtJ": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Woolroom’s pillows are naturally filled with traceable British wool—breathable, moisture-wicking, and temperature-regulating. Choose the firmness that feels most comfortable for you. Many of our pillows come with adjustable fill so you can fine-tune the height and feel.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_xGLyMd": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Beyond the technical details, comfort is personal. Whether you prefer a firmer feel or a plush, cloud-like softness, choosing a pillow that feels right for you is what matters most.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_x8iTUf": {
+          "type": "button",
+          "settings": {
+            "button_text": "Pillow Buying Guide",
+            "button_style": "button button--primary",
+            "button_url": "shopify://pages/buying-guides",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_UK8pwV",
+        "title_xAGdA6",
+        "text_eYmbtJ",
+        "text_xGLyMd",
+        "button_x8iTUf"
+      ],
+      "name": "Split Media content",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/US_Deluxe_Mattress_Cropped_2.png",
+        "image_desktop": "shopify://shop_images/US_Deluxe_Mattress_Cropped_2.png",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "center"
+      }
+    },
+    "ua_product_carousel_Er89Ye": {
+      "type": "ua_product_carousel",
+      "name": "Product Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#fbfaf8",
+        "foreground_color": "#3f3f3f",
+        "title": "Woolroom's Bestselling Products",
+        "description": "<p>Create the perfect sleep sanctuary with Woolroom's bestselling wool bedding and mattresses. Loved by many for the best night sleep, night after night.</p><p></p>",
+        "button_text": "Shop All Bestsellers",
+        "link_to_collection": true,
+        "button_style": "button button--outline",
+        "button_link": "",
+        "products": [],
+        "collection": "best-sellers",
+        "products_to_show": 8
+      }
+    },
+    "ua_article_carousel_4KeqiJ": {
+      "type": "ua_article_carousel",
+      "name": "Article Carousel",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "Featured Articles & Blogs",
+        "description": "",
+        "button_text": "",
+        "link_to_blog": false,
+        "button_style": "button",
+        "button_link": "",
+        "articles": "",
+        "blog": "learning",
+        "article_tag": "Sleep & Wellness",
+        "show_related_articles": false,
+        "items_to_show": 9
+      }
+    },
+    "faqs_E3FPGB": {
+      "type": "faqs",
+      "blocks": {
+        "faq_YXRHdU": {
+          "type": "faq",
+          "settings": {
+            "title": "Where are Woolroom pillows made?",
+            "content": "<p>All our wool comes from trusted British farmers. It is then shipped to best-in-class textile manufacturers in Europe and made into pillows and other bedding items. We then send these to our distribution center in Knoxville and Slat Lake City. So that, wherever you are int he United States, we make sure these are shipped as fast as possible to you.</p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_typdwy": {
+          "type": "faq",
+          "settings": {
+            "title": "Do you offer a trial period on your pillows?",
+            "content": "<p>Yes! We have a 30 day sleep trial for our wool pillows and several other wool products. If you are not completely satisfied, we will refund your money. We know you'll love it though.</p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_zNpKWn": {
+          "type": "faq",
+          "settings": {
+            "title": "Why is the classic pillow not washable but the others are washable?",
+            "content": "<p>Our Classic Wool Pillow is not washable simply because in order to create a washable product, there is more cost involved. In order to be machine washable, wool goes through a treatment process that enables it to retain its shape and properties once washed. This is a multi-step process that is free from any chemical or synthetic  additives. Making it an extensive but worthwhile benefit for our customers wanting ease of use and washability at home. Which is why we offer it as a higher price point for our Deluxe Washable and Organic Washable ranges only. </p>",
+            "button_text": "Read More",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_iFWHGX": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I clean my pillow? Can I wash it in the washing machine?",
+            "content": "<p>Our Deluxe and Organic Washable wool pillows can both be washed in your washing machine at home. Just take the wool filing out and place it in the calico bag you received your pillow in. Then place the cover in the washing machine. We include detailed care instructions when you receive your pillow int he mail. We also have information available in our Care Guides.</p>",
+            "button_text": "",
+            "button_url": "#",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_YXRHdU",
+        "faq_typdwy",
+        "faq_zNpKWn",
+        "faq_iFWHGX"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#e3d3c1",
+        "title": "FAQs",
+        "description": "<p>Here you can add your FAQ content.</p>",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "product_compare_pqMKf6",
+    "usp_bar_NVQxng",
+    "split_media_content_w6VYEQ",
+    "ua_product_carousel_Er89Ye",
+    "ua_article_carousel_4KeqiJ",
+    "faqs_E3FPGB"
+  ]
+}

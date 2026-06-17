@@ -1,0 +1,16 @@
+<script>
+  /*const cleanUrl = window.location.origin + window.location.pathname;
+  window.dataLayer.push({
+    event: 'shopify_page_view',
+    page_location: cleanUrl
+  });*/
+
+  const fullUrl = window.location.origin + window.location.pathname + window.location.search + window.location.hash;
+window.dataLayer.push({
+  event: 'shopify_page_view',
+  page_location: fullUrl,
+  page_referrer: document.referrer // optional but useful
+});
+</script>
+
+

@@ -1,0 +1,160 @@
+<script src="{{ 'ua_sticky-atc.js' | asset_url }}" defer="defer"></script>
+
+{% liquid
+  assign product_form_id = 'product-form-' | append: section.id
+  assign has_bundle_items = false
+  assign is_custom_bundle = false
+
+  assign check_against_inventory = true
+  if product.selected_or_first_available_variant.inventory_management != 'shopify' or product.selected_or_first_available_variant.inventory_policy == 'continue'
+    assign check_against_inventory = false
+  endif
+  if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
+    assign quantity_rule_soldout = true
+  endif
+
+  for option in product.options_with_values
+    for value in option.values
+      if value.variant.metafields.custom.bundle_items.value != blank or value.variant.metafields.custom.bundle_items_double.value != blank or value.variant.metafields.custom.bundle_items_quadruple.value != blank
+        assign has_bundle_items = true
+        break
+      endif
+    endfor
+  endfor
+
+  for option in product.options_with_values
+    for value in option.values
+      if value.variant.metafields.custom.bundle_builder_toppers.value != blank or value.variant.metafields.custom.bundle_builder_protectors.value != blank or value.variant.metafields.custom.bundle_builder_duvets.value != blank
+        assign is_custom_bundle = true
+        break
+      endif
+    endfor
+  endfor
+%}
+
+<sticky-atc
+  id="sticky-{{ section.id }}"
+  class=""
+  style="transform: translateY(calc(100% + var(--space-24)));"
+>
+  <div class="sticky-atc-title">
+    <p>
+      {{ product.title | escape }}
+    </p>
+  </div>
+  <div class="sticky-atc-content">
+    <div class="sticky-atc-price">
+      <div class="price--save">
+        {% if is_custom_bundle %}
+          {%- render 'pdp-custom-bundle-price', product: product, context: 'sticky-atc' -%}
+        {% else %}
+          {% render 'price', use_variant: true, context: 'sticky-atc' %}
+        {% endif %}
+      </div>
+    </div>
+    {% unless has_bundle_items or is_custom_bundle %}
+      <div class="sticky-atc-qty">
+        <quantity-input class="quantity">
+          <button class="quantity__button no-js-hidden" name="minus" type="button">
+            <span class="visually-hidden">
+              {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+            </span>
+            {% render 'icon-minus' %}
+          </button>
+          <input
+            class="quantity__input"
+            type="number"
+            name="quantity"
+            id="Quantity-StickyAtc-{{ section.id }}"
+            data-cart-quantity="{{ cart_qty }}"
+            data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+            min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+            {% if product.selected_or_first_available_variant.quantity_rule.max != null %}
+              data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+              max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+            {% endif %}
+            step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
+            value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+          >
+          <button class="quantity__button no-js-hidden" name="plus" type="button">
+            <span class="visually-hidden">
+              {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+            </span>
+            {% render 'icon-plus' %}
+          </button>
+        </quantity-input>
+      </div>
+    {% endunless %}
+    <div
+      class="sticky-atc-button"
+      data-ajax-content="sticky-atc-button"
+    >
+      <button
+        type="submit"
+        name="add"
+        data-sticky-atc-btn
+        class="sticky-atc-button__submit button button--primary button--cta"
+        {% if product.selected_or_first_available_variant.available == false %}
+          disabled
+        {% endif %}
+      >
+        <span>
+          {%- if product.selected_or_first_available_variant == null -%}
+            {{ 'products.product.unavailable' | t }}
+          {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- else -%}
+            {% if product.selected_or_first_available_variant.inventory_policy == 'continue'
+              and has_bundle_items == false
+              and is_custom_bundle == false
+              and product.selected_or_first_available_variant.inventory_quantity <= 0
+            %}
+              {{ 'products.product.add_to_cart_preorder' | t }}
+            {% else %}
+              {{ 'products.product.add_to_cart' | t }}
+            {%- endif -%}
+          {%- endif -%}
+        </span>
+
+        <div class="loading-overlay__spinner hidden">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 66 66"
+            aria-hidden="true"
+            focusable="false"
+            role="presentation"
+            class="spinner"
+          >
+            <use href="#svg-spinner"></use>
+          </svg>
+        </div>
+      </button>
+      {% assign is_bis_hidden = true %}
+      {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+        {% assign is_bis_hidden = false %}
+      {%- endif -%}
+      {% render 'klaviyo-bis-button', is_bis_hidden: is_bis_hidden %}
+    </div>
+  </div>
+</sticky-atc>
+
+{% comment %}
+  <style>
+    sticky-atc {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 77px;
+      background-color: rgb(var(--color-base-brand-quinary));
+      transition: transform 0.3s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    sticky-atc .sticky-atc-title {
+      font-size: ;
+    }
+  </style>
+{% endcomment %}

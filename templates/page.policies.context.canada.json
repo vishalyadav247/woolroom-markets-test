@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.policies.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "component_details_EePyyf": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {},
+      "block_order": [
+        "tab_N6QcAm",
+        "tab_Bbtm6c"
+      ]
+    },
+    "component_details_6CFDAR": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "component_details_EePyyf",
+    "component_details_6CFDAR"
+  ]
+}

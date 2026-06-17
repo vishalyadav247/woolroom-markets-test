@@ -1,0 +1,32 @@
+{% comment %}
+  Usage:
+  {% render 'read-more', copy: block.settings.copy, character_limit: block.settings.character_limit, is_rich_text: true %}
+
+  is_rich_text: true will render add the .rte class to the full copy div
+{% endcomment %}
+
+{% if copy.size < character_limit %}
+  <div class="read-more__copy read-more__copy--no-truncate{% if is_rich_text %} rte{% endif %}">
+    {{ copy }}
+  </div>
+{% else %}
+  {%- liquid
+    assign copy_short = copy | truncate: character_limit | replace: '</p><p>', ' ' | strip_html
+    assign copy_full = copy
+  -%}
+
+  <read-more class="{{ class }}{% if inline_truncated %} read-more--inline-truncated{% endif %}" aria-expanded="false">
+    <div class="read-more__copy read-more__copy--short">
+      {{ copy_short }}
+      <span class="{{ button_class }} read-more__toggle-button js-read-more-toggle">
+        <span role="button" class="toggle-button__see-more">Read more</span>
+      </span>
+    </div>
+    <div class="read-more__copy read-more__copy--full{% if is_rich_text %} rte{% endif %}">
+      {{ copy_full }}
+      <span class="{{ button_class }} read-more__toggle-button js-read-more-toggle">
+        <span role="button" class="toggle-button__see-less">Read less</span>
+      </span>
+    </div>
+  </read-more>
+{% endif %}

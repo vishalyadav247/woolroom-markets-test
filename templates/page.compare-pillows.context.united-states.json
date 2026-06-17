@@ -1,0 +1,143 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.compare-pillows.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_XUF3Q": {
+      "type": "rich-text",
+      "blocks": {
+        "content_Ydhxp": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>At Woolroom, we know that the right pillow is essential for a regenerative night's sleep. Our wool pillows offers a range of options, from supportive to ultra plush, tailored to your unique sleep style. Comparing our pillows can help you find the perfect fit for your best night’s sleep.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_Ydhxp"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_nxcpK": {
+      "type": "rich-text",
+      "blocks": {
+        "content_xNjiP": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Risk Free. Guaranteed Better Sleep or Your Money Back.</h2>"
+          }
+        }
+      },
+      "block_order": [
+        "content_xNjiP"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 1000,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "settings": {
+        "alignment_desktop": "center"
+      }
+    },
+    "product_compare_pqMKf6": {
+      "settings": {
+        "copy": "",
+        "truncate_description_length": 150,
+        "default_product": "{{ metaobjects.compare_products[\"pillows-us\"].default.value }}",
+        "product_list": "{{ metaobjects.compare_products[\"pillows-us\"].comparison_list.value }}"
+      }
+    },
+    "split_media_content_w6VYEQ": {
+      "settings": {
+        "background_color": "#ffffff",
+        "desktop_max_width": 1500,
+        "image_mobile": "shopify://shop_images/V_Superior_Temp_Reg_Split.png",
+        "image_desktop": "shopify://shop_images/V_Superior_Temp_Reg_Split.png",
+        "content_alignment": "left"
+      }
+    },
+    "ua_product_carousel_Er89Ye": {
+      "settings": {
+        "background_color": "#ffffff",
+        "title": "Woolroom's Best-Selling Pillows",
+        "description": "<p>Create the perfect sleep sanctuary with Woolroom's best-selling wool pillows. Loved by many for the best night sleep, night after night.</p><p></p>",
+        "button_text": "Shop All Best-Sellers",
+        "products": [
+          "classic-wool-pillow-us",
+          "classic-wool-pillow-combined",
+          "deluxe-washable-wool-pillow-us",
+          "organic-washable-wool-pillow-us",
+          "natural-latex-pillow-with-wool-cover",
+          "v-shaped-washable-wool-pillow",
+          "organic-v-shaped-washable-wool-pillow",
+          "organic-v-shaped-washable-wool-pillow-us",
+          "washable-wool-body-pillow-us",
+          "washable-wool-body-pillow",
+          "extra-wool-for-washable-pillows-us",
+          "extra-wool-for-washable-pillows",
+          "extra-organic-wool-for-washable-pillows",
+          "organic-gots-extra-wool-for-washable-pillows"
+        ],
+        "collection": ""
+      }
+    },
+    "ua_article_carousel_4KeqiJ": {
+      "settings": {
+        "description": ""
+      }
+    },
+    "faqs_E3FPGB": {
+      "settings": {
+        "enable_max_width": true,
+        "desktop_max_width": 1000
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_XUF3Q",
+    "product_compare_pqMKf6",
+    "rich_text_nxcpK",
+    "usp_bar_NVQxng",
+    "split_media_content_w6VYEQ",
+    "ua_product_carousel_Er89Ye",
+    "ua_article_carousel_4KeqiJ",
+    "faqs_E3FPGB"
+  ]
+}

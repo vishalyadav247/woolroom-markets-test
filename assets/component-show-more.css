@@ -1,0 +1,10 @@
+.button-show-more {
+  padding-left: 0;
+  justify-content: flex-start;
+  padding-bottom: var(--space-2);
+}
+
+.button-show-more,
+.button-show-less {
+  margin-top: var(--space-3);
+}

@@ -1,0 +1,234 @@
+{%- liquid
+  assign key_feature_blocks = section.blocks | where: 'type', 'key_feature'
+  assign columns_desktop = section.settings.columns_desktop | default: 3
+-%}
+
+{%- if key_feature_blocks.size > 0 %}
+  {{- 'key-features.css' | asset_url | stylesheet_tag -}}
+
+  {%- style -%}
+    #key-features-{{- section.id -}} {
+      background-color: {{- section.settings.bg_color -}};
+      color: {{- section.settings.fg_color -}};
+      margin-top: {{- section.settings.margin_top_mobile -}}px;
+      margin-bottom: {{- section.settings.margin_bottom_mobile -}}px;
+      padding-top: {{- section.settings.padding_top_mobile -}}px;
+      padding-bottom: {{- section.settings.padding_bottom_mobile -}}px;
+    }
+
+    #key-features-{{ section.id }} .key-features__title {
+      color: {{- section.settings.fg_color -}};
+    }
+
+    @media screen and (min-width: 750px) {
+      #key-features-{{- section.id -}} {
+        margin-top: {{- section.settings.margin_top_desktop -}}px;
+        margin-bottom: {{- section.settings.margin_bottom_desktop -}}px;
+        padding-top: {{- section.settings.padding_top_desktop -}}px;
+        padding-bottom: {{- section.settings.padding_bottom_desktop -}}px;
+      }
+
+      #key-features-{{ section.id }} .key-features__list {
+        grid-template-columns: repeat({{- columns_desktop -}}, 1fr);
+      }
+    }
+  {%- endstyle -%}
+
+  <section
+    id="key-features-{{- section.id -}}"
+    class="
+      key-features
+      page-width
+    "
+  >
+    <h2 class="key-features__title">
+      {{- section.settings.title | escape -}}
+    </h2>
+
+    <ul class="key-features__list">
+      {% for key_feature in key_feature_blocks %}
+        <li class="key-features__list__item">
+          {% assign id = 'key-features-icon-' | append: forloop.index %}
+          {%- render 'ua_icon',
+            id: id,
+            icon: key_feature.settings.icon,
+            class: 'key-features__list__item__icon',
+            width: '60px',
+            height: '60px',
+            img_size: 60
+          -%}
+
+          <div class="key-features__list__item__content">
+            <h3>{{- key_feature.settings.title -}}</h3>
+            <p>{{ key_feature.settings.short_description }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{%- endif -%}
+
+{%- schema -%}
+{
+  "name": "Key Features",
+  "settings": [
+    {
+      "type": "header",
+      "content": "General section settings"
+    },
+    {
+      "label": "Title",
+      "type": "text",
+      "id": "title"
+    },
+    {
+      "type": "header",
+      "content": "Color settings"
+    },
+    {
+      "label": "Background Color",
+      "type": "color",
+      "id": "bg_color",
+      "default": "#ffffff"
+    },
+    {
+      "label": "Text Color",
+      "type": "color",
+      "id": "fg_color",
+      "default": "#3f3f3f"
+    },
+    {
+      "type": "header",
+      "content": "Mobile settings"
+    },
+    {
+      "label": "Margin Top",
+      "id": "margin_top_mobile",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "label": "Margin Bottom",
+      "id": "margin_bottom_mobile",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "label": "Padding Top",
+      "id": "padding_top_mobile",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "info": "This setting should be left as 0, unless the section has a solid background color that does not match its surrounding sections"
+    },
+    {
+      "label": "Padding Bottom",
+      "id": "padding_bottom_mobile",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "info": "This setting should be left as 0, unless the section has a solid background color that does not match its surrounding sections"
+    },
+    {
+      "type": "header",
+      "content": "Desktop settings"
+    },
+    {
+      "label": "Margin Top",
+      "id": "margin_top_desktop",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48
+    },
+    {
+      "label": "Margin Bottom",
+      "id": "margin_bottom_desktop",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 48
+    },
+    {
+      "label": "Padding Top",
+      "id": "padding_top_desktop",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "info": "This setting should be left as 0, unless the section has a solid background color that does not match its surrounding sections"
+    },
+    {
+      "label": "Padding Bottom",
+      "id": "padding_bottom_desktop",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "info": "This setting should be left as 0, unless the section has a solid background color that does not match its surrounding sections"
+    },
+    {
+      "label": "No. of columns",
+      "id": "columns_desktop",
+      "type": "range",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Key Feature",
+      "type": "key_feature",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Select from metaobject, or define below:"
+        },
+        {
+          "label": "Icon",
+          "id": "icon",
+          "type": "metaobject",
+          "metaobject_type": "icon"
+        },
+        {
+          "label": "Title",
+          "id": "title",
+          "type": "text"
+        },
+        {
+          "label": "Short Description",
+          "id": "short_description",
+          "type": "inline_richtext"
+        },
+        {
+          "label": "Long Description",
+          "id": "long_description",
+          "type": "richtext"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Key Features",
+      "category": "Media and Content"
+    }
+  ]
+}
+{%- endschema -%}

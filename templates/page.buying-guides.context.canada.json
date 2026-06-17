@@ -1,0 +1,83 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.buying-guides.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "rich_text_XUdi4r": {
+      "settings": {},
+      "blocks": {
+        "content_x7eEUH": {
+          "disabled": false,
+          "settings": {
+            "content": "<p>We spend a third of our lifetime sleeping – so why settle for anything less than perfect? If you’re wondering where to buy bedding, our wool bedding buying guides will help you find everything you need for a healthy, happy sleep; from the mattress and comforter to the pillows and mattress topper.</p><p>Whether you need some advice about comforter weight or you’re a bit stuck on what qualities to look for in your mattress, you can make the most of your lie in with our collection of bedding buying guides. Covering allergies, heat control and sustainability – as well as useful sizing guides – your great night’s sleep starts here, with Woolroom.</p>"
+          }
+        },
+        "content_aLxMXc": {
+          "disabled": true,
+          "settings": {}
+        }
+      }
+    },
+    "split_media_content_GaVPnb": {
+      "settings": {},
+      "blocks": {
+        "title_CLXiK3": {
+          "settings": {
+            "text": "Comforters Buying Guide"
+          }
+        },
+        "text_CqF96j": {
+          "settings": {
+            "text": "Wondering how to choose a comforter? Have a look at our comforter buying guide for advice on everything from luxury comforters to washable organic comforters."
+          }
+        },
+        "button_XPamUc": {
+          "settings": {
+            "button_text": "Read Comforter Buying Guide",
+            "button_url": "shopify://pages/comforter-buying-guides"
+          }
+        }
+      }
+    },
+    "split_media_content_bMNxfk": {
+      "settings": {},
+      "blocks": {
+        "text_AfXKnM": {
+          "settings": {
+            "text": "Searching for new pillows? Our pillow buying guide will help to point you in the right direction, offering advice on the different types of pillows available at Woolroom, from Classic and Deluxe to Organic Washable. or even our latex options."
+          }
+        }
+      }
+    },
+    "split_media_content_4WKaUP": {
+      "settings": {},
+      "blocks": {
+        "title_dVHicx": {
+          "settings": {
+            "text": "Mattress Protector, Pads & Toppers Buying Guides"
+          }
+        },
+        "text_K3xmcU": {
+          "settings": {
+            "text": "Investing in a mattress topper, pad or protector is the perfect way to complement your bedding, giving you an enhanced sleeping experience. Need advice on how each one can help? Find answers to your questions with our mattress topper buying guide."
+          }
+        },
+        "button_epnjAJ": {
+          "settings": {
+            "button_text": "Read Protector, Pad & Toppers Buying Guide"
+          }
+        }
+      }
+    }
+  }
+}

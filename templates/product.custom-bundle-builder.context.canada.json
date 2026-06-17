@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.custom-bundle-builder.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {},
+  "order": [
+    "main",
+    "component_details_jtfeTJ",
+    "ss_feature_1_kxexRp",
+    "key_features_78zTxh",
+    "split_media_content_GgLPFe",
+    "split_media_content_VXNhFQ",
+    "apps_6JnVEh",
+    "split_media_content_Udj3gE",
+    "split_media_content_3CUR6E",
+    "split_media_content_YXYHey",
+    "split_media_content_7W8aMC",
+    "faqs_HwtDkT",
+    "ua_product_recommendations_E7GXgD",
+    "ua_article_carousel_9GEHG4"
+  ]
+}

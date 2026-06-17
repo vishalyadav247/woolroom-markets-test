@@ -1,0 +1,45 @@
+.usp-bar {
+  background: var(--background-color);
+  width: 100%;
+}
+
+.usp-bar__usp-slide {
+  position: relative;
+  min-width: 100%;
+  max-width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+}
+
+.usp-slide__content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.usp-slide__text {
+  font-size: var(--text-size-xs);
+}
+
+@media screen and (min-width: 990px) {
+  .usp-bar {
+    background: var(--background-color);
+    padding: 0 var(--space-40);
+  }
+
+  .usp-bar__slides {
+    gap: 2rem;
+    justify-content: space-between;
+  }
+
+  .usp-bar__usp-slide {
+    width: auto;
+    min-width: unset;
+  }
+}

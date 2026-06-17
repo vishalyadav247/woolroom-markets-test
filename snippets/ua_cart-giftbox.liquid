@@ -1,0 +1,38 @@
+{% liquid
+    assign giftbox_incart = false
+    for item in cart.items
+        if item.product.id == settings.upsell_giftwrap.id
+            assign giftbox_incart = true
+        endif
+    endfor
+%}
+
+{% unless giftbox_incart %}
+    <div class="complementary-products__container">
+
+        <div class="summary__title">
+            <h2 class="h4 accordion__title">{{ block_heading }}</h2>
+        </div>
+
+        <slideshow-component class="slider-mobile-gutter">
+        <div class="contains-card contains-card--product complementary-slider grid grid--1-col slider slider--everywhere" role="list">
+            <div id="giftbox-upsell" class="complementary-slide complementary-slide--{{ settings.card_style }} grid__item slider__slide slideshow__slide">
+                {% render 'card-product',
+                card_product: settings.upsell_giftwrap,
+                media_aspect_ratio: 'portrait',
+                show_secondary_image: false,
+                lazy_load: false,
+                show_quick_add: settings.enable_quick_add,
+                section_id: section.id,
+                horizontal_class: true,
+                horizontal_quick_add: true
+                %}
+            </div>
+        </div>
+        </slideshow-component>
+    </div>
+    {{ 'component-slider.css' | asset_url | stylesheet_tag }}
+    {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
+    {{ 'component-card.css' | asset_url | stylesheet_tag }}
+    {{ 'component-complementary-products.css' | asset_url | stylesheet_tag }}
+{% endunless %}

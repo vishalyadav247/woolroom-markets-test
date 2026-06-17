@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.sleep-trials.json",
+  "context": {
+    "market": "rest-of-world"
+  },
+  "sections": {
+    "rich_text_fDfaB": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#000000",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      },
+      "blocks": {
+        "content_truncated_M4bQG": {
+          "type": "content_truncated",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Experience sleep the way it should be with Woolroom’s extended trials on our bedding bundles, mattresses, and toppers, so you can find the perfect match for your sleep needs.</h2>",
+            "truncate_description_length": 400
+          }
+        }
+      },
+      "block_order": [
+        "content_truncated_M4bQG"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "key_features_e3cMF": {
+      "type": "key-features",
+      "disabled": false,
+      "settings": {
+        "header-6f7f7ce39f948d182024902aa603ac89": null,
+        "title": "",
+        "header-892923ae19b2462a3a451d674cf65225": null,
+        "bg_color": "#ffffff",
+        "fg_color": "#000000",
+        "header-4646e909a8471a6fddbda64eadd9b8e8": null,
+        "margin_top_mobile": 24,
+        "margin_bottom_mobile": 24,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "header-8493341efc1e3475f2a6efa1ef57fd16": null,
+        "margin_top_desktop": 48,
+        "margin_bottom_desktop": 48,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "columns_desktop": 3
+      },
+      "blocks": {
+        "key_feature_MT4NW": {
+          "type": "key_feature",
+          "disabled": false,
+          "settings": {
+            "header-5da63a874d263da6cd38133d78fa6ed2": null,
+            "icon": "slighter-moon-light-sage",
+            "title": "30 Night Sleep Trial",
+            "short_description": "Experience the comfort and quality of Woolroom bedding risk-free with our 30-Night Sleep Trial, designed to help you find the perfect sleep solution.",
+            "long_description": "<p>We’re confident in the natural, breathable benefits of our wool bedding, which is hypoallergenic and temperature-regulating, making it ideal for a healthier, deeper sleep. This trial applies to our range of wool duvets, pillows, mattress toppers, and protectors, so you can sleep with peace of mind knowing you’re making the right choice. If you’re not completely satisfied after 30 nights, simply return your product for a refund—no questions asked.</p>"
+          }
+        },
+        "key_feature_HxNVy": {
+          "type": "key_feature",
+          "disabled": false,
+          "settings": {
+            "header-c9963e98d09d8eeef013bc00bbdae42d": null,
+            "icon": "60-night-sleep-trial",
+            "title": "60 Night Sleep Trial",
+            "short_description": "Rest easy with Woolroom’s 60 Night Sleep Trial, exclusively available on our luxurious bedding bundles.",
+            "long_description": "<p>Our bundles are crafted to provide you with the perfect combination of comfort and support. Each bundle comprises of a wool duvet, pillow(s), and mattress protector or topper that are hypoallergenic and temperature-regulating. This trial allows you to experience the full benefits of natural, healthy sleep for 60 nights. If your Woolroom bundle isn’t just right, simply return it for a full refund.</p>"
+          }
+        },
+        "key_feature_riiVB": {
+          "type": "key_feature",
+          "disabled": false,
+          "settings": {
+            "header-9c4f0ff20a2bf49cd57f4712d805c451": null,
+            "icon": "sleep-trial",
+            "title": "100 Night Sleep Trial",
+            "short_description": "Experience ultimate comfort with Woolroom’s 100 Night Sleep Trial, available on all adult mattresses.",
+            "long_description": "<p>Designed to deliver unparalleled support and breathability, these products combine the natural benefits of wool with expert craftsmanship for a truly restful sleep. With our 100-night trial, you can test your mattress in the comfort of your own home, knowing that if it’s not the ideal fit, you can return it for a full refund. Please note: to qualify for the 100 Night Sleep Trial, mattresses must be purchased in tandem with a Deluxe or Organic Washable mattress protector.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "key_feature_MT4NW",
+        "key_feature_HxNVy",
+        "key_feature_riiVB"
+      ],
+      "name": "Key Features"
+    },
+    "split_media_content_PqDkN": {
+      "type": "split-media-content",
+      "disabled": false,
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": true,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/30-night-sleep-trial-uk-updated-1_1.jpg",
+        "image_desktop": "shopify://shop_images/30-night-sleep-trial-uk-updated-1_1.jpg",
+        "video_mobile": null,
+        "video_desktop": null,
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      },
+      "blocks": {
+        "caption_kk7mQC": {
+          "type": "caption",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_qegDca": {
+          "type": "title",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "30 Night Sleep Trial",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_dNR3Th": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "We offer a 30 Night Sleep Trial on any individual bedding item, which includes duvets, pillows, mattress protectors, and mattress toppers.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_XEqnrh": {
+          "type": "text",
+          "disabled": false,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "If, once you've received and used your wool bedding, you're not totally satisfied that it's delivering the benefits of a better night's sleep, we'll honour our 30 Night Sleep Trial and accept a return even if used or washed. You can't say fairer than that!",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "caption_kk7mQC",
+        "title_qegDca",
+        "text_dNR3Th",
+        "text_XEqnrh"
+      ],
+      "name": "Split Media content"
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_fDfaB",
+    "key_features_e3cMF",
+    "split_media_content_PqDkN"
+  ]
+}

@@ -1,0 +1,489 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_xhDiP7": {
+      "type": "category-hero-banner",
+      "name": "Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#3c4043",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "<p>Since 2008, Woolroom has been setting the standard for sleep enhancing bedding, mattresses and home accessories. It's been one long, exciting journey. Get to know us and what makes us strive for perfection.</p>",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "center",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/ultimate-investment-UK-Artisan-blog-image-2.jpg",
+        "image_mobile": "shopify://shop_images/Tom_Scott.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 30,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_UVQeCD": {
+      "type": "rich-text",
+      "blocks": {
+        "content_7Wg3PR": {
+          "type": "content",
+          "name": "US",
+          "disabled": true,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We’re the natural sleep environment experts that passionately believe in helping people enjoy the benefits of life changing sleep naturally. For anyone who wants to enjoy better sleep, Woolroom is dedicated to providing the right solution that is scientifically proven to promote better sleep, using the incredible natural qualities of wool to help people live healthier, happier lives.</p>"
+          }
+        },
+        "content_faRMQY": {
+          "type": "content",
+          "name": "UK",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Put Your Pursuit of Better Sleep to Bed Once and for All</h2><p>We believe everyone deserves the benefits of clean, natural and life-changing sleep. Our products have the science to back them up, ensuring you get a better, cleaner and more sustainable sleep. We're all about the perfect sleep solution for you, using the incredible natural powers of wool to make your life happier and healthier. Get ready to sleep tight and wake up refreshed with Woolroom.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_7Wg3PR",
+        "content_faRMQY"
+      ],
+      "name": "Rich Text",
+      "settings": {
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "split_media_content_hnGjMn": {
+      "type": "split-media-content",
+      "blocks": {
+        "multiline_richtext_Pzd3Jj": {
+          "type": "multiline_richtext",
+          "name": "UK",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "text": "<h2>150 Years of Expertise</h2><p>Woolroom is a family-run business founded in 2008 and grew out of 150 years of experience in sourcing the finest wool and textiles.<br/><br/>When Woolroom began, synthetic, unethically produced fibres in bedding were all the rage. Wool had become so undervalued that the only viable option for farmers was to burn it, affecting livelihoods, wasting the resource and harming the environment.<br/><br/>The thing was, this incredible fibre held the power to help us sleep better and naturally. So we got to work. We made it our mission to ensure wool’s rejuvenating properties weren’t put to bed - at least before being made into wonderful bedding and mattresses.<br/><br/>We also wanted to ensure we were improving the lives of British farmers and their animals as well. We have made it our mission to provide every farmer a fair price for their wool and that their sheep receive humane, ethical treatment for happier, healthier lives.</p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "multiline_richtext_cttwEP": {
+          "type": "multiline_richtext",
+          "name": "US",
+          "disabled": true,
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "<h2>A Message From Our Owner & President</h2><p><br/>“Welcome to Woolroom. We're deeply devoted to the art of providing natural, better sleep.</p><p>Whether you’re sleeping solo, just the two of you or kids cuddling in every night, we’re all on the search for superior sleep. That’s why Woolroom goes that extra mile, expertly crafting a collection of natural sleep products that transcends comfort.</p><p>No matter how you sleep, when you find Woolroom, you can put your pursuit of better sleep to bed, once and for all.”</p><p><strong>Chris Tattersall,</strong></p><p>Owner, President & Sleep Expert<br/></p>",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        }
+      },
+      "block_order": [
+        "multiline_richtext_Pzd3Jj",
+        "multiline_richtext_cttwEP"
+      ],
+      "name": "About Woolroom",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/Frame_611.png",
+        "image_desktop": "shopify://shop_images/chris-barn.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "left",
+        "media_overlay_opacity": 0,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "rich_text_K4D3hT": {
+      "type": "rich-text",
+      "blocks": {
+        "content_iU9D87": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>The Woolroom Story</h2>"
+          }
+        },
+        "content_XbmTCH": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>Woolroom is a family-run business founded in 2008, which grew out of 150 years of experience in sourcing the finest wool and textiles. Originating in Bradford, the “Wool Capital of the World”, Woolroom set out to create home textiles crafted with British wool and other natural fibers designed to deliver the very best night’s sleep. Since then, Woolroom has expanded into global markets taking its offering to all corners of the globe, cementing itself as a world leading brand within the sleep sector.</p><p>When Woolroom began, synthetic, unethically produced fibers in bedding were all the rage. Wool had become so undervalued that the only viable option for farmers was to burn it, affecting livelihoods and the planet. The thing was, this incredible fiber holds the power to help us sleep better, naturally. So we got to work creating a responsible choice. We made it our mission to ensure wool’s rejuvenating properties weren’t put to bed - at least before being made into wonderful bedding and mattresses.</p><p>As a family-run business, we understand that the future of any industry is in its people. We’re committed to doing the right thing by improving the lives of British farmers and their animals. Now, every farmer gets a fair price for their wool clip, and their sheep receive humane, ethical treatment for happier, healthier lives. Through our <a href=\"https://www.thewoolroom.com/us/wool-id/\" target=\"_blank\"><span style=\"text-decoration:underline\"><strong>Wool ID® Traceable Wool Program</strong></span></a>, all of the wool that goes into your bedding and mattresses are fully traceable back to a farm in the United Kingdom. Transparency throughout the supply chain is key, we are proud to be the only fully traceable wool bedding and mattress provider in the world. From Sheep to Sleep is our motto.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_iU9D87",
+        "content_XbmTCH"
+      ],
+      "disabled": true,
+      "name": "The Woolroom story",
+      "settings": {
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "split_media_content_JnKam": {
+      "type": "split-media-content",
+      "blocks": {
+        "caption_bXTqG6": {
+          "type": "caption",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "caption": ""
+          }
+        },
+        "title_Bb4TwE": {
+          "type": "title",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 16,
+            "heading_tag": "h2",
+            "text": "Award Winning Quality & Recognition",
+            "text_size": "--text-size-2xl",
+            "font_family": "--font-heading-family",
+            "text_color": "#000000"
+          }
+        },
+        "text_TCHfW9": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "Woolroom is proud to have received the prestigious Queen’s Award for Enterprise in International Trade, the highest official UK recognition for business excellence. This honor reflects our continued growth in international markets, especially in North America, and reinforces our commitment to delivering natural, sustainable sleep products that supports healthier sleep.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "text_pjnepC": {
+          "type": "text",
+          "settings": {
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "text": "For our customers in the United States, it’s a mark of trust, quality, and our dedication to making a positive impact, both in homes and on the planet.",
+            "text_size": "",
+            "font_family": "--font-body-family",
+            "text_color": "#3f3f3f"
+          }
+        },
+        "button_AUqnAW": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_text": "Learn more",
+            "button_style": "button button--primary",
+            "button_url": "",
+            "full_width_mobile": true
+          }
+        }
+      },
+      "block_order": [
+        "caption_bXTqG6",
+        "title_Bb4TwE",
+        "text_TCHfW9",
+        "text_pjnepC",
+        "button_AUqnAW"
+      ],
+      "name": "Award winning",
+      "settings": {
+        "margin_or_padding": "margin",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#f1ede5",
+        "page_width": false,
+        "limit_section_width": false,
+        "desktop_max_width": 1200,
+        "desktop_content_ratio": "split-media-content--ratio-50-50",
+        "image_mobile": "shopify://shop_images/about-CT-KC-image-SS-update.jpg",
+        "image_desktop": "shopify://shop_images/about-CT-KC-image-SS-update.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "media_position_mobile": "top",
+        "media_position_desktop": "right",
+        "media_overlay_opacity": 50,
+        "media_overlay_color": "#000000",
+        "content_alignment": "left"
+      }
+    },
+    "media_banner_XH3Qq": {
+      "type": "media-banner",
+      "blocks": {
+        "image_FKFy73": {
+          "type": "image",
+          "settings": {
+            "mobile_content_position": "v:middle h:middle",
+            "desktop_content_position": "v:top h:left",
+            "image_mobile": "shopify://shop_images/US-woolroom-difference-image-mobile.jpg",
+            "image_desktop": "shopify://shop_images/US-woolroom-difference-image-desktop.jpg",
+            "image_overlay_opacity": 35,
+            "image_overlay_color": "#000000",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "text_alignment_mobile": "text--left",
+            "text_alignment_desktop": "text--desktop-left",
+            "heading": "The Home of Better Sleep",
+            "heading_tag": "h2",
+            "text_size_mobile": 32,
+            "text_size_desktop": 48,
+            "description": "At Woolroom, we're redefining sleep with the natural power of wool. Every detail is designed to help you sleep deeper and wake up feeling truly rested. Experience the Woolroom difference where nature, science, and sustainability come together for better sleep.",
+            "sub_title": "",
+            "button_1_label": "Discover Woolroom Difference",
+            "button_1_style": "button button--secondary",
+            "button_1_link": "shopify://pages/the-home-of-better-sleep",
+            "link_card": false,
+            "button_2_label": "",
+            "button_2_style": "button button--primary",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_FKFy73"
+      ],
+      "name": "Difference",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "autoplay": false,
+        "autoplay_delay": 5,
+        "accessibility_info": "Slideshow about our brand",
+        "mobile_image_ratio": "ratio--mobile-5-6",
+        "desktop_image_ratio": "ratio--3-1"
+      }
+    },
+    "cta_banners_EzYacX": {
+      "type": "cta-banners",
+      "blocks": {
+        "banner_h8HEVr": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/715b7ae2266a9879cb49b271b9a301ecfd53de53.png",
+            "title": "",
+            "text": "",
+            "button_label": "Our sustainability commitment",
+            "button_style": "button-link button-link--large",
+            "url": "shopify://pages/sustainability"
+          }
+        },
+        "banner_PUByB7": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/6b9cb6624e070f3cefd423a6db37976532d15bbd.png",
+            "title": "",
+            "text": "",
+            "button_label": "Traceable wool with Wool ID®",
+            "button_style": "button-link button-link--large",
+            "url": "shopify://pages/wool-id"
+          }
+        },
+        "banner_bxw9z4": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/926d5b6e718eb76d5c16796b09059cfc417efcf9.png",
+            "title": "",
+            "text": "",
+            "button_label": "Our unique washability",
+            "button_style": "button-link button-link--large",
+            "url": "shopify://pages/the-home-of-machine-washability"
+          }
+        }
+      },
+      "block_order": [
+        "banner_h8HEVr",
+        "banner_PUByB7",
+        "banner_bxw9z4"
+      ],
+      "custom_css": [
+        ".cta-banner-card__info {margin: auto;}"
+      ],
+      "name": "CTA Banners",
+      "settings": {
+        "section_title": "",
+        "section_title_alignment": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "button_alignment": "center",
+        "button_alignment_mobile": "center",
+        "image_aspect_ratio": "100%",
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "desktop_max_width": 820,
+        "desktop_force_full_width": true,
+        "background_color": "#ffffff"
+      }
+    },
+    "rich_text_dfcm36": {
+      "type": "rich-text",
+      "blocks": {
+        "content_RhmFTC": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Why Wool?</h2>"
+          }
+        },
+        "content_TQdrkA": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 0,
+            "block_margin_bottom": 0,
+            "content": "<p>Wool bedding is proven to boost your chances of a good night’s sleep by 67% and can help you get 25% more deep, regenerative sleep than other types of bedding. Here’s how: Wool naturally regulates your body temperature and controls moisture, meaning you wake up less and get better sleep It’s also naturally hypoallergenic, so it’s good for alleviating sleep-prohibiting allergies. In fact, we’re the only natural sleep solution approved by <a href=\"/pages/our-certifications\" target=\"_blank\" title=\"Our Certifications\"><span style=\"text-decoration:underline\">Allergy UK.</span></a></p>"
+          }
+        },
+        "buttons_zK4pyt": {
+          "type": "buttons",
+          "settings": {
+            "block_margin_top": 24,
+            "block_margin_bottom": 24,
+            "button_text": "Find out more",
+            "button_url": "shopify://blogs/learning/why-choose-wool",
+            "button_style": "button button--outline",
+            "button_icon_1": "",
+            "button_text_2": "",
+            "button_url_2": "",
+            "button_style_2": "button",
+            "button_icon_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_RhmFTC",
+        "content_TQdrkA",
+        "buttons_zK4pyt"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      }
+    },
+    "featured_articles_nmMwm": {
+      "type": "featured-articles",
+      "blocks": {
+        "article_fJDDNz": {
+          "type": "article",
+          "settings": {
+            "article": "learning/what-is-the-best-bedding-for-night-sweats"
+          }
+        },
+        "article_EN7MCG": {
+          "type": "article",
+          "settings": {
+            "article": "learning/the-best-bedding-for-hot-weather-will-surprise-you"
+          }
+        },
+        "article_zmL9Cb": {
+          "type": "article",
+          "settings": {
+            "article": "learning/why-do-you-overheat-at-night-and-what-can-you-do-about-it"
+          }
+        }
+      },
+      "block_order": [
+        "article_fJDDNz",
+        "article_EN7MCG",
+        "article_zmL9Cb"
+      ],
+      "name": "Featured Articles",
+      "settings": {
+        "section_margin_top_desktop": 50,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 50,
+        "section_margin_bottom_mobile": 50,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "title": "A Place to Learn and Talk All Things Sleep",
+        "description": "<p>Our Learning Center is your go-to resource for all things wool and sleep. Here, you'll discover how wool can transform your sleep experience, from its natural temperature-regulating and moisture-wicking properties to its role in creating a healthier, more restful night. Whether you're curious about the science behind wool bedding or looking for sleep tips and insights, our Learning Center is here to guide you.<br/><br/></p>",
+        "featured_blog": "learning"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_xhDiP7",
+    "rich_text_UVQeCD",
+    "split_media_content_hnGjMn",
+    "rich_text_K4D3hT",
+    "split_media_content_JnKam",
+    "media_banner_XH3Qq",
+    "cta_banners_EzYacX",
+    "rich_text_dfcm36",
+    "featured_articles_nmMwm"
+  ]
+}

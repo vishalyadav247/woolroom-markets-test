@@ -1,0 +1,119 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_T7iUAE": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "A Deal Worth Sharing",
+        "description": "",
+        "truncate_description": true,
+        "truncate_description_length": 300,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "media_aspect_ratio_mobile": "ratio--mobile-none",
+        "media_aspect_ratio": "ratio--none",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "custom_liquid_7eCM7g": {
+      "type": "custom-liquid",
+      "name": "UK Code",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 50,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div id=\"mmWrapper\"></div>\n\n<script>\n// Enter your Mention Me partner code here:\nvar partnerCode = \"mm94307f82\";\n\nvar urlComponents = [\n    \"https://tag.mention-me.com/api/v2/referreroffer/\",\n    partnerCode\n]\n\nvar queryComponents = [\n    [\"situation\", \"landingpage\"],\n\n    // Locale\n    [\"locale\", Shopify.locale + \"_\" + Shopify.country],\n];\n\nqueryComponents = queryComponents.map((qc) => qc[0] + \"=\" + encodeURIComponent(qc[1]));\n\nvar url = urlComponents.join(\"\") + \"?\" + queryComponents.join(\"&\");\n\nvar script = document.createElement(\"script\");\nscript.src = url;\n\ndocument.getElementsByTagName(\"head\")[0].appendChild(script);\n</script>"
+      }
+    },
+    "custom_liquid_iMteHc": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "US Code",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 50,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 50,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div id=\"mmWrapper\"></div>\n\n<script>\n// Enter your Mention Me partner code here:\nvar partnerCode = \"mm94307f82\";\n\nvar urlComponents = [\n    \"https://tag.mention-me.com/api/v2/referreroffer/\",\n    partnerCode\n]\n\nvar queryComponents = [\n    [\"situation\", \"landingpage\"],\n\n    // Locale\n    [\"locale\", Shopify.locale + \"_\" + Shopify.country],\n];\n\nqueryComponents = queryComponents.map((qc) => qc[0] + \"=\" + encodeURIComponent(qc[1]));\n\nvar url = urlComponents.join(\"\") + \"?\" + queryComponents.join(\"&\");\n\nvar script = document.createElement(\"script\");\nscript.src = url;\n\ndocument.getElementsByTagName(\"head\")[0].appendChild(script);\n</script>"
+      }
+    },
+    "custom_liquid_zhtMeh": {
+      "type": "custom-liquid",
+      "name": "CA Code",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": true,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div id=\"mmWrapper\"><script type=\"text/javascript\" src=\"https://tag.mention-me.com/api/v2/referreroffer/mm94307f82?situation=landingpage&locale=en_GB\"></script></div>"
+      }
+    },
+    "newsletter_t3hq48": {
+      "type": "newsletter",
+      "disabled": true,
+      "name": "Newsletter Signup",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "layout": "content_layout",
+        "background_color": "#769990",
+        "text_color": "#ffffff",
+        "left_content": "<h3>Ready for Life-changing sleep?</h3><p>Join 60,000 sleep seekers who receive exclusive offers and the latest updates — sign up for our email list today and get 5% off your first order!</p>",
+        "newsletter_consent": "",
+        "right_content": "<h3>Give 5% off to a friend (and yourself)</h3><p>Our refer-a-friend programme is managed by Mention Me who will process your data and send you referral service emails. More info and your privacy rights.</p>",
+        "button_label": "Refer a Friend",
+        "button_style": "button button--primary",
+        "button_link": "#"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_T7iUAE",
+    "custom_liquid_7eCM7g",
+    "custom_liquid_iMteHc",
+    "custom_liquid_zhtMeh",
+    "newsletter_t3hq48"
+  ]
+}

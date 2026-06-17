@@ -1,0 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.compare-mattresses.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "product_compare_pqMKf6": {
+      "settings": {
+        "default_product": "{{ metaobjects.compare_products[\"mattresses-us\"].default.value }}",
+        "product_list": "{{ metaobjects.compare_products[\"mattresses-us\"].comparison_list.value }}"
+      },
+      "blocks": {}
+    }
+  }
+}

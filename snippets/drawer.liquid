@@ -1,0 +1,44 @@
+{% liquid
+  if template.name == 'cart'
+    assign inner_class = 'grid'
+    assign content_class = 'grid--colspan-6'
+    assign footer_class = 'grid--colspan-6 grid--tablet-colspan-4 grid--tablet-column-start-9'
+  endif
+%}
+<{{ drawer_tag }} class="drawer{% if cart == empty %} is-empty{% endif %}">
+  <div id="{{ drawer_id }}" class="">
+    <div id="{{ drawer_id }}-Overlay" class="drawer__overlay"></div>
+    <div
+      class="drawer__inner{% if inner_class %} {{ inner_class }}{% endif %}"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ drawer_heading | strip_html }}"
+      tabindex="-1"
+    >
+      {% if drawer_heading != blank and drawer_heading != '' %}
+        <div class="drawer__header">
+          <h2 class="drawer__heading">{{ drawer_heading }}</h2>
+          <button
+            class="drawer__close"
+            type="button"
+            onclick="this.closest('{{ drawer_tag }}').close()"
+            aria-label="{{ 'accessibility.close' | t }}"
+          >
+            {% render 'icon-close' %}
+          </button>
+        </div>
+      {% endif %}
+      {% if drawer_content != blank and drawer_content != '' %}
+        <div class="drawer__content{% if content_class %} {{ content_class }}{% endif %}">
+          {{ drawer_content }}
+        </div>
+      {% endif %}
+
+      {% if drawer_footer_content != blank and drawer_footer_content != '' %}
+        <div class="drawer__footer{% if footer_class %} {{ footer_class }}{% endif %}">
+          {{ drawer_footer_content }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</{{ drawer_tag }}>

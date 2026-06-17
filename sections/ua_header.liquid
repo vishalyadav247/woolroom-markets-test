@@ -1,0 +1,1621 @@
+{% liquid
+  comment
+
+  USAGE:
+
+    menu_type_desktop // dropdown, drawer, mega
+    sticky_header_type // none, on-scroll-up, always, reduce-logo-size
+    logo_position // top-left, top-center, middle-left, middle-center
+    mobile_logo_position // center
+    enable_country_selector // true, false
+    enable_language_selector // true, false
+    menu // linklist
+    show_line_separator // true, false
+    margin_bottom // 0
+    predictive_search_enabled // true, false
+    cart_type // drawer, notification
+    header_color // white, black, transparent
+    header_icon_color // black, white
+    header_gradient // transparent, gradient
+
+  endcomment
+
+
+  assign menu_type_desktop = 'mega'
+  assign sticky_header_type = 'always'
+  assign logo_position = 'middle-left'
+  assign mobile_logo_position = 'center'
+  assign header_color = 'white'
+  assign header_gradient = 'transparent'
+  assign menu = section.settings.menu
+  assign show_line_separator = false
+  assign margin_bottom = 0
+  assign predictive_search_enabled = settings.predictive_search_enabled
+  assign cart_type = 'drawer'
+
+  assign header_icon_color = '--color-base-dark'
+  assign header_overlap = false
+
+  if template == 'index'
+    assign header_overlap = section.settings.header_overlap | default: false
+  endif
+
+  if template contains 'page'
+    assign header_overlap = page.metafields.custom.header_overlap | default: false
+  endif
+
+  if header_overlap == true
+    assign header_color = 'transparent'
+    assign header_icon_color = '--color-base-dark'
+  endif
+
+  assign titles_with_magemanu = ''
+
+  for block in section.blocks
+    if block.settings.title
+      assign escaped_title = block.settings.title | escape | downcase
+      assign titles_with_magemanu = titles_with_magemanu | append: escaped_title | append: ','
+    endif
+  endfor
+
+  assign titles_with_magemanu = titles_with_magemanu | split: ','
+
+%}
+
+{% style %}
+
+header-drawer {
+  justify-self: start;
+  margin-left: -1.2rem;
+}
+
+mega-menu {
+  display: none;
+}
+
+/* section-header */
+.section-header.shopify-section-group-header-group {
+  z-index: 3;
+}
+
+.overflow-hidden-mobile .shopify-section-group-header-group {
+  z-index: 0;
+}
+
+
+.shopify-section-header-sticky {
+  position: sticky;
+  top: 0;
+}
+
+.shopify-section-header-hidden {
+  top: calc(-1 * var(--header-height));
+}
+
+.shopify-section-header-hidden.menu-open {
+  top: 0;
+}
+
+.section-header.animate {
+  transition: top 0.15s ease-out;
+}
+
+.shopify-section-group-header-group {
+  z-index: 4;
+}
+
+.section-header ~ .shopify-section-group-header-group {
+  z-index: initial;
+}
+
+/* Main Header Layout */
+.header-wrapper {
+  display: block;
+  position: relative;
+  background-color: rgb(var(--color-background));
+}
+
+.header-wrapper--border-bottom {
+  border-bottom: var(--space-pixel) solid rgba(var(--color-foreground), 0.08);
+}
+
+.section-header {
+  position: sticky; /* This is for fixing a Safari z-index issue. PR #2147 */
+  margin-bottom: {{ margin_bottom | times: 0.75 | round: 0 }}px;
+}
+
+.header {
+  /* padding: 0 var(--padding-sections-mobile);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4); */
+  background-color: rgb(var(--color-base-brand-septenary-light));
+}
+
+.header .header--top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-8);
+
+}
+ @media(max-width: 1199px) {
+  .header .header--top {
+    padding: var(--space-4) var(--space-12);
+  }
+  }
+.header .header--bottom {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-8);
+  border-top: .5px solid rgba(var(--color-custom-divider), .4);
+}
+ @media(max-width: 1199px) {
+  .header .header--bottom {
+    display: none;
+  }
+}
+.header *[tabindex='-1']:focus {
+  outline: none;
+}
+
+.header__heading {
+  margin: 0;
+  display:flex;
+  line-height: var(--leading-none);
+  width:100%;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.header > .header__heading-link {
+  line-height: var(--leading-none);
+}
+
+.header__heading,
+.header__heading-link {
+  justify-self: center;
+}
+
+.header__heading-link {
+  display: inline-block;
+  padding: 0;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.header__heading-link:hover .h2 {
+  color: rgb(var(--color-foreground));
+}
+
+.header__heading-link .h2 {
+  line-height: var(--leading-looser);
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.header__heading-logo {
+  height: auto;
+  max-width: 100%;
+}
+
+.header__heading-logo-wrapper {
+  width: 100%;
+  display: inline-flex;
+  transition: width 0.3s cubic-bezier(0.52, 0, 0.61, 0.99);
+}
+
+.header__heading-logo-wrapper img,
+.header__heading-logo-wrapper svg{
+  display: block;
+  width: auto;
+  height: var(--space-12);
+}
+
+/* Header icons */
+.header__icons {
+  display: flex;
+  width:100%;
+  gap: var(--space-12);
+  justify-self: end;
+  align-items: center;
+  justify-content: flex-end;
+
+  @media(max-width: 1199px) {
+    gap: var(--space-6);
+  }
+}
+
+.header__icon--cart{
+  position: relative;
+}
+
+.header__icon:not(.header__icon--summary),
+.header__icon span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header__icon {
+  cursor: pointer;
+  color: rgb(var(--color-foreground));
+  width: var(--space-15);
+  height: var(--space-15);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  gap: var(--space-5);
+  white-space: nowrap;
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  z-index: 2;
+
+  @media(max-width: 1199px) {
+    gap: var(--space-4);
+  }
+}
+
+.header__icon .icon {
+  min-height: var(--space-8);
+  min-width: var(--space-8);
+  max-height: var(--space-8);
+  max-width: var(--space-8);
+  vertical-align: middle;
+
+  @media(max-width: 1199px) {
+    min-height: var(--space-10);
+    min-width: var(--space-10);
+    max-height: var(--space-10);
+    max-width: var(--space-10);
+  }
+}
+@media(max-width: 1199px) {
+.header__icon .icon {
+
+    min-height: var(--space-9);
+    min-width: var(--space-9);
+    max-height: var(--space-9);
+    max-width: var(--space-9);
+  }
+}
+
+.header__icon .icon.icon-bag {
+  min-height: var(--space-8);
+  min-width: var(--space-8);
+  max-height: var(--space-8);
+  max-width: var(--space-8);
+
+  @media(max-width: 1199px) {
+    min-height: var(--space-10);
+    min-width: var(--space-10);
+    max-height: var(--space-10);
+    max-width: var(--space-10);
+  }
+}
+
+.icon.icon-cart-empty, .icon.icon-cart {
+  height: var(--space-8);
+  width: var(--space-8);
+}
+
+.header__icon--menu[aria-expanded="true"]::before {
+  content: "";
+  top: 100%;
+  left: 0;
+  height: calc(var(--viewport-height, 100vh) - (var(--header-bottom-position, 100%)));
+  width: 100%;
+  display: block;
+  position: absolute;
+  background: rgba(var(--color-foreground), 0.5);
+}
+
+.header__icons .header__search summary.header__icon--search > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  justify-content: center;
+  align-items: center;
+
+  @media(max-width: 1199px) {
+    gap: var(--space-4);
+  }
+}
+.header__icons .header__search summary.header__icon--search > div > .icon {
+  min-height: var(--space-8);
+  min-width: var(--space-8);
+  max-height: var(--space-8);
+  max-width: var(--space-8);
+
+  @media(max-width: 1199px) {
+    min-height: var(--space-10);
+    min-width: var(--space-10);
+    max-height: var(--space-10);
+    max-width: var(--space-10);
+  }
+}
+.header__icons .header__search summary.header__icon--search > div > span {
+  height: 12px;
+  pointer-events: initial;
+}
+.header__icons .header__search summary.header__icon--search {
+  height: unset;
+  width: unset;
+}
+
+/* Search */
+menu-drawer + .header__search {
+  display: none;
+}
+
+.header > .header__search {
+  justify-self: start;
+}
+
+
+.header:not(.header--has-menu) * > .header__search {
+  display: none;
+}
+
+.header__search {
+  display: inline-flex;
+  line-height: var(--leading-none);
+}
+
+/* Header menu drawer */
+.header__icon--menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+details:not([open]) > .header__icon--menu .icon-close,
+details[open] > .header__icon--menu .icon-hamburger {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.js details[open]:not(.menu-opening) > .header__icon--menu .icon-close {
+  visibility: hidden;
+}
+
+.js details[open]:not(.menu-opening) > .header__icon--menu .icon-hamburger {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1.07);
+}
+
+.js details > .header__submenu {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--space-3)));
+}
+
+details[open] > .header__submenu {
+  animation: animateMenuOpen var(--duration-default) ease;
+  animation-fill-mode: forwards;
+  z-index: 1;
+}
+
+/* Header menu */
+.header__menu {
+  padding: 0 1rem;
+}
+
+.header__menu-item {
+  padding: 0;
+  text-decoration: none;
+  color: rgba(var(--color-text), 1);
+}
+
+details[open] > .header__menu-item {
+  text-decoration: underline;
+}
+
+details[open]:hover > .header__menu-item {
+  text-decoration-thickness: 0.2rem;
+}
+
+details[open] > .header__menu-item .icon-caret {
+  transform: rotate(180deg);
+}
+
+.header__submenu {
+  transition: opacity var(--duration-default) ease,
+    transform var(--duration-default) ease;
+}
+
+.global-settings-popup,
+.header__submenu.global-settings-popup {
+  border-radius: var(--popup-corner-radius);
+  border-color: rgba(var(--color-foreground), var(--popup-border-opacity));
+  border-style: solid;
+  border-width: var(--popup-border-width);
+  box-shadow: var(--popup-shadow-horizontal-offset) var(--popup-shadow-vertical-offset) var(--popup-shadow-blur-radius) rgba(var(--color-shadow), var(--popup-shadow-opacity));
+  z-index: -1;
+}
+
+.header__submenu.list-menu {
+  padding: var(--space-5) 0;
+}
+
+.header__submenu .header__submenu {
+  background-color: rgba(var(--color-foreground), 0.03);
+  padding: var(--space-3) 0;
+  margin: var(--space-3) 0;
+}
+
+.header__submenu .header__menu-item:after {
+  right: var(--space-4);
+}
+
+.header__submenu .header__menu-item {
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-5);
+}
+
+.header__submenu .header__submenu .header__menu-item {
+  padding-left: var(--space-7);
+}
+
+.header__menu-item .icon-caret {
+  right: var(--space-2);
+}
+
+.header__submenu .icon-caret {
+  flex-shrink: 0;
+  margin-left: var(--space-2);
+  position: static;
+}
+
+header-menu > details,
+details-disclosure > details {
+  position: relative;
+}
+
+
+{%- if sticky_header_type == 'reduce-logo-size' -%}
+  .scrolled-past-header .header__heading-logo-wrapper {
+    width: 75%;
+  }
+{%- endif -%}
+
+
+.menu-drawer-container {
+  display: flex;
+}
+
+.header .list-menu {
+  display: flex;
+  justify-content: center;
+  column-gap: var(--space-24);
+  row-gap: var(--space-4);
+}
+
+@media(max-width: 1350px){
+  .header .list-menu {
+    column-gap: var(--space-12);
+  }
+}
+
+@media(max-width: 1200px){
+  .header .list-menu {
+    column-gap: var(--space-6);
+  }
+}
+
+.header .list-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.header .list-menu--inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+
+.header .list-menu__item {
+  display: flex;
+  align-items: center;
+  line-height: var(--leading-looser);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-size-s);
+}
+
+.header .list-menu__item--link {
+  text-decoration: none;
+  padding-bottom: 1rem;
+  padding-top: 1rem;
+  line-height: var(--leading-looser);
+}
+
+.header .list-menu__item.dropdown-item span{
+  padding-right: var(--space-3)
+}
+
+.section-header .header-wrapper {
+  transition: background-color var(--duration-default) ease-in-out;
+}
+
+
+@media (prefers-reduced-motion) {
+  details[open] > .header__submenu {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes animateMenuOpen {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-3)));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.header--top-left,
+.header--top-center,
+.header--middle-left,
+.header--middle-center{
+  > .header__heading{
+    grid-column-end: span 2;
+  }
+
+  > .header__inline-menu{
+    grid-column-end: span 9;
+  }
+
+  > .header__icons{
+    grid-column-end: span 1;
+  }
+}
+
+
+@media screen and (min-width: 1200px) {
+
+  .section-header {
+    margin-bottom: {{ margin_bottom }}px;
+  }
+
+  .header {
+    padding: 0 var(--space-40);
+  }
+
+  .list-menu__item--link {
+    padding-bottom: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+
+  .header--top-left,
+  .header--top-center,
+  .header--middle-left,
+  .header--middle-center{
+  > .header__heading{
+      grid-column-end: span 6;
+    }
+
+    > .header__inline-menu{
+      grid-column-end: span 9;
+    }
+
+    > .header__icons{
+      grid-column-end: span 3;
+    }
+  }
+
+}
+
+@media screen and (min-width: 1200px) {
+
+  {%- if menu_type_desktop != "drawer" -%}
+      header-drawer {
+        display: none;
+      }
+  {%- endif -%}
+
+  .header {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  .header:not(.header--middle-left, .header--middle-center) .header__inline-menu {
+    margin-top: var(--space-2);
+  }
+
+  .header__heading-logo-wrapper img,
+  .header__heading-logo-wrapper svg{
+    height: var(--space-20);
+  }
+
+  .header__heading,
+  .header__heading-link {
+    text-align: center;
+    justify-content: flex-start;
+  }
+
+  .header__heading,
+  .header__heading-link {
+    justify-self: start;
+  }
+
+  .header__inline-menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+
+  .header--top-left{
+
+    row-gap: 0;
+
+    > .header__heading{
+      grid-column-start: 1;
+      grid-column-end: span 1;
+    }
+
+    > .header__inline-menu{
+      grid-column-start: 1;
+      grid-column-end: span 10;
+    }
+
+    > .header__icons{
+      grid-column-start: 11;
+      grid-column-end: span 2;
+    }
+
+  }
+
+  .header--top-center{
+
+    row-gap: 0;
+
+    > .header__heading{
+      grid-column-start: 1;
+      grid-column-end: span 12;
+    }
+
+    > .header__inline-menu{
+      grid-column-start: 1;
+      grid-column-end: span 10;
+    }
+
+    > .header__icons{
+      grid-column-start: 11;
+      grid-column-end: span 2;
+    }
+  }
+
+  .menu__drawer.header--top-center{
+    > .header__icon--menu{
+      grid-column-start: 1;
+      grid-column-end: span 1;
+      height: 100%;
+      grid-row: 2 / 2;
+    }
+  }
+
+  .header--middle-left {
+
+    > .header__heading{
+      grid-column-end: span 1;
+    }
+
+    > .header__inline-menu{
+      grid-column-end: span 9;
+    }
+
+    > .header__icons{
+      grid-column-end: span 2;
+    }
+
+  }
+
+  .menu__drawer.header--middle-left,
+  .menu__drawer.header--top-left{
+
+    > .header__icon--menu{
+      grid-column-start: 1;
+      grid-column-end: span 1;
+      height: 100%;
+    }
+
+    > .header__heading{
+      grid-column-start: 2;
+      grid-column-end: span 9;
+    }
+  }
+
+  .header--middle-center{
+    > .header__heading{
+      grid-column-start: 6;
+      grid-column-end: span 2;
+    }
+
+    > .header__inline-menu{
+      grid-column-start: 1;
+      grid-column-end: span 5;
+    }
+
+    > .header__icons{
+      grid-column-start: 8;
+      grid-column-end: span 5;
+    }
+  }
+
+  .menu__drawer.header--middle-center{
+    > .header__icon--menu{
+      grid-column-start: 1;
+      grid-column-end: span 1;
+      height: 100%;
+    }
+  }
+
+}
+
+{% case logo_position %}
+
+    {% when 'top-left' %}
+
+      @media screen and (min-width: 1200px) {
+        .header--top-left .header__heading-link {
+          margin-left: calc(-1 * var(--space-6));
+        }
+      }
+
+    {% when  'top-center' %}
+
+      @media screen and (min-width: 1200px) {
+        .header--top-center .header__heading-link,
+        .header--top-center .header__heading,
+        .header--top-center .header__heading-logo-wrapper {
+          justify-content: center;
+          justify-self: center;
+          text-align: center;
+        }
+
+      }
+
+    {% when 'middle-left' %}
+
+      @media screen and (min-width: 1200px) {
+
+        .header--middle-left .header__inline-menu {
+          margin-left: 0;
+        }
+
+      }
+
+    {% when  'middle-center' %}
+
+      @media screen and (min-width: 1200px) {
+
+        .header--middle-center a.header__heading-link {
+          text-align: center;
+        }
+
+        .header--middle-center .header__heading-link,
+        .header--middle-center .header__heading,
+        .header--middle-center .header__heading-logo-wrapper  {
+          justify-content: center;
+          justify-self: center;
+          text-align: center;
+        }
+
+      }
+
+  {% endcase %}
+
+  {%- case header_color -%}
+    {% when 'black' %}
+      .section-header:not(.shopify-section-header-sticky) .header-wrapper {
+        background-color: rgb(var(--color-base-dark));
+      }
+
+      .section-header:not(.shopify-section-header-sticky) .header-wrapper *{
+        color: rgb(var(--color-base-light));
+      }
+
+      .section-header:not(.shopify-section-header-sticky) .header-wrapper svg:not(#shopLogo),
+      .section-header:not(.shopify-section-header-sticky) .header-wrapper svg:not(#shopLogo) *{
+        fill: rgb(var(--color-base-light));
+      }
+
+    {% when 'transparent' %}
+      body:not(.megamenu--isActive):not(:has(predictive-search[open="true"])) .section-header:not(.shopify-section-header-sticky):not(:hover) .header-wrapper {
+        {% if header_gradient == 'transparent' %}
+          background-color: transparent;
+        {% else %}
+          background: linear-gradient(180deg, rgb(80 80 80 / 60%) 0%, rgba(0, 0, 0, 0) 100%);
+        {% endif %}
+      }
+
+      @media screen and (max-width: 749px) {
+        .section-header:not(.shopify-section-header-sticky):not(:hover) .header-wrapper {
+          min-height: var(--header-height-mobile);
+          height: var(--header-height-mobile);
+        }
+      }
+
+      .section-header:not(.shopify-section-header-sticky):not(:hover) .header-wrapper svg:not(#shopLogo),
+      .section-header:not(.shopify-section-header-sticky):not(:hover) .header-wrapper svg:not(#shopLogo) *{
+        color: rgb(var({{ header_icon_color }}));
+      }
+
+  {%- endcase -%}
+
+  .header__icon.header__icon--search span,
+  .header__icon.header__icon--search svg{
+    pointer-events:none;
+  }
+
+
+  body:not(.megamenu--isActive) .section-header:not(.shopify-section-header-sticky):not(:hover) .header-wrapper.light-mode *{
+    color: rgb(var(--color-base-light));
+  }
+
+  body:not(.megamenu--isActive) .section-header:not(.shopify-section-header-sticky):not(:hover) .header-wrapper.light-mode svg:not(#shopLogo),
+  body:not(.megamenu--isActive) .section-header:not(.shopify-section-header-sticky):not(:hover) .header-wrapper.light-mode svg:not(#shopLogo) *{
+    color: rgb(var(--color-base-light));
+  }
+
+  body:not(.megamenu--isActive) .section-header:not(.shopify-section-header-sticky):not(:hover) .header-wrapper.light-mode .mobilemenu-button svg *{
+    stroke: rgb(var(--color-base-light));
+  }
+
+@media screen and (max-width: 1200px) {
+
+
+  body:not(.megamenu--isActive) .section-header:not(.shopify-section-header-sticky):hover .header-wrapper.light-mode *{
+    color: rgb(var(--color-base-dark));
+  }
+
+  body:not(.megamenu--isActive) .section-header:not(.shopify-section-header-sticky):hover .header-wrapper.light-mode svg,
+  body:not(.megamenu--isActive) .section-header:not(.shopify-section-header-sticky):hover .header-wrapper.light-mode svg *{
+    color: rgb(var(--color-base-dark));
+  }
+
+  body:not(.megamenu--isActive) .section-header:not(.shopify-section-header-sticky):hover .header-wrapper.light-mode .mobilemenu-button svg *{
+    stroke: rgb(var(--color-base-dark));
+  }
+
+}
+
+{% endstyle %}
+
+<link rel="preload" href="{{ 'component-list-menu.css' | asset_url }}" as="style" fetchpriority="high">
+<link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+<link rel="preload" href="{{ 'component-search.css' | asset_url }}" as="style" fetchpriority="high">
+<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+<link rel="preload" href="{{ 'component-menu-drawer.css' | asset_url }}" as="style" fetchpriority="high">
+<link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+<link rel="preload" href="{{ 'component-cart-notification.css' | asset_url }}" as="style" fetchpriority="high">
+<link rel="stylesheet" href="{{ 'component-cart-notification.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+<link rel="preload" href="{{ 'component-cart-items.css' | asset_url }}" as="style" fetchpriority="high">
+<link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+
+{% if predictive_search_enabled %}
+
+  <link rel="preload" href="{{ 'component-predictive-search.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-predictive-search.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-price.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-loading-overlay.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% endif %}
+
+{% if cart_type == "drawer" %}
+  <link rel="preload" href="{{ 'component-cart-drawer.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-cart-drawer.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-cart.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-cart.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-totals.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-totals.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-price.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-discounts.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-discounts.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  <link rel="preload" href="{{ 'component-loading-overlay.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'component-loading-overlay.css' | asset_url }}" type="text/css" fetchpriority="high">
+{% endif %}
+
+{%- if menu_type_desktop == 'mega' -%}
+  <link rel="preload" href="{{ 'ua_megamenu.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'ua_megamenu.css' | asset_url }}" type="text/css" fetchpriority="high">
+  <script src="{{ 'ua_megamenu.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<script src="{{ 'details-disclosure.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
+
+<{% if sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper{% if show_line_separator %} header-wrapper--border-bottom{% endif %}{% if header_overlap == true %} header-overlap{% endif %}{% if section.settings.enable_light_mode and template == "index" and header_overlap == true %} light-mode{% endif %}">
+  <header class="header header--{{ logo_position }} header--mobile-{{ mobile_logo_position }}{% if menu != blank %} header--has-menu{% endif %}{% if menu_type_desktop == 'drawer' %} menu__drawer{% endif %} ">
+    <div class="header--top">
+      {%- render 'ua_logo' class: 'header__heading-link' -%}
+      <div class="header__icons">
+        <div class="header_search_desktop">
+          <div class="header_search_input">
+            {%- if predictive_search_enabled -%}
+              <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+            {%- else -%}
+              <search-form class="search-modal__form">
+            {%- endif -%}
+              <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+                <div class="">
+                  <input class="search__input"
+                    id="Search-In-Modal"
+                    type="text"
+                    name="q"
+                    value="{{ search.terms | escape }}"
+                    placeholder="{{ 'general.search.search' | t }}"
+                    {%- if predictive_search_enabled -%}
+                      role="combobox"
+                      aria-expanded="false"
+                      aria-owns="predictive-search-results"
+                      aria-controls="predictive-search-results"
+                      aria-haspopup="listbox"
+                      aria-autocomplete="list"
+                      autocorrect="off"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                    {%- endif -%}
+                  >
+                  <label class="field__label visually-hidden" for="Search-In-Modal">{{ 'general.search.search' | t }}</label>
+                  <input type="hidden" name="type" value="product">
+                  <input type="hidden" name="options[prefix]" value="last">
+                  <button type="reset" class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}" aria-label="{{ 'general.search.reset' | t }}">
+                    {%- render 'icon-close', class: '' -%}
+                  </button>
+                  <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+                    {%- render 'icon-search', class: '' -%}
+                  </button>
+                  <search-bar-close-button class="js-header-search-close">
+                    {%- render 'icon-close', class: '' -%}
+                  </search-bar-close-button>
+                </div>
+
+                {%- if predictive_search_enabled -%}
+                  <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+                    <div class="predictive-search__loading-state">
+                      <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+                {%- endif -%}
+              </form>
+            {%- if predictive_search_enabled -%}
+              </predictive-search>
+            {%- else -%}
+              </search-form>
+            {%- endif -%}
+          </div>
+          <search-bar-reveal-button class="search_button_desktop js-header-search-button">
+            {%- render 'icon-search', class: 'modal__toggle-open' -%}
+            <span>{{ 'general.search.search' | t }}</span>
+          </search-bar-reveal-button>
+        </div>
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account link focus-inset">
+            {% render 'icon-account' %}
+            <span class="">
+              {%- liquid
+                if customer
+                  echo 'customer.account_fallback' | t
+                else
+                  echo 'customer.log_in' | t
+                endif
+              -%}
+            </span>
+          </a>
+        {%- endif -%}
+
+        <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+          {%- liquid
+            if cart == empty
+              render 'icon-bag'
+            else
+              render 'icon-bag'
+            endif
+          -%}
+          <span>{{ 'templates.cart.cart' | t }}</span>
+          {%- if cart != empty -%}
+            <div class="cart-count-bubble">
+              {%- if cart.item_count < 100 -%}
+                <span aria-hidden="true">{{ cart.item_count }}</span>
+              {%- endif -%}
+              <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+            </div>
+          {%- endif -%}
+        </a>
+
+        {%- if menu != blank -%}
+          <div class="header__icon header__icon--menu header__icon--summary link focus-inset mobilemenu-button" data-mobilemenu="toggle" aria-label="{{ 'sections.header.menu' | t }}">
+            {% render 'icon-hamburger' %}
+              <span>
+                {{ 'sections.header.menu' | t }}
+              </span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="header--bottom hide-mobile hide-tablet">
+      {%- if menu != blank -%}
+        <nav class="header__inline-menu">
+          <ul class="list-menu list-menu--inline" role="list">
+            {%- for link in menu.links -%}
+              {% liquid
+                assign has_mega_menu = false
+                assign link_title = link.title | escape | downcase | strip
+                for title in titles_with_magemanu
+                  if title == link_title
+                    assign has_mega_menu = true
+                  endif
+                endfor
+              %}
+              <li>
+                {% assign menu_data_title = link.title | handleize %}
+                <a href="{{ link.url }}" class="header__menu-item{% if menu_type_desktop == 'mega' %} megamenu-item{% endif %} {% if has_mega_menu %} has-mega-menu {% endif %} list-menu__item link focus-inset animated--underline" data-title="{{ menu_data_title }}">
+                  <span {%- if link.child_active %} class="header__active-menu-item"{% endif %}>{{ link.title | escape }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+  </header>
+  <div class="header_mobile_search">
+    <div class="header_search_input">
+      {%- if predictive_search_enabled -%}
+        <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+      {%- else -%}
+        <search-form class="search-modal__form">
+      {%- endif -%}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+          <div class="search__input-wrapper">
+            <input class="search__input"
+              id="Search-In-Modal"
+              type="text"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="{{ 'general.search.search' | t }}"
+              {%- if predictive_search_enabled -%}
+                role="combobox"
+                aria-expanded="false"
+                aria-owns="predictive-search-results"
+                aria-controls="predictive-search-results"
+                aria-haspopup="listbox"
+                aria-autocomplete="list"
+                autocorrect="off"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              {%- endif -%}
+            >
+            <label class="field__label visually-hidden" for="Search-In-Modal">{{ 'general.search.search' | t }}</label>
+            <input type="hidden" name="type" value="product">
+            <input type="hidden" name="options[prefix]" value="last">
+            <button type="reset" class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}" aria-label="{{ 'general.search.reset' | t }}">
+              {%- render 'icon-close', class: '' -%}
+            </button>
+            <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+              {%- render 'icon-search', class: '' -%}
+            </button>
+          </div>
+
+          {%- if predictive_search_enabled -%}
+            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+              <div class="predictive-search__loading-state">
+                <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+          {%- endif -%}
+        </form>
+      {%- if predictive_search_enabled -%}
+        </predictive-search>
+      {%- else -%}
+        </search-form>
+      {%- endif -%}
+    </div>
+    <search-bar-close-button class="js-header-search-close">
+      {%- render 'icon-close', class: '' -%}
+      <span>{{ 'templates.search.close' | t }}</span>
+    </search-bar-close-button>
+  </div>
+</{% if sticky_header_type != 'none' %}sticky-header{% else %}div{% endif %}>
+
+
+{%- if cart_type == "notification" -%}
+  {%- render 'cart-notification', desktop_menu_type: menu_type_desktop -%}
+{%- endif -%}
+
+{% javascript %}
+  class StickyHeader extends HTMLElement {
+    constructor() {
+      super();
+    }
+
+    connectedCallback() {
+
+      this.header = document.querySelector('.section-header');
+      this.headerSecondaryMenu = document.querySelector('.header-secondary-menu') || null;
+      this.announcementBar = document.querySelector('.announcement-bar-section') || null;
+      this.headerIsAlwaysSticky = this.getAttribute('data-sticky-type') === 'always' || this.getAttribute('data-sticky-type') === 'reduce-logo-size';
+      this.headerBounds = {};
+      this.headerSearchDesktop = document.querySelector('.header_search_input');
+      this.headerMobileSearch = document.querySelector('.header_mobile_search');
+      this.headerSearchRevealButton = document.querySelector('.js-header-search-button');
+      this.annPlusSecondaryHeight = 0;
+      this.annPlusSecondaryHeight = (this.headerSecondaryMenu ? this.headerSecondaryMenu.offsetHeight : 0) + (this.announcementBar ? this.announcementBar.offsetHeight : 0);
+      this.isMobile = window.innerWidth <= 1199;
+
+      this.setHeaderHeight();
+
+      window.addEventListener('resize', () => {
+        this.isMobile = window.innerWidth <= 1199;
+        this.setHeaderHeight();
+      });
+
+      if (this.headerSearchDesktop) {
+        this.calcHeaderSearchInputPosition();
+        window.addEventListener('resize', () => {
+          this.calcHeaderSearchInputPosition();
+        });
+      }
+
+      if (this.headerIsAlwaysSticky) {
+        this.header.classList.add('shopify-section-header-sticky');
+      };
+
+      this.currentScrollTop = 0;
+      this.preventReveal = false;
+      this.predictiveSearch = this.querySelector('predictive-search');
+
+      this.onScrollHandler = this.onScroll.bind(this);
+      this.hideHeaderOnScrollUp = () => this.preventReveal = true;
+
+      this.headerMobileSearch.classList.add('page-loaded');
+      this.onScroll();
+
+      this.addEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.addEventListener('scroll', this.onScrollHandler, false);
+
+      this.createObserver();
+    }
+
+    setHeaderHeight() {
+        const annSecondaryHeaderHeight = this.header.offsetHeight + (this.headerSecondaryMenu ? this.headerSecondaryMenu.offsetHeight : 0) + (this.announcementBar ? this.announcementBar.offsetHeight : 0);
+        document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+        document.documentElement.style.setProperty('--ann-secondary-header-height', `${annSecondaryHeaderHeight}px`);
+        document.documentElement.style.setProperty('--ann-secondary-header-height-mobile', `${annSecondaryHeaderHeight}px`);
+    }
+
+    calcHeaderSearchInputPosition() {
+      // need to calculate how far from right of the screen is the search input element
+      const headerSearchInputRect = this.headerSearchDesktop.getBoundingClientRect();
+
+      this.headerSearchDesktop.style.setProperty('--header-search-input-position-right', `${headerSearchInputRect.right}px`);
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.removeEventListener('scroll', this.onScrollHandler);
+    }
+
+    createObserver() {
+      let observer = new IntersectionObserver((entries, observer) => {
+        this.headerBounds = entries[0].intersectionRect;
+        observer.disconnect();
+      });
+
+      observer.observe(this.header);
+    }
+
+    onScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
+
+      let scrollPastEl = null;
+
+      if(this.isMobile) {
+        scrollPastEl = this.header || null;
+      } else {
+        scrollPastEl = this.headerSecondaryMenu || this.announcementBar || null;
+      }
+
+      if (scrollPastEl) {
+        const scrollPastElBoundsBottom = scrollPastEl.getBoundingClientRect().bottom;
+        if (this.isMobile) {
+          if (scrollTop >= scrollPastElBoundsBottom) {
+            this.header.classList.add('scrolled-past-secondary-or-ann');
+          } else {
+            this.header.classList.remove('scrolled-past-secondary-or-ann');
+            if(this.headerSearchDesktop) {
+              this.headerSearchDesktop.classList.remove('show-on-click');
+            }
+            if(this.headerMobileSearch) {
+              this.headerMobileSearch.classList.remove('show-on-click');
+            }
+            if(this.headerSearchRevealButton) {
+              this.headerSearchRevealButton.classList.remove('hidden-on-click');
+            }
+          }
+        } else {
+          if (scrollPastElBoundsBottom <= 0) {
+            this.header.classList.add('scrolled-past-secondary-or-ann');
+          } else {
+            this.header.classList.remove('scrolled-past-secondary-or-ann');
+            if(this.headerSearchDesktop) {
+              this.headerSearchDesktop.classList.remove('show-on-click');
+            }
+            if(this.headerMobileSearch) {
+              this.headerMobileSearch.classList.remove('show-on-click');
+            }
+            if(this.headerSearchRevealButton) {
+              this.headerSearchRevealButton.classList.remove('hidden-on-click');
+            }
+          }
+        }
+      }
+
+      if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        this.header.classList.add('scrolled-past-header');
+        if (this.preventHide) return;
+        requestAnimationFrame(this.hide.bind(this));
+      } else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        this.header.classList.add('scrolled-past-header');
+        if (!this.preventReveal) {
+          requestAnimationFrame(this.reveal.bind(this));
+        } else {
+          window.clearTimeout(this.isScrolling);
+
+          this.isScrolling = setTimeout(() => {
+            this.preventReveal = false;
+          }, 66);
+
+          requestAnimationFrame(this.hide.bind(this));
+        }
+      } else if (scrollTop <= this.headerBounds.top) {
+        this.header.classList.remove('scrolled-past-header');
+        requestAnimationFrame(this.reset.bind(this));
+      }
+
+      this.currentScrollTop = scrollTop;
+    }
+
+    hide() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
+      this.closeMenuDisclosure();
+      this.closeSearchModal();
+    }
+
+    reveal() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.add('shopify-section-header-sticky', 'animate');
+      this.header.classList.remove('shopify-section-header-hidden');
+    }
+
+    reset() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.remove('shopify-section-header-hidden', 'shopify-section-header-sticky', 'animate');
+    }
+
+    closeMenuDisclosure() {
+      this.disclosures = this.disclosures || this.header.querySelectorAll('header-menu');
+      this.disclosures.forEach(disclosure => disclosure.close());
+    }
+
+    closeSearchModal() {
+      this.searchModal = this.searchModal || this.header.querySelector('details-modal');
+      this.searchModal.close(false);
+    }
+  }
+
+  customElements.define('sticky-header', StickyHeader);
+
+  class SearchBarRevealButton extends HTMLElement {
+    constructor() {
+      super();
+      this.searchButton = this
+      this.headerMobileSearchBar  = document.querySelectorAll('.header_mobile_search');
+      this.headerDesktopSearchBar  = document.querySelectorAll('.header_search_input');
+
+      this.addEventListener('click', this.onClick.bind(this));
+    }
+
+    onClick() {
+      this.headerMobileSearchBar.forEach((searchBar) => {
+        searchBar.classList.add('show-on-click');
+      });
+      this.headerDesktopSearchBar.forEach((searchBar) => {
+        searchBar.classList.add('show-on-click');
+      });
+      this.classList.add('hidden-on-click');
+    }
+  }
+  customElements.define('search-bar-reveal-button', SearchBarRevealButton);
+
+  class SearchBarCloseButton extends HTMLElement {
+    constructor() {
+      super();
+      this.searchRevealButton = document.querySelector('search-bar-reveal-button');
+      this.headerMobileSearchBar  = document.querySelector('.header_mobile_search');
+      this.headerDesktopSearchBar  = document.querySelector('.header_search_input');
+
+      this.addEventListener('click', this.onClick.bind(this));
+    }
+
+    onClick() {
+      this.headerMobileSearchBar.classList.remove('show-on-click');
+      this.headerDesktopSearchBar.classList.remove('show-on-click');
+      this.searchRevealButton.classList.remove('hidden-on-click');
+    }
+  }
+  customElements.define('search-bar-close-button', SearchBarCloseButton);
+{% endjavascript %}
+
+<mega-menu>
+  <aside id="megamenu" class="megamenu">
+    <mega-menu-curtain></mega-menu-curtain>
+    {%- for block in section.blocks -%}
+      {%- if block.settings.title == blank -%}
+        {% continue %}
+      {%- endif -%}
+
+      {% assign menuItemtitle = block.settings.title | handleize %}
+
+      <mega-menu-item id="megamenu-{{ menuItemtitle }}" class="megamenu--{{ block.type }} container--default" {{ block.shopify_attributes }}>
+        {% liquid
+
+          assign link_grid = 9
+          assign link_column_grid_span = 3
+          assign image_grid_span = 3
+
+          if block.settings.imageLink1Image == blank
+            assign link_grid = 12
+            assign link_column_grid_span = 3
+            assign image_grid_span = 0
+          endif
+        %}
+        <mega-menu-columns class="grid grid--4-col grid--tablet-12-col grid--desktop-12-col">
+          <div class="grid--colspan-{{ link_grid }} grid grid--{{ link_grid }}-col">
+            {%- for link in menu.links -%}
+              {% if link.links != blank %}
+
+                {% assign linkTitle = link.title | handleize %}
+                {%- if menuItemtitle == linkTitle -%}
+                    {%- for childlink in link.links -%}
+                      <mega-menu-column class="megamenu__column--links grid--colspan-{{ link_column_grid_span }}">
+                      {%- if childlink.links != blank -%}
+                        <div style="width: fit-content;">
+                          <a href="{{ childlink.url }}"  class="mega-menu__link animated--underline{% if childlink.current %} mega-menu__link--active{% endif %}"{% if childlink.current %} aria-current="page"{% endif %}>
+                            {{ childlink.title | escape }}
+                          </a>
+                        </div>
+                        <mega-menu-links>
+                          {%- if childlink.links != blank -%}
+                            <ul class="list-unstyled" role="list">
+                              {%- for grandchildlink in childlink.links -%}
+                                <li>
+                                  {% liquid
+                                    assign is_button = false
+                                    assign grandchildlink_title = grandchildlink.title
+                                    assign grandchildlink_title_downcased = grandchildlink.title | downcase
+
+                                    if grandchildlink_title_downcased contains '| cta'
+
+                                      assign is_button = true
+                                      assign grandchildlink_title = grandchildlink_title | remove: '| cta'
+                                    endif
+                                  %}
+                                  <a href="{{ grandchildlink.url }}" class="{% if is_button %} button {% else %} mega-menu__link animated--underline{% if grandchildlink.current %} mega-menu__link--active{% endif %}{% endif %}"{% if grandchildlink.current %} aria-current="page"{% endif %}>
+                                    {{ grandchildlink_title | escape }}
+                                  </a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </mega-menu-links>
+                      {%- else -%}
+                        <a href="{{ childlink.url }}" class="mega-menu__link animated--underline{% if grandchildlink.current %} mega-menu__link--active{% endif %}"{% if grandchildlink.current %} aria-current="page"{% endif %}>
+                          {{ childlink.title | escape }}
+                        </a>
+                      {% endif %}
+                      </mega-menu-column>
+                    {% endfor %}
+                  {% break %}
+                {%- endif -%}
+              {% endif %}
+            {%- endfor -%}
+          </div>
+
+          {%- if block.settings.imageLink1Image -%}
+          <mega-menu-column class="megamenu__column--image-links grid--colspan-{{image_grid_span}} grid grid--{{image_grid_span}}-col grid--align-right">
+              <a href="{{ block.settings.imageLink1LinkUrl }}" aria-label="Visit {{ block.settings.imageLink1Heading }}" class="megamenu-content-card grid--colspan-3 grid--align-left">
+                <div class="megamenu__image-wrap" >
+                  {%  assign alt_text = block.settings.image_alt | default: block.settings.imageLink1Image.alt %}
+                  {{ block.settings.imageLink1Image | image_url: width: 500 | image_tag: preload: flase, alt: alt_text, loading: 'lazy' }}
+                </div>
+                <div class="megamenu-content-card--content">
+                  {% if block.settings.imageLink1Heading %}
+                    <p class="megamenu__image-title h3">
+                      {{ block.settings.imageLink1Heading }}
+                    </p>
+                  {% endif %}
+                  {%- if block.settings.button_1_label -%}
+                    <p class="megamenu__image-button {{ block.settings.button_1_style }}">
+                      {{ block.settings.button_1_label }}
+                    </p>
+                  {%- endif -%}
+                </div>
+              </a>
+            </mega-menu-column>
+          {%- endif -%}
+        </mega-menu-columns>
+      </mega-menu-item>
+    {%- endfor -%}
+  </aside>
+</mega-menu>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "header_overlap",
+      "default": true,
+      "label": "Display Transparent header on homepage"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_light_mode",
+      "default": false,
+      "label": "Invert Header Navigation",
+      "info": "Inverts the header navigation color to white"
+    }
+  ],
+  "blocks" : [
+    {
+      "name": "Mega Menu",
+      "type": "layout-0",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Create a layout that consists of columns of links, plus up to 2 image link blocks."
+        },
+        {
+        "type": "text",
+        "id": "title",
+        "label": "Target Link Name",
+        "info": "Required. Add the target link text/title in the main menu that you would like to link this megamenu item too."
+        },
+        {
+          "type": "header",
+          "content": "Content/Image Card"
+        },
+        {
+          "type": "text",
+          "id": "imageLink1Heading",
+          "label": "Heading",
+          "default": "Build your own Bedding"
+        },
+        {
+          "type": "select",
+          "id": "button_1_style",
+          "options": [
+            {
+              "value": "button button--primary",
+              "label": "Primary Default",
+              "group": "Default"
+            },
+            {
+              "value": "button button--secondary",
+              "label": "Secondary Default",
+              "group": "Default"
+            },
+            {
+              "value": "button button--primary button--large",
+              "label": "Primary Large",
+              "group": "Large"
+            },
+            {
+              "value": "button button--secondary button--large",
+              "label": "Secondary Large",
+              "group": "Large"
+            },
+            {
+              "value": "button-link",
+              "label": "Link Default",
+              "group": "Link"
+            },
+            {
+              "value": "button-link button-link--small",
+              "label": "Link Small",
+              "group": "Link"
+            },
+            {
+              "value": "button-link button-link--medium",
+              "label": "Link Medium",
+              "group": "Link"
+            },
+            {
+              "value": "button-link button-link--large",
+              "label": "Link Large",
+              "group": "Link"
+            }
+          ],
+          "default": "button button--primary",
+          "label": "Button: Style"
+        },
+        {
+          "type": "text",
+          "id": "button_1_label",
+          "default": "Button label",
+          "label": "Button: Label / Title",
+        },
+        {
+          "type": "url",
+          "id": "imageLink1LinkUrl",
+          "default": "/collections/all",
+          "label": "Card Link/Url",
+          "info": "Entire content card will link to this URL."
+        },
+        {
+          "type": "image_picker",
+          "id": "imageLink1Image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image Atl Text",
+          "visible_if": "{{ block.settings.imageLink1Image != blank }}"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

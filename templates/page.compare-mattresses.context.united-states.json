@@ -1,0 +1,115 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.compare-mattresses.json",
+  "context": {
+    "market": "united-states"
+  },
+  "sections": {
+    "rich_text_GCgKqg": {
+      "type": "rich-text",
+      "disabled": false,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 0,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "center",
+        "alignment_mobile": "center"
+      },
+      "blocks": {
+        "content_hNBP7t": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Risk Free. Guaranteed Better Sleep or Your Money Back.</h2><h2></h2>"
+          }
+        }
+      },
+      "block_order": [
+        "content_hNBP7t"
+      ],
+      "name": "t:sections.rich-text.presets.name"
+    },
+    "category_hero_banner_zRMTGJ": {
+      "settings": {
+        "alignment_desktop": "center",
+        "image_desktop": "shopify://shop_images/US-woolroom-difference-image-desktop.jpg",
+        "image_mobile": "shopify://shop_images/Learning-Center-HP-Block-us.jpg"
+      },
+      "blocks": {}
+    },
+    "product_compare_pqMKf6": {
+      "settings": {
+        "default_product": "{{ metaobjects.compare_products[\"mattresses-us\"].default.value }}",
+        "product_list": "{{ metaobjects.compare_products[\"mattresses-us\"].comparison_list.value }}"
+      },
+      "blocks": {}
+    },
+    "split_media_content_L7kjrL": {
+      "settings": {
+        "image_mobile": "shopify://shop_images/coil-technology-split-block-us.jpg",
+        "image_desktop": "shopify://shop_images/coil-technology-split-block-us.jpg",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--none",
+        "content_alignment": "left"
+      },
+      "blocks": {}
+    },
+    "ua_product_carousel_N6hjwA": {
+      "settings": {
+        "title": "Woolroom's Best-Selling Mattresses",
+        "button_text": "Shop All Mattresses",
+        "products": [
+          "classic-wooly-mattress",
+          "deluxe-wooly-mattress",
+          "luxury-wooly-mattress",
+          "hybrid-latex-wooly-mattress",
+          "the-wooly-mattress-topper",
+          "the-latex-wooly-topper"
+        ],
+        "collection": ""
+      },
+      "blocks": {}
+    },
+    "faqs_4mcijY": {
+      "settings": {
+        "section_margin_top_desktop": 72,
+        "enable_max_width": true,
+        "desktop_max_width": 1000,
+        "title": "Wool Mattress FAQs"
+      },
+      "blocks": {}
+    },
+    "rich_text_fif38F": {
+      "settings": {
+        "desktop_max_width": 1000
+      },
+      "blocks": {}
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_fif38F",
+    "product_compare_pqMKf6",
+    "rich_text_GCgKqg",
+    "usp_bar_L76Az7",
+    "split_media_content_L7kjrL",
+    "ua_product_carousel_N6hjwA",
+    "ua_article_carousel_KprMJG",
+    "faqs_4mcijY"
+  ]
+}

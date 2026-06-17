@@ -1,0 +1,144 @@
+{% style %}
+  .main-page {
+    min-height: calc(100vh - var(--ann-secondary-header-height, 0px));
+  }
+  .not-available-market {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  .not-available-market p{
+    text-align: center;
+  }
+  @media (max-width: 989px) {
+    .main-page {
+      min-height: calc(100vh - var(--ann-secondary-header-height-mobile, 0px));
+    }
+  }
+  {%  if section.settings.background_color != blank %}
+    .main-page {
+      background-color: {{ section.settings.background_color }};
+      padding-top: var(--margin-top-desktop);
+      padding-bottom: var(--margin-bottom-desktop);
+      margin: 0 !important;
+    }
+    @media screen and (max-width: 749px) {
+      .main-page {
+        padding-top: var(--margin-top-mobile);
+        padding-bottom: var(--margin-bottom-mobile);
+      }
+    }
+  {%  endif %}
+  {%  if section.settings.enable_max_width %}
+    .main-page--inner {
+      max-width: {{ section.settings.desktop_max_width }}px;
+      margin: 0 auto;
+    }
+
+  {%  endif %}
+{% endstyle %}
+
+<div
+  class="main-page page-width section--margins"
+  style="
+    --margin-top-desktop: {{ section.settings.section_margin_top_desktop }}px;
+    --margin-bottom-desktop: {{ section.settings.section_margin_bottom_desktop }}px;
+    --margin-top-mobile: {{ section.settings.section_margin_top_mobile }}px;
+    --margin-bottom-mobile: {{ section.settings.section_margin_bottom_mobile }}px;
+    --background-color: {{ section.settings.background_color }};
+    --max-width: {{ section.settings.desktop_max_width }}px;
+    --color-background:{{ section.settings.background_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --color-foreground:{{ section.settings.foreground_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};
+    --text-align-desktop: {{ section.settings.alignment_desktop }};
+    --text-align-mobile: {{ section.settings.alignment_mobile }};
+  "
+>
+  <div class="main-page--inner">
+    <h1 class="main-page-title page-title h1">
+      {{ page.title | escape }}
+    </h1>
+    <div class="rte">
+      {{ page.content }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 44,
+      "label": "Desktop: Margin Bottom"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Top"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "Mobile: Margin Bottom"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_max_width",
+      "label": "Limit page width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_max_width",
+      "label": "Desktop: Content Width",
+      "min": 600,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 820,
+      "visible_if": "{{ section.settings.enable_max_width }}"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "Text Color",
+      "default": "#262626"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,138 @@
+/* layout */
+@media screen and (max-width: 749px) {
+  .contact-section__contact-blocks {
+    margin-top: var(--space-44);
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .contact-section__content {
+    display: flex;
+  }
+
+  .contact-section__content > * {
+    flex: 1;
+  }
+
+  .contact-section__contact-blocks {
+    border-left: var(--space-pixel) solid rgb(var(--color-border));
+  }
+
+  .contact-section__contact-form {
+    margin-right: var(--space-16);
+  }
+
+  .contact-section .contact-block {
+    margin-left: var(--space-8);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .contact-section__contact-form {
+    margin-right: var(--space-40);
+  }
+
+  .contact-section .contact-block {
+    margin-left: var(--space-22);
+  }
+}
+
+.contact-section__content .title {
+  font-size: var(--text-size-2xl);
+  font-weight: var(--font-weight-normal);
+  margin-bottom: var(--space-16);
+}
+
+/* Form */
+.contact-section__contact-form .field__input {
+  border: var(--space-pixel) solid rgb(var(--color-border));
+}
+
+.contact-section__contact-form  .form__message {
+  align-items: flex-start;
+}
+
+.contact-section__contact-form .field__label {
+  font-size: var(--text-size-base);
+  font-weight: var(--font-weight-normal);
+  color: rgb(var(--color-foreground));
+  opacity: 0.5;
+}
+
+.contact-section__contact-form .contact__button {
+  margin-top: var(--space-12);
+}
+
+.contact-section__contact-form .contact__button .button {
+  width: 16rem;
+}
+
+/* Content blocks */
+.contact-section .contact-block {
+  padding: var(--space-12);
+}
+
+.contact-section .contact-block + .contact-block {
+  margin-top: var(--space-12);
+}
+
+.contact-section .contact-block__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.contact-section .contact-block__title {
+  margin: 0;
+  font-size: var(--text-size-base);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-body-family);
+}
+
+.contact-section .contact-block .icon,
+.contact-section .contact-block .ua-icon {
+  color: rgb(var(--color-icon));
+}
+
+.contact-block__content {
+  font-size: var(--text-size-s);
+  line-height: var(--leading-looser);
+}
+
+.contact-block__content a {
+  color: rgb(var(--color-foreground));
+}
+
+.contact-block__content .contact-details__phone a {
+  text-decoration: none;
+}
+
+.contact-block__content .contact-details__phone a:hover {
+  text-decoration: underline;
+}
+
+.contact-block__content .contact-details__phone,
+.contact-block__content .contact-details__email {
+  white-space: nowrap;
+}
+
+.contact-block__contact-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.contact-details__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-1);
+}
+
+.contact-details__chat-button {
+  white-space: nowrap;
+}

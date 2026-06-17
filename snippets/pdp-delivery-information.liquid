@@ -1,0 +1,64 @@
+{% liquid
+  assign product_variant = product.selected_or_first_available_variant
+  assign delivery_msg = product_variant.metafields.custom.delivery_message.value
+  assign hide_click_and_collect = product.metafields.custom.hide_click_and_collect.value | default: product_variant.metafields.custom.hide_click_and_collect.value | default: false
+  assign show_delivery_msg = true
+  assign class = ''
+
+  if delivery_msg == blank
+    assign show_delivery_msg = true
+    assign class = class | append: ' hidden'
+  endif
+%}
+
+{% if show_delivery_msg %}
+  <div
+    id="Delivery-Information-{{ section_id }}"
+    class="pdp-delivery-information"
+  >
+    <div
+      class="
+        pdp-delivery-message
+        {{ class }}
+      "
+    >
+      {% render 'ua_icon',
+        id: section_id,
+        icon: delivery_icon,
+        height: '16px',
+        width: '16px',
+        img_size: '100',
+        class: '',
+        svg_color: 'rgb(var(--color-base-dark))',
+        margin: '0px 0px 0px 0px'
+      %}
+      <span>{{ delivery_msg }}</span>
+    </div>
+    {% unless hide_click_and_collect %}
+      {% if click_and_collect_text != blank or link_text != blank or click_and_collect_icon != blank %}
+        <div class="pdp-click-and-collect">
+          {% render 'ua_icon',
+            id: section_id,
+            icon: click_and_collect_icon,
+            height: '16px',
+            width: '16px',
+            img_size: '100',
+            class: '',
+            svg_color: 'rgb(var(--color-base-dark))',
+            margin: '0px 0px 0px 0px'
+          %}
+          {% if click_and_collect_text != blank or link_text != blank %}
+            <div>
+              {% if click_and_collect_text != blank %}
+                <span>{{ click_and_collect_text }}</span>
+              {% endif %}
+              {% if link_text != blank %}
+                <a href="{{ link_url }}" class="pdp-click-and-collect-link">{{ link_text }}</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endunless %}
+  </div>
+{% endif %}

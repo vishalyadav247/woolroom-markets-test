@@ -1,0 +1,36 @@
+{% style %}
+  .page-hidden {
+    min-height: calc(100vh - var(--ann-secondary-header-height, 0px));
+  }
+  .page-hidden {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100%;
+  }
+  .not-available-market {
+    padding: 5rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  .not-available-market p {
+    text-align: center;
+  }
+  @media (max-width: 989px) {
+    .page-hidden {
+      min-height: calc(100vh - var(--ann-secondary-header-height-mobile, 0px));
+    }
+  }
+{% endstyle %}
+
+<div class="page-hidden page-width">
+  <div class="rte not-available-market">
+    <p>{{ 'general.page_hidden_on_market.message' | t }}</p>
+    <button class="button button--secondary" onclick="window.history.back()">
+      {{ 'general.page_hidden_on_market.back_button' | t }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,328 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": false,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#262626"
+      }
+    },
+    "category_hero_banner_zRMTGJ": {
+      "type": "category-hero-banner",
+      "name": "Category Hero Banner",
+      "settings": {
+        "layout": "full-width",
+        "background_color": "#fbfaf8",
+        "foreground_color": "#ffffff",
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "title": "{{ page.title }}",
+        "description": "",
+        "truncate_description": false,
+        "truncate_description_length": 500,
+        "alignment_desktop": "left",
+        "alignment_mobile": "center",
+        "image_desktop": "shopify://shop_images/partner-with-us-hero-US_d5a3428e-7646-4d8e-af06-ed83c4db6b39.webp",
+        "image_mobile": "shopify://shop_images/bundle-tile-hp-uk.webp",
+        "media_aspect_ratio_mobile": "ratio--mobile-1",
+        "media_aspect_ratio": "ratio--21-5",
+        "image_overlay_opacity": 19,
+        "image_overlay_color": "#000000",
+        "show_aricle_tags": false
+      }
+    },
+    "rich_text_HeMNWA": {
+      "type": "rich-text",
+      "blocks": {
+        "content_hJt9md": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We’re passionate about sleep, and we love working with bloggers, influencers, and media whose core values align with our own. If championing wool, sleeping naturally, improving sustainable standards, and protecting the health of people and our planet are important to you, we invite you to become a partner. While each partnership is unique, there are three ways to partner with us:</p><p>1. Become a Brand Ambassador</p><p>2. Write About Us</p><p>3. Join our Wholesale Program</p><p></p><p></p><h2>Become a Brand Ambassador</h2><p>Be a voice for nature’s miracle fiber, our products and our story.</p><p><strong>About You:</strong></p><p>An advocate for sleep, sustainable living, health, wellness, responsible business practices or environmentalism. In most instances, you are an existing Woolroom customer. You have a clear brand in your niche. You also have followers who value your opinion and are engaged with your content. Although a strong social following is important, size is not the deciding factor. The context of your brand, authenticity in your voice, and uniqueness are equally important.</p><p><strong>What’s Included & Requirements:</strong></p><p>We provide complimentary product and/or product discounts, and you share these products and experiences with your fan base in the form of imagery and/or video content. We can provide resources but we prefer that you create your own. We generally collaborate on social media and may feature you as a customer story — which, in turn, drives traffic and awareness back to you.</p><p><strong>How to get started:</strong></p><p>Tell us who you are and why you’d make a great Woolroom Ambassador. Don’t forget to include any relevant links to your website, blog, or social media channels.</p><p>Apply by emailing <a href=\"mailto:media@thewoolroom.com\">media@thewoolroom.com</a> with the relevant information requested above.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_hJt9md"
+      ],
+      "disabled": true,
+      "name": "Rich text US/CA",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "rich_text_BDk6JU": {
+      "type": "rich-text",
+      "blocks": {
+        "content_TgpamY": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<p>We’re passionate about sleep, and we love working with bloggers, influencers, and media whose core values align with our own. If championing wool, sleeping naturally, improving sustainable standards, and protecting the health of people and our planet are important to you, we invite you to become a partner. While each partnership is unique, there are three ways to partner with us:</p><p>1. Become a Brand Ambassador</p><p>2. Write About Us</p><p>3. Join our Wholesale Program</p><h2>Become a Brand Ambassador</h2><p>Be a voice for nature’s miracle fiber, our products and our story.</p><p><strong>About You:</strong></p><p>An advocate for sleep, sustainable living, health, wellness, responsible business practices or environmentalism. In most instances, you are an existing Woolroom customer. You have a clear brand in your niche. You also have followers who value your opinion and are engaged with your content. Although a strong social following is important, size is not the deciding factor. The context of your brand, authenticity in your voice, and uniqueness are equally important.</p><p><strong>What’s Included & Requirements:</strong></p><p>We provide complimentary product and/or product discounts, and you share these products and experiences with your fan base in the form of imagery and/or video content. We can provide resources but we prefer that you create your own. We generally collaborate on social media and may feature you as a customer story — which, in turn, drives traffic and awareness back to you.</p><p><strong>How to get started:</strong></p><p>Tell us who you are and why you’d make a great Woolroom Ambassador. Don’t forget to include any relevant links to your website, blog, or social media channels.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_TgpamY"
+      ],
+      "name": "Rich text UK",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    },
+    "custom_liquid_FE3wWx": {
+      "type": "custom-liquid",
+      "name": "UK Form",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": false,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div style=\"margin:auto;\" class=\"klaviyo-form-XL5eC6\"></div>"
+      }
+    },
+    "custom_liquid_FQCz4G": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "US and CA Form",
+      "settings": {
+        "section_margin_top_desktop": 0,
+        "section_margin_bottom_desktop": 0,
+        "section_margin_top_mobile": 0,
+        "section_margin_bottom_mobile": 0,
+        "page_width": false,
+        "background_color": "#ffffff",
+        "custom_liquid": "<div class=\"klaviyo-form-WiJxDp\"></div>"
+      }
+    },
+    "faqs_PxwNiU": {
+      "type": "faqs",
+      "blocks": {
+        "faq_93CmMQ": {
+          "type": "faq",
+          "settings": {
+            "title": "Who is eligible to be a Brand Ambassador?",
+            "content": "<p>Our partnerships are available to Creators based in the US and Canada or those who have a US/Canadian shipping address. </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_BHLYPK": {
+          "type": "faq",
+          "settings": {
+            "title": "Once I've applied, how long will it take to be notified if I've been accepted?",
+            "content": "<p>We accept new Brand Ambassadors every few days or as soon as we see a perfect fit for a specific project. </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_dmYEB9": {
+          "type": "faq",
+          "settings": {
+            "title": "Does it matter how many followers I have?",
+            "content": "<p>In short no, We look for creators who have a distinct style and points of view with both small and large followings. If we feel that you fit our brand then we are willing to work with you.</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_Bfgizf": {
+          "type": "faq",
+          "settings": {
+            "title": "What product can I receive?",
+            "content": "<p>Gifting will be determined on a case-by-case basis. If you have specific content or a home project in mind, let us know and we will see which campaign would make sense and which product we can send. </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_93CmMQ",
+        "faq_BHLYPK",
+        "faq_dmYEB9",
+        "faq_Bfgizf"
+      ],
+      "disabled": true,
+      "name": "FAQs US/CA",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": true,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#3f3f3f",
+        "title": "Frequently Asked Questions (FAQs)",
+        "description": "",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    },
+    "faqs_R3FMXU": {
+      "type": "faqs",
+      "blocks": {
+        "faq_4ryEUm": {
+          "type": "faq",
+          "name": "Faq UK",
+          "settings": {
+            "title": "Who is eligible to be a Brand Ambassador?",
+            "content": "<p>Our partnerships are available to Creators based in the United Kingdom or those who have a United Kingdom shipping address. </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_BQEn9k": {
+          "type": "faq",
+          "settings": {
+            "title": "Once I've applied, how long will it take to be notified if I've been accepted?",
+            "content": "<p>We accept new Brand Ambassadors every few days or as soon as we see a perfect fit for a specific project. </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_XCNjne": {
+          "type": "faq",
+          "settings": {
+            "title": "Does it matter how many followers I have?",
+            "content": "<p>In short no, We look for creators who have a distinct style and points of view with both small and large followings. If we feel that you fit our brand then we are willing to work with you.</p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        },
+        "faq_LFzTGe": {
+          "type": "faq",
+          "name": "Faq UK",
+          "settings": {
+            "title": "What product can I receive?",
+            "content": "<p>Gifting will be determined on a case-by-case basis. If you have specific content or a home project in mind, let us know and we will see which campaign would make sense and which product we can send. </p>",
+            "button_text": "",
+            "button_url": "",
+            "button_style": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_4ryEUm",
+        "faq_BQEn9k",
+        "faq_XCNjne",
+        "faq_LFzTGe"
+      ],
+      "name": "FAQs",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 24,
+        "section_margin_bottom_mobile": 24,
+        "enable_max_width": true,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "seperator_color": "#3f3f3f",
+        "title": "Frequently Asked Questions (FAQs)",
+        "description": "",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left",
+        "first_open_by_default": true,
+        "enable_accordion": true,
+        "button_style": "button"
+      }
+    },
+    "rich_text_zyUDWK": {
+      "type": "rich-text",
+      "blocks": {
+        "content_qGD794": {
+          "type": "content",
+          "settings": {
+            "block_margin_top": 8,
+            "block_margin_bottom": 8,
+            "content": "<h2>Media & Journalists</h2><p>Publish content about us and our products through the press.</p><p><strong>About You:</strong></p><p>You are a professional journalist, editor, or content contributor at a magazine, newspaper, lifestyle website, or shared network. You have a unique voice, ethical and editorial standards, objectivity, value journalistic independence, and serve a defined audience.</p><p><strong>What’s Included: </strong></p><p>We provide access to resources, content, background information, and complimentary products, as needed — as well as access to key team members for interviews — to facilitate your editorial product or features. Our mission is to support you and liaise with partners and stakeholders to facilitate your assignment.</p><p><strong>How to get started:</strong></p><p>Please contact <a href=\"mailto:media@thewoolroom.com\"><span style=\"text-decoration:underline\"><strong>media@thewoolroom.com</strong></span></a> for all press or media inquiries.</p><h2>Wholesale Partnership</h2><p>Share your passion with your clients, prospective customers and a wider following.</p><p><strong>About You:</strong></p><p>You are an active and registered trade professional or wholesaler. Types of Trade Professionals under this program include interior designers, design professionals, architects, and developers. We would love to know what type of projects you are working on – whether residential or commercial - and naturally, we would love to hear about any sustainability projects (LEED, Green Globes, or other sustainability metrics). Ideally, you also share our passion for green living, health, wellness, responsible business practices, and environmentalism.</p><p><strong>What’s Included:</strong></p><p>We provide product discounts, and you share our products and our mission with your clients. We also offer dedicated account services tailored to your specific needs.</p><p><strong>How to get started:</strong></p><p>Complete our application form. Once approved into our wholesale program, you will be shared your discounted prices along with an order form to complete your order. </p><p>Visit our <a href=\"/pages/wholesale\" target=\"_blank\" title=\"Wholesale\"><span style=\"text-decoration:underline\"><strong>wholesale page</strong></span></a> for more information about this offering.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "content_qGD794"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "section_margin_top_desktop": 44,
+        "section_margin_bottom_desktop": 44,
+        "section_margin_top_mobile": 32,
+        "section_margin_bottom_mobile": 32,
+        "desktop_max_width": 820,
+        "background_color": "#ffffff",
+        "foreground_color": "#3f3f3f",
+        "alignment_desktop": "left",
+        "alignment_mobile": "left"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "category_hero_banner_zRMTGJ",
+    "rich_text_HeMNWA",
+    "rich_text_BDk6JU",
+    "custom_liquid_FE3wWx",
+    "custom_liquid_FQCz4G",
+    "faqs_PxwNiU",
+    "faqs_R3FMXU",
+    "rich_text_zyUDWK"
+  ]
+}

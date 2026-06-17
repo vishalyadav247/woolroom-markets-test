@@ -1,0 +1,478 @@
+{% liquid
+  comment
+    USAGE:
+
+    menu // linklist
+    animationStyle // overlay-left, overlay-right, overlay-bottom, push-left, push-right
+    searchEnabled // true, false
+    enable_country_selector // true, false
+    enable_language_selector // true, false
+    footerLinksEnabled // true, false
+  endcomment
+
+  assign menu = section.settings.menu
+  assign submenu = section.settings.submenu
+  assign animationStyle = 'overlay-left'
+  assign enable_country_selector = section.settings.enable_country_selector
+  assign enable_language_selector = section.settings.enable_language_selector
+  assign footerLinksEnabled = true
+
+  assign menuWidth = 100
+%}
+
+{%- if menu != blank -%}
+  {% style %}
+    /* Custom styling  */
+    mobile-menu,
+    .mobile-menu-page {
+    --mobilemenu-width: {{ menuWidth }}%;
+    --mobilemenu-width-vw: {{ menuWidth }}vw;
+    }
+  {% endstyle %}
+
+  <link rel="preload" href="{{ 'ua_mobilemenu.css' | asset_url }}" as="style" fetchpriority="high">
+  <link rel="stylesheet" href="{{ 'ua_mobilemenu.css' | asset_url }}" type="text/css" fetchpriority="high">
+
+  {%- if enable_country_selector or enable_language_selector -%}
+    <link rel="preload" href="{{ 'component-localization-form.css' | asset_url }}" as="style" fetchpriority="low">
+    <link
+      rel="stylesheet"
+      href="{{ 'component-localization-form.css' | asset_url }}"
+      type="text/css"
+      fetchpriority="low"
+    >
+    <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+
+  <mobile-menu>
+    <aside
+      id="mobilemenu"
+      class="mobilemenu mobilemenu--{{ animationStyle }} grid grid--4-col grid--tablet-12-col grid--desktop-12-col"
+      aria-expanded="false"
+    >
+      <mobile-menu-tier
+        id="tier-1-0-0"
+        class="mobilemenu__tier-1 active grid--column-start-1 grid--desktop-column-start-1 grid--colspan-4 grid--tablet-colspan-5"
+      >
+        <mobile-menu-nav class="menu-drawer__inner-container">
+          <div class="menu-drawer__header">
+            <p class="menu-drawer__title">
+              {{ 'sections.header.mobile_menu_title' | t }}
+            </p>
+
+            <button class="mobile-menu-button-close" aria-label="Close mobile menu">
+              {% render 'icon-close' %}
+            </button>
+          </div>
+
+          <div class="menu-drawer__navigation-container">
+            {%- if section.settings.title != blank
+              or section.settings.copy != blank
+              or section.settings.link_text != blank
+            -%}
+              <div class="menu-drawer__menu-top-content">
+                {%- if section.settings.title != blank -%}
+                  <h3 class="menu-top-content__title">
+                    {{ section.settings.title }}
+                  </h3>
+                {%- endif -%}
+
+                {%- if section.settings.copy != blank -%}
+                  <p class="menu-top-content__description">
+                    {{ section.settings.copy }}
+                  </p>
+                {%- endif -%}
+
+                {%- if section.settings.link_text != blank -%}
+                  <a
+                    href="{{ section.settings.link }}"
+                    class="menu-top-content__link button button--secondary mobilemenu-button focus-inset"
+                  >
+                    {{ section.settings.link_text | escape }}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+            <nav class="menu-drawer__navigation">
+              <ul class="menu-drawer__menu has-submenu list-menu list-unstyled" role="list">
+                {%- for link in menu.links -%}
+                  <li class="menu-drawer__list-item menu-drawer__list-item{% if link.links == blank %}--link{% else %}--submenu{%endif%}">
+                    {%- if link.links == blank -%}
+                      {% liquid
+                        assign is_button = false
+                        assign link_title = link.title
+                        assign link_title_downcased = link.title | downcase
+
+                        if link_title_downcased contains '| cta'
+                          assign is_button = true
+                          assign link_title = link_title | remove: '| cta'
+                        endif
+                      %}
+                      <a
+                        href="{{ link.url }}"
+                        class="{% if is_button %}button button--secondary mobilemenu-button {% else %}menu-drawer__menu-item link link--text {% endif %}focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
+                        {% if link.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{ link.title | escape }}
+                      </a>
+                    {%- else -%}
+                      <collapsible-content
+                        class="collapsible-content type-button"
+                        id="link-{{ link.handle | escape }}"
+                      >
+                        <button
+                          slot="header"
+                          class="collapsible-content__header"
+                          aria-expanded="false"
+                        >
+                          <div>
+                            <span class="collapsible-content__title">
+                              {{ link.title | escape }}
+                            </span>
+                          </div>
+                          <span class="collapsible-content__icon">
+                            {% render 'icon-chevron-down' %}
+                          </span>
+                        </button>
+                        <div
+                          class="collapsible__content"
+                          aria-hidden="true"
+                        >
+                          <div>
+                            <ul
+                              class="menu-drawer__menu menu-links_lvl2 list-menu list-unstyled"
+                              role="list"
+                              tabindex="-1"
+                            >
+                              {%- for childlink in link.links -%}
+                                <li class="menu-drawer__list-item menu-drawer__list-item{% if childlink.links == blank %}--link{% else %}--submenu{%endif%}">
+                                  {%- if childlink.links == blank -%}
+                                    {% liquid
+                                      assign is_button = false
+                                      assign childlink_title = childlink.title
+                                      assign childlink_title_downcased = childlink.title | downcase
+
+                                      if childlink_title_downcased contains '| cta'
+                                        assign is_button = true
+                                        assign childlink_title = childlink_title | remove: '| cta'
+                                      endif
+                                    %}
+                                    <a
+                                      href="{{ childlink.url }}"
+                                      class="{% if is_button %}button button--secondary mobilemenu-button {% else %}menu-drawer__menu-item link link--text {% endif %}focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                      {% if childlink.current %}
+                                        aria-current="page"
+                                      {% endif %}
+                                    >
+                                      {{ childlink_title | escape }}
+                                    </a>
+                                  {%- else -%}
+                                    <collapsible-content
+                                      class="collapsible-content type-button"
+                                      id="link-{{ childlink.handle | escape }}"
+                                    >
+                                      <button
+                                        slot="header"
+                                        class="collapsible-content__header"
+                                        aria-expanded="false"
+                                      >
+                                        <div>
+                                          <span class="collapsible-content__title">
+                                            {{ childlink.title | escape }}
+                                          </span>
+                                        </div>
+                                        <span class="collapsible-content__icon">
+                                          {% render 'icon-chevron-down' %}
+                                        </span>
+                                      </button>
+                                      <div
+                                        class="collapsible__content"
+                                        aria-hidden="true"
+                                      >
+                                        <div>
+                                          <ul
+                                            class="menu-drawer__sub-menu menu-links_lvl3 list-menu list-unstyled"
+                                            role="list"
+                                            tabindex="-1"
+                                          >
+                                            {%- for grandchildlink in childlink.links -%}
+                                              <li>
+                                                {% liquid
+                                                  assign is_button = false
+                                                  assign grandchildlink_title = grandchildlink.title
+                                                  assign grandchildlink_title_downcased = grandchildlink.title | downcase
+
+                                                  if grandchildlink_title_downcased contains '| cta'
+                                                    assign is_button = true
+                                                    assign grandchildlink_title = grandchildlink_title | remove: '| cta'
+                                                  endif
+                                                %}
+                                                <a
+                                                  href="{{ grandchildlink.url }}"
+                                                  class="{% if is_button %}button button--secondary mobilemenu-button {% else %}menu-drawer__menu-item link link--text {% endif %}list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"
+                                                  {% if grandchildlink.current %}
+                                                    aria-current="page"
+                                                  {% endif %}
+                                                >
+                                                  {{ grandchildlink_title | escape }}
+                                                </a>
+                                              </li>
+                                            {%- endfor -%}
+                                          </ul>
+                                        </div>
+                                      </div>
+                                    </collapsible-content>
+                                  {%- endif -%}
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          </div>
+                        </div>
+                      </collapsible-content>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+
+              {%- if section.settings.image != blank -%}
+                <div class="menu-drawer__image-link">
+                  <div class="menu-drawer__image-link-img media ratio--3-2">
+                    <img
+                      src="{{ section.settings.image | image_url: width: 600 }}"
+                      alt="{{ section.settings.image_title | escape }}"
+                      loading="lazy"
+                      width="auto"
+                      height="auto"
+                    >
+                  </div>
+                  <div class="menu-drawer__image-link-content">
+                    {%- if section.settings.image_title != blank -%}
+                      <h3 class="menu-drawer__image-link-title">
+                        {{ section.settings.image_title | escape }}
+                      </h3>
+                    {%- endif -%}
+                    {%- if section.settings.image_button_text != blank
+                      and section.settings.image_button_link != blank
+                    -%}
+                      <a
+                        href="{{ section.settings.image_button_link }}"
+                        class="menu-drawer__image-link-button button button--secondary mobilemenu-button focus-inset"
+                      >
+                        {{ section.settings.image_button_text | escape }}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            </nav>
+
+            <div class="menu-drawer__utility-links">
+              {%- if enable_country_selector or enable_language_selector -%}
+                <div class="menu-drawer__localization header__localization">
+                  {%- if enable_country_selector and localization.available_countries.size > 1 -%}
+                    <localization-form>
+                      {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form' -%}
+                        <div class="no-js-hidden">
+                          <p class="visually-hidden" id="HeaderCountryMobileLabel">
+                            {{ 'localization.country_label' | t }}
+                          </p>
+                          {%- render 'country-localization', localPosition: 'HeaderCountryMobile', show_flag: true -%}
+                        </div>
+                      {%- endform -%}
+                    </localization-form>
+                  {% endif %}
+
+                  {%- if enable_language_selector and localization.available_languages.size > 1 -%}
+                    <localization-form>
+                      {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form' -%}
+                        <div class="no-js-hidden">
+                          <p class="visually-hidden" id="HeaderLanguageMobileLabel">
+                            {{ 'localization.language_label' | t }}
+                          </p>
+                          {%- render 'language-localization',
+                            localPosition: 'HeaderLanguageMobile',
+                            show_flag: false
+                          -%}
+                        </div>
+                      {%- endform -%}
+                    </localization-form>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {% if footerLinksEnabled or shop.customer_accounts_enabled %}
+                <ul class="menu-drawer__menu has-submenu list-menu list-unstyled" role="list">
+                  {% if footerLinksEnabled %}
+                    {%- for link in submenu.links -%}
+                      <li>
+                        <a
+                          href="{{ link.url }}"
+                          class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"
+                          {% if link.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{ link.title | escape }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  {%- endif -%}
+
+                  {%- if shop.customer_accounts_enabled -%}
+                    <li>
+                      <a
+                        href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                        class="menu-drawer__account menu-drawer__menu-item list-menu__item link link--text focus-inset medium-hide large-up-hide"
+                      >
+                        {% render 'icon-account' %}
+                        {%- liquid
+                          if customer
+                            echo 'customer.account_fallback' | t
+                          else
+                            echo 'customer.log_in' | t
+                          endif
+                        -%}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              {% endif %}
+              {% if section.settings.social_icons %}
+                <ul class="menu-drawer__menu list list-social list-unstyled" role="list">
+                  {%- for social_icon in section.settings.social_icons -%}
+                    <li class="list-social__item">
+                      <a href="{{ social_icon.url.value }}" class="link list-social__link">
+                        {%- render 'ua_icon',
+                          icon: social_icon.icon.value,
+                          svg_color: 'rgb(var(--color-base-dark))',
+                          width: '25px',
+                          height: '25px'
+                        -%}
+                        <span class="visually-hidden">{{ social_icon.name }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {% endif %}
+            </div>
+          </div>
+        </mobile-menu-nav>
+      </mobile-menu-tier>
+    </aside>
+  </mobile-menu>
+
+  <script src="{{ 'ua_mobilemenu.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mobile Menu",
+  "tag": "section",
+  "class": "section-mobilemenu",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Menus"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Main Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "submenu",
+      "default": "main-menu",
+      "label": "Support Menu"
+    },
+    {
+      "type": "header",
+      "content": "Top Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Copy"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link Text",
+      "visible_if": "{{ section.settings.link != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Menu Image content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Image will be displayed in the mobile menu"
+    },
+    {
+      "type": "text",
+      "id": "image_title",
+      "label": "Image Title",
+      "visible_if": "{{ section.settings.image != blank }}"
+    },
+    {
+      "type": "text",
+      "id": "image_button_text",
+      "label": "Button Text",
+      "visible_if": "{{ section.settings.image != blank }}"
+    },
+    {
+      "type": "url",
+      "id": "image_button_link",
+      "label": "Image Button Link URL",
+      "visible_if": "{{ section.settings.image_button_text != blank and section.settings.image != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Menu footer"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "t:sections.header.settings.enable_country_selector.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__5.content",
+      "info": "t:sections.header.settings.header__6.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "t:sections.header.settings.enable_language_selector.label"
+    },
+    {
+      "type": "header",
+      "content": "Social Icons"
+    },
+    {
+      "type": "metaobject_list",
+      "metaobject_type": "social_link",
+      "id": "social_icons",
+      "label": "t:sections.footer.settings.social_icons.label"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,66 @@
+{% doc %}
+  Renders product sale badge, by default it shows the "x% Off" message if the product is on sale, if
+  product_badge metaobject is passed in it will show the badge label instead.
+
+  @param {string} context - The context in which the logo is rendered (e.g., 'pdp', 'product-card').
+  @param {object} product - The product object.
+
+  @example
+  {% render 'sale-badge', context: 'pdp', product: product %}
+  {% render 'sale-badge', context: 'product-card', product: product %}
+{% enddoc %}
+
+{% liquid
+  assign show_sale_badge = false
+  assign bundle_discount_name = product.metafields.custom.bundle_discount_name_new
+  assign sale_badge_mo = product.metafields.custom.sale_badge.value
+  assign sale_badge_text_color = sale_badge_mo.color | default: '#ffffff'
+  assign sale_badge_background_color = sale_badge_mo.background_color | default: '#994744'
+
+  assign compare_at_price = product.selected_or_first_available_variant.compare_at_price
+  assign original_price = product.selected_or_first_available_variant.price
+
+  if sale_badge_mo
+    assign sale_badge_text = sale_badge_mo.label
+    assign show_sale_badge = true
+  elsif compare_at_price > original_price and bundle_discount_name == blank
+    assign show_sale_badge = true
+
+    # Calculate the discount percentage
+    assign discount = compare_at_price | minus: original_price
+    assign percent_off = discount | times: 100 | divided_by: compare_at_price | round: 0
+    assign sale_badge_text = 'badges.sale_badge.label' | t: number: percent_off
+  endif
+
+  ## Bundle badge logic START
+
+  if bundle_discount_name != blank
+    assign show_sale_badge = false
+    assign shop_bundle_discounts = shop.metafields.woolroom_app.bundles_setup.value.bundles
+    assign bundle_discount_value = 0
+    for discount in shop_bundle_discounts
+      if discount.bundleName == bundle_discount_name
+        assign bundle_discount_value = discount.bundleDiscountPercentage
+        assign show_sale_badge = true
+        if sale_badge_text == blank
+          assign sale_badge_text = 'badges.sale_badge.label' | t: number: bundle_discount_value
+        endif
+        break
+      endif
+    endfor
+  endif
+%}
+
+<div
+  aria-label="{{ product.title }} - {{ sale_badge_text }}"
+  class="
+    product-badge sale-badge {{ context }}
+    {% unless show_sale_badge %} hidden {% endunless %}
+  "
+  style="
+    color: {{ sale_badge_text_color }};
+    background-color: {{ sale_badge_background_color }};
+  "
+>
+  {{ sale_badge_text }}
+</div>
