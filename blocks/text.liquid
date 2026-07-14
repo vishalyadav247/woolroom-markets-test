@@ -1,0 +1,83 @@
+{% comment %}
+  blocks/text.liquid — Single line or short copy.
+  Configurable heading level, size, colour, and alignment.
+{% endcomment %}
+
+{%- liquid
+  assign tag = block.settings.tag
+  if tag == blank
+    assign tag = 'p'
+  endif
+-%}
+
+<{{ tag }}
+  class="tb-text {{ block.settings.size }}"
+  style="--tb-text-color: {{ block.settings.color }}; --tb-text-align: {{ block.settings.alignment }};"
+  {{ block.shopify_attributes }}
+>
+  {{- block.settings.text -}}
+</{{ tag }}>
+
+{% schema %}
+{
+  "name": "Text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "Text block"
+    },
+    {
+      "type": "select",
+      "id": "tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "p", "label": "Paragraph" },
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        { "value": "h4", "label": "Small" },
+        { "value": "h3", "label": "Medium" },
+        { "value": "h2", "label": "Large" },
+        { "value": "h1", "label": "Extra large" }
+      ],
+      "default": "h4"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Text color",
+      "default": "#121212"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text"
+    }
+  ]
+}
+{% endschema %}

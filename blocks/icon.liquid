@@ -1,0 +1,105 @@
+{% comment %}
+  blocks/icon.liquid — A single icon from the theme's existing icon set.
+  No custom uploads (per spec). Size + colour configurable.
+  Icons are rendered via a case statement because {% render %} needs a
+  literal snippet name.
+{% endcomment %}
+
+<span class="tb-icon-wrap tb-icon-wrap--{{ block.settings.row }}" {{ block.shopify_attributes }}>
+  <span
+    class="tb-icon"
+    style="
+      --tb-icon-size: {{ block.settings.size }}px;
+      --tb-icon-color: {{ block.settings.color }};
+    "
+  >
+    {%- case block.settings.icon -%}
+    {%- when 'heart' -%}{% render 'icon-heart' %}
+    {%- when 'cart' -%}{% render 'icon-cart' %}
+    {%- when 'bag' -%}{% render 'icon-bag' %}
+    {%- when 'account' -%}{% render 'icon-account' %}
+    {%- when 'search' -%}{% render 'icon-search' %}
+    {%- when 'delivery' -%}{% render 'icon-delivery' %}
+    {%- when 'box' -%}{% render 'icon-box' %}
+    {%- when 'discount' -%}{% render 'icon-discount' %}
+    {%- when 'checkmark' -%}{% render 'icon-checkmark' %}
+    {%- when 'green-tick' -%}{% render 'icon-green-tick' %}
+    {%- when 'padlock' -%}{% render 'icon-padlock' %}
+    {%- when 'chat' -%}{% render 'icon-chat' %}
+    {%- when 'share' -%}{% render 'icon-share' %}
+    {%- when 'world' -%}{% render 'icon-world' %}
+    {%- when 'star' -%}{% render 'icon-success' %}
+    {%- when 'play' -%}{% render 'icon-play' %}
+    {%- when 'arrow-right' -%}{% render 'icon-arrow-right' %}
+    {%- when 'arrow-left' -%}{% render 'icon-arrow-left' %}
+    {%- else -%}{% render 'icon-heart' %}
+    {%- endcase -%}
+  </span>
+</span>
+
+{% schema %}
+{
+  "name": "Icon",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        { "value": "heart", "label": "Heart" },
+        { "value": "cart", "label": "Cart" },
+        { "value": "bag", "label": "Bag" },
+        { "value": "account", "label": "Account" },
+        { "value": "search", "label": "Search" },
+        { "value": "delivery", "label": "Delivery" },
+        { "value": "box", "label": "Box" },
+        { "value": "discount", "label": "Discount" },
+        { "value": "checkmark", "label": "Checkmark" },
+        { "value": "green-tick", "label": "Green tick" },
+        { "value": "padlock", "label": "Padlock" },
+        { "value": "chat", "label": "Chat" },
+        { "value": "share", "label": "Share" },
+        { "value": "world", "label": "World" },
+        { "value": "star", "label": "Star" },
+        { "value": "play", "label": "Play" },
+        { "value": "arrow-right", "label": "Arrow right" },
+        { "value": "arrow-left", "label": "Arrow left" }
+      ],
+      "default": "heart"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "Size",
+      "min": 12,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Color",
+      "default": "#121212"
+    },
+    {
+      "type": "select",
+      "id": "row",
+      "label": "Row behaviour",
+      "info": "Share row lets icons sit side by side; Own row forces the next icon onto a new line.",
+      "options": [
+        { "value": "share", "label": "Share row" },
+        { "value": "own", "label": "Own row" }
+      ],
+      "default": "share"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon"
+    }
+  ]
+}
+{% endschema %}

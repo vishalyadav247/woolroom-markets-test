@@ -1,0 +1,50 @@
+/* Theme Blocks Section — Countdown block */
+.tb-countdown {
+  display: block;
+  color: var(--tb-countdown-color, #121212);
+}
+
+.tb-countdown__active {
+  display: flex;
+  gap: var(--tb-cd-gap, 12px);
+  flex-wrap: wrap;
+  justify-content: var(--tb-cd-justify, flex-start);
+}
+
+.tb-countdown__ended {
+  text-align: var(--tb-cd-text-align, left);
+}
+
+.tb-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: calc(var(--tb-cd-num-size, 28px) + 1.6rem);
+}
+
+.tb-countdown__num {
+  font-size: var(--tb-cd-num-size, 28px);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-countdown__label {
+  font-size: var(--tb-cd-label-size, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.tb-countdown__ended[hidden],
+.tb-countdown__active[hidden] {
+  display: none;
+}
+
+.tb-countdown__message {
+  display: block;
+  font-size: var(--tb-cd-msg-size, 16px);
+  font-weight: 600;
+  margin-top: var(--tb-cd-msg-mt, 0);
+  margin-bottom: var(--tb-cd-msg-mb, 0);
+}

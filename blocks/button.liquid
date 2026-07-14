@@ -1,0 +1,95 @@
+{% comment %}
+  blocks/button.liquid — CTA button.
+  Reuses the theme's existing .button classes (assets/base.css).
+{% endcomment %}
+
+{%- if block.settings.label != blank -%}
+  <div
+    class="tb-button"
+    style="--tb-button-align: {{ block.settings.alignment }};"
+    {{ block.shopify_attributes }}
+  >
+    <a
+      {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+      class="button {{ block.settings.style }}{% if block.settings.size == 'large' %} button--large{% endif %}{% if block.settings.full_width %} button--full-width{% endif %}"
+    >
+      {{- block.settings.label | escape -}}
+    </a>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Button",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__1.label"
+        },
+        {
+          "value": "button button--secondary button--solid",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__2.label"
+        },
+        {
+          "value": "button button--outline",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__3.label"
+        },
+        {
+          "value": "button button--outline button--secondary",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__4.label"
+        }
+      ],
+      "default": "button",
+      "label": "t:sections.image-with-form.blocks.button.settings.button_style.label",
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Button"
+    }
+  ]
+}
+{% endschema %}

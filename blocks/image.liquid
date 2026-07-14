@@ -1,0 +1,113 @@
+{% comment %}
+  blocks/image.liquid — Responsive image with optional link.
+  Aspect ratio + focal point. Always outputs srcset (no fixed-width image).
+{% endcomment %}
+
+{%- liquid
+  assign image = block.settings.image
+  assign ratio = block.settings.aspect_ratio
+
+  # Focal point: 'auto' uses the image's own focal point (set in Shopify Files),
+  # otherwise use the merchant's chosen object-position keyword.
+  if block.settings.focal_point == 'auto'
+    assign object_position = '50% 50%'
+    if image != blank and image.presentation.focal_point != blank
+      assign object_position = image.presentation.focal_point
+    endif
+  else
+    assign object_position = block.settings.focal_point
+  endif
+-%}
+
+<div
+  class="tb-image tb-image--{{ ratio }}"
+  style="--tb-image-position: {{ object_position }};{% if ratio == 'custom' %} --tb-image-ratio: {{ block.settings.custom_ratio }};{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.link != blank -%}
+    <a href="{{ block.settings.link }}" class="tb-image__link">
+  {%- endif -%}
+
+  {%- if image != blank -%}
+    {{
+      image
+      | image_url: width: image.width
+      | image_tag:
+        loading: 'lazy',
+        sizes: '(min-width: 990px) 50vw, 100vw',
+        widths: '165, 360, 535, 750, 1070, 1500, 1780, 2000, 3000',
+        class: 'tb-image__img',
+        alt: image.alt
+    }}
+  {%- else -%}
+    {{ 'image' | placeholder_svg_tag: 'tb-image__img placeholder-svg' }}
+  {%- endif -%}
+
+  {%- if block.settings.link != blank -%}
+    </a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (3:4)" },
+        { "value": "landscape", "label": "Landscape (4:3)" },
+        { "value": "wide", "label": "Wide (16:9)" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "text",
+      "id": "custom_ratio",
+      "label": "Custom ratio",
+      "info": "e.g. 16/9 or 1.5. Used when aspect ratio is Custom.",
+      "default": "16/9"
+    },
+    {
+      "type": "select",
+      "id": "focal_point",
+      "label": "Focal point",
+      "info": "Which part stays in view when the image is cropped to a ratio. 'Adapt to image' ratio ignores this.",
+      "options": [
+        { "value": "auto", "label": "Auto (image's own focal point)" },
+        { "value": "left top", "label": "Top left" },
+        { "value": "center top", "label": "Top center" },
+        { "value": "right top", "label": "Top right" },
+        { "value": "left center", "label": "Center left" },
+        { "value": "center center", "label": "Center" },
+        { "value": "right center", "label": "Center right" },
+        { "value": "left bottom", "label": "Bottom left" },
+        { "value": "center bottom", "label": "Bottom center" },
+        { "value": "right bottom", "label": "Bottom right" }
+      ],
+      "default": "auto"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image"
+    }
+  ]
+}
+{% endschema %}

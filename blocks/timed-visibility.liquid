@@ -1,0 +1,136 @@
+{% comment %}
+  blocks/timed-visibility.liquid — Wrapper that shows/hides its contents between
+  two scheduled datetimes (both optional). Useful for flash sales / seasonal
+  content. Scheduling is evaluated server-side. The chosen timezone offset is
+  appended to each datetime so the schedule is interpreted in that zone
+  (matching the Countdown block); "store timezone" uses the shop default.
+  In the theme editor (request.design_mode) the content always renders so
+  merchants can edit it regardless of schedule.
+{% endcomment %}
+
+{%- liquid
+  assign now_ts = 'now' | date: '%s' | times: 1
+  assign tz = block.settings.timezone
+  assign visible = true
+
+  assign show_from = block.settings.show_from | strip
+  if show_from != blank
+    assign sf = show_from | replace: ' ', 'T'
+    if tz != 'store'
+      assign sf = sf | append: tz
+    endif
+    assign from_ts = sf | date: '%s' | times: 1
+    if now_ts < from_ts
+      assign visible = false
+    endif
+  endif
+
+  assign hide_after = block.settings.hide_after | strip
+  if hide_after != blank
+    assign ha = hide_after | replace: ' ', 'T'
+    if tz != 'store'
+      assign ha = ha | append: tz
+    endif
+    assign until_ts = ha | date: '%s' | times: 1
+    if now_ts >= until_ts
+      assign visible = false
+    endif
+  endif
+-%}
+
+{%- if visible or request.design_mode -%}
+  <div
+    class="tb-timed-visibility{% unless visible %} tb-timed-visibility--scheduled-hidden{% endunless %}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if request.design_mode and visible == false -%}
+      <p class="tb-timed-visibility__editor-note time-out">
+        Timed Visibility (Hidden)
+        {% if show_from != blank %}
+          <br>Show From - {{ show_from }}
+        {%- else -%}
+          <br>Show From - N/A
+        {%- endif -%}
+        {% if hide_after != blank %}
+          <br>Hide After - {{ hide_after }}
+        {%- else -%}
+          <br>Hide After - N/A
+        {%- endif -%}
+      </p>
+    {%- elsif request.design_mode and visible == true -%}
+      <p class="tb-timed-visibility__editor-note time-in">
+        Timed Visibility (Visible)
+        {% if show_from != blank %}
+          <br>Show From - {{ show_from }}
+        {%- else -%}
+          <br>Show From - N/A
+        {%- endif -%}
+        {% if hide_after != blank %}
+          <br>Hide After - {{ hide_after }}
+        {%- else -%}
+          <br>Hide After - N/A
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+    {% content_for 'blocks' %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Timed Visibility",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Both dates are optional. Leave a field blank to leave that bound open."
+    },
+    {
+      "type": "text",
+      "id": "show_from",
+      "label": "Show from",
+      "info": "Format: YYYY-MM-DD HH:MM (24-hour). Blank = show immediately."
+    },
+    {
+      "type": "text",
+      "id": "hide_after",
+      "label": "Hide after",
+      "info": "Format: YYYY-MM-DD HH:MM (24-hour). Blank = never auto-hide."
+    },
+    {
+      "type": "select",
+      "id": "timezone",
+      "label": "Timezone",
+      "options": [
+        { "value": "store", "label": "Store timezone" },
+        { "value": "+00:00", "label": "UTC / GMT (+00:00)" },
+        { "value": "+01:00", "label": "Central Europe (+01:00)" },
+        { "value": "-05:00", "label": "US Eastern (-05:00)" },
+        { "value": "-06:00", "label": "US Central (-06:00)" },
+        { "value": "-07:00", "label": "US Mountain (-07:00)" },
+        { "value": "-08:00", "label": "US Pacific (-08:00)" },
+        { "value": "+10:00", "label": "Australia East (+10:00)" }
+      ],
+      "default": "store"
+    }
+  ],
+  "blocks": [
+    { "type": "text" },
+    { "type": "rich-text" },
+    { "type": "image" },
+    { "type": "button" },
+    { "type": "divider" },
+    { "type": "product-card" },
+    { "type": "countdown" },
+    { "type": "tag-pill" },
+    { "type": "scroll-to" },
+    { "type": "icon" },
+    { "type": "video" }
+  ],
+  "presets": [
+    {
+      "name": "Timed Visibility"
+    }
+  ]
+}
+{% endschema %}

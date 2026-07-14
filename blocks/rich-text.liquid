@@ -1,0 +1,48 @@
+{% comment %}
+  blocks/rich-text.liquid — Full rich text (paragraphs, bold, italic, lists, links).
+{% endcomment %}
+
+<div
+  class="tb-rich-text rte"
+  style="--tb-text-color: {{ block.settings.color }}; --tb-text-align: {{ block.settings.alignment }};"
+  {{ block.shopify_attributes }}
+>
+  {{ block.settings.content }}
+</div>
+
+{% schema %}
+{
+  "name": "Rich Text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Add your rich text content here. Use <strong>bold</strong>, <em>italic</em>, lists and links.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Text color",
+      "default": "#121212"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich Text"
+    }
+  ]
+}
+{% endschema %}

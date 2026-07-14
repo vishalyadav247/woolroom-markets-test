@@ -1,0 +1,196 @@
+{% comment %}
+  blocks/video.liquid — Embedded video (YouTube, Vimeo, or Shopify-hosted).
+  YouTube/Vimeo reuse the theme's <deferred-media> custom element (global.js);
+  Shopify-hosted video uses the native video_tag filter. Responsive, no fixed
+  width. Aspect ratio + autoplay controls.
+{% endcomment %}
+
+{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign ratio = block.settings.aspect_ratio
+  assign ratio_percent = '56.25'
+  case ratio
+    when '1/1'
+      assign ratio_percent = '100'
+    when '4/3'
+      assign ratio_percent = '75'
+    when '16/9'
+      assign ratio_percent = '56.25'
+    when '9/16'
+      assign ratio_percent = '177.77'
+  endcase
+
+  assign native = block.settings.native_video
+  assign external = block.settings.video_url
+  assign poster = block.settings.cover_image
+-%}
+
+<div
+  class="tb-video"
+  style="--tb-video-ratio: {{ ratio_percent }}%;"
+  {{ block.shopify_attributes }}
+>
+  {%- if native != blank -%}
+    {%- comment -%}
+      Render the <video> manually so the poster (thumbnail) is reliable: use the
+      merchant's cover image if set, else the video's own preview image.
+      The video_tag filter's poster handling can come up blank on some hosts.
+    {%- endcomment -%}
+    {%- liquid
+      assign poster_media = poster
+      if poster_media == blank
+        assign poster_media = native.preview_image
+      endif
+    -%}
+    <video
+      class="tb-video__native"
+      {% if poster_media != blank %}poster="{{ poster_media | image_url: width: 1100 }}"{% endif %}
+      {% if block.settings.autoplay %}autoplay muted{% endif %}
+      {% if block.settings.loop %}loop{% endif %}
+      {% if block.settings.show_controls %}controls{% endif %}
+      playsinline
+      preload="metadata"
+    >
+      {%- for source in native.sources -%}
+        <source src="{{ source.url }}" type="{{ source.mime_type }}">
+      {%- endfor -%}
+    </video>
+
+  {%- elsif external != blank -%}
+    {%- assign video_id = external.id -%}
+    <deferred-media
+      class="tb-video__media deferred-media no-js-hidden"
+      data-media-id="{{ video_id }}"
+      style="--ratio-percent: {{ ratio_percent }}%;"
+    >
+      <button
+        class="tb-video__poster deferred-media__poster media"
+        type="button"
+        aria-label="Load video"
+      >
+        {%- if poster != blank -%}
+          {{
+            poster
+            | image_url: width: poster.width
+            | image_tag:
+              loading: 'lazy',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              widths: '375, 750, 1100, 1500, 1780, 2000, 3000',
+              class: 'tb-video__poster-img',
+              alt: poster.alt
+          }}
+        {%- else -%}
+          {{ 'collection-2' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+        {%- endif -%}
+        <span class="deferred-media__poster-button motion-reduce">{%- render 'icon-play' -%}</span>
+      </button>
+      <template>
+        {%- liquid
+          assign loop_param = ''
+          if block.settings.loop
+            assign loop_param = '&loop=1&playlist=' | append: video_id
+          endif
+          assign autoplay_param = ''
+          if block.settings.autoplay
+            assign autoplay_param = '&autoplay=1'
+          endif
+        -%}
+        {%- if external.type == 'youtube' -%}
+          <iframe
+            src="https://www.youtube.com/embed/{{ video_id }}?enablejsapi=1{{ autoplay_param }}{{ loop_param }}"
+            class="js-youtube"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            title="{{ block.settings.description | escape }}"
+          ></iframe>
+        {%- else -%}
+          <iframe
+            src="https://player.vimeo.com/video/{{ video_id }}?{{ autoplay_param | remove_first: '&' }}{{ loop_param }}"
+            class="js-vimeo"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            title="{{ block.settings.description | escape }}"
+          ></iframe>
+        {%- endif -%}
+      </template>
+    </deferred-media>
+
+  {%- else -%}
+    {%- if request.design_mode -%}
+      <div class="tb-video__placeholder">Add a video or a YouTube/Vimeo URL.</div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Video",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add a Shopify-hosted video, or paste a YouTube/Vimeo URL below."
+    },
+    {
+      "type": "video",
+      "id": "native_video",
+      "label": "Shopify-hosted video"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "YouTube / Vimeo URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "Cover image",
+      "info": "Poster/thumbnail. Used for YouTube/Vimeo and Shopify-hosted videos (falls back to the video's own preview)."
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Video alt text",
+      "default": "Video"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "16/9", "label": "Widescreen (16:9)" },
+        { "value": "4/3", "label": "Standard (4:3)" },
+        { "value": "1/1", "label": "Square (1:1)" },
+        { "value": "9/16", "label": "Vertical (9:16)" }
+      ],
+      "default": "16/9"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "info": "Autoplayed video is muted by browsers.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls",
+      "label": "Show controls (Shopify-hosted only)",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video"
+    }
+  ]
+}
+{% endschema %}

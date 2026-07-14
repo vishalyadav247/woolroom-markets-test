@@ -1,0 +1,64 @@
+{% comment %}
+  blocks/divider.liquid — Horizontal rule or invisible spacer.
+{% endcomment %}
+
+{%- if block.settings.style == 'spacer' -%}
+  <div
+    class="tb-divider tb-divider--spacer"
+    style="--tb-divider-height: {{ block.settings.height }}px;"
+    {{ block.shopify_attributes }}
+  ></div>
+{%- else -%}
+  <hr
+    class="tb-divider tb-divider--line"
+    style="
+      --tb-divider-height: {{ block.settings.height }}px;
+      --tb-divider-color: {{ block.settings.color }};
+      --tb-divider-style: {{ block.settings.style }};
+    "
+    {{ block.shopify_attributes }}
+  >
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Divider",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "solid", "label": "Solid line" },
+        { "value": "dashed", "label": "Dashed line" },
+        { "value": "dotted", "label": "Dotted line" },
+        { "value": "spacer", "label": "Invisible spacer" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Height / thickness",
+      "info": "Line thickness, or spacer height.",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Line color",
+      "default": "#e5e5e5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Divider"
+    }
+  ]
+}
+{% endschema %}

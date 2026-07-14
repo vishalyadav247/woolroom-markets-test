@@ -1,0 +1,106 @@
+{% comment %}
+  blocks/grid.liquid — Layout container.
+  Controls desktop/mobile column count and gap. Hosts nested theme blocks
+  (Grid Items or any content block) via {% content_for 'blocks' %}.
+{% endcomment %}
+
+<div
+  class="tb-grid"
+  style="
+    --tb-grid-cols: {{ block.settings.columns }};
+    --tb-grid-cols-mobile: {{ block.settings.columns_mobile }};
+    --tb-grid-gap: {{ block.settings.gap }}px;
+    --tb-grid-gap-mobile: {{ block.settings.gap_mobile }}px;
+    --tb-grid-margin-top: {{ block.settings.margin_top }}px;
+    --tb-grid-margin-bottom: {{ block.settings.margin_bottom }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Grid",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Columns to show"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Mobile",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Desktop: Gap",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Mobile: Gap",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "blocks": [{ "type": "grid-item" }],
+  "presets": [
+    {
+      "name": "Grid",
+      "blocks": [
+        { "type": "grid-item" },
+        { "type": "grid-item" },
+        { "type": "grid-item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

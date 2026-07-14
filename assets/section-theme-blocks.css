@@ -1,0 +1,463 @@
+/* ==========================================================================
+   Theme Blocks Section — section + content block styles
+   Breakpoint convention: 750px (tablet/up). All grids use minmax(0, 1fr) so
+   content can never force horizontal scroll.
+   ========================================================================== */
+
+/* Smooth in-page jumps for the Scroll To Section block */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- Section wrapper ----------------------------------------------------- */
+.tb-grid-section {
+  background-color: var(--tb-section-bg);
+}
+
+.tb-grid-section__inner--constrained {
+  max-width: var(--tb-section-max-width, 1200px);
+  margin-inline: auto;
+}
+
+/* --- Section header ---------------------------------------------------------------- */
+.tb-section-header {
+  .collection__title--desktop-slider {
+    margin-bottom: var(--space-9);
+
+    .title {
+      color: var(--tb-header-title-color);
+    }
+
+    .collection__description {
+      margin-top: var(--space-8);
+      color: var(--tb-header-content-color);
+    }
+
+    .collection__title__button {
+      min-width: fit-content;
+    }
+  }
+
+  @media screen and (min-width:900px) {
+    .collection__title--desktop-slider {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+  }
+
+  @media screen and (max-width:899px) {
+    .collection__title--desktop-slider {
+      text-align: center;
+
+      .collection__title__button {
+        margin-top: var(--space-12);
+      }
+    }
+  }
+}
+
+/* --- Grid ---------------------------------------------------------------- */
+.tb-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--tb-grid-cols-mobile, 1), minmax(0, 1fr));
+  gap: var(--tb-grid-gap-mobile, 12px);
+  margin-top: var(--tb-grid-margin-top);
+  margin-bottom: var(--tb-grid-margin-bottom);
+}
+
+@media screen and (min-width: 750px) {
+  .tb-grid {
+    grid-template-columns: repeat(var(--tb-grid-cols, 3), minmax(0, 1fr));
+    gap: var(--tb-grid-gap, 20px);
+  }
+}
+
+/* --- Grid Item ----------------------------------------------------------- */
+.tb-grid-item {
+  position: relative;
+  /* anchor for absolutely-positioned tags */
+  min-width: 0;
+  /* prevent blowout from wide children (images, long words) */
+  grid-column: span min(var(--tb-item-span-mobile, 1), var(--tb-grid-cols-mobile, 1));
+  background-color: var(--tb-item-bg, transparent);
+  padding: var(--tb-item-padding-mobile, 0);
+  border:var(--tb-item-border-width) solid var(--tb-item-border-color);
+  border-radius: var(--tb-item-radius, 0);
+}
+
+@media screen and (min-width: 750px) {
+  .tb-grid-item {
+    grid-column: span min(var(--tb-item-span, 1), var(--tb-grid-cols, 3));
+    padding: var(--tb-item-padding, 0);
+  }
+}
+
+/* Row-wrap flow: full-width blocks take their own line; tags/icons set to
+   fit-content flow inline and wrap into rows. `gap` spaces both axes. */
+.tb-grid-item__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content:  var(--tb-item-vertical-align, flex-start);
+  gap: 1.2rem;
+  justify-content: var(--tb-item-horizontal-align, flex-start);
+  height: 100%;
+}
+.tb-grid-item__inner{
+  .tb-timed-visibility{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+}
+
+/* Block-level blocks each occupy a full row. Descendant (not child) selector so
+   blocks nested inside Timed Visibility (display:contents) are matched too. */
+.tb-grid-item__inner .tb-text,
+.tb-grid-item__inner .tb-rich-text,
+.tb-grid-item__inner .tb-image,
+.tb-grid-item__inner .tb-button,
+.tb-grid-item__inner .tb-divider,
+.tb-grid-item__inner .tb-product-card,
+.tb-grid-item__inner .tb-countdown,
+.tb-grid-item__inner .tb-video,
+.tb-grid-item__inner .tb-scroll-to {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+/* --- Visibility utilities ------------------------------------------------ */
+@media screen and (max-width: 749px) {
+  .tb-hide-mobile {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .tb-hide-desktop {
+    display: none !important;
+  }
+}
+
+/* --- Text ---------------------------------------------------------------- */
+.tb-text {
+  margin: 0;
+  color: var(--tb-text-color, inherit);
+  text-align: var(--tb-text-align, left);
+  width: 100%;
+}
+
+/* --- Rich Text ----------------------------------------------------------- */
+.tb-rich-text {
+  text-align: var(--tb-text-align, left);
+  width: 100%;
+}
+
+/* Force every tag inside the rich text to use the chosen colour, overriding the
+   theme's `.rte h2 {…}` etc. (compound `.rte` keeps specificity above theme). */
+.tb-rich-text.rte,
+.tb-rich-text.rte h1,
+.tb-rich-text.rte h2,
+.tb-rich-text.rte h3,
+.tb-rich-text.rte h4,
+.tb-rich-text.rte h5,
+.tb-rich-text.rte h6,
+.tb-rich-text.rte p,
+.tb-rich-text.rte li,
+.tb-rich-text.rte a,
+.tb-rich-text.rte blockquote,
+.tb-rich-text.rte strong,
+.tb-rich-text.rte em {
+  color: var(--tb-text-color, inherit);
+}
+
+.tb-rich-text> :first-child {
+  margin-top: 0;
+}
+
+.tb-rich-text> :last-child {
+  margin-bottom: 0;
+}
+
+/* --- Image --------------------------------------------------------------- */
+.tb-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.tb-image__link {
+  display: block;
+
+  &:hover{
+    img{
+      scale:1.1;
+    }
+  }
+}
+
+.tb-image__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: scale .3s ease-in-out;
+}
+
+.tb-image--square .tb-image__img,
+.tb-image--portrait .tb-image__img,
+.tb-image--landscape .tb-image__img,
+.tb-image--wide .tb-image__img,
+.tb-image--custom .tb-image__img {
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--tb-image-position, 50% 50%);
+}
+
+.tb-image--square .tb-image__img {
+  aspect-ratio: 1 / 1;
+}
+
+.tb-image--portrait .tb-image__img {
+  aspect-ratio: 3 / 4;
+}
+
+.tb-image--landscape .tb-image__img {
+  aspect-ratio: 4 / 3;
+}
+
+.tb-image--wide .tb-image__img {
+  aspect-ratio: 16 / 9;
+}
+
+.tb-image--custom .tb-image__img {
+  aspect-ratio: var(--tb-image-ratio, 16 / 9);
+}
+
+/* --- Button -------------------------------------------------------------- */
+.tb-button {
+  display: flex;
+  justify-content: var(--tb-button-align, flex-start);
+  width: 100%;
+}
+
+/* --- Divider ------------------------------------------------------------- */
+.tb-divider {
+  width: 100%;
+  border: 0;
+  margin: 0;
+}
+
+/* Invisible spacer must keep its height. Compound class + :empty beats the
+   theme reset `div:empty { display:none }` in base.css. */
+.tb-divider.tb-divider--spacer,
+.tb-divider.tb-divider--spacer:empty {
+  display: block;
+  width: 100%;
+  height: var(--tb-divider-height, 16px);
+}
+
+.tb-divider--line {
+  border-top: var(--tb-divider-height, 1px) var(--tb-divider-style, solid) var(--tb-divider-color, #e5e5e5);
+}
+
+/* --- Tag / Pill ---------------------------------------------------------- */
+/* The wrapper controls ROW behaviour; the pill itself is always fit-content.
+   "share" = shrink to the pill so tags sit side by side and wrap.
+   "own"   = take the whole row so the next tag starts a new line. */
+.tb-pill-wrap {
+  display: flex;
+  justify-content: var(--tb-item-align, flex-start);
+}
+
+.tb-pill-wrap--share {
+  flex: 0 0 auto;
+}
+
+.tb-pill-wrap--own {
+  flex: 0 0 100%;
+}
+
+.tb-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.4em 0.9em;
+  font-size: var(--tb-pill-size, 12px);
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: var(--tb-pill-radius, 20px);
+}
+
+.tb-pill--primary {
+  background-color: var(--tb-pill-bg, #121212);
+  color: var(--tb-pill-color, #ffffff);
+}
+
+.tb-pill--outline {
+  background-color: transparent;
+  color: var(--tb-pill-color, #121212);
+  border-color: var(--tb-pill-color, #121212);
+}
+
+.tb-pill--absolute {
+  position: absolute;
+  z-index: 2;
+}
+
+.tb-pill--top-left {
+  top: var(--tb-pill-offset, 8px);
+  left: var(--tb-pill-offset, 8px);
+}
+
+.tb-pill--top-right {
+  top: var(--tb-pill-offset, 8px);
+  right: var(--tb-pill-offset, 8px);
+}
+
+.tb-pill--bottom-left {
+  bottom: var(--tb-pill-offset, 8px);
+  left: var(--tb-pill-offset, 8px);
+}
+
+.tb-pill--bottom-right {
+  bottom: var(--tb-pill-offset, 8px);
+  right: var(--tb-pill-offset, 8px);
+}
+
+/* --- Icon ---------------------------------------------------------------- */
+/* Same row model as tags: wrapper controls row, icon stays its natural size. */
+.tb-icon-wrap {
+  display: flex;
+  justify-content: var(--tb-item-align, flex-start);
+}
+
+.tb-icon-wrap--share {
+  flex: 0 0 auto;
+}
+
+.tb-icon-wrap--own {
+  flex: 0 0 100%;
+}
+
+.tb-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--tb-icon-color, currentColor);
+}
+
+.tb-icon .icon,
+.tb-icon svg {
+  width: var(--tb-icon-size, 32px);
+  height: var(--tb-icon-size, 32px);
+  fill: currentColor;
+}
+
+/* --- Scroll To Section --------------------------------------------------- */
+/* Button/link trigger that smooth-scrolls to a target elsewhere on the page. */
+.tb-scroll-to {
+  display: flex;
+  justify-content: var(--tb-scroll-align, flex-start);
+}
+
+.tb-scroll-to--unset {
+  padding: 1rem;
+  border: 1px dashed currentColor;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+/* --- Timed Visibility ---------------------------------------------------- */
+.tb-timed-visibility {
+  width: 100%;
+  position: relative;
+}
+
+.tb-grid-item{
+  &:hover{
+    .tb-timed-visibility__editor-note {
+      height: 50px !important;
+    }
+  }
+}
+
+.tb-timed-visibility--scheduled-hidden {
+  display: block;
+  outline: 1px dashed rgba(0, 0, 0, 0.3);
+}
+
+.tb-timed-visibility__editor-note {
+    position: absolute;
+    z-index: 111;
+    margin: 0;
+    font-size: 12px;
+    padding: 5px;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: .02rem;
+    line-height:15px;
+    height: 22px;
+    overflow: hidden;
+    transition: height 0.3s ease-in-out;
+    bottom: 100%;
+
+  &.time-out{
+    background-color:red;
+  }
+  &.time-in{
+    background-color:green;
+  }
+}
+
+/* --- Product Card -------------------------------------------------------- */
+.tb-product-card {
+  width: 100%;
+}
+
+.tb-product-card__atc {
+  display: block;
+  margin-top: 1rem;
+}
+
+.tb-product-card__placeholder,
+.tb-video__placeholder {
+  padding: 2rem;
+  border: 1px dashed rgba(0, 0, 0, 0.3);
+  text-align: center;
+  font-size: 1.3rem;
+  opacity: 0.7;
+}
+
+/* --- Video --------------------------------------------------------------- */
+.tb-video {
+  width: 100%;
+}
+
+.tb-video__native {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tb-video__media {
+  position: relative;
+  width: 100%;
+}
+
+.tb-video__poster {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+
+.tb-video__poster-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

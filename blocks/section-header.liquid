@@ -1,0 +1,119 @@
+
+
+{% comment %}
+  blocks/grid.liquid — Layout container.
+  Controls desktop/mobile column count and gap. Hosts nested theme blocks
+  (Grid Items or any content block) via {% content_for 'blocks' %}.
+{% endcomment %}
+
+<div
+    class="tb-section-header"
+    style="
+        --tb-header-title-color: {{ block.settings.title_color }};
+        --tb-header-content-color: {{ block.settings.content_color }};
+    "
+    {{ block.shopify_attributes }}
+>
+  <div class="collection__title--desktop-slider">
+      <div class="collection__title__text">
+        {%- if block.settings.title != blank -%}
+          <h2 class="title">{{ block.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if block.settings.description != blank -%}
+          <div class="collection__description">{{ block.settings.description }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if block.settings.button_text != blank -%}
+        <a class="collection__title__button {{ block.settings.button_style | default: 'button button--primary' }}"
+          href="{{ block.settings.button_link | downcase }}"
+          aria-label="view_all"
+        >
+          <span>{{ block.settings.button_text }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Section Header",
+  "tag": null,
+  "settings": [
+    {
+        "type":"header",
+        "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Section Title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__1.label"
+        },
+        {
+          "value": "button button--secondary button--solid",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__2.label"
+        },
+        {
+          "value": "button button--outline",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__3.label"
+        },
+        {
+          "value": "button button--outline button--secondary",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__4.label"
+        }
+      ],
+      "default": "button",
+      "label": "t:sections.image-with-form.blocks.button.settings.button_style.label",
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.carousel.settings.button_link.label"
+    },
+    {
+        "type": "header",
+        "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#262626"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "Content Color",
+      "default": "#262626"
+    },
+  ],
+  "presets": [
+    {
+      "name": "Section Header"
+    }
+  ]
+}
+{% endschema %}

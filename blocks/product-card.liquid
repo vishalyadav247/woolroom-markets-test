@@ -1,0 +1,335 @@
+{% comment %}
+  blocks/product-card.liquid — A single product.
+  Reuses the theme's existing card-product snippet. Optional add-to-cart button
+  uses the theme's <product-form> element so it hooks into the AJAX cart drawer
+  where available (and degrades to a normal form submit otherwise).
+{% endcomment %}
+
+{%- if block.settings.show_atc -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- liquid
+  assign card_product = block.settings.product
+  assign section_id = 'tb-grid'
+  assign context = 'product-card'
+  assign image_ratio = block.settings.image_ratio
+  assign show_rating = block.settings.show_rating
+-%}
+
+<div class="tb-product-card" {{ block.shopify_attributes }}>
+  {%- if block.settings.product != blank -%}
+    {% liquid
+      assign product = card_product
+      assign variant = product.selected_or_first_available_variant
+      assign preselect_variant_name = ''
+
+      if collection and collection.metafields and collection.metafields.custom and collection.metafields.custom.preselect_variant_name != blank
+        assign preselect_variant_metafield = collection.metafields.custom.preselect_variant_name
+        assign preselect_variant_name = preselect_variant_metafield.value | default: preselect_variant_metafield
+        assign preselect_variant_name = preselect_variant_name | strip
+      endif
+
+      if preselect_variant_name != ''
+        assign preselect_variant_name_downcase = preselect_variant_name | downcase
+        assign preselect_variant_name_compact = preselect_variant_name_downcase | remove: ' ' | remove: '-'
+        for product_variant in product.variants
+          assign variant_match = false
+          assign variant_title_downcase = product_variant.title | downcase
+          assign variant_title_compact = variant_title_downcase | remove: ' ' | remove: '-'
+          if variant_title_downcase == preselect_variant_name_downcase or variant_title_compact == preselect_variant_name_compact
+            assign variant_match = true
+          endif
+
+          unless variant_match
+            if preselect_variant_name_compact != '' and variant_title_compact contains preselect_variant_name_compact
+              assign variant_match = true
+            endif
+          endunless
+
+          if variant_match
+            assign variant = product_variant
+            break
+          endif
+        endfor
+      endif
+
+      assign selected_variant_featured_image = variant.featured_image
+      assign random_number = 'now' | date: '%s'
+      assign section_id = section_id | default: random_number
+      assign id = section_id | append: '-product-card-' | append: product.id
+      assign image_ratio = image_ratio | default: '1/1'
+      assign lazy_load = lazy_load | default: true
+      assign img_sizes = img_sizes | default: '(min-width: 990px) 50vw, 100vw'
+      assign context = context | default: ''
+      assign class = class | default: ''
+      assign show_content_border = show_content_border | default: false
+      assign media_classes = 'product-card__image'
+      assign show_rating = show_rating | default: true
+    %}
+
+    {%- if product and product != empty -%}
+      <product-card
+        id="{{ id }}"
+        class="product-card animated--underline--trigger {{ context }} {{ class }}"
+        style="--product-card-image-ratio: {{ image_ratio }};"
+      >
+        {% comment %} Product Card Media {% endcomment %}
+        <div class="product-card__media">
+          {% render 'sale-badge', context: 'product-card', product: product %}
+          {% render 'supporting-logo', context: 'product-card', logo: product.metafields.custom.supporting_logo.value %}
+          <a
+            href="{{ variant.url }}"
+            class="full-unstyled-link product-card__media--link"
+            title="{{ product.title }}"
+          >
+            <span class="visually-hidden">{{ product.title }}</span>
+          </a>
+          {%- if product.media -%}
+            {% for media in product.media limit: 2 %}
+              {% liquid
+                assign media = product.media
+
+                if media == null
+                  break
+                endif
+
+                if forloop.index == 2
+                  assign media_classes = media_classes | append: ' product-card__image--hover'
+                endif
+
+                assign img_alt = media.alt | escape
+                assign img_lazy_load = 'eager'
+                assign img_fetch_priority = 'high'
+
+                if lazy_load == true or forloop.index == 2
+                  assign img_lazy_load = 'lazy'
+                  assign img_fetch_priority = 'low'
+                endif
+
+                assign img_sizes = img_sizes | default: blank
+                if img_sizes == blank
+                  assign img_sizes = '(min-width: 990px) 50vw, 100vw'
+                endif
+              %}
+
+              {% if forloop.index == 1 and selected_variant_featured_image %}
+                {{
+                  selected_variant_featured_image
+                  | image_url: width: selected_variant_featured_image.width
+                  | image_tag:
+                    loading: img_lazy_load,
+                    sizes: img_sizes,
+                    widths: '688, 798, 830, 870, 900, 910, 926, 1074, 1246, 1446, 1678, 1946, 2000, 2100, 2258, 2618, 3038, 3526, 4096',
+                    fetchpriority: img_fetch_priority,
+                    class: media_classes,
+                    alt: img_alt,
+                    width: selected_variant_featured_image.width,
+                    height: selected_variant_featured_image.height
+                }}
+              {% else %}
+                {{
+                  media
+                  | image_url: width: media.width
+                  | image_tag:
+                    loading: img_lazy_load,
+                    sizes: img_sizes,
+                    widths: '688, 798, 830, 870, 900, 910, 926, 1074, 1246, 1446, 1678, 1946, 2000, 2100, 2258, 2618, 3038, 3526, 4096',
+                    fetchpriority: img_fetch_priority,
+                    class: media_classes,
+                    alt: img_alt,
+                    width: media.width,
+                    height: media.height
+                }}
+              {% endif %}
+            {% endfor %}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+        {% comment %} Product Card Content {% endcomment %}
+        <div class="product-card__content {% if show_content_border %} product-card__content--border {% endif %}">
+          <h3 class="product-card__title">
+            <a
+              href="{{ variant.url }}"
+              class="full-unstyled-link animated--underline"
+              title="{{ product.title }}"
+            >
+              {{- product.title -}}
+            </a>
+          </h3>
+          <div class="product-card__price">
+            {% if variant and variant.metafields.custom.bundle_builder_toppers != blank %}
+              {% render 'pdp-custom-bundle-price', product: product %}
+            {% else %}
+              {% render 'price', product: product, context: 'product-card', variant: variant %}
+            {% endif %}
+            <div class="product-card__stars" style="margin-top: 2px;">
+              {% if settings.enable_trustpilot %}
+                {% render 'tp-widget--product-mini',
+                  product: product,
+                  width: '190px',
+                  height: '20px',
+                  alignment: 'left'
+                %}
+              {% else %}
+                <div
+                  style="{{ jm_style }}"
+                  class="jdgm-widget jdgm-preview-badge"
+                  data-id="{{ product.variants[0].product.id }}"
+                  data-auto-install="false"
+                >
+                  {{ product.variants[0].product.metafields.judgeme.badge }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+          {% render 'product-card-swatches', product: product %}
+          {% render 'product-badges', context: 'product-card', product: product %}
+
+          {%- if block.settings.show_atc -%}
+            {%- liquid
+              assign atc_variant = block.settings.product.selected_or_first_available_variant
+              assign form_id = 'tb-card-atc-' | append: block.id
+              assign has_bundle_tag = false
+
+              if product.tags contains 'Bundle'
+                assign has_bundle_tag = true
+              endif
+            -%}
+
+            {%- if has_bundle_tag -%}
+              <div class="product-form tb-product-card__atc">
+                <a
+                  href="{{ variant.url }}"
+                  class="{{ block.settings.style }} button--full-width tb-product-card__atc-btn"
+                >
+                  <span>View product</span>
+                </a>
+              </div>
+            {%- else -%}
+              <product-form class="product-form tb-product-card__atc">
+                {%- form 'product',
+                  block.settings.product,
+                  id: form_id,
+                  class: 'form',
+                  novalidate: 'novalidate',
+                  data-type: 'add-to-cart-form'
+                -%}
+                  <input
+                    type="hidden"
+                    name="id"
+                    value="{{ atc_variant.id }}"
+                    class="product-variant-id"
+                    {% unless atc_variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                  <button
+                    type="submit"
+                    name="add"
+                    class="{{ block.settings.style }} button--full-width tb-product-card__atc-btn"
+                    {% unless atc_variant.available %}
+                      disabled
+                      style="cursor: not-allowed;"
+                    {% endunless %}
+                  >
+                    <span>
+                      {%- if atc_variant.available -%}
+                        {{ block.settings.atc_label | default: 'Add to cart' }}
+                      {%- else -%}
+                        Sold out
+                      {%- endif -%}
+                    </span>
+                  </button>
+                {%- endform -%}
+              </product-form>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </product-card>
+    {% endif %}
+
+  {%- else -%}
+    {%- if request.design_mode -%}
+      <div class="tb-product-card__placeholder">Select a product to display.</div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product Card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image aspect ratio",
+      "options": [
+        { "value": "1/1", "label": "Square (1:1)" },
+        { "value": "3/4", "label": "Portrait (3:4)" },
+        { "value": "4/3", "label": "Landscape (4:3)" }
+      ],
+      "default": "1/1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show rating",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Add to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_atc",
+      "label": "Show add-to-cart button",
+      "info": "Adds the product's first available variant to the cart.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "atc_label",
+      "label": "Button label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__1.label"
+        },
+        {
+          "value": "button button--secondary button--solid",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__2.label"
+        },
+        {
+          "value": "button button--outline",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__3.label"
+        },
+        {
+          "value": "button button--outline button--secondary",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__4.label"
+        }
+      ],
+      "default": "button",
+      "label": "t:sections.image-with-form.blocks.button.settings.button_style.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Card"
+    }
+  ]
+}
+{% endschema %}

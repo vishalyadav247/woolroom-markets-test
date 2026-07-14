@@ -1,0 +1,160 @@
+{% comment %}
+  blocks/tag-pill.liquid — Small decorative label / badge.
+  Two styles (primary = filled, outline = bordered in the text colour).
+  Row behaviour: "share" lets tags sit side by side; "own" keeps the tag
+  fit-content but takes the whole row so the next tag starts a new line.
+  Can also be absolutely positioned over its Grid Item.
+{% endcomment %}
+
+{%- liquid
+  assign s = block.settings
+  capture pill_style
+    echo '--tb-pill-bg: '
+    echo s.background_color
+    echo '; --tb-pill-color: '
+    echo s.text_color
+    echo '; --tb-pill-radius: '
+    echo s.border_radius
+    echo 'px; --tb-pill-size: '
+    echo s.font_size
+    echo 'px; --tb-pill-offset: '
+    echo s.offset
+    echo 'px;'
+  endcapture
+-%}
+
+{%- if s.text != blank -%}
+  {%- if s.position == 'absolute' -%}
+    <span
+      class="tb-pill tb-pill--{{ s.style }} tb-pill--absolute tb-pill--{{ s.absolute_position }}"
+      style="{{ pill_style }}"
+      {{ block.shopify_attributes }}
+    >
+      {{- s.text | escape -}}
+    </span>
+  {%- else -%}
+    <span class="tb-pill-wrap tb-pill-wrap--{{ s.row }}" {{ block.shopify_attributes }}>
+      <span class="tb-pill tb-pill--{{ s.style }}" style="{{ pill_style }}">
+        {{- s.text | escape -}}
+      </span>
+    </span>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Tag / Pill",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Label",
+      "default": "Sale"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "outline", "label": "Outline" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "info": "Also the border colour for the Outline style.",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "info": "Used for the Primary style.",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "row",
+      "label": "Row behaviour",
+      "info": "Share row lets tags sit side by side; Own row keeps the tag only one.",
+      "options": [
+        { "value": "share", "label": "Share row" },
+        { "value": "own", "label": "Own row" }
+      ],
+      "default": "share"
+    },
+    {
+      "type": "header",
+      "content": "Position"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        { "value": "static", "label": "Inline" },
+        { "value": "absolute", "label": "Absolute" }
+      ],
+      "default": "static"
+    },
+    {
+      "type": "select",
+      "id": "absolute_position",
+      "label": "Absolute corner",
+      "info": "Used when Position is Absolute.",
+      "options": [
+        { "value": "top-left", "label": "Top left" },
+        { "value": "top-right", "label": "Top right" },
+        { "value": "bottom-left", "label": "Bottom left" },
+        { "value": "bottom-right", "label": "Bottom right" }
+      ],
+      "default": "top-left",
+      "visible_if": "{{ block.settings.position == 'absolute' }}"
+    },
+    {
+      "type": "range",
+      "id": "offset",
+      "label": "Absolute offset",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ block.settings.position == 'absolute' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tag / Pill"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,187 @@
+{% comment %}
+  blocks/grid-item.liquid — A single cell within a Grid.
+  Controls column span, background, padding, border radius, and per-breakpoint
+  visibility. Hosts the content blocks dropped inside it.
+{% endcomment %}
+
+<div
+  class="
+    tb-grid-item
+    {%- if block.settings.hide_on_mobile %} tb-hide-mobile{% endif -%}
+    {%- if block.settings.hide_on_desktop %} tb-hide-desktop{% endif -%}
+  "
+  style="
+    --tb-item-span: {{ block.settings.column_span }};
+    --tb-item-span-mobile: {{ block.settings.column_span_mobile }};
+    --tb-item-bg: {{ block.settings.background_color }};
+    --tb-item-padding: {{ block.settings.padding }}px;
+    --tb-item-padding-mobile: {{ block.settings.padding_mobile }}px;
+    --tb-item-radius: {{ block.settings.border_radius }}px;
+    --tb-item-horizontal-align: {{ block.settings.horizontal_alignment }};
+    --tb-item-vertical-align: {{ block.settings.vertical_alignment }};
+    {%- if block.settings.show_border %}
+    --tb-item-border-width: {{ block.settings.border_width }}px;
+    --tb-item-border-color: {{ block.settings.border_color }};
+    {% endif -%}
+  "
+  {{ block.shopify_attributes }}
+>
+  <div class="tb-grid-item__inner">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Grid Item",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Column span"
+    },
+    {
+      "type": "range",
+      "id": "column_span",
+      "label": "Desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "column_span_mobile",
+      "label": "Mobile",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment",
+      "label": "Horizontal Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertical Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff00"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Desktop: Padding",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "label": "Mobile: Padding",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Enable Border",
+      "default":false
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border Width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "blocks": [
+    { "type": "text" },
+    { "type": "rich-text" },
+    { "type": "image" },
+    { "type": "button" },
+    { "type": "divider" },
+    { "type": "product-card" },
+    { "type": "countdown" },
+    { "type": "tag-pill" },
+    { "type": "scroll-to" },
+    { "type": "timed-visibility" },
+    { "type": "icon" },
+    { "type": "video" }
+  ],
+  "presets": [
+    {
+      "name": "Grid Item"
+    }
+  ]
+}
+{% endschema %}

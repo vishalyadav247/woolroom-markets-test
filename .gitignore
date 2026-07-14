@@ -1,0 +1,13 @@
+# Shopify CLI
+.shopify/
+
+# Personal / machine-local Claude Code settings (shared config lives in
+# .claude/settings.json, skills/, and specs/ — those ARE committed)
+.claude/settings.local.json
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

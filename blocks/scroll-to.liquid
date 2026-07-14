@@ -1,0 +1,166 @@
+{% comment %}
+  blocks/scroll-to.liquid — A button or text link that smooth-scrolls to a
+  target elsewhere on the page with optional scroll offset.
+{% endcomment %}
+
+{%- liquid
+  assign s = block.settings
+  assign label = s.label | strip
+  assign style_class = block.settings.style
+  assign scroll_offset = s.scroll_offset | default: 0
+-%}
+
+{%- if label != blank -%}
+  <div
+    class="tb-scroll-to"
+    style="--tb-scroll-align: {{ s.alignment }};"
+    {{ block.shopify_attributes }}
+  >
+    {%- if s.appearance == 'link' -%}
+      <a
+        href="{{ s.target }}"
+        class="tb-scroll-to__link link animate-arrow"
+        data-scroll-to-target="{{ s.target }}"
+        data-scroll-offset="{{ scroll_offset }}"
+      >
+        {{ label | escape }}
+      </a>
+    {%- else -%}
+      <a
+        href="{{ s.target }}"
+        class="button {{ style_class }}{% if s.button_size == 'large' %} button--large{% endif %}"
+        data-scroll-to-target="{{ s.target }}"
+        data-scroll-offset="{{ scroll_offset }}"
+      >
+        {{- label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="tb-scroll-to tb-scroll-to--unset" {{ block.shopify_attributes }}>
+    Add trigger text and a target, for example #offers, for this Scroll To button.
+  </div>
+{%- endif -%}
+
+<script>
+  document.addEventListener('click', function(event) {
+    const trigger = event.target.closest('[data-scroll-to-target]');
+
+    if (!trigger) return;
+
+    const targetSelector = trigger.getAttribute('data-scroll-to-target');
+    const offset = parseInt(trigger.getAttribute('data-scroll-offset'), 10) || 0;
+
+    if (!targetSelector || !targetSelector.startsWith('#')) return;
+
+    const target = document.querySelector(targetSelector);
+
+    if (!target) return;
+
+    event.preventDefault();
+
+    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+
+    window.scrollTo({
+      top: targetPosition,
+      behavior: 'smooth'
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Scroll To Section",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Renders a button or link that smooth-scrolls to a target on the page."
+    },
+    {
+      "type": "select",
+      "id": "appearance",
+      "label": "Show as",
+      "options": [
+        { "value": "button", "label": "Button" },
+        { "value": "link", "label": "Text link" }
+      ],
+      "default": "button"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Trigger text",
+      "default": "Jump to offers"
+    },
+    {
+      "type": "text",
+      "id": "target",
+      "label": "Scroll to",
+      "info": "The anchor/section to jump to, e.g. #offers",
+      "default": "#offers"
+    },
+    {
+      "type": "range",
+      "id": "scroll_offset",
+      "label": "Scroll offset",
+      "info": "Use this to prevent sticky headers from covering the target section.",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__1.label"
+        },
+        {
+          "value": "button button--secondary button--solid",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__2.label"
+        },
+        {
+          "value": "button button--outline",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__3.label"
+        },
+        {
+          "value": "button button--outline button--secondary",
+          "label": "t:sections.image-with-form.blocks.button.settings.button_style.options__4.label"
+        }
+      ],
+      "default": "button",
+      "label": "t:sections.image-with-form.blocks.button.settings.button_style.label"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "Button size",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scroll To Section"
+    }
+  ]
+}
+{% endschema %}

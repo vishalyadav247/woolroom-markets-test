@@ -1,0 +1,151 @@
+{% comment %}
+  Theme Blocks Section — a "blank canvas" section.
+  Hosts modern theme blocks (blocks/*.liquid) via {% content_for 'blocks' %}.
+  Merchants add a Grid block, Grid Items, and any content block, nested and
+  reorderable in the theme editor. Self-contained: this is the only section
+  that consumes the blocks/ directory; no existing section is affected.
+{% endcomment %}
+
+{{ 'section-theme-blocks.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    margin: {{ section.settings.section_margin_mobile }}px 0;
+    padding-top: {{ section.settings.section_padding_mobile }}px;
+    padding-bottom: {{ section.settings.section_padding_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      margin: {{ section.settings.section_margin_desktop }}px 0;
+      padding-top: {{ section.settings.section_padding_desktop }}px;
+      padding-bottom: {{ section.settings.section_padding_desktop }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="tb-grid-section section-{{ section.id }}-padding{% unless section.settings.full_width %} page-width{% endunless %}"
+  style="
+    --tb-section-max-width: {{ section.settings.max_width }}px;
+    --tb-section-bg: {{ section.settings.section_bg }};
+  "
+>
+  <div class="tb-grid-section__inner{% if section.settings.enable_max_width %} tb-grid-section__inner--constrained{% endif %}">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Theme Blocks Section",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Width",
+      "info": "By Default Using Theme Width to show content. Choose Options to update the content width."
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_max_width",
+      "label": "Limit content width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Desktop: Max content width",
+      "min": 600,
+      "max": 1920,
+      "step": 20,
+      "unit": "px",
+      "default": 1400,
+      "visible_if": "{{ section.settings.enable_max_width }}"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Background Color"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0,
+      "label": "Desktop: Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_margin_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 0,
+      "label": "Mobile: Margin"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 45,
+      "label": "Desktop: Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 45,
+      "label": "Mobile: Padding"
+    }
+  ],
+  "blocks": [
+    { "type": "grid" },
+    { "type":"section-header" }
+  ],
+  "presets": [
+    {
+      "name": "Theme Blocks Section",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "grid",
+          "blocks": [
+            { "type": "grid-item", "blocks": [{ "type": "text" }] },
+            { "type": "grid-item", "blocks": [{ "type": "text" }] },
+            { "type": "grid-item", "blocks": [{ "type": "text" }] }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

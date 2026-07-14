@@ -1,0 +1,17 @@
+# Theme Check — Shopify's Liquid linter (bundled with Shopify CLI 4.x).
+# Run:  shopify theme check
+# Docs: https://shopify.dev/docs/storefronts/themes/tools/theme-check
+root: "."
+extends: "theme-check:recommended"
+
+ignore:
+  - ".claude/**"
+  - "node_modules/**"
+
+# This theme is a customized Dawn fork and intentionally loads a few remote
+# assets / inline scripts. Keep these aligned with the in-file
+# `theme-check-disable` comments already present (e.g. in layout/theme.liquid).
+RemoteAsset:
+  enabled: true
+ParserBlockingScript:
+  enabled: true

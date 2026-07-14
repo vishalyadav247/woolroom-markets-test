@@ -1,0 +1,219 @@
+{% comment %}
+  blocks/countdown.liquid — Counts down to a set date/time.
+  On expiry it can hide itself or show a fallback message.
+  Uses the self-contained <ua-countdown> custom element (assets/ua_tb-countdown.js)
+  so it works anywhere in the grid (the stock <countdown-timer> is coupled to the
+  announcement bar / PDP and would error here).
+  In the theme editor (request.design_mode) it always renders.
+{% endcomment %}
+
+{{ 'ua_tb-countdown.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ua_tb-countdown.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign date = block.settings.target_date | strip
+  assign time = block.settings.target_time | default: '00:00' | strip
+  assign offset = block.settings.timezone
+
+  assign iso = date | append: 'T' | append: time | append: ':00'
+  if offset != 'local'
+    assign iso = iso | append: offset
+  endif
+
+  assign align = block.settings.alignment
+  assign justify = 'flex-start'
+  if align == 'center'
+    assign justify = 'center'
+  elsif align == 'right'
+    assign justify = 'flex-end'
+  endif
+-%}
+
+<ua-countdown
+  class="tb-countdown"
+  data-end-date="{{ iso }}"
+  data-on-expiry="{{ block.settings.on_expiry }}"
+  {% if request.design_mode %}data-design-mode="true"{% endif %}
+  style="
+    --tb-countdown-color: {{ block.settings.color }};
+    --tb-cd-num-size: {{ block.settings.number_size }}px;
+    --tb-cd-label-size: {{ block.settings.label_size }}px;
+    --tb-cd-gap: {{ block.settings.units_gap }}px;
+    --tb-cd-msg-size: {{ block.settings.message_size }}px;
+    --tb-cd-msg-mt: {{ block.settings.message_margin_top }}px;
+    --tb-cd-msg-mb: {{ block.settings.message_margin_bottom }}px;
+    --tb-cd-justify: {{ justify }};
+    --tb-cd-text-align: {{ align }};
+  "
+  {{ block.shopify_attributes }}
+>
+  <div class="tb-countdown__active" data-countdown-active hidden>
+    <div class="tb-countdown__unit"> 
+      <span class="tb-countdown__num" data-days>00</span>
+      <span class="tb-countdown__label">Days</span>
+    </div>
+    <div class="tb-countdown__unit">
+      <span class="tb-countdown__num" data-hours>00</span>
+      <span class="tb-countdown__label">Hrs</span>
+    </div>
+    <div class="tb-countdown__unit">
+      <span class="tb-countdown__num" data-minutes>00</span>
+      <span class="tb-countdown__label">Min</span>
+    </div>
+    <div class="tb-countdown__unit">
+      <span class="tb-countdown__num" data-seconds>00</span>
+      <span class="tb-countdown__label">Sec</span>
+    </div>
+  </div>
+
+  <div class="tb-countdown__ended" data-countdown-ended hidden>
+    {%- if block.settings.expiry_message != blank -%}
+      <span class="tb-countdown__message">{{ block.settings.expiry_message }}</span>
+    {%- endif -%}
+  </div>
+</ua-countdown>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "target_date",
+      "label": "Target date",
+      "info": "Format: YYYY-MM-DD",
+      "default": "2026-12-31"
+    },
+    {
+      "type": "text",
+      "id": "target_time",
+      "label": "Target time",
+      "info": "24-hour format: HH:MM",
+      "default": "23:59"
+    },
+    {
+      "type": "select",
+      "id": "timezone",
+      "label": "Timezone",
+      "options": [
+        { "value": "local", "label": "Visitor's local time" },
+        { "value": "+00:00", "label": "UTC / GMT (+00:00)" },
+        { "value": "+01:00", "label": "Central Europe (+01:00)" },
+        { "value": "-05:00", "label": "US Eastern (-05:00)" },
+        { "value": "-06:00", "label": "US Central (-06:00)" },
+        { "value": "-07:00", "label": "US Mountain (-07:00)" },
+        { "value": "-08:00", "label": "US Pacific (-08:00)" },
+        { "value": "+10:00", "label": "Australia East (+10:00)" }
+      ],
+      "default": "+00:00"
+    },
+    {
+      "type": "header",
+      "content": "On expiry"
+    },
+    {
+      "type": "select",
+      "id": "on_expiry",
+      "label": "When the timer ends",
+      "options": [
+        { "value": "message", "label": "Show a message" },
+        { "value": "hide", "label": "Hide the block" }
+      ],
+      "default": "message"
+    },
+    {
+      "type": "text",
+      "id": "expiry_message",
+      "label": "Expiry message",
+      "default": "This offer has ended"
+    },
+    {
+      "type": "range",
+      "id": "message_size",
+      "label": "Message font size",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "message_margin_top",
+      "label": "Message margin top",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "message_margin_bottom",
+      "label": "Message margin bottom",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Text color",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "number_size",
+      "label": "Unit number font size",
+      "min": 12,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Unit label font size",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "units_gap",
+      "label": "Gap between units",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown Timer"
+    }
+  ]
+}
+{% endschema %}
