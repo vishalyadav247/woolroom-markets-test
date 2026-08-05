@@ -33,7 +33,6 @@
   font-size: var(--tb-cd-label-size, 11px);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  opacity: 0.7;
 }
 
 .tb-countdown__ended[hidden],

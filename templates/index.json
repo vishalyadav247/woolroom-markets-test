@@ -65,230 +65,568 @@
         "autoplay_delay": 5
       }
     },
-    "ss_hero_26_3r4qna": {
-      "type": "ss-hero-26",
+    "theme_blocks_section_n9RkWg": {
+      "type": "theme-blocks-section",
       "blocks": {
-        "heading_A3URKT": {
-          "type": "heading",
+        "grid_xVAX3J": {
+          "type": "grid",
+          "name": "Grid",
           "settings": {
-            "heading": "<h1>Save up to 35%</h1>",
-            "heading_custom": false,
-            "heading_font": "josefin_sans_n4",
-            "heading_size": 46,
-            "heading_size_mobile": 30,
-            "heading_height": 130,
-            "heading_mt": 16,
-            "heading_mt_mobile": 6,
-            "heading_color": "#3c4043"
-          }
-        },
-        "text_xBwgGY": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Refresh your bedtime this spring, and save big</p><p>on your best sleep yet with our Spring Sale.</p>",
-            "text_custom": true,
-            "text_font": "montserrat_n5",
-            "text_size": 16,
-            "text_size_mobile": 14,
-            "text_height": 130,
-            "text_mt": 2,
-            "text_mt_mobile": 0,
-            "text_color": "#3c4043"
-          }
-        },
-        "button_R6R7b4": {
-          "type": "button",
-          "settings": {
-            "button": "Shop Now",
-            "button_url": "shopify://collections/best-sellers",
-            "button_custom": false,
-            "button_font": "josefin_sans_n4",
-            "button_size": 14,
-            "button_size_mobile": 12,
-            "button_height": 90,
-            "button_padding_vertical": 20,
-            "button_padding_vertical_mobile": 8,
-            "button_padding_horizontal": 40,
-            "button_padding_horizontal_mobile": 8,
-            "button_radius": 0,
-            "button_border_thickness": 1,
-            "button_mt": 20,
-            "button_mt_mobile": 10,
-            "button_style": "non_outline",
-            "button_color": "#ffffff",
-            "button_hover_color": "#ffffff",
-            "button_bg_color": "#3c4043",
-            "button_bg_hover_color": "#769990",
-            "button_border_color": "#121212",
-            "button_border_hover_color": "#121212"
-          }
-        },
-        "reference_FdtzdM": {
-          "type": "reference",
-          "settings": {
-            "title": "35% Off Bedding Bundles",
-            "text": "Save big when you bundle up",
-            "url": "shopify://collections/wool-bedding-bundles"
-          }
-        },
-        "reference_VnyYWA": {
-          "type": "reference",
-          "settings": {
-            "title": "25% Off Mattresses",
-            "text": "Save on all naturally-filled mattresses",
-            "url": "shopify://collections/wool-mattresses"
-          }
-        },
-        "reference_mwFNeF": {
-          "type": "reference",
-          "settings": {
-            "title": "Up to 30% Off Linens",
-            "text": "Spruce up your bedroom this spring",
-            "url": "shopify://collections/mariana-flax-cotton-blend-collection"
-          }
+            "columns": 3,
+            "columns_mobile": 1,
+            "margin_top": 20,
+            "margin_bottom": 20,
+            "gap": 20,
+            "gap_mobile": 12
+          },
+          "blocks": {
+            "grid_item_dxr6rP": {
+              "type": "grid-item",
+              "name": "Grid Item",
+              "settings": {
+                "column_span": 6,
+                "column_span_mobile": 1,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "background_color": "rgba(0,0,0,0)",
+                "padding": 0,
+                "padding_mobile": 0,
+                "show_border": false,
+                "border_width": 0,
+                "border_color": "",
+                "border_radius": 0,
+                "hide_on_mobile": false,
+                "hide_on_desktop": false
+              },
+              "blocks": {
+                "text_AY33DL": {
+                  "type": "text",
+                  "name": "Text",
+                  "settings": {
+                    "text": "20% off Sidewide",
+                    "tag": "h3",
+                    "font_size": 60,
+                    "font_size_mobile": 22,
+                    "alignment": "center",
+                    "color": "#fdfdfd"
+                  },
+                  "blocks": {}
+                },
+                "rich_text_VRejnj": {
+                  "type": "rich-text",
+                  "name": "Rich Text",
+                  "settings": {
+                    "content": "<h4>use Code Summer</h4>",
+                    "alignment": "center",
+                    "color": "#fdfdfd",
+                    "enable_font_size": true,
+                    "font_size": 36,
+                    "font_size_mobile": 16
+                  },
+                  "blocks": {}
+                },
+                "button_WJqetH": {
+                  "type": "button",
+                  "name": "Button",
+                  "settings": {
+                    "label": "Shop now",
+                    "link": "",
+                    "style": "button",
+                    "size": "large",
+                    "full_width": false,
+                    "alignment": "center"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_AY33DL",
+                "rich_text_VRejnj",
+                "button_WJqetH"
+              ]
+            }
+          },
+          "block_order": [
+            "grid_item_dxr6rP"
+          ]
         }
       },
       "block_order": [
-        "heading_A3URKT",
-        "text_xBwgGY",
-        "button_R6R7b4",
-        "reference_FdtzdM",
-        "reference_VnyYWA",
-        "reference_mwFNeF"
+        "grid_xVAX3J"
       ],
-      "disabled": true,
-      "custom_css": [
-        "@media (max-width: 767px) {.hero-body-template--25102983463297__ss_hero_26_3r4qna {background-image: url(\"https://cdn.shopify.com/s/files/1/0905/3293/8113/files/mobile-header-test-size.webp?v=1773708133\") !important; background-size: cover; background-position: inherit; background-repeat: no-repeat; } .hero-body-template--25102983463297__ss_hero_26_3r4qna > img {display: none !important; }}"
-      ],
-      "name": "SPRING SALE",
+      "name": "Theme Blocks Section",
       "settings": {
-        "layout_height": "fixed_height",
-        "layout_fixed_height": 600,
-        "layout_fixed_height_mobile": 520,
-        "main_width": 50,
-        "content_align": "left",
-        "content_align_mobile": "center",
-        "content_vertical_align": "end",
-        "layout_bg_type": "image",
-        "bg_video_url": "",
-        "image_overlay": 0.1,
-        "reference_block_width": 360,
-        "reference_block_padding_horizontal": 16,
-        "reference_block_padding_horizontal_mobile": 20,
-        "reference_block_padding_vertical": 14,
-        "reference_block_padding_vertical_mobile": 20,
-        "reference_block_radius": 4,
-        "reference_block_border_thickness": 0,
-        "reference_align": "left",
-        "reference_align_mobile": "left",
-        "autoplay": true,
-        "autoplay_delay": 5,
-        "title_custom": false,
-        "title_font": "josefin_sans_n4",
-        "title_size": 17,
-        "title_size_mobile": 15,
-        "title_height": 130,
-        "text_custom": false,
-        "text_font": "josefin_sans_n4",
-        "text_size": 16,
-        "text_size_mobile": 13,
-        "text_height": 150,
-        "text_mt": 6,
-        "text_mt_mobile": 6,
-        "dots_size": 10,
-        "dots_size_mobile": 10,
-        "dots_show_desktop": true,
-        "dots_show_mobile": true,
-        "title_color": "#3f3f3f",
-        "text_color": "#3f3f3f",
-        "reference_block_bg_color": "#ffffff",
-        "reference_block_border_color": "#121212",
-        "dots_color": "#497463",
-        "image_overlay_color": "#121212",
-        "background_color": "#497463",
-        "background_gradient": "",
-        "border_color": "#121212",
-        "margin_top": 0,
-        "margin_bottom": 0,
-        "margin_horizontal": 0,
-        "margin_horizontal_mobile": 0,
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "padding_horizontal": 5,
-        "padding_horizontal_mobile": 1.5,
-        "full_width": true,
-        "content_width": 1100,
-        "border_thickness": 0,
-        "section_radius": 0,
-        "lazy": false
+        "full_width": false,
+        "enable_max_width": false,
+        "max_width": 1400,
+        "height_type": "aspect",
+        "aspect_ratio": "21 / 9",
+        "aspect_ratio_mobile": "1 / 1",
+        "min_height_desktop": 400,
+        "min_height_mobile": 400,
+        "content_horizontal": "center",
+        "content_vertical": "center",
+        "background_type": "image",
+        "section_bg": "",
+        "background_image": "shopify://shop_images/Summer-Sale-Banner-Update-Copy.webp",
+        "background_image_mobile": "shopify://shop_images/Holcombe-Mattress-7_4e6d8cfe-f939-4002-a9f7-fac9ada21e91.jpg",
+        "video_source": "shopify",
+        "background_video_url": "",
+        "background_position": "center center",
+        "show_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "section_margin_desktop": 0,
+        "section_margin_mobile": 0,
+        "section_padding_desktop": 45,
+        "section_padding_mobile": 45
       }
     },
-    "ss_countdown_timer_1_VwLekW": {
-      "type": "ss-countdown-timer-1",
+    "theme_blocks_section_4gWE6g": {
+      "type": "theme-blocks-section",
       "blocks": {
-        "text_gxcME7": {
-          "type": "text",
+        "grid_QPFL3D": {
+          "type": "grid",
+          "name": "Grid",
           "settings": {
-            "heading": "<p><strong>SPRING SALE ENDS SOON!</strong></p>",
-            "color": "#f1ede5",
-            "font_size": 37,
-            "richtext": "<p>Don't miss out on your chance to<strong> save up to 35%</strong> off this spring, <br/>plus an <strong>additional 10% off</strong> when you join our mailing list</p>",
-            "richtext_color": "#f1ede5",
-            "richtext_font_size": 21
-          }
-        },
-        "button_79HCrz": {
-          "type": "button",
-          "settings": {
-            "button_text": "Shop Sale",
-            "button_link": "shopify://collections/best-sellers",
-            "color": "#3f3f3f",
-            "background_color": "#f1ede5",
-            "button_border_color": "#f1ede5",
-            "border_radius": 0,
-            "font_size": 18,
-            "button_border_thickness": 0
-          }
-        },
-        "timer_tTcDzx": {
-          "type": "timer",
-          "settings": {
-            "year": "2026",
-            "month": "04",
-            "day": "14",
-            "hour": "10",
-            "minute": "59",
-            "hide_timer_on_completed": false,
-            "timer_completed_text": "",
-            "color": "#ffffff",
-            "days_text": "Days",
-            "hours_text": "Hours",
-            "minutes_text": "Minutes",
-            "seconds_text": "Seconds"
-          }
+            "columns": 2,
+            "columns_mobile": 1,
+            "margin_top": 20,
+            "margin_bottom": 20,
+            "gap": 20,
+            "gap_mobile": 12
+          },
+          "blocks": {
+            "grid_item_yJgkM4": {
+              "type": "grid-item",
+              "name": "Grid Item",
+              "settings": {
+                "column_span": 1,
+                "column_span_mobile": 1,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "background_color": "rgba(0,0,0,0)",
+                "padding": 0,
+                "padding_mobile": 0,
+                "show_border": false,
+                "border_width": 0,
+                "border_color": "",
+                "border_radius": 0,
+                "hide_on_mobile": false,
+                "hide_on_desktop": false
+              },
+              "blocks": {
+                "rich_text_jRUyrR": {
+                  "type": "rich-text",
+                  "name": "Rich Text",
+                  "settings": {
+                    "content": "<p>Add your rich text content here. Use bold, <em>italic</em>, lists and links.</p>",
+                    "alignment": "left",
+                    "color": "#121212",
+                    "enable_font_size": false,
+                    "font_size": 18,
+                    "font_size_mobile": 16
+                  },
+                  "blocks": {}
+                },
+                "tag_pill_8XAhBh": {
+                  "type": "tag-pill",
+                  "name": "Tag / Pill",
+                  "settings": {
+                    "text": "Sale",
+                    "style": "primary",
+                    "font_size": 12,
+                    "text_color": "#ffffff",
+                    "background_color": "#121212",
+                    "border_radius": 5,
+                    "row": "share",
+                    "position": "static",
+                    "absolute_position": "top-left",
+                    "offset": 8
+                  },
+                  "blocks": {}
+                },
+                "icon_hnkRcN": {
+                  "type": "icon",
+                  "name": "Icon",
+                  "settings": {
+                    "icon": "heart",
+                    "size": 32,
+                    "color": "#121212",
+                    "row": "own"
+                  },
+                  "blocks": {}
+                },
+                "icon_CBh9MG": {
+                  "type": "icon",
+                  "name": "Icon",
+                  "settings": {
+                    "icon": "heart",
+                    "size": 32,
+                    "color": "#121212",
+                    "row": "share"
+                  },
+                  "blocks": {}
+                },
+                "text_6rh8YK": {
+                  "type": "text",
+                  "name": "Text",
+                  "settings": {
+                    "text": "Summer Sale",
+                    "tag": "h2",
+                    "font_size": 60,
+                    "font_size_mobile": 22,
+                    "alignment": "center",
+                    "color": "#ffffff"
+                  },
+                  "blocks": {}
+                },
+                "image_WN6Qz3": {
+                  "type": "image",
+                  "name": "Image",
+                  "settings": {
+                    "image": "shopify://shop_images/Summer-Sale-Badge-White_b5dc734e-c5fd-451a-9a68-a34ee7481799.png",
+                    "link": "",
+                    "aspect_ratio": "adapt",
+                    "custom_ratio": "16/9",
+                    "focal_point": "auto"
+                  },
+                  "blocks": {}
+                },
+                "text_yLrHLR": {
+                  "type": "text",
+                  "name": "Text",
+                  "settings": {
+                    "text": "Save <strong>up to 30% off </strong>cooling, temperature-regularing bedding and accessories in our Summer Sale, and sleep soundly all summer long.",
+                    "tag": "h1",
+                    "font_size": 20,
+                    "font_size_mobile": 12,
+                    "alignment": "center",
+                    "color": "#ffffff"
+                  },
+                  "blocks": {}
+                },
+                "countdown_4H9Tak": {
+                  "type": "countdown",
+                  "name": "Countdown Timer",
+                  "settings": {
+                    "target_date": "2026-12-31",
+                    "target_time": "23:59",
+                    "timezone": "+00:00",
+                    "on_expiry": "hide",
+                    "expiry_message": "This offer has ended",
+                    "message_size": 16,
+                    "message_margin_top": 0,
+                    "message_margin_bottom": 0,
+                    "alignment": "center",
+                    "color": "#ffffff",
+                    "number_size": 28,
+                    "label_size": 11,
+                    "units_gap": 12
+                  },
+                  "blocks": {}
+                },
+                "button_yYiaTA": {
+                  "type": "button",
+                  "name": "Button",
+                  "settings": {
+                    "label": "Shop now",
+                    "link": "",
+                    "style": "button button--secondary button--solid",
+                    "size": "default",
+                    "full_width": false,
+                    "alignment": "center"
+                  },
+                  "blocks": {}
+                },
+                "scroll_to_NKEaBK": {
+                  "type": "scroll-to",
+                  "name": "Scroll To Section",
+                  "settings": {
+                    "appearance": "button",
+                    "label": "Jump to offers",
+                    "target": "#offers",
+                    "scroll_offset": 100,
+                    "style": "button",
+                    "button_size": "default",
+                    "alignment": "center"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "rich_text_jRUyrR",
+                "tag_pill_8XAhBh",
+                "icon_hnkRcN",
+                "icon_CBh9MG",
+                "text_6rh8YK",
+                "image_WN6Qz3",
+                "text_yLrHLR",
+                "countdown_4H9Tak",
+                "button_yYiaTA",
+                "scroll_to_NKEaBK"
+              ]
+            }
+          },
+          "block_order": [
+            "grid_item_yJgkM4"
+          ]
         }
       },
       "block_order": [
-        "text_gxcME7",
-        "button_79HCrz",
-        "timer_tTcDzx"
+        "grid_QPFL3D"
       ],
-      "name": "SS - countdown timer 1",
+      "name": "Theme Blocks Section",
+      "settings": {
+        "full_width": false,
+        "enable_max_width": false,
+        "max_width": 1400,
+        "height_type": "aspect",
+        "aspect_ratio": "21 / 9",
+        "aspect_ratio_mobile": "1 / 1",
+        "min_height_desktop": 400,
+        "min_height_mobile": 400,
+        "content_horizontal": "center",
+        "content_vertical": "center",
+        "background_type": "image",
+        "section_bg": "",
+        "background_image": "shopify://shop_images/Summer-Sale-Banner-Update-Copy.webp",
+        "background_image_mobile": "shopify://shop_images/Summer-Sale-Banner-Update-Copy.webp",
+        "video_source": "shopify",
+        "background_video_url": "",
+        "background_position": "center center",
+        "show_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "section_margin_desktop": 0,
+        "section_margin_mobile": 0,
+        "section_padding_desktop": 45,
+        "section_padding_mobile": 45
+      }
+    },
+    "theme_blocks_section_dEAVNQ": {
+      "type": "theme-blocks-section",
+      "blocks": {
+        "grid_BQEYLe": {
+          "type": "grid",
+          "settings": {
+            "columns": 6,
+            "columns_mobile": 1,
+            "margin_top": 20,
+            "margin_bottom": 20,
+            "gap": 20,
+            "gap_mobile": 12
+          },
+          "blocks": {
+            "grid_item_RLcRnj": {
+              "type": "grid-item",
+              "name": "Grid Item",
+              "settings": {
+                "column_span": 3,
+                "column_span_mobile": 1,
+                "horizontal_alignment": "center",
+                "vertical_alignment": "center",
+                "background_color": "rgba(0,0,0,0)",
+                "padding": 46,
+                "padding_mobile": 0,
+                "show_border": false,
+                "border_width": 0,
+                "border_color": "",
+                "border_radius": 0,
+                "hide_on_mobile": false,
+                "hide_on_desktop": false
+              },
+              "blocks": {
+                "tag_pill_FgdYGj": {
+                  "type": "tag-pill",
+                  "name": "Tag / Pill",
+                  "settings": {
+                    "text": "OUR BIGGEST SALE EVER",
+                    "style": "primary",
+                    "font_size": 12,
+                    "text_color": "#3f3f3f",
+                    "background_color": "#ecddbe",
+                    "border_radius": 23,
+                    "row": "own",
+                    "position": "static",
+                    "absolute_position": "top-left",
+                    "offset": 18
+                  },
+                  "blocks": {}
+                },
+                "rich_text_GdJj8F": {
+                  "type": "rich-text",
+                  "name": "Rich Text",
+                  "settings": {
+                    "content": "<h1>testing <strong>TESTING</strong></h1>",
+                    "alignment": "left",
+                    "color": "#ffffff",
+                    "enable_font_size": true,
+                    "font_size": 80,
+                    "font_size_mobile": 36
+                  },
+                  "blocks": {}
+                },
+                "divider_DVqTem": {
+                  "type": "divider",
+                  "name": "Divider",
+                  "settings": {
+                    "style": "solid",
+                    "height": 2,
+                    "color": "#e5e5e5"
+                  },
+                  "blocks": {}
+                },
+                "button_KtgxzJ": {
+                  "type": "button",
+                  "name": "Button",
+                  "settings": {
+                    "label": "Shop now",
+                    "link": "",
+                    "style": "button button--outline button--secondary",
+                    "size": "default",
+                    "full_width": true,
+                    "alignment": "flex-start"
+                  },
+                  "blocks": {}
+                },
+                "button_EP9qHG": {
+                  "type": "button",
+                  "name": "Button",
+                  "settings": {
+                    "label": "Shop now",
+                    "link": "",
+                    "style": "button button--outline button--secondary",
+                    "size": "default",
+                    "full_width": false,
+                    "alignment": "flex-start"
+                  },
+                  "blocks": {}
+                },
+                "button_rCwkWe": {
+                  "type": "button",
+                  "name": "Button",
+                  "settings": {
+                    "label": "Shop now",
+                    "link": "",
+                    "style": "button button--outline button--secondary",
+                    "size": "default",
+                    "full_width": false,
+                    "alignment": "flex-start"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "tag_pill_FgdYGj",
+                "rich_text_GdJj8F",
+                "divider_DVqTem",
+                "button_KtgxzJ",
+                "button_EP9qHG",
+                "button_rCwkWe"
+              ]
+            },
+            "grid_item_97r9mG": {
+              "type": "grid-item",
+              "name": "Grid Item",
+              "settings": {
+                "column_span": 3,
+                "column_span_mobile": 1,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "background_color": "rgba(0,0,0,0)",
+                "padding": 22,
+                "padding_mobile": 0,
+                "show_border": false,
+                "border_width": 0,
+                "border_color": "",
+                "border_radius": 0,
+                "hide_on_mobile": false,
+                "hide_on_desktop": false
+              },
+              "blocks": {
+                "image_JmWXCE": {
+                  "type": "image",
+                  "name": "Image",
+                  "settings": {
+                    "image": "shopify://shop_images/winners_assets_2026_KAE_logo_2026_RGB_emblem_white.png",
+                    "link": "",
+                    "aspect_ratio": "adapt",
+                    "custom_ratio": "3/4",
+                    "focal_point": "center center"
+                  },
+                  "blocks": {}
+                },
+                "timed_visibility_jQmArp": {
+                  "type": "timed-visibility",
+                  "name": "Timed Visibility",
+                  "settings": {
+                    "show_from": "2026-08-04",
+                    "hide_after": "2026-08-04 10:44",
+                    "timezone": "+01:00"
+                  },
+                  "blocks": {
+                    "text_tEBMxn": {
+                      "type": "text",
+                      "name": "Text",
+                      "settings": {
+                        "text": "Text block",
+                        "tag": "h3",
+                        "font_size": 28,
+                        "font_size_mobile": 22,
+                        "alignment": "left",
+                        "color": "#ffffff"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_tEBMxn"
+                  ]
+                }
+              },
+              "block_order": [
+                "image_JmWXCE",
+                "timed_visibility_jQmArp"
+              ]
+            }
+          },
+          "block_order": [
+            "grid_item_RLcRnj",
+            "grid_item_97r9mG"
+          ]
+        }
+      },
+      "block_order": [
+        "grid_BQEYLe"
+      ],
+      "name": "Theme Blocks Section",
       "settings": {
         "full_width": true,
-        "height": "450px",
-        "height_mobile": "500px",
-        "image": "shopify://shop_images/Spring-Sale-NEding.webp",
-        "no_image_bg_color": "#ffffff",
-        "blur": false,
-        "overlay_opacity": 0,
+        "enable_max_width": false,
+        "max_width": 1400,
+        "height_type": "aspect",
+        "aspect_ratio": "16 / 9",
+        "aspect_ratio_mobile": "1 / 1",
+        "min_height_desktop": 500,
+        "min_height_mobile": 400,
+        "content_horizontal": "left",
+        "content_vertical": "top",
+        "background_type": "image",
+        "section_bg": "",
+        "background_image": "shopify://shop_images/summer-sale-banner.jpg",
+        "video_source": "url",
+        "background_video": "shopify://files/videos/split_media_video_asset.mp4",
+        "background_video_url": "https://youtu.be/buCBAHwU4I0?si=CMtv7-CPBJVa4L3t",
+        "background_video_poster": "shopify://shop_images/Summer20Updated_e50f67cc-45d6-4121-891f-12087a917efa.webp",
+        "background_position": "center center",
+        "show_overlay": true,
         "overlay_color": "#000000",
-        "image_mobile": "shopify://shop_images/Spring-Sale-NEding.webp",
-        "border_radius": 0,
-        "lazy_load": true,
-        "background-color": "#ffffff",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "overlay_opacity": 0,
+        "section_margin_desktop": 0,
+        "section_margin_mobile": 0,
+        "section_padding_desktop": 0,
+        "section_padding_mobile": 0
       }
     },
     "media_banner_timed_APWab9": {
@@ -1098,9 +1436,9 @@
         "section_margin_bottom_mobile": 24,
         "enable_max_width": false,
         "desktop_max_width": 820,
-        "background_color": "#FFFFFF",
+        "background_color": "#ffffff",
         "foreground_color": "#3f3f3f",
-        "seperator_color": "#E3D3C1",
+        "seperator_color": "#e3d3c1",
         "title": "FAQs",
         "description": "<p>Here you can add your FAQ content.</p>",
         "alignment_desktop": "center",
@@ -1113,8 +1451,9 @@
   },
   "order": [
     "usp_bar_xQzWAt",
-    "ss_hero_26_3r4qna",
-    "ss_countdown_timer_1_VwLekW",
+    "theme_blocks_section_n9RkWg",
+    "theme_blocks_section_4gWE6g",
+    "theme_blocks_section_dEAVNQ",
     "media_banner_timed_APWab9",
     "key_features_xUUkLF",
     "ua_category_carousel_rEQnTj",

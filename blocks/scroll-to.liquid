@@ -8,6 +8,9 @@
   assign label = s.label | strip
   assign style_class = block.settings.style
   assign scroll_offset = s.scroll_offset | default: 0
+  # The merchant types a plain name (e.g. offers); build the #anchor in code.
+  assign target_id = s.target | handleize
+  assign target_selector = '#' | append: target_id
 -%}
 
 {%- if label != blank -%}
@@ -18,18 +21,19 @@
   >
     {%- if s.appearance == 'link' -%}
       <a
-        href="{{ s.target }}"
-        class="tb-scroll-to__link link animate-arrow"
-        data-scroll-to-target="{{ s.target }}"
+        href="{{ target_selector }}"
+        class="tb-scroll-to__link"
+        style="--tb-link-size: {{ s.link_font_size }}px; --tb-link-color: {{ s.link_color }}; --tb-link-decoration: {{ s.link_decoration }};"
+        data-scroll-to-target="{{ target_selector }}"
         data-scroll-offset="{{ scroll_offset }}"
       >
         {{ label | escape }}
       </a>
     {%- else -%}
       <a
-        href="{{ s.target }}"
+        href="{{ target_selector }}"
         class="button {{ style_class }}{% if s.button_size == 'large' %} button--large{% endif %}"
-        data-scroll-to-target="{{ s.target }}"
+        data-scroll-to-target="{{ target_selector }}"
         data-scroll-offset="{{ scroll_offset }}"
       >
         {{- label | escape -}}
@@ -38,7 +42,7 @@
   </div>
 {%- elsif request.design_mode -%}
   <div class="tb-scroll-to tb-scroll-to--unset" {{ block.shopify_attributes }}>
-    Add trigger text and a target, for example #offers, for this Scroll To button.
+    Add trigger text and a target Anchor ID, for example offers, for this Scroll To button.
   </div>
 {%- endif -%}
 
@@ -91,14 +95,13 @@
       "type": "text",
       "id": "label",
       "label": "Trigger text",
-      "default": "Jump to offers"
+      "default": "Scroll to section"
     },
     {
       "type": "text",
       "id": "target",
-      "label": "Scroll to",
-      "info": "The anchor/section to jump to, e.g. #offers",
-      "default": "#offers"
+      "label": "Scroll to (Anchor ID)",
+      "info": "The Anchor ID to jump to, e.g. offers. Set a matching Anchor ID on the target section, grid, or grid item."
     },
     {
       "type": "range",
@@ -110,6 +113,11 @@
       "step": 5,
       "unit": "px",
       "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Button style",
+      "visible_if": "{{ block.settings.appearance == 'button' }}"
     },
     {
       "type": "select",
@@ -133,7 +141,8 @@
         }
       ],
       "default": "button",
-      "label": "t:sections.image-with-form.blocks.button.settings.button_style.label"
+      "label": "t:sections.image-with-form.blocks.button.settings.button_style.label",
+      "visible_if": "{{ block.settings.appearance == 'button' }}"
     },
     {
       "type": "select",
@@ -143,7 +152,46 @@
         { "value": "default", "label": "Default" },
         { "value": "large", "label": "Large" }
       ],
-      "default": "default"
+      "default": "default",
+      "visible_if": "{{ block.settings.appearance == 'button' }}"
+    },
+    {
+      "type": "header",
+      "content": "Link style",
+      "visible_if": "{{ block.settings.appearance == 'link' }}"
+    },
+    {
+      "type": "range",
+      "id": "link_font_size",
+      "label": "Font size",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.appearance == 'link' }}"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Text color",
+      "default": "#121212",
+      "visible_if": "{{ block.settings.appearance == 'link' }}"
+    },
+    {
+      "type": "select",
+      "id": "link_decoration",
+      "label": "Text decoration",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "underline", "label": "Underline" }
+      ],
+      "default": "underline",
+      "visible_if": "{{ block.settings.appearance == 'link' }}"
+    },
+    {
+      "type": "header",
+      "content": "Alignment"
     },
     {
       "type": "select",

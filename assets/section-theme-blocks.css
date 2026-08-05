@@ -213,8 +213,47 @@ html {
 .tb-grid-item__inner .tb-product-card,
 .tb-grid-item__inner .tb-countdown,
 .tb-grid-item__inner .tb-video,
+.tb-grid-item__inner .tb-inline-group,
 .tb-grid-item__inner .tb-scroll-to {
   flex: 0 0 100%;
+  max-width: 100%;
+}
+
+/* --- Inline Group -------------------------------------------------------- */
+/* A flex container for inline elements (buttons, icons, tag/pills). Takes its
+   own row (above) so its alignment has room to work. */
+.tb-inline-group {
+  display: flex;
+  /* gap shorthand: row-gap (between wrapped rows / stacked items) then
+     column-gap (between items in a row). */
+  gap: var(--tb-ig-row-gap, 12px) var(--tb-ig-col-gap, 12px);
+}
+
+.tb-inline-group--row {
+  flex-direction: row;
+  justify-content: var(--tb-ig-halign, flex-start);
+  align-items: var(--tb-ig-valign, center);
+}
+
+.tb-inline-group--wrap {
+  flex-wrap: wrap;
+}
+
+.tb-inline-group--column {
+  flex-direction: column;
+  align-items: var(--tb-ig-halign, flex-start);
+}
+
+/* Children of an Inline Group are sized by their content and laid out by the
+   group — override the full-row `flex:0 0 100%` / `width:100%` the block-level
+   rules above would otherwise apply (e.g. to .tb-button / .tb-scroll-to).
+   Higher specificity (0,3,0) beats those (0,2,0) rules. */
+.tb-grid-item__inner .tb-inline-group .tb-button,
+.tb-grid-item__inner .tb-inline-group .tb-scroll-to,
+.tb-grid-item__inner .tb-inline-group .tb-icon-wrap,
+.tb-grid-item__inner .tb-inline-group .tb-pill-wrap {
+  flex: 0 0 auto;
+  width: auto;
   max-width: 100%;
 }
 
@@ -389,20 +428,12 @@ html {
 }
 
 /* --- Tag / Pill ---------------------------------------------------------- */
-/* The wrapper controls ROW behaviour; the pill itself is always fit-content.
-   "share" = shrink to the pill so tags sit side by side and wrap.
-   "own"   = take the whole row so the next tag starts a new line. */
+/* Fit-content wrapper: pills sit inline and wrap. For a controlled row/column
+   of pills, place them inside an Inline Group. */
 .tb-pill-wrap {
   display: flex;
-  justify-content: var(--tb-item-align, flex-start);
-}
-
-.tb-pill-wrap--share {
   flex: 0 0 auto;
-}
-
-.tb-pill-wrap--own {
-  flex: 0 0 100%;
+  justify-content: var(--tb-item-align, flex-start);
 }
 
 .tb-pill {
@@ -456,18 +487,12 @@ html {
 }
 
 /* --- Icon ---------------------------------------------------------------- */
-/* Same row model as tags: wrapper controls row, icon stays its natural size. */
+/* Fit-content wrapper: icons sit inline and wrap. For a controlled row/column
+   of icons, place them inside an Inline Group. */
 .tb-icon-wrap {
   display: flex;
-  justify-content: var(--tb-item-align, flex-start);
-}
-
-.tb-icon-wrap--share {
   flex: 0 0 auto;
-}
-
-.tb-icon-wrap--own {
-  flex: 0 0 100%;
+  justify-content: var(--tb-item-align, flex-start);
 }
 
 .tb-icon {
@@ -495,6 +520,21 @@ html {
   border: 1px dashed currentColor;
   font-size: 1.2rem;
   opacity: 0.7;
+}
+
+/* Text-link appearance: merchant controls size / colour / decoration. */
+.tb-scroll-to__link {
+  display: inline-block;
+  font-size: var(--tb-link-size, 16px);
+  color: var(--tb-link-color, currentColor);
+  text-decoration: var(--tb-link-decoration, underline);
+  cursor: pointer;
+}
+
+.tb-scroll-to__link:hover,
+.tb-scroll-to__link:focus {
+  color: var(--tb-link-color, currentColor);
+  text-decoration: var(--tb-link-decoration, underline);
 }
 
 /* --- Timed Visibility ---------------------------------------------------- */

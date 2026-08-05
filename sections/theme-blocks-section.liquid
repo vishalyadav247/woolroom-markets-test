@@ -100,6 +100,7 @@
 {%- endstyle -%}
 
 <div
+  {%- if section.settings.anchor_id != blank %} id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   class="tb-grid-section section-{{ section.id }}-padding{% if has_bg_media %} tb-grid-section--has-media{% endif %}{% unless section.settings.full_width %} page-width{% endunless %}"
   style="
     --tb-section-max-width: {{ section.settings.max_width }}px;
@@ -519,6 +520,16 @@
       "unit": "px",
       "default": 45,
       "label": "Mobile: Padding"
+    },
+    {
+      "type": "header",
+      "content": "Anchor"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Optional. Lets a Scroll To Section block jump to this section. Use a short name like offers."
     }
   ],
   "blocks": [

@@ -14,6 +14,7 @@
     --tb-grid-margin-top: {{ block.settings.margin_top }}px;
     --tb-grid-margin-bottom: {{ block.settings.margin_bottom }}px;
   "
+  {%- if block.settings.anchor_id != blank %} id="{{ block.settings.anchor_id | handleize }}"{% endif %}
   {{ block.shopify_attributes }}
 >
   {% content_for 'blocks' %}
@@ -89,6 +90,16 @@
       "step": 2,
       "unit": "px",
       "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Anchor"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Optional. Lets a Scroll To Section block jump to this grid. Use a short name like offers."
     }
   ],
   "blocks": [{ "type": "grid-item" }],

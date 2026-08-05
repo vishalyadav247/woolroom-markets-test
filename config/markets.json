@@ -9,13 +9,13 @@
  */
 {
   "markets": {
+    "united-states": {
+      "parent": "@default"
+    },
     "canada": {
       "parent": "@default"
     },
     "europe": {
-      "parent": "@default"
-    },
-    "united-states": {
       "parent": "@default"
     }
   }

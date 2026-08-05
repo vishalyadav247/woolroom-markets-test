@@ -1,0 +1,115 @@
+{% comment %}
+  blocks/inline-group.liquid — A flex container for inline elements.
+  Lays out its children (buttons, icons, tag/pills) in a Row or Column with
+  gap, horizontal + vertical alignment, and an optional wrap. This replaces the
+  per-block "Row behaviour" setting: to put several inline items on one line,
+  drop them inside an Inline Group set to Row.
+{% endcomment %}
+
+{%- liquid
+  assign dir = block.settings.direction
+  assign do_wrap = false
+  if dir == 'row' and block.settings.wrap
+    assign do_wrap = true
+  endif
+-%}
+
+<div
+  class="tb-inline-group tb-inline-group--{{ dir }}{% if do_wrap %} tb-inline-group--wrap{% endif %}"
+  style="
+    --tb-ig-halign: {{ block.settings.alignment }};
+    --tb-ig-valign: {{ block.settings.vertical_alignment }};
+    --tb-ig-row-gap: {{ block.settings.row_gap }}px;
+    --tb-ig-col-gap: {{ block.settings.column_gap }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Inline Group",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "info": "Row = items sit side by side. Column = items stack.",
+      "options": [
+        { "value": "row", "label": "Row" },
+        { "value": "column", "label": "Column" }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Horizontal alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertical alignment",
+      "info": "Aligns items of different heights. Applies in Row direction.",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap",
+      "info": "Horizontal space between items in a row.",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "row_gap",
+      "label": "Row gap",
+      "info": "Vertical space between stacked items or wrapped rows.",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "wrap",
+      "label": "Wrap to next line",
+      "info": "When on, a Row wraps items onto a new line if they don't fit.",
+      "default": true
+    }
+  ],
+  "blocks": [
+    { "type": "button" },
+    { "type": "icon" },
+    { "type": "tag-pill" },
+    { "type": "scroll-to" }
+  ],
+  "presets": [
+    {
+      "name": "Inline Group",
+      "blocks": [
+        { "type": "button" },
+        { "type": "button" }
+      ]
+    }
+  ]
+}
+{% endschema %}

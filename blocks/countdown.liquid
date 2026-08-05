@@ -48,21 +48,21 @@
   {{ block.shopify_attributes }}
 >
   <div class="tb-countdown__active" data-countdown-active hidden>
-    <div class="tb-countdown__unit"> 
+    <div class="tb-countdown__unit">
       <span class="tb-countdown__num" data-days>00</span>
-      <span class="tb-countdown__label">Days</span>
+      {%- if block.settings.show_labels -%}<span class="tb-countdown__label">{{ block.settings.label_days | escape }}</span>{%- endif -%}
     </div>
     <div class="tb-countdown__unit">
       <span class="tb-countdown__num" data-hours>00</span>
-      <span class="tb-countdown__label">Hrs</span>
+      {%- if block.settings.show_labels -%}<span class="tb-countdown__label">{{ block.settings.label_hours | escape }}</span>{%- endif -%}
     </div>
     <div class="tb-countdown__unit">
       <span class="tb-countdown__num" data-minutes>00</span>
-      <span class="tb-countdown__label">Min</span>
+      {%- if block.settings.show_labels -%}<span class="tb-countdown__label">{{ block.settings.label_minutes | escape }}</span>{%- endif -%}
     </div>
     <div class="tb-countdown__unit">
       <span class="tb-countdown__num" data-seconds>00</span>
-      <span class="tb-countdown__label">Sec</span>
+      {%- if block.settings.show_labels -%}<span class="tb-countdown__label">{{ block.settings.label_seconds | escape }}</span>{%- endif -%}
     </div>
   </div>
 
@@ -110,6 +110,44 @@
     },
     {
       "type": "header",
+      "content": "Labels"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "Show unit labels",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "label_days",
+      "label": "Days label",
+      "default": "Days",
+      "visible_if": "{{ block.settings.show_labels }}"
+    },
+    {
+      "type": "text",
+      "id": "label_hours",
+      "label": "Hours label",
+      "default": "Hrs",
+      "visible_if": "{{ block.settings.show_labels }}"
+    },
+    {
+      "type": "text",
+      "id": "label_minutes",
+      "label": "Minutes label",
+      "default": "Min",
+      "visible_if": "{{ block.settings.show_labels }}"
+    },
+    {
+      "type": "text",
+      "id": "label_seconds",
+      "label": "Seconds label",
+      "default": "Sec",
+      "visible_if": "{{ block.settings.show_labels }}"
+    },
+    {
+      "type": "header",
       "content": "On expiry"
     },
     {
@@ -126,7 +164,8 @@
       "type": "text",
       "id": "expiry_message",
       "label": "Expiry message",
-      "default": "This offer has ended"
+      "default": "This offer has ended",
+      "visible_if": "{{ block.settings.on_expiry == 'message' }}"
     },
     {
       "type": "range",
@@ -136,7 +175,8 @@
       "max": 60,
       "step": 1,
       "unit": "px",
-      "default": 16
+      "default": 16,
+      "visible_if": "{{ block.settings.on_expiry == 'message' }}"
     },
     {
       "type": "range",
@@ -146,7 +186,8 @@
       "max": 80,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 0,
+      "visible_if": "{{ block.settings.on_expiry == 'message' }}"
     },
     {
       "type": "range",
@@ -156,7 +197,8 @@
       "max": 80,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 0,
+      "visible_if": "{{ block.settings.on_expiry == 'message' }}"
     },
     {
       "type": "header",
@@ -197,7 +239,8 @@
       "max": 32,
       "step": 1,
       "unit": "px",
-      "default": 11
+      "default": 11,
+      "visible_if": "{{ block.settings.show_labels }}"
     },
     {
       "type": "range",

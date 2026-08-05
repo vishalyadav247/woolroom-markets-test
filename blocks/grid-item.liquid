@@ -24,6 +24,7 @@
     --tb-item-border-color: {{ block.settings.border_color }};
     {% endif -%}
   "
+  {%- if block.settings.anchor_id != blank %} id="{{ block.settings.anchor_id | handleize }}"{% endif %}
   {{ block.shopify_attributes }}
 >
   <div class="tb-grid-item__inner">
@@ -162,6 +163,16 @@
       "id": "hide_on_desktop",
       "label": "Hide on desktop",
       "default": false
+    },
+    {
+      "type": "header",
+      "content": "Anchor"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Optional. Lets a Scroll To Section block jump to this item. Use a short name like offers."
     }
   ],
   "blocks": [
@@ -176,6 +187,7 @@
     { "type": "scroll-to" },
     { "type": "timed-visibility" },
     { "type": "icon" },
+    { "type": "inline-group" },
     { "type": "video" }
   ],
   "presets": [

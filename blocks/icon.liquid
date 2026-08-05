@@ -5,7 +5,7 @@
   literal snippet name.
 {% endcomment %}
 
-<span class="tb-icon-wrap tb-icon-wrap--{{ block.settings.row }}" {{ block.shopify_attributes }}>
+<span class="tb-icon-wrap" {{ block.shopify_attributes }}>
   <span
     class="tb-icon"
     style="
@@ -83,17 +83,6 @@
       "id": "color",
       "label": "Color",
       "default": "#121212"
-    },
-    {
-      "type": "select",
-      "id": "row",
-      "label": "Row behaviour",
-      "info": "Share row lets icons sit side by side; Own row forces the next icon onto a new line.",
-      "options": [
-        { "value": "share", "label": "Share row" },
-        { "value": "own", "label": "Own row" }
-      ],
-      "default": "share"
     }
   ],
   "presets": [

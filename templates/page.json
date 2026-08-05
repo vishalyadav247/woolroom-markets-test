@@ -11,6 +11,7 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
       "settings": {
         "section_margin_top_desktop": 44,
         "section_margin_bottom_desktop": 44,
@@ -21,9 +22,123 @@
         "background_color": "#ffffff",
         "foreground_color": "#262626"
       }
+    },
+    "theme_blocks_section_e7zhyn": {
+      "type": "theme-blocks-section",
+      "blocks": {
+        "grid_7TVaEB": {
+          "type": "grid",
+          "settings": {
+            "columns": 1,
+            "columns_mobile": 1,
+            "margin_top": 20,
+            "margin_bottom": 20,
+            "gap": 20,
+            "gap_mobile": 12
+          },
+          "blocks": {
+            "grid_item_rnDAb8": {
+              "type": "grid-item",
+              "settings": {
+                "column_span": 1,
+                "column_span_mobile": 1,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "flex-start",
+                "background_color": "#ffffff00",
+                "padding": 0,
+                "padding_mobile": 0,
+                "show_border": false,
+                "border_width": 0,
+                "border_color": "",
+                "border_radius": 0,
+                "hide_on_mobile": false,
+                "hide_on_desktop": false
+              },
+              "blocks": {
+                "text_QYU9NQ": {
+                  "type": "text",
+                  "settings": {
+                    "text": "20% Off Sitewide",
+                    "tag": "h3",
+                    "font_size": 66,
+                    "font_size_mobile": 42,
+                    "alignment": "center",
+                    "color": "#FFFFFF"
+                  },
+                  "blocks": {}
+                },
+                "rich_text_8hxCEX": {
+                  "type": "rich-text",
+                  "name": "Rich Text",
+                  "settings": {
+                    "content": "<p>Use code <strong>SUMMER20</strong> to save 20% off everything for a limited time*</p>",
+                    "alignment": "center",
+                    "color": "#FDFDFD",
+                    "enable_font_size": true,
+                    "font_size": 30,
+                    "font_size_mobile": 26
+                  },
+                  "blocks": {}
+                },
+                "button_6kaqRG": {
+                  "type": "button",
+                  "name": "Button",
+                  "settings": {
+                    "label": "Shop Colling Sleep",
+                    "link": "shopify://products/antique-royal-stewart-tartan-throw-orange-brown",
+                    "style": "button button--secondary button--solid",
+                    "size": "default",
+                    "full_width": false,
+                    "alignment": "center"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_QYU9NQ",
+                "rich_text_8hxCEX",
+                "button_6kaqRG"
+              ]
+            }
+          },
+          "block_order": [
+            "grid_item_rnDAb8"
+          ]
+        }
+      },
+      "block_order": [
+        "grid_7TVaEB"
+      ],
+      "name": "Theme Blocks Section",
+      "settings": {
+        "full_width": false,
+        "enable_max_width": false,
+        "max_width": 1400,
+        "height_type": "aspect",
+        "aspect_ratio": "16 / 9",
+        "aspect_ratio_mobile": "1 / 1",
+        "min_height_desktop": 500,
+        "min_height_mobile": 400,
+        "content_horizontal": "center",
+        "content_vertical": "center",
+        "background_type": "image",
+        "section_bg": "",
+        "background_image": "shopify://shop_images/Summer20Updated_e50f67cc-45d6-4121-891f-12087a917efa.webp",
+        "background_image_mobile": "shopify://shop_images/Holcombe-Mattress-7_4e6d8cfe-f939-4002-a9f7-fac9ada21e91.jpg",
+        "video_source": "shopify",
+        "background_position": "center center",
+        "show_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "section_margin_desktop": 0,
+        "section_margin_mobile": 0,
+        "section_padding_desktop": 45,
+        "section_padding_mobile": 45
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "theme_blocks_section_e7zhyn"
   ]
 }

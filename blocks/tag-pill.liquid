@@ -1,9 +1,9 @@
 {% comment %}
   blocks/tag-pill.liquid — Small decorative label / badge.
   Two styles (primary = filled, outline = bordered in the text colour).
-  Row behaviour: "share" lets tags sit side by side; "own" keeps the tag
-  fit-content but takes the whole row so the next tag starts a new line.
-  Can also be absolutely positioned over its Grid Item.
+  Inline by default (fit-content, wraps); put several inside an Inline Group to
+  arrange them in a row or column. Can also be absolutely positioned over its
+  Grid Item.
 {% endcomment %}
 
 {%- liquid
@@ -33,7 +33,7 @@
       {{- s.text | escape -}}
     </span>
   {%- else -%}
-    <span class="tb-pill-wrap tb-pill-wrap--{{ s.row }}" {{ block.shopify_attributes }}>
+    <span class="tb-pill-wrap" {{ block.shopify_attributes }}>
       <span class="tb-pill tb-pill--{{ s.style }}" style="{{ pill_style }}">
         {{- s.text | escape -}}
       </span>
@@ -99,17 +99,6 @@
       "step": 1,
       "unit": "px",
       "default": 5
-    },
-    {
-      "type": "select",
-      "id": "row",
-      "label": "Row behaviour",
-      "info": "Share row lets tags sit side by side; Own row keeps the tag only one.",
-      "options": [
-        { "value": "share", "label": "Share row" },
-        { "value": "own", "label": "Own row" }
-      ],
-      "default": "share"
     },
     {
       "type": "header",
