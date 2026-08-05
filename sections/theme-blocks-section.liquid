@@ -4,9 +4,84 @@
   Merchants add a Grid block, Grid Items, and any content block, nested and
   reorderable in the theme editor. Self-contained: this is the only section
   that consumes the blocks/ directory; no existing section is affected.
+
+  Background: color, image (separate desktop/mobile), or video (Shopify-hosted
+  or YouTube/Vimeo URL) with a load thumbnail, an optional color overlay, an
+  optional fixed / aspect-ratio section height, and content alignment.
 {% endcomment %}
 
 {{ 'section-theme-blocks.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign bg_type = section.settings.background_type
+  assign height_type = section.settings.height_type
+
+  # Horizontal alignment -> margin-inline on the (constrained) content
+  case section.settings.content_horizontal
+    when 'center'
+      assign halign = 'auto'
+    when 'right'
+      assign halign = 'auto 0'
+    else
+      assign halign = '0 auto'
+  endcase
+
+  # Vertical alignment -> justify-content on the section (needs extra height)
+  case section.settings.content_vertical
+    when 'center'
+      assign valign = 'center'
+    when 'bottom'
+      assign valign = 'flex-end'
+    else
+      assign valign = 'flex-start'
+  endcase
+
+  assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
+  assign has_bg_media = false
+  if bg_type == 'image' and section.settings.background_image != blank
+    assign has_bg_media = true
+  elsif bg_type == 'video'
+    assign has_bg_media = true
+  endif
+
+  # Aspect-ratio height mode. "adapt" derives the ratio from the chosen media
+  # (image or Shopify-hosted video); external URL videos have no known ratio, so
+  # they fall back to 16/9.
+  assign aspect_desktop = ''
+  assign aspect_mobile = ''
+  if height_type == 'aspect'
+    assign ar = section.settings.aspect_ratio
+    assign ar_mobile = section.settings.aspect_ratio_mobile
+    if ar == 'adapt' or ar_mobile == 'adapt'
+      assign media_ratio = '16 / 9'
+      if bg_type == 'image' and section.settings.background_image != blank
+        assign media_ratio = section.settings.background_image.aspect_ratio
+      elsif bg_type == 'video' and section.settings.video_source == 'shopify' and section.settings.background_video != blank
+        assign media_ratio = section.settings.background_video.aspect_ratio
+      endif
+    endif
+    if ar == 'adapt'
+      assign aspect_desktop = media_ratio
+    else
+      assign aspect_desktop = ar
+    endif
+    if ar_mobile == 'adapt'
+      assign aspect_mobile = media_ratio
+    else
+      assign aspect_mobile = ar_mobile
+    endif
+  endif
+
+  # Background focal point -> object-position on the media. "auto" uses the
+  # image's own focal point where set, otherwise centre.
+  assign bg_position = section.settings.background_position
+  if bg_position == 'auto'
+    assign bg_position = 'center center'
+    if bg_type == 'image' and section.settings.background_image != blank and section.settings.background_image.presentation.focal_point != blank
+      assign bg_position = section.settings.background_image.presentation.focal_point
+    endif
+  endif
+-%}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -25,12 +100,127 @@
 {%- endstyle -%}
 
 <div
-  class="tb-grid-section section-{{ section.id }}-padding{% unless section.settings.full_width %} page-width{% endunless %}"
+  class="tb-grid-section section-{{ section.id }}-padding{% if has_bg_media %} tb-grid-section--has-media{% endif %}{% unless section.settings.full_width %} page-width{% endunless %}"
   style="
     --tb-section-max-width: {{ section.settings.max_width }}px;
     --tb-section-bg: {{ section.settings.section_bg }};
+    --tb-content-halign: {{ halign }};
+    --tb-content-valign: {{ valign }};
+    --tb-bg-position: {{ bg_position }};
+    {%- if section.settings.show_overlay %}
+      --tb-overlay-color: {{ section.settings.overlay_color }};
+      --tb-overlay-opacity: {{ overlay_opacity }};
+    {%- endif %}
+    {%- if height_type == 'fixed' %}
+      --tb-section-min-height: {{ section.settings.min_height_desktop }}px;
+      --tb-section-min-height-mobile: {{ section.settings.min_height_mobile }}px;
+    {%- endif %}
+    {%- if height_type == 'aspect' %}
+      {%- if aspect_desktop != blank %}--tb-section-aspect: {{ aspect_desktop }};{% endif %}
+      {%- if aspect_mobile != blank %}--tb-section-aspect-mobile: {{ aspect_mobile }};{% endif %}
+    {%- endif %}
   "
 >
+  {%- if bg_type == 'image' and section.settings.background_image != blank -%}
+    {%- assign bg_img_mobile = section.settings.background_image_mobile -%}
+    <div class="tb-grid-section__bg{% if bg_img_mobile != blank %} tb-grid-section__bg--has-mobile{% endif %}">
+      {{
+        section.settings.background_image
+        | image_url: width: 3000
+        | image_tag:
+          loading: 'lazy',
+          sizes: '100vw',
+          widths: '375, 750, 1100, 1500, 2000, 2600, 3000',
+          class: 'tb-grid-section__bg-img tb-grid-section__bg-img--desktop',
+          alt: section.settings.background_image.alt
+      }}
+      {%- if bg_img_mobile != blank -%}
+        {{
+          bg_img_mobile
+          | image_url: width: 1500
+          | image_tag:
+            loading: 'lazy',
+            sizes: '100vw',
+            widths: '375, 550, 750, 1100, 1500',
+            class: 'tb-grid-section__bg-img tb-grid-section__bg-img--mobile',
+            alt: bg_img_mobile.alt
+        }}
+      {%- endif -%}
+    </div>
+
+  {%- elsif bg_type == 'video' -%}
+    {%- liquid
+      assign vsrc = section.settings.video_source
+      assign poster = section.settings.background_video_poster
+      # For Shopify video, fall back to the video's own preview image.
+      assign shopify_poster = poster
+      if shopify_poster == blank and section.settings.background_video != blank
+        assign shopify_poster = section.settings.background_video.preview_image
+      endif
+    -%}
+    <div class="tb-grid-section__bg">
+      {%- if vsrc == 'shopify' and section.settings.background_video != blank -%}
+        {%- assign nv = section.settings.background_video -%}
+        <video
+          class="tb-grid-section__bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          {% if shopify_poster != blank %}poster="{{ shopify_poster | image_url: width: 1500 }}"{% endif %}
+        >
+          {%- for source in nv.sources -%}
+            <source src="{{ source.url }}" type="{{ source.mime_type }}">
+          {%- endfor -%}
+        </video>
+
+      {%- elsif vsrc == 'url' and section.settings.background_video_url != blank -%}
+        {%- comment -%}
+          Iframes can't take a poster, so render the thumbnail as an image layer
+          behind the iframe — it shows while the embed loads, then the opaque
+          iframe covers it.
+        {%- endcomment -%}
+        {%- if poster != blank -%}
+          {{
+            poster
+            | image_url: width: 2000
+            | image_tag:
+              loading: 'lazy',
+              sizes: '100vw',
+              widths: '375, 750, 1100, 1500, 2000',
+              class: 'tb-grid-section__bg-img tb-grid-section__bg-img--behind',
+              alt: poster.alt
+          }}
+        {%- endif -%}
+        {%- assign ev = section.settings.background_video_url -%}
+        {%- if ev.type == 'youtube' -%}
+          <iframe
+            class="tb-grid-section__bg-iframe"
+            src="https://www.youtube.com/embed/{{ ev.id }}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&playlist={{ ev.id }}"
+            allow="autoplay; encrypted-media"
+            title="Background video"
+            tabindex="-1"
+            aria-hidden="true"
+          ></iframe>
+        {%- else -%}
+          <iframe
+            class="tb-grid-section__bg-iframe"
+            src="https://player.vimeo.com/video/{{ ev.id }}?autoplay=1&muted=1&loop=1&background=1"
+            allow="autoplay"
+            title="Background video"
+            tabindex="-1"
+            aria-hidden="true"
+          ></iframe>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_overlay -%}
+    <div class="tb-grid-section__overlay"></div>
+  {%- endif -%}
+
   <div class="tb-grid-section__inner{% if section.settings.enable_max_width %} tb-grid-section__inner--constrained{% endif %}">
     {% content_for 'blocks' %}
   </div>
@@ -75,12 +265,216 @@
     },
     {
       "type": "header",
-      "content": "Appearance"
+      "content": "Section height"
+    },
+    {
+      "type": "select",
+      "id": "height_type",
+      "label": "Height",
+      "options": [
+        { "value": "auto", "label": "Auto (fit content)" },
+        { "value": "aspect", "label": "Aspect ratio" },
+        { "value": "fixed", "label": "Fixed" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Desktop: Aspect ratio",
+      "options": [
+        { "value": "adapt", "label": "Adapt to media" },
+        { "value": "21 / 9", "label": "Cinematic (21:9)" },
+        { "value": "16 / 9", "label": "Widescreen (16:9)" },
+        { "value": "3 / 2", "label": "Classic (3:2)" },
+        { "value": "4 / 3", "label": "Standard (4:3)" },
+        { "value": "1 / 1", "label": "Square (1:1)" },
+        { "value": "3 / 4", "label": "Portrait (3:4)" },
+        { "value": "9 / 16", "label": "Tall (9:16)" }
+      ],
+      "default": "16 / 9",
+      "visible_if": "{{ section.settings.height_type == 'aspect' }}"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio_mobile",
+      "label": "Mobile: Aspect ratio",
+      "options": [
+        { "value": "adapt", "label": "Adapt to media" },
+        { "value": "16 / 9", "label": "Widescreen (16:9)" },
+        { "value": "3 / 2", "label": "Classic (3:2)" },
+        { "value": "4 / 3", "label": "Standard (4:3)" },
+        { "value": "1 / 1", "label": "Square (1:1)" },
+        { "value": "3 / 4", "label": "Portrait (3:4)" },
+        { "value": "9 / 16", "label": "Tall (9:16)" }
+      ],
+      "default": "1 / 1",
+      "visible_if": "{{ section.settings.height_type == 'aspect' }}"
+    },
+    {
+      "type": "range",
+      "id": "min_height_desktop",
+      "label": "Desktop: Minimum height",
+      "min": 100,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "default": 500,
+      "visible_if": "{{ section.settings.height_type == 'fixed' }}"
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "label": "Mobile: Minimum height",
+      "min": 100,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "default": 400,
+      "visible_if": "{{ section.settings.height_type == 'fixed' }}"
+    },
+    {
+      "type": "header",
+      "content": "Content alignment",
+      "info": "Positions the content inside the section. Horizontal alignment applies when a content width limit is set; vertical alignment applies when the section has a fixed height."
+    },
+    {
+      "type": "select",
+      "id": "content_horizontal",
+      "label": "Horizontal",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "content_vertical",
+      "label": "Vertical",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "Background type",
+      "options": [
+        { "value": "color", "label": "Color" },
+        { "value": "image", "label": "Image" },
+        { "value": "video", "label": "Video" }
+      ],
+      "default": "color"
     },
     {
       "type": "color",
       "id": "section_bg",
-      "label": "Background Color"
+      "label": "Background Color",
+      "visible_if": "{{ section.settings.background_type == 'color' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Desktop: Background image",
+      "visible_if": "{{ section.settings.background_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Mobile: Background image",
+      "info": "Optional. Falls back to the desktop image when empty.",
+      "visible_if": "{{ section.settings.background_type == 'image' }}"
+    },
+    {
+      "type": "select",
+      "id": "video_source",
+      "label": "Video source",
+      "options": [
+        { "value": "shopify", "label": "Shopify-hosted video" },
+        { "value": "url", "label": "YouTube / Vimeo URL" }
+      ],
+      "default": "shopify",
+      "visible_if": "{{ section.settings.background_type == 'video' }}"
+    },
+    {
+      "type": "video",
+      "id": "background_video",
+      "label": "Shopify-hosted video",
+      "info": "Plays muted, looped, and autoplayed as a background.",
+      "visible_if": "{{ section.settings.background_type == 'video' and section.settings.video_source == 'shopify' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "background_video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "YouTube / Vimeo URL",
+      "info": "Plays muted and looped. Cover fit is optimised for full-width sections.",
+      "visible_if": "{{ section.settings.background_type == 'video' and section.settings.video_source == 'url' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_video_poster",
+      "label": "Video thumbnail",
+      "info": "Shown while the video loads (and as a poster). For Shopify-hosted video it falls back to the video's own preview frame if left empty.",
+      "visible_if": "{{ section.settings.background_type == 'video' }}"
+    },
+    {
+      "type": "select",
+      "id": "background_position",
+      "label": "Background focal point",
+      "info": "Which part of the image/video stays visible when it's cropped to fill. Not applied to YouTube/Vimeo backgrounds.",
+      "options": [
+        { "value": "auto", "label": "Auto (image focal point)" },
+        { "value": "left top", "label": "Top left" },
+        { "value": "center top", "label": "Top" },
+        { "value": "right top", "label": "Top right" },
+        { "value": "left center", "label": "Left" },
+        { "value": "center center", "label": "Center" },
+        { "value": "right center", "label": "Right" },
+        { "value": "left bottom", "label": "Bottom left" },
+        { "value": "center bottom", "label": "Bottom" },
+        { "value": "right bottom", "label": "Bottom right" }
+      ],
+      "default": "center center",
+      "visible_if": "{{ section.settings.background_type == 'image' or section.settings.background_type == 'video' }}"
+    },
+    {
+      "type": "header",
+      "content": "Overlay"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "Show overlay",
+      "info": "Tints the background so foreground content stays readable.",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000",
+      "visible_if": "{{ section.settings.show_overlay }}"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 20,
+      "visible_if": "{{ section.settings.show_overlay }}"
     },
     {
       "type": "header",
@@ -139,6 +533,7 @@
         {
           "type": "grid",
           "blocks": [
+            { "type": "grid-item", "blocks": [{ "type": "text" }] },
             { "type": "grid-item", "blocks": [{ "type": "text" }] },
             { "type": "grid-item", "blocks": [{ "type": "text" }] },
             { "type": "grid-item", "blocks": [{ "type": "text" }] }

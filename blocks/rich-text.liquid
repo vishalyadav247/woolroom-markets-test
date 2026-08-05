@@ -3,8 +3,8 @@
 {% endcomment %}
 
 <div
-  class="tb-rich-text rte"
-  style="--tb-text-color: {{ block.settings.color }}; --tb-text-align: {{ block.settings.alignment }};"
+  class="tb-rich-text rte{% if block.settings.enable_font_size %} tb-rich-text--custom-size{% endif %}"
+  style="--tb-text-color: {{ block.settings.color }}; --tb-text-align: {{ block.settings.alignment }};{% if block.settings.enable_font_size %} --tb-font-size: {{ block.settings.font_size }}px; --tb-font-size-mobile: {{ block.settings.font_size_mobile }}px;{% endif %}"
   {{ block.shopify_attributes }}
 >
   {{ block.settings.content }}
@@ -37,6 +37,39 @@
       "id": "color",
       "label": "Text color",
       "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Font size",
+      "info": "Leave off to use the theme's default sizes. When on, sets the base (paragraph/list) text size; headings keep their relative hierarchy."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_font_size",
+      "label": "Use custom font size",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Desktop: Font size",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 18,
+      "visible_if": "{{ block.settings.enable_font_size }}"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Mobile: Font size",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.enable_font_size }}"
     }
   ],
   "presets": [

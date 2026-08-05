@@ -16,6 +16,56 @@ Entry template:
 
 ---
 
+## 2026-07-14 — Theme Blocks Section: background system + sizing   [status: done]
+- Done (follow-ups 2):
+  - **Overlay bug fix**: the empty overlay `<div>` was being hidden by base.css `div:empty
+    { display:none }` (specificity 0,1,1 > the plain class 0,1,0) — the *same* reset that bit the
+    divider spacer. Fixed with the compound `.tb-grid-section__overlay:empty` selector (0,2,0) +
+    explicit `display:block`.
+  - **Separate mobile/desktop background image**: added `background_image_mobile` (optional). Both
+    render as absolute cover layers; `--desktop` / `--mobile` classes + a `__bg--has-mobile`
+    container flag swap them at 749px. Empty mobile image → desktop shows everywhere (no regression).
+- Done (follow-ups):
+  - **Aspect-ratio height mode**: `height_type` now Auto / Aspect ratio / Fixed. Aspect adds
+    desktop + mobile ratio selects (incl. "Adapt to media" → reads the image's / Shopify video's
+    own `aspect_ratio`; external URL falls back to 16/9). CSS var `--tb-section-aspect(-mobile)`.
+  - **Background focal point**: `background_position` select (auto + 9 keywords) → `object-position`
+    on the bg image/video (`--tb-bg-position`). "Auto" uses `image.presentation.focal_point`.
+    Not applied to YouTube/Vimeo (iframe can't crop by object-position).
+  - **Video thumbnail**: `background_video_poster` image_picker. Shopify video uses it as `poster`
+    (falls back to the video's preview frame); URL embeds render it as an `<img>` layer *behind*
+    the iframe so it shows while the embed loads, then the opaque iframe covers it.
+  - Confirmed background video has no controls/play icon and is autoplay+muted+loop on all 3 paths.
+- Done:
+  - Extended the section (`sections/theme-blocks-section.liquid`) with a full background system,
+    all additive (existing setting IDs kept, so saved settings_data survives):
+    - **Background type** select — Color / Image / Video. Video source sub-select: Shopify-hosted
+      (`video` picker) or YouTube/Vimeo (`video_url`). Shopify video renders a muted/loop/autoplay
+      `<video>`; URL renders an autoplay/muted/loop background `<iframe>` (YT `playlist=id` loop,
+      Vimeo `background=1`).
+    - **Overlay** — `show_overlay` + color + opacity (0–100% → decimal). Absolute layer at z-index 1
+      between media (0) and content (2).
+    - **Section height** — Auto / Fixed with separate desktop/mobile min-heights (CSS vars, default
+      `auto`).
+    - **Content alignment** — horizontal (→ `margin-inline` on the constrained inner) + vertical
+      (→ `justify-content` on the now-flex section).
+  - CSS (`assets/section-theme-blocks.css`): section is `position:relative; overflow:hidden;`
+    flex column; added `__bg` / `__bg-img` / `__bg-video` (object-fit cover), `__bg-iframe`
+    (viewport cover-hack), `__overlay`, and `__inner` z-index:2.
+- Decisions:
+  - Background lives on `.tb-grid-section` (page-width when not full-width), matching the prior
+    bg-color behaviour — so with "Full width" off the background spans the content column, not the
+    viewport. Turn on Full width for edge-to-edge hero backgrounds.
+  - Horizontal alignment is meaningful only with "Limit content width" on; vertical only with a
+    fixed height. Noted in the "Content alignment" header info.
+  - iframe background uses the viewport-based cover hack (100vw/56.25vw + min 177.78vh) — tuned for
+    full-width sections; may over-crop in a narrow constrained column.
+- Verify:  `shopify theme check` → 0 offenses on both edited files.
+- Next:    Visual QA in `shopify theme dev` (375/768/1280) once store handle/theme ID are available —
+           esp. autoplay behaviour + iframe cover fit at each background type.
+- Open Qs: Should overlay/alignment also apply edge-to-edge when the section isn't full width? (would
+           need a full-bleed background wrapper — deferred, current behaviour matches legacy bg-color.)
+
 ## 2026-06-18 — Theme Blocks Section: row behaviour + scroll/countdown tweaks   [status: done]
 - Done:
   - **Tag/Pill + Icon row behaviour**: replaced the fit/full *width* option with a *row*

@@ -11,12 +11,102 @@ html {
 
 /* --- Section wrapper ----------------------------------------------------- */
 .tb-grid-section {
+  position: relative;
+  overflow: hidden;
   background-color: var(--tb-section-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: var(--tb-content-valign, flex-start);
+  min-height: var(--tb-section-min-height-mobile, auto);
+  aspect-ratio: var(--tb-section-aspect-mobile, auto);
+}
+
+@media screen and (min-width: 750px) {
+  .tb-grid-section {
+    min-height: var(--tb-section-min-height, auto);
+    aspect-ratio: var(--tb-section-aspect, auto);
+  }
+}
+
+/* Background media layer (image / video) sits behind everything. */
+.tb-grid-section__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.tb-grid-section__bg-img,
+.tb-grid-section__bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--tb-bg-position, center);
+}
+
+/* Thumbnail shown behind an embedded video iframe while it loads. */
+.tb-grid-section__bg-img--behind {
+  z-index: 0;
+}
+
+/* Separate desktop / mobile background images. The mobile image is only
+   rendered when set (so its container also carries --has-mobile); it takes
+   over below 750px and hides the desktop one. */
+.tb-grid-section__bg-img--mobile {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .tb-grid-section__bg--has-mobile .tb-grid-section__bg-img--desktop {
+    display: none;
+  }
+
+  .tb-grid-section__bg-img--mobile {
+    display: block;
+  }
+}
+
+/* Cover-fit hack for embedded YouTube/Vimeo iframes (best on full-width
+   sections): scale the 16:9 iframe up until it fills the box, centred. */
+.tb-grid-section__bg-iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-width: 177.78vh;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+}
+
+/* Optional colour overlay above the media, below the content.
+   Compound `:empty` selector (0,2,0) beats the theme reset
+   `div:empty { display:none }` in base.css, which would otherwise hide this
+   empty div. */
+.tb-grid-section__overlay,
+.tb-grid-section__overlay:empty {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--tb-overlay-color, #000000);
+  opacity: var(--tb-overlay-opacity, 0.4);
+  pointer-events: none;
+}
+
+.tb-grid-section__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
 }
 
 .tb-grid-section__inner--constrained {
   max-width: var(--tb-section-max-width, 1200px);
-  margin-inline: auto;
+  margin-inline: var(--tb-content-halign, auto);
 }
 
 /* --- Section header ---------------------------------------------------------------- */
@@ -147,12 +237,49 @@ html {
   color: var(--tb-text-color, inherit);
   text-align: var(--tb-text-align, left);
   width: 100%;
+  /* Custom font size: mobile-first, desktop overrides below. */
+  font-size: var(--tb-font-size-mobile, var(--tb-font-size));
+}
+
+@media screen and (min-width: 750px) {
+  .tb-text {
+    font-size: var(--tb-font-size);
+  }
 }
 
 /* --- Rich Text ----------------------------------------------------------- */
 .tb-rich-text {
   text-align: var(--tb-text-align, left);
   width: 100%;
+}
+
+/* Optional custom font size — applies to every text tag (paragraphs, lists,
+   AND headings). Compound selector keeps specificity above the theme's
+   `.rte p {…}` / `.rte h2 {…}` rules. Mobile-first, desktop overrides. */
+.tb-rich-text.rte.tb-rich-text--custom-size,
+.tb-rich-text.rte.tb-rich-text--custom-size p,
+.tb-rich-text.rte.tb-rich-text--custom-size li,
+.tb-rich-text.rte.tb-rich-text--custom-size h1,
+.tb-rich-text.rte.tb-rich-text--custom-size h2,
+.tb-rich-text.rte.tb-rich-text--custom-size h3,
+.tb-rich-text.rte.tb-rich-text--custom-size h4,
+.tb-rich-text.rte.tb-rich-text--custom-size h5,
+.tb-rich-text.rte.tb-rich-text--custom-size h6 {
+  font-size: var(--tb-font-size-mobile, var(--tb-font-size));
+}
+
+@media screen and (min-width: 750px) {
+  .tb-rich-text.rte.tb-rich-text--custom-size,
+  .tb-rich-text.rte.tb-rich-text--custom-size p,
+  .tb-rich-text.rte.tb-rich-text--custom-size li,
+  .tb-rich-text.rte.tb-rich-text--custom-size h1,
+  .tb-rich-text.rte.tb-rich-text--custom-size h2,
+  .tb-rich-text.rte.tb-rich-text--custom-size h3,
+  .tb-rich-text.rte.tb-rich-text--custom-size h4,
+  .tb-rich-text.rte.tb-rich-text--custom-size h5,
+  .tb-rich-text.rte.tb-rich-text--custom-size h6 {
+    font-size: var(--tb-font-size);
+  }
 }
 
 /* Force every tag inside the rich text to use the chosen colour, overriding the
