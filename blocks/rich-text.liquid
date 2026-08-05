@@ -2,9 +2,19 @@
   blocks/rich-text.liquid — Full rich text (paragraphs, bold, italic, lists, links).
 {% endcomment %}
 
+{%- liquid
+  # Resolve the active weight from the per-font dropdown.
+  assign fw = 'default'
+  if block.settings.font_family == 'Grown'
+    assign fw = block.settings.font_weight_grown
+  elsif block.settings.font_family == 'Montserrat'
+    assign fw = block.settings.font_weight_montserrat
+  endif
+-%}
+
 <div
-  class="tb-rich-text rte{% if block.settings.enable_font_size %} tb-rich-text--custom-size{% endif %}{% if block.settings.font_family != 'default' %} tb-rich-text--custom-family{% endif %}{% if block.settings.font_weight != 'default' %} tb-rich-text--custom-weight{% endif %}"
-  style="--tb-text-color: {{ block.settings.color }}; --tb-text-align: {{ block.settings.alignment }};{% if block.settings.enable_font_size %} --tb-font-size: {{ block.settings.font_size }}px; --tb-font-size-mobile: {{ block.settings.font_size_mobile }}px;{% endif %}{% if block.settings.font_family != 'default' %} --tb-rt-family: '{{ block.settings.font_family }}', sans-serif;{% endif %}{% if block.settings.font_weight != 'default' %} --tb-rt-weight: {{ block.settings.font_weight }};{% endif %}"
+  class="tb-rich-text rte{% if block.settings.enable_font_size %} tb-rich-text--custom-size{% endif %}{% if block.settings.font_family != 'default' %} tb-rich-text--custom-family{% endif %}{% if fw != 'default' %} tb-rich-text--custom-weight{% endif %}"
+  style="--tb-text-color: {{ block.settings.color }}; --tb-text-align: {{ block.settings.alignment }};{% if block.settings.enable_font_size %} --tb-font-size: {{ block.settings.font_size }}px; --tb-font-size-mobile: {{ block.settings.font_size_mobile }}px;{% endif %}{% if block.settings.font_family != 'default' %} --tb-rt-family: '{{ block.settings.font_family }}', sans-serif;{% endif %}{% if fw != 'default' %} --tb-rt-weight: {{ fw }};{% endif %}"
   {{ block.shopify_attributes }}
 >
   {{ block.settings.content }}
@@ -55,7 +65,18 @@
     },
     {
       "type": "select",
-      "id": "font_weight",
+      "id": "font_weight_grown",
+      "label": "Font weight",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "400", "label": "Regular (400)" }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Grown' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_montserrat",
       "label": "Font weight",
       "options": [
         { "value": "default", "label": "Theme default" },
@@ -65,7 +86,8 @@
         { "value": "600", "label": "Semibold (600)" },
         { "value": "700", "label": "Bold (700)" }
       ],
-      "default": "default"
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Montserrat' }}"
     },
     {
       "type": "header",

@@ -11,6 +11,23 @@
   # The merchant types a plain name (e.g. offers); build the #anchor in code.
   assign target_id = s.target | handleize
   assign target_selector = '#' | append: target_id
+
+  # Resolve the active weight from the per-font dropdown, then build the shared
+  # inline font declarations applied to both the link and button appearances.
+  assign fw = 'default'
+  if s.font_family == 'Grown'
+    assign fw = s.font_weight_grown
+  elsif s.font_family == 'Montserrat'
+    assign fw = s.font_weight_montserrat
+  endif
+  capture font_css
+    if s.font_family != 'default'
+      echo "font-family: '" | append: s.font_family | append: "', sans-serif;"
+    endif
+    unless fw == 'default'
+      echo 'font-weight: ' | append: fw | append: ';'
+    endunless
+  endcapture
 -%}
 
 {%- if label != blank -%}
@@ -23,7 +40,7 @@
       <a
         href="{{ target_selector }}"
         class="tb-scroll-to__link"
-        style="--tb-link-size: {{ s.link_font_size }}px; --tb-link-color: {{ s.link_color }}; --tb-link-decoration: {{ s.link_decoration }};"
+        style="--tb-link-size: {{ s.link_font_size }}px; --tb-link-color: {{ s.link_color }}; --tb-link-decoration: {{ s.link_decoration }};{{ font_css }}"
         data-scroll-to-target="{{ target_selector }}"
         data-scroll-offset="{{ scroll_offset }}"
       >
@@ -33,6 +50,7 @@
       <a
         href="{{ target_selector }}"
         class="button {{ style_class }}{% if s.button_size == 'large' %} button--large{% endif %}"
+        style="{{ font_css }}"
         data-scroll-to-target="{{ target_selector }}"
         data-scroll-offset="{{ scroll_offset }}"
       >
@@ -188,6 +206,47 @@
       ],
       "default": "underline",
       "visible_if": "{{ block.settings.appearance == 'link' }}"
+    },
+    {
+      "type": "header",
+      "content": "Font"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "Grown", "label": "Grown" },
+        { "value": "Montserrat", "label": "Montserrat" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_grown",
+      "label": "Font weight",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "400", "label": "Regular (400)" }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Grown' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_montserrat",
+      "label": "Font weight",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "300", "label": "Light (300)" },
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semibold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Montserrat' }}"
     },
     {
       "type": "header",

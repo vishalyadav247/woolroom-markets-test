@@ -3,6 +3,16 @@
   Reuses the theme's existing .button classes (assets/base.css).
 {% endcomment %}
 
+{%- liquid
+  # Resolve the active weight from the per-font dropdown.
+  assign fw = 'default'
+  if block.settings.font_family == 'Grown'
+    assign fw = block.settings.font_weight_grown
+  elsif block.settings.font_family == 'Montserrat'
+    assign fw = block.settings.font_weight_montserrat
+  endif
+-%}
+
 {%- if block.settings.label != blank -%}
   <div
     class="tb-button"
@@ -12,6 +22,7 @@
     <a
       {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% else %}role="link" aria-disabled="true"{% endif %}
       class="button {{ block.settings.style }}{% if block.settings.size == 'large' %} button--large{% endif %}{% if block.settings.full_width %} button--full-width{% endif %}"
+      style="{% if block.settings.font_family != 'default' %}font-family: '{{ block.settings.font_family }}', sans-serif;{% endif %}{% if fw != 'default' %}font-weight: {{ fw }};{% endif %}"
     >
       {{- block.settings.label | escape -}}
     </a>
@@ -84,6 +95,47 @@
         { "value": "flex-end", "label": "Right" }
       ],
       "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Font"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "Grown", "label": "Grown" },
+        { "value": "Montserrat", "label": "Montserrat" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_grown",
+      "label": "Font weight",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "400", "label": "Regular (400)" }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Grown' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_montserrat",
+      "label": "Font weight",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "300", "label": "Light (300)" },
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semibold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Montserrat' }}"
     }
   ],
   "presets": [

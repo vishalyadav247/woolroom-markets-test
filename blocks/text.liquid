@@ -8,11 +8,19 @@
   if tag == blank
     assign tag = 'p'
   endif
+
+  # Resolve the active weight from the per-font dropdown.
+  assign fw = 'default'
+  if block.settings.font_family == 'Grown'
+    assign fw = block.settings.font_weight_grown
+  elsif block.settings.font_family == 'Montserrat'
+    assign fw = block.settings.font_weight_montserrat
+  endif
 -%}
 
 <{{ tag }}
   class="tb-text"
-  style="--tb-text-color: {{ block.settings.color }}; --tb-text-align: {{ block.settings.alignment }}; --tb-font-size: {{ block.settings.font_size }}px; --tb-font-size-mobile: {{ block.settings.font_size_mobile }}px;{% if block.settings.font_family != 'default' %} font-family: '{{ block.settings.font_family }}', sans-serif;{% endif %}{% if block.settings.font_weight != 'default' %} font-weight: {{ block.settings.font_weight }};{% endif %}"
+  style="--tb-text-color: {{ block.settings.color }}; --tb-text-align: {{ block.settings.alignment }}; --tb-font-size: {{ block.settings.font_size }}px; --tb-font-size-mobile: {{ block.settings.font_size_mobile }}px;{% if block.settings.font_family != 'default' %} font-family: '{{ block.settings.font_family }}', sans-serif;{% endif %}{% if fw != 'default' %} font-weight: {{ fw }};{% endif %}"
   {{ block.shopify_attributes }}
 >
   {{- block.settings.text -}}
@@ -98,7 +106,18 @@
     },
     {
       "type": "select",
-      "id": "font_weight",
+      "id": "font_weight_grown",
+      "label": "Font weight",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "400", "label": "Regular (400)" }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Grown' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_montserrat",
       "label": "Font weight",
       "options": [
         { "value": "default", "label": "Theme default" },
@@ -108,7 +127,8 @@
         { "value": "600", "label": "Semibold (600)" },
         { "value": "700", "label": "Bold (700)" }
       ],
-      "default": "default"
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Montserrat' }}"
     }
   ],
   "presets": [

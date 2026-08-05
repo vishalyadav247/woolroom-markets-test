@@ -27,6 +27,14 @@
   elsif align == 'right'
     assign justify = 'flex-end'
   endif
+
+  # Resolve the active weight from the per-font dropdown.
+  assign fw = 'default'
+  if block.settings.font_family == 'Grown'
+    assign fw = block.settings.font_weight_grown
+  elsif block.settings.font_family == 'Montserrat'
+    assign fw = block.settings.font_weight_montserrat
+  endif
 -%}
 
 <ua-countdown
@@ -45,7 +53,7 @@
     --tb-cd-justify: {{ justify }};
     --tb-cd-text-align: {{ align }};
     {%- if block.settings.font_family != 'default' %} --tb-cd-family: '{{ block.settings.font_family }}', sans-serif;{% endif %}
-    {%- if block.settings.font_weight != 'default' %} --tb-cd-weight: {{ block.settings.font_weight }};{% endif %}
+    {%- if fw != 'default' %} --tb-cd-weight: {{ fw }};{% endif %}
   "
   {{ block.shopify_attributes }}
 >
@@ -271,7 +279,18 @@
     },
     {
       "type": "select",
-      "id": "font_weight",
+      "id": "font_weight_grown",
+      "label": "Font weight",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "400", "label": "Regular (400)" }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Grown' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_montserrat",
       "label": "Font weight",
       "options": [
         { "value": "default", "label": "Theme default" },
@@ -281,7 +300,8 @@
         { "value": "600", "label": "Semibold (600)" },
         { "value": "700", "label": "Bold (700)" }
       ],
-      "default": "default"
+      "default": "default",
+      "visible_if": "{{ block.settings.font_family == 'Montserrat' }}"
     }
   ],
   "presets": [
