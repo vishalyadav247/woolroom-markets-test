@@ -24,17 +24,18 @@
 -%}
 
 {%- if s.text != blank -%}
+  {%- capture pill_font -%}{% if s.font_family != 'default' %}font-family: '{{ s.font_family }}', sans-serif;{% endif %}{% if s.font_weight != 'default' %}font-weight: {{ s.font_weight }};{% endif %}{%- endcapture -%}
   {%- if s.position == 'absolute' -%}
     <span
       class="tb-pill tb-pill--{{ s.style }} tb-pill--absolute tb-pill--{{ s.absolute_position }}"
-      style="{{ pill_style }}"
+      style="{{ pill_style }}{{ pill_font }}"
       {{ block.shopify_attributes }}
     >
       {{- s.text | escape -}}
     </span>
   {%- else -%}
     <span class="tb-pill-wrap" {{ block.shopify_attributes }}>
-      <span class="tb-pill tb-pill--{{ s.style }}" style="{{ pill_style }}">
+      <span class="tb-pill tb-pill--{{ s.style }}" style="{{ pill_style }}{{ pill_font }}">
         {{- s.text | escape -}}
       </span>
     </span>
@@ -99,6 +100,31 @@
       "step": 1,
       "unit": "px",
       "default": 5
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "Grown", "label": "Grown" },
+        { "value": "Montserrat", "label": "Montserrat" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font weight",
+      "options": [
+        { "value": "default", "label": "Theme default" },
+        { "value": "300", "label": "Light (300)" },
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semibold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ],
+      "default": "default"
     },
     {
       "type": "header",

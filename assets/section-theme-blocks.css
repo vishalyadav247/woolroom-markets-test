@@ -321,6 +321,38 @@ html {
   }
 }
 
+/* Optional custom font family — applies to every text tag incl. headings
+   (which otherwise take the theme's h1..h6 font). Class present only when a
+   font is chosen, so the var is always defined (no inherit fallback needed). */
+.tb-rich-text.rte.tb-rich-text--custom-family,
+.tb-rich-text.rte.tb-rich-text--custom-family p,
+.tb-rich-text.rte.tb-rich-text--custom-family li,
+.tb-rich-text.rte.tb-rich-text--custom-family a,
+.tb-rich-text.rte.tb-rich-text--custom-family blockquote,
+.tb-rich-text.rte.tb-rich-text--custom-family h1,
+.tb-rich-text.rte.tb-rich-text--custom-family h2,
+.tb-rich-text.rte.tb-rich-text--custom-family h3,
+.tb-rich-text.rte.tb-rich-text--custom-family h4,
+.tb-rich-text.rte.tb-rich-text--custom-family h5,
+.tb-rich-text.rte.tb-rich-text--custom-family h6 {
+  font-family: var(--tb-rt-family);
+}
+
+/* Optional custom font weight — same reach and gating as family above. */
+.tb-rich-text.rte.tb-rich-text--custom-weight,
+.tb-rich-text.rte.tb-rich-text--custom-weight p,
+.tb-rich-text.rte.tb-rich-text--custom-weight li,
+.tb-rich-text.rte.tb-rich-text--custom-weight a,
+.tb-rich-text.rte.tb-rich-text--custom-weight blockquote,
+.tb-rich-text.rte.tb-rich-text--custom-weight h1,
+.tb-rich-text.rte.tb-rich-text--custom-weight h2,
+.tb-rich-text.rte.tb-rich-text--custom-weight h3,
+.tb-rich-text.rte.tb-rich-text--custom-weight h4,
+.tb-rich-text.rte.tb-rich-text--custom-weight h5,
+.tb-rich-text.rte.tb-rich-text--custom-weight h6 {
+  font-weight: var(--tb-rt-weight);
+}
+
 /* Force every tag inside the rich text to use the chosen colour, overriding the
    theme's `.rte h2 {…}` etc. (compound `.rte` keeps specificity above theme). */
 .tb-rich-text.rte,

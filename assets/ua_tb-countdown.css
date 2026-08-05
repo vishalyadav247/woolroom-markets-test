@@ -2,6 +2,9 @@
 .tb-countdown {
   display: block;
   color: var(--tb-countdown-color, #121212);
+  /* Optional chosen font — falls back to inherit (theme font) when unset. */
+  font-family: var(--tb-cd-family, inherit);
+  font-weight: var(--tb-cd-weight, inherit);
 }
 
 .tb-countdown__active {
@@ -24,7 +27,8 @@
 
 .tb-countdown__num {
   font-size: var(--tb-cd-num-size, 28px);
-  font-weight: 600;
+  /* No weight chosen -> inherit the theme default (via .tb-countdown). */
+  font-weight: var(--tb-cd-weight, inherit);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -43,7 +47,8 @@
 .tb-countdown__message {
   display: block;
   font-size: var(--tb-cd-msg-size, 16px);
-  font-weight: 600;
+  /* No weight chosen -> inherit the theme default (via .tb-countdown). */
+  font-weight: var(--tb-cd-weight, inherit);
   margin-top: var(--tb-cd-msg-mt, 0);
   margin-bottom: var(--tb-cd-msg-mb, 0);
 }
