@@ -1,25 +1,84 @@
+{% comment %}
+  Renders the swatch strip on product cards from native option value swatches
+  (metaobject-linked options). Shows at most settings.product_card_max_swatches
+  chips across all swatch-bearing options (e.g. bed Fabric + Wood Finish), with
+  a "+N" count for the remainder.
+
+  Bed-builder products (template suffix 'bed-builder') render a non-interactive
+  strip: informational chips only, the card's own link goes to the PDP. Other
+  products keep the interactive variant-preview behaviour (ua_product-card.js).
+
+  Accepts:
+  - product: {Object} product object
+
+  Usage:
+  {% render 'product-card-swatches', product: product %}
+{% endcomment %}
 {% liquid
+  assign is_bed_builder = false
+  if product.template_suffix == 'bed-builder'
+    assign is_bed_builder = true
+  endif
+
   assign show_swatches = false
+  assign total_swatch_values = 0
   for option in product.options_with_values
     assign swatch_count = option.values | map: 'swatch' | compact | size
+    assign include_option = false
     if swatch_count > 0
+      assign include_option = true
+    elsif is_bed_builder
+      # bed options link to custom metaobjects, which never get native
+      # swatches - chips come from ua_custom-swatch instead
+      assign option_name_down = option.name | downcase
+      if option_name_down contains 'fabric' or option_name_down contains 'colour' or option_name_down contains 'color' or option_name_down contains 'finish' or option_name_down contains 'wood'
+        assign include_option = true
+      endif
+    endif
+    if include_option
       assign show_swatches = true
+      assign total_swatch_values = total_swatch_values | plus: option.values.size
     endif
   endfor
+
+  assign max_swatches = settings.product_card_max_swatches | default: 4
+  assign interactive = true
+  if is_bed_builder
+    assign interactive = false
+  endif
+  assign shown_swatches = 0
 %}
 {% if show_swatches %}
   <div class="product-card__swatches">
     {% for option in product.options_with_values %}
       {% liquid
         assign swatch_count = option.values | map: 'swatch' | compact | size
+        assign include_option = false
+        if swatch_count > 0
+          assign include_option = true
+        elsif is_bed_builder
+          assign option_name_down = option.name | downcase
+          if option_name_down contains 'fabric' or option_name_down contains 'colour' or option_name_down contains 'color' or option_name_down contains 'finish' or option_name_down contains 'wood'
+            assign include_option = true
+          endif
+        endif
 
-        unless swatch_count > 0
+        unless include_option
           continue
         endunless
         assign selected_value = option.selected_value
+
+        if shown_swatches >= max_swatches
+          break
+        endif
       %}
       {% for value in option.values %}
         {% liquid
+          if shown_swatches >= max_swatches
+            break
+          endif
+          assign shown_swatches = shown_swatches | plus: 1
+
           assign is_selected = false
           if value == selected_value
             assign is_selected = true
@@ -28,7 +87,19 @@
           assign product_url = value.product_url | default: product.url
           assign product_url = product_url | split: '?' | first
         %}
-        {% if is_selected %}
+        {% if interactive == false %}
+          <span
+            class="product-card__swatch-static"
+            title="{{ value.name }}"
+            aria-label="{{ value.name }}"
+          >
+            {%- if value.swatch -%}
+              {% render 'swatch', swatch: value.swatch %}
+            {%- else -%}
+              {% render 'ua_custom-swatch', value_name: value.name %}
+            {%- endif -%}
+          </span>
+        {% elsif is_selected %}
           <a
             href="{{ product_url }}?variant={{ value.variant.id }}"
             class="animated--underline product-card__swatch selected"
@@ -52,5 +123,11 @@
         {% endif %}
       {% endfor %}
     {% endfor %}
+    {% assign remaining_swatches = total_swatch_values | minus: shown_swatches %}
+    {% if remaining_swatches > 0 %}
+      <span class="product-card__swatch-more">
+        {{- 'products.product.swatches_more_count' | t: count: remaining_swatches -}}
+      </span>
+    {% endif %}
   </div>
 {% endif %}

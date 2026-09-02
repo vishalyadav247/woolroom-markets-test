@@ -47,10 +47,10 @@
                 {{- product.title | replace: '--', ' ' -}}
               </a>
             </li>
-          {%- when 'collection' and collection.handle -%}
-            {%- if current_tags -%}
+          {%- when 'collection' -%}
+            {%- if collection.handle and current_tags -%}
               {% render 'icon-chevron-right' %}
-              <li class="breadcrumbs__item">{{ collection.title | link_to: collection.url }}1111</li>
+              <li class="breadcrumbs__item">{{ collection.title | link_to: collection.url }}</li>
               {% render 'icon-chevron-right' %}
               <li class="breadcrumbs__item">
                 {%- capture tag_url -%}{{ collection.url }}/{{ current_tags | join: "+" }}{%- endcapture -%}
@@ -58,7 +58,7 @@
                   {{- current_tags | join: ' + ' -}}
                 </a>
               </li>
-            {%- else -%}
+            {%- elsif collection.handle -%}
               {% render 'icon-chevron-right' %}
               <li class="breadcrumbs__item">
                 <a class="breadcrumbs__link" href="{{ collection.url }}" aria-current="page">{{ collection.title }}</a>

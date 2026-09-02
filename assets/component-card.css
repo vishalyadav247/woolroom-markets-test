@@ -189,3 +189,14 @@ product-card .jdgm-prev-badge__text {
 .pdp_upsells product-card .product-card__content{
   padding: var(--space-5);
 }
+/* static (non-interactive) swatch strip + "+N" overflow badge */
+product-card .product-card__swatch-static {
+  padding-bottom: var(--space-2);
+}
+product-card .product-card__swatch-more {
+  font-size: var(--text-size-xs);
+  color: rgba(var(--color-base-brand-quinary), 0.9);
+  align-self: center;
+  padding-bottom: var(--space-2);
+  white-space: nowrap;
+}

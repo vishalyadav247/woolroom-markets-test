@@ -16,13 +16,16 @@ html {
   background-color: var(--tb-section-bg);
   display: flex;
   flex-direction: column;
-  justify-content: var(--tb-content-valign, flex-start);
+  /* Mobile-first: use the mobile alignment override, falling back to the
+     desktop value when no override is set. */
+  justify-content: var(--tb-content-valign-mobile, var(--tb-content-valign, flex-start));
   min-height: var(--tb-section-min-height-mobile, auto);
   aspect-ratio: var(--tb-section-aspect-mobile, auto);
 }
 
 @media screen and (min-width: 750px) {
   .tb-grid-section {
+    justify-content: var(--tb-content-valign, flex-start);
     min-height: var(--tb-section-min-height, auto);
     aspect-ratio: var(--tb-section-aspect, auto);
   }

@@ -60,7 +60,10 @@
       {%- endcomment -%}
 
       {%- assign _canonical = canonical_url -%}
-      {%- assign _is_tag_page = request.path contains '/tagged/' and request.path != '/blogs/learning' -%}
+      {%- assign _is_tag_page = false -%}
+      {%- if request.path contains '/tagged/' and request.path != '/blogs/learning' -%}
+        {%- assign _is_tag_page = true -%}
+      {%- endif -%}
 
       {%- if _is_tag_page -%}
         {%- unless _canonical contains 'view=' -%}
@@ -127,8 +130,25 @@
 
     {%- liquid
       assign locale_paths = settings.locale_paths | split: ','
-      if [request.page_type].metafields.custom.hreflang_override != blank
-        assign redirect_overrides = [request.page_type].metafields.custom.hreflang_override.value
+
+      # strict parser forbids the bare [request.page_type] dynamic lookup;
+      # resolve the current resource explicitly instead
+      assign hreflang_owner = nil
+      case request.page_type
+        when 'product'
+          assign hreflang_owner = product
+        when 'collection'
+          assign hreflang_owner = collection
+        when 'page'
+          assign hreflang_owner = page
+        when 'article'
+          assign hreflang_owner = article
+        when 'blog'
+          assign hreflang_owner = blog
+      endcase
+
+      if hreflang_owner.metafields.custom.hreflang_override != blank
+        assign redirect_overrides = hreflang_owner.metafields.custom.hreflang_override.value
       endif
     -%}
 

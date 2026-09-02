@@ -4,7 +4,7 @@
   assign settings_body_font = settings.body_font
   assign settings_heading_font = settings.heading_font
 
-  for object in shop.metaobjects['fontface']values
+  for object in shop.metaobjects['fontface'].values
     assign stack = sans_serif_stack
     if object.typeface_category == 'serif'
       assign stack = serif_stack

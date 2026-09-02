@@ -148,11 +148,12 @@
       <span class="swatch_name" data-value="{{ value }}" class="js-option-value">{{ value | escape }}</span>
       {{ label_unavailable }}
     {%- endcapture -%}
+    {%- assign input_value = value.name | escape -%}
     {%
       render 'swatch-input',
       id: input_id,
       name: input_name,
-      value: value | escape,
+      value: input_value,
       swatch: value.swatch,
       product_form_id: product_form_id,
       checked: value.selected,

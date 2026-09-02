@@ -3,7 +3,7 @@
 
 # Personal / machine-local Claude Code settings (shared config lives in
 # .claude/settings.json, skills/, and specs/ — those ARE committed)
-.claude/settings.local.json
+.claude/
 
 # Editor / OS
 .vscode/

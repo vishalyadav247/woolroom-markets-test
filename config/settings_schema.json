@@ -424,6 +424,20 @@
         "id": "body_font",
         "label": "Body Font",
         "info": "Set font of body text"
+      },
+      {
+        "type": "header",
+        "content": "Product card swatches"
+      },
+      {
+        "type": "range",
+        "id": "product_card_max_swatches",
+        "min": 2,
+        "max": 10,
+        "step": 1,
+        "default": 4,
+        "label": "Maximum swatches per card",
+        "info": "Extra options are shown as a \"+N\" count."
       }
     ]
   },

@@ -681,3 +681,18 @@ progress-bar:before {
 #CartDrawer table.cart-items thead {
   display: none;
 }
+
+/* line-item option swatch chips (metaobject-linked options, e.g. bed Fabric / Wood Finish) */
+.cart-drawer .product-option dd .swatch {
+  display: inline-block;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: 50%;
+  border: 1px solid rgb(var(--color-light-grey));
+  background-color: var(--swatch--background);
+  background-image: var(--swatch--background);
+  background-size: cover;
+  background-position: var(--swatch-focal-point, 50% 50%);
+  vertical-align: middle;
+  margin-right: var(--space-2);
+}

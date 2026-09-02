@@ -36,6 +36,17 @@
       assign valign = 'flex-start'
   endcase
 
+  # Mobile vertical-alignment override -> only emitted when not "Same as desktop"
+  assign valign_mobile = ''
+  case section.settings.content_vertical_mobile
+    when 'top'
+      assign valign_mobile = 'flex-start'
+    when 'center'
+      assign valign_mobile = 'center'
+    when 'bottom'
+      assign valign_mobile = 'flex-end'
+  endcase
+
   assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
   assign has_bg_media = false
   if bg_type == 'image' and section.settings.background_image != blank
@@ -107,6 +118,7 @@
     --tb-section-bg: {{ section.settings.section_bg }};
     --tb-content-halign: {{ halign }};
     --tb-content-valign: {{ valign }};
+    {%- if valign_mobile != blank %} --tb-content-valign-mobile: {{ valign_mobile }};{% endif %}
     --tb-bg-position: {{ bg_position }};
     {%- if section.settings.show_overlay %}
       --tb-overlay-color: {{ section.settings.overlay_color }};
@@ -362,6 +374,19 @@
       "default": "top"
     },
     {
+      "type": "select",
+      "id": "content_vertical_mobile",
+      "label": "Vertical (mobile)",
+      "info": "Overrides the vertical alignment on screens up to 749px.",
+      "options": [
+        { "value": "inherit", "label": "Same as desktop" },
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "inherit"
+    },
+    {
       "type": "header",
       "content": "Background"
     },
@@ -534,7 +559,8 @@
   ],
   "blocks": [
     { "type": "grid" },
-    { "type":"section-header" }
+    { "type":"section-header" },
+    { "type": "custom-liquid" }
   ],
   "presets": [
     {

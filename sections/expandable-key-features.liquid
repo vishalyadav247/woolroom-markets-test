@@ -95,14 +95,15 @@
               "
             >
               <header>
+                {%- assign tab_icon_id = 'expandable-key-features__tab__icon-' | append: forloop.index0 -%}
                 {%-
                   render 'ua_icon',
-                  id: 'expandable-key-features__tab__icon-' | append: forloop.index0
+                  id: tab_icon_id,
                   icon: tab.settings.icon,
                   class: 'expandable-key-features__tab__icon',
                   width: '60px',
                   height: '60px',
-                  img_size: 60,
+                  img_size: 60
                 -%}
                 <h3>{{- tab.settings.title | escape -}}</h3>
                 <button class="expandable-key-features__toggle" type="button">

@@ -1,0 +1,32 @@
+{% comment %}
+  blocks/custom-liquid.liquid — Merchant-authored Liquid.
+  Renders arbitrary Liquid/HTML entered in the theme editor: custom snippets,
+  third-party embeds, app blocks, or markup that doesn't fit the other blocks.
+  Rendered server-side. Nothing is output when the field is empty.
+{% endcomment %}
+
+{%- if block.settings.custom_liquid != blank -%}
+  <div class="tb-custom-liquid" {{ block.shopify_attributes }}>
+    {{ block.settings.custom_liquid }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "tag": null,
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "Custom Liquid",
+      "info": "Add app snippets or other custom Liquid / HTML. Liquid objects and tags are rendered server-side."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Liquid"
+    }
+  ]
+}
+{% endschema %}

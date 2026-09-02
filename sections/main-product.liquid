@@ -29,6 +29,11 @@
 
   assign mobile_thumbnails = 'show'
   ## hide/show/columns
+
+  assign bed_builder_template = false
+  if product.template_suffix == 'bed-builder'
+    assign bed_builder_template = true
+  endif
 %}
 
 <section
@@ -183,18 +188,22 @@
         grid--desktop-column-start-1 grid--desktop-colspan-7
       "
     >
-      {% render 'product-media-gallery',
-        variant_images: variant_images,
-        media_size: media_size,
-        gallery_layout: gallery_layout,
-        image_zoom: image_zoom,
-        mobile_thumbnails: mobile_thumbnails,
-        media_fit: media_fit,
-        enable_sticky_info: enable_sticky_info,
-        constrain_to_viewport: constrain_to_viewport,
-        enable_video_looping: enable_video_looping,
-        hide_variants: hide_variants
-      %}
+      {% if bed_builder_template %}
+        {% render 'pdp-bed-gallery', product: product, variant_images: variant_images %}
+      {% else %}
+        {% render 'product-media-gallery',
+          variant_images: variant_images,
+          media_size: media_size,
+          gallery_layout: gallery_layout,
+          image_zoom: image_zoom,
+          mobile_thumbnails: mobile_thumbnails,
+          media_fit: media_fit,
+          enable_sticky_info: enable_sticky_info,
+          constrain_to_viewport: constrain_to_viewport,
+          enable_video_looping: enable_video_looping,
+          hide_variants: hide_variants
+        %}
+      {% endif %}
     </div>
 
     <div
@@ -632,6 +641,19 @@
                 "
               >
                 {% render 'pdp-custom-bundle-builder', product_form_id: product_form_id %}
+              </div>
+            {%- when 'bed_builder' -%}
+              <div
+                class="product-info__bed-builder"
+                style="
+                  --product-info-block-margin-top-desktop: {{ block.settings.block_margin_top_desktop }}px;
+                  --product-info-block-margin-bottom-desktop: {{ block.settings.block_margin_bottom_desktop }}px;
+                  --product-info-block-margin-top-mobile: {{ block.settings.block_margin_top_mobile }}px;
+                  --product-info-block-margin-bottom-mobile: {{ block.settings.block_margin_bottom_mobile }}px;
+                "
+                {{ block.shopify_attributes }}
+              >
+                {% render 'pdp-bed-builder', product: product, block: block, product_form_id: product_form_id %}
               </div>
           {%- endcase -%}
         {%- endfor -%}
@@ -2185,6 +2207,64 @@
       "name": "Custom Bundle Builder",
       "limit": 1,
       "settings": [
+        {
+          "type": "header",
+          "content": "Block Margins"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_top_desktop",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "label": "Desktop: Margin Top"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_bottom_desktop",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "label": "Desktop: Margin Bottom"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_top_mobile",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "label": "Mobile: Margin Top"
+        },
+        {
+          "type": "range",
+          "id": "block_margin_bottom_mobile",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 0,
+          "label": "Mobile: Margin Bottom"
+        }
+      ]
+    },
+    {
+      "type": "bed_builder",
+      "name": "Bed Builder",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "fabric_option_name",
+          "label": "Fabric option name",
+          "info": "Name of the product option whose values are filtered by Fabric Type (must match the option name in the product admin).",
+          "default": "Fabric"
+        },
         {
           "type": "header",
           "content": "Block Margins"
