@@ -1,0 +1,42 @@
+{% comment %}
+  Collection card swatch strip for bed builder products: fabric and finish chips up to the theme setting, then "+N".
+  Not clickable - the card itself links to the product. Rendered from product-card-swatches.liquid. Param: product.
+{% endcomment %}
+{%- liquid
+  assign max_swatches = settings.product_card_max_swatches | default: 4
+  assign total_count = 0
+  assign shown_count = 0
+  assign chips = ''
+-%}
+{%- for option in product.options_with_values -%}
+  {%- for value in option.values -%}
+    {%- capture chip -%}{%- render 'ua_custom-swatch', value_name: value.name -%}{%- endcapture -%}
+    {%- if chip contains 'swatch' -%}
+      {%- assign total_count = total_count | plus: 1 -%}
+      {%- if shown_count < max_swatches -%}
+        {%- assign shown_count = shown_count | plus: 1 -%}
+        {%- capture chip_markup -%}
+          <span class="product-card__swatch-static" title="{{ value.name | escape }}" aria-label="{{ value.name | escape }}" style="padding-bottom: var(--space-2);">
+            {{- chip -}}
+          </span>
+        {%- endcapture -%}
+        {%- assign chips = chips | append: chip_markup -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign remaining_count = total_count | minus: shown_count -%}
+
+{%- if total_count > 0 -%}
+  <div class="product-card__swatches">
+    {{- chips -}}
+    {%- if remaining_count > 0 -%}
+      <span
+        class="product-card__swatch-more"
+        style="font-size: var(--text-size-xs); color: rgba(var(--color-base-brand-quinary), 0.9); align-self: center; padding-bottom: var(--space-2); white-space: nowrap;"
+      >
+        {{- 'products.product.bed_builder.more_swatches' | t: count: remaining_count -}}
+      </span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

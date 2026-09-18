@@ -1,79 +1,122 @@
 {% comment %}
-  Renders the bed-builder product gallery: a 1:1 hero image matched to the
-  selected variant plus a 2x2 grid of shared (non-variant) media on desktop.
-  The hero is swapped wholesale from re-fetched section HTML by <ua-bed-builder>,
-  so it always reflects the exact server-resolved variant.
-
-  Accepts:
-  - product: {Object} product object
-  - variant_images: {Array} src list of images attached to variants
-
-  Usage:
-  {% render 'pdp-bed-gallery', product: product, variant_images: variant_images %}
+  Bed gallery: a 1:1 main image for the chosen variant plus up to 4 shared images (2x2 grid on tablet/desktop,
+  extra carousel slides with thumbnails on mobile). Params: product, variant_images (srcs attached to variants).
 {% endcomment %}
-
 {%- liquid
-  assign hero_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media
+  # No selection yet: show the product's main image; the variant's image takes over once one is chosen.
+  assign hero_media = product.selected_variant.featured_media | default: product.featured_media
+
+  # One pass over the shared (non-variant) images builds the mobile slides, their thumbnails and the grid.
+  assign shared_count = 0
+  assign slides = ''
+  assign thumbs = ''
+  assign grid_items = ''
+  for media in product.media
+    if shared_count >= 4
+      break
+    endif
+    if media.media_type == 'image' and variant_images contains media.src
+      continue
+    endif
+    if hero_media and media.id == hero_media.id
+      continue
+    endif
+    assign media_image = media.preview_image | default: media
+    unless media.media_type == 'image' or media.preview_image
+      continue
+    endunless
+    assign shared_count = shared_count | plus: 1
+    assign thumb_index = shared_count | plus: 1
+
+    capture slide
+      echo '<div class="bed-gallery__slide bed-gallery__slide--extra">'
+      echo media_image | image_url: width: 1100 | image_tag: class: 'bed-gallery__hero-image', widths: '375, 550, 750, 1100', sizes: '100vw', alt: media.alt, loading: 'lazy'
+      echo '</div>'
+    endcapture
+    assign slides = slides | append: slide
+
+    capture thumb
+      echo '<button type="button" class="bed-gallery__thumb" data-bed-thumb aria-label="'
+      echo 'products.product.media.load_image' | t: index: thumb_index | escape
+      echo '">'
+      echo media_image | image_url: width: 200 | image_tag: class: 'bed-gallery__thumb-image', widths: '100, 200', sizes: '20vw', alt: '', loading: 'lazy'
+      echo '</button>'
+    endcapture
+    assign thumbs = thumbs | append: thumb
+
+    capture grid_item
+      echo '<div class="bed-gallery__grid-item">'
+      echo media_image | image_url: width: 800 | image_tag: class: 'bed-gallery__grid-image', widths: '375, 550, 800', sizes: '(min-width: 990px) 29vw, 25vw', alt: media.alt, loading: 'lazy'
+      echo '</div>'
+    endcapture
+    assign grid_items = grid_items | append: grid_item
+  endfor
 -%}
 
-<div id="MediaGallery-{{ section.id }}" class="bed-gallery" data-bed-gallery>
-  <div class="bed-gallery__sticky" data-bed-sticky-media>
-    <div class="bed-gallery__hero" id="BedHero-{{ section.id }}">
-      {%- if hero_media -%}
-        {{
-          hero_media
-          | image_url: width: 1500
-          | image_tag:
-            class: 'bed-gallery__hero-image',
-            widths: '375, 550, 750, 1100, 1500',
-            sizes: '(min-width: 990px) 58vw, 100vw',
-            alt: hero_media.alt
-        }}
-      {%- else -%}
-        {{ 'product-1' | placeholder_svg_tag: 'bed-gallery__hero-image placeholder' }}
+<div class="bed-gallery" data-bed-gallery>
+  {%- comment -%} Tablet/desktop pin range: the spacer (sized by the script) keeps the main image pinned until Add to Cart shows. {%- endcomment -%}
+  <div class="bed-gallery__pin" data-bed-pin>
+    <div class="bed-gallery__sticky" data-bed-sticky-media>
+      <div class="bed-gallery__track" data-bed-hero-track>
+        <div class="bed-gallery__slide bed-gallery__hero" id="BedHero-{{ section.id }}">
+          {%- if hero_media -%}
+            {{
+              hero_media
+              | image_url: width: 1500
+              | image_tag:
+                class: 'bed-gallery__hero-image',
+                widths: '375, 550, 750, 1100, 1500',
+                sizes: '(min-width: 990px) 58vw, (min-width: 750px) 50vw, 100vw',
+                alt: hero_media.alt
+            }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'bed-gallery__hero-image placeholder' }}
+          {%- endif -%}
+        </div>
+        {{- slides -}}
+      </div>
+      {%- if shared_count > 0 -%}
+        {%- comment -%} Mobile carousel controls; hidden from 750px. {%- endcomment -%}
+        <button type="button" class="bed-gallery__nav bed-gallery__nav--prev" data-bed-track-prev aria-label="{{ 'general.slider.previous_slide' | t }}">
+          {% render 'icon-caret' %}
+        </button>
+        <button type="button" class="bed-gallery__nav bed-gallery__nav--next" data-bed-track-next aria-label="{{ 'general.slider.next_slide' | t }}">
+          {% render 'icon-caret' %}
+        </button>
+        <div class="bed-gallery__dots">
+          {%- assign slide_total = shared_count | plus: 1 -%}
+          {%- for i in (1..slide_total) -%}
+            <button
+              type="button"
+              class="bed-gallery__dot{% if forloop.first %} active{% endif %}"
+              data-bed-track-dot
+              aria-label="{{ 'general.slider.name' | t }} {{ forloop.index }}"
+            ></button>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
+    <div class="bed-gallery__pin-spacer" data-bed-pin-spacer aria-hidden="true"></div>
   </div>
-  {%- assign grid_count = 0 -%}
-  <div class="bed-gallery__grid">
-    {%- for media in product.media -%}
-      {%- liquid
-        if grid_count >= 4
-          break
-        endif
-        if media.media_type == 'image' and variant_images contains media.src
-          continue
-        endif
-        if hero_media and media.id == hero_media.id
-          continue
-        endif
-      -%}
-      <div class="bed-gallery__grid-item">
-        {%- if media.media_type == 'image' -%}
-          {{
-            media
-            | image_url: width: 800
-            | image_tag:
-              class: 'bed-gallery__grid-image',
-              widths: '375, 550, 800',
-              sizes: '(min-width: 990px) 29vw, 50vw',
-              alt: media.alt,
-              loading: 'lazy'
-          }}
-        {%- elsif media.preview_image -%}
-          {{
-            media.preview_image
-            | image_url: width: 800
-            | image_tag:
-              class: 'bed-gallery__grid-image',
-              widths: '375, 550, 800',
-              sizes: '(min-width: 990px) 29vw, 50vw',
-              alt: media.alt,
-              loading: 'lazy'
-          }}
+
+  {%- if shared_count > 0 -%}
+    {%- comment -%} Mobile thumbnails; the first one mirrors the main image and is swapped with it. {%- endcomment -%}
+    <div class="bed-gallery__thumbs">
+      <button
+        type="button"
+        class="bed-gallery__thumb is-active"
+        id="BedHeroThumb-{{ section.id }}"
+        data-bed-thumb
+        aria-current="true"
+        aria-label="{{ 'products.product.media.load_image' | t: index: 1 }}"
+      >
+        {%- if hero_media -%}
+          {{ hero_media | image_url: width: 200 | image_tag: class: 'bed-gallery__thumb-image', widths: '100, 200', sizes: '20vw', alt: '' }}
         {%- endif -%}
-      </div>
-      {%- assign grid_count = grid_count | plus: 1 -%}
-    {%- endfor -%}
-  </div>
+      </button>
+      {{- thumbs -}}
+    </div>
+  {%- endif -%}
+
+  <div class="bed-gallery__grid">{{ grid_items }}</div>
 </div>

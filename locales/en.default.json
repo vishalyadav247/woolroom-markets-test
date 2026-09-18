@@ -205,13 +205,14 @@
         "sale_price": "Sale price",
         "unit_price": "Unit price"
       },
-      "swatches_more_count": "+{{ count }}",
       "bed_builder": {
-        "select_options": "Select your options",
         "fabric_type_label": "Fabric Type",
         "step_title": "Step {{ step_number }} - Choose your {{ option_name }}",
         "fabric_colour_label": "Choose your Fabric Color",
-        "summary_title": "Your Bundle:"
+        "summary_title": "Your Bundle:",
+        "add_swatch_to_cart": "Add Swatch to Cart",
+        "swatch_added": "Added to Cart",
+        "more_swatches": "+{{ count }}"
       },
       "variant_selector": {
         "step": "Step {{ step_number }} - Choose {{ option_name }}",

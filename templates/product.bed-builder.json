@@ -137,7 +137,7 @@
         "bed_builder": {
           "type": "bed_builder",
           "settings": {
-            "fabric_option_name": "Fabric Colour",
+            "fabric_option_name": "Fabric",
             "block_margin_top_desktop": 0,
             "block_margin_bottom_desktop": 0,
             "block_margin_top_mobile": 0,

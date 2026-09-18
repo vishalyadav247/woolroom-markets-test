@@ -1,48 +1,30 @@
 {% comment %}
-  Renders a swatch chip for an option value by matching the value name against
-  the fabric_color / wood_finish metaobject entries (by entry handle or
-  handleized label). Needed because Shopify only auto-populates
-  product_option_value.swatch for options connected to the shopify.color-pattern
-  CATEGORY metafield - options linked to custom metafields always get nil.
-
-  Accepts:
-  - value_name: {String} the option value name (e.g. "Olive Green")
-  - shape: {String} 'square' for square chips, defaults to circle (optional)
-
-  Renders nothing when no entry matches, so callers can use it as a safe
-  fallback after checking value.swatch.
-
-  Usage:
-  {% render 'ua_custom-swatch', value_name: value.name %}
+  Colour chip for a bed option value, looked up by name in the fabric_color / wood_finish metaobjects.
+  Renders nothing when there is no match. Params: value_name, shape ('square', optional), style (optional extra CSS).
 {% endcomment %}
 {%- liquid
   assign target_handle = value_name | handleize
-  assign match_color = nil
-  assign match_image = nil
-  assign swatch_pools = 'fabric_color,wood_finish' | split: ','
-  for pool in swatch_pools
-    for entry in shop.metaobjects[pool].values
-      assign entry_label = entry.label.value | default: entry.name.value | default: entry.title.value
-      assign entry_label_handle = entry_label | handleize
-      if entry.system.handle == target_handle or entry_label_handle == target_handle
-        assign match_color = entry.color.value | default: entry.colour.value
-        assign match_image = entry.image.value | default: entry.swatch_image.value
-        break
-      endif
-    endfor
-    if match_color != nil or match_image != nil
+  assign match = nil
+  for entry in shop.metaobjects.fabric_color.values
+    assign label_handle = entry.label.value | handleize
+    if entry.system.handle == target_handle or label_handle == target_handle
+      assign match = entry
       break
     endif
   endfor
+  unless match
+    for entry in shop.metaobjects.wood_finish.values
+      assign label_handle = entry.label.value | handleize
+      if entry.system.handle == target_handle or label_handle == target_handle
+        assign match = entry
+        break
+      endif
+    endfor
+  endunless
 -%}
-{%- if match_image -%}
+{%- if match.image.value or match.color.value -%}
   <span
     class="swatch{% if shape == 'square' %} swatch--square{% endif %}"
-    style="--swatch--background: url({{ match_image | image_url: width: 50 }});"
-  ></span>
-{%- elsif match_color -%}
-  <span
-    class="swatch{% if shape == 'square' %} swatch--square{% endif %}"
-    style="--swatch--background: {{ match_color }};"
+    style="--swatch--background: {% if match.image.value %}url({{ match.image.value | image_url: width: 100 }}){% else %}{{ match.color.value }}{% endif %}; {{ style }}"
   ></span>
 {%- endif -%}

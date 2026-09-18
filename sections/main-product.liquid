@@ -29,11 +29,6 @@
 
   assign mobile_thumbnails = 'show'
   ## hide/show/columns
-
-  assign bed_builder_template = false
-  if product.template_suffix == 'bed-builder'
-    assign bed_builder_template = true
-  endif
 %}
 
 <section
@@ -188,7 +183,8 @@
         grid--desktop-column-start-1 grid--desktop-colspan-7
       "
     >
-      {% if bed_builder_template %}
+      {%- comment -%} Bed builder template: its own gallery (main image + 2x2 grid / mobile carousel). {%- endcomment -%}
+      {% if product.template_suffix == 'bed-builder' %}
         {% render 'pdp-bed-gallery', product: product, variant_images: variant_images %}
       {% else %}
         {% render 'product-media-gallery',
@@ -2262,8 +2258,8 @@
           "type": "text",
           "id": "fabric_option_name",
           "label": "Fabric option name",
-          "info": "Name of the product option whose values are filtered by Fabric Type (must match the option name in the product admin).",
-          "default": "Fabric"
+          "info": "The product option whose colours are filtered by fabric type. Must match the option name in the product admin.",
+          "default": "Fabric Colour"
         },
         {
           "type": "header",

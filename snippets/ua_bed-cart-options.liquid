@@ -1,0 +1,16 @@
+{% comment %}
+  Cart line options for bed builder items: each option name, a colour chip where one exists, and the value.
+  Rendered from card-product--cart.liquid only for products on the bed-builder template. Param: item.
+{% endcomment %}
+{%- liquid
+  assign chip_style = 'display: inline-block; width: var(--space-8); height: var(--space-8); border-radius: 50%; border: 1px solid rgb(var(--color-light-grey)); background-color: var(--swatch--background); background-image: var(--swatch--background); background-size: cover; background-position: center; vertical-align: middle; margin-right: var(--space-2);'
+-%}
+{%- for option in item.options_with_values -%}
+  <div class="product-option">
+    <dt>{{ option.name }}:</dt>
+    <dd>
+      {%- render 'ua_custom-swatch', value_name: option.value, style: chip_style -%}
+      {{ option.value }}
+    </dd>
+  </div>
+{%- endfor -%}

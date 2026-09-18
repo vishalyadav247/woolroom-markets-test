@@ -2,56 +2,36 @@
 <script src="{{ 'ua_bed-builder.js' | asset_url }}" defer="defer"></script>
 
 {% comment %}
-  Renders the US bed "Mix & Match" step builder: one accordion step per native
-  option (Bed Size / Fabric / Wood Finish). The Fabric step gets a second tier
-  of Fabric Type filter buttons driven by the `fabric_type` metaobject (each
-  entry holds an ordered `colours` list of Fabric Colour references). Fabric
-  Type is a front-end filter only - never a Shopify option.
-
-  Nothing is pre-selected on first load (Add to Cart stays disabled) unless the
-  URL carries an explicit ?variant= deep link. Variant resolution happens via
-  Section Rendering re-fetches with ?option_values=, handled by <ua-bed-builder>
-  (assets/ua_bed-builder.js) - no variant JSON dump, safe for 150+ variants.
-
-  Accepts:
-  - product: {Object} product object
-  - block: {Object} block object (settings: fabric_option_name)
-  - product_form_id: {String} id of the product form
-
-  Usage:
-  {% render 'pdp-bed-builder', product: product, block: block, product_form_id: product_form_id %}
+  Bed builder steps: one accordion step per product option (size, fabric colour, wood finish).
+  Fabric types are a front-end filter over the colours, not a Shopify option. Params: product, block, product_form_id.
 {% endcomment %}
-
 {%- liquid
-  assign fabric_option_name = block.settings.fabric_option_name | default: 'Fabric'
-  assign fabric_option_name_down = fabric_option_name | downcase
-
-  # Resolve which option is the fabric step: exact (case-insensitive) match on the
-  # block setting first; when nothing matches, fall back to the first option whose
-  # name contains "fabric" so a naming mismatch degrades gracefully.
+  # The fabric step is the option named in the block setting, else the first option containing "fabric".
+  assign fabric_option_name = block.settings.fabric_option_name | default: 'Fabric' | downcase
   assign fabric_option_position = 0
   for option in product.options_with_values
-    assign option_name_down = option.name | downcase
-    if option_name_down == fabric_option_name_down
+    assign option_name = option.name | downcase
+    if option_name == fabric_option_name
       assign fabric_option_position = option.position
       break
     endif
   endfor
   if fabric_option_position == 0
     for option in product.options_with_values
-      assign option_name_down = option.name | downcase
-      if option_name_down contains 'fabric'
+      assign option_name = option.name | downcase
+      if option_name contains 'fabric'
         assign fabric_option_position = option.position
         break
       endif
     endfor
   endif
 
-  assign has_explicit_selection = false
+  # Nothing is pre-selected unless the URL has a ?variant= deep link.
+  assign has_selection = false
   if product.selected_variant
-    assign has_explicit_selection = true
+    assign has_selection = true
   endif
-  assign fabric_types = shop.metaobjects['fabric_type'].values
+  assign fabric_types = shop.metaobjects.fabric_type.values
 -%}
 
 {%- unless product.has_only_default_variant -%}
@@ -59,54 +39,41 @@
     class="bed-builder"
     data-section="{{ section.id }}"
     data-url="{{ product.url }}"
-    data-product-id="{{ product.id }}"
     data-options-size="{{ product.options_with_values.size }}"
-    data-complete="{{ has_explicit_selection }}"
-    data-select-options-label="{{ 'products.product.bed_builder.select_options' | t | escape }}"
     {{ block.shopify_attributes }}
   >
     <div class="bed-builder__steps">
       {%- for option in product.options_with_values -%}
         {%- liquid
-          assign swatch_count = option.values | map: 'swatch' | compact | size
-          assign picker_type = 'button'
-          if swatch_count > 0
-            assign picker_type = 'swatch'
-          endif
-
           assign is_fabric_step = false
           if option.position == fabric_option_position
             assign is_fabric_step = true
           endif
 
-          # Native value.swatch only exists for shopify.color-pattern-linked
-          # options; fabric/finish steps render chips via ua_custom-swatch, so
-          # force the swatch UI for them regardless.
-          assign use_swatch_ui = false
-          assign option_name_down = option.name | downcase
-          if picker_type == 'swatch' or is_fabric_step
-            assign use_swatch_ui = true
-          elsif option_name_down contains 'finish' or option_name_down contains 'wood' or option_name_down contains 'colour' or option_name_down contains 'color'
-            assign use_swatch_ui = true
+          # Fabric and finish options use colour chips; anything else (bed size) uses buttons.
+          assign option_name = option.name | downcase
+          assign use_swatches = false
+          if is_fabric_step or option_name contains 'finish' or option_name contains 'wood' or option_name contains 'colour' or option_name contains 'color'
+            assign use_swatches = true
           endif
 
           assign step_open = false
-          if forloop.first and has_explicit_selection == false
+          if forloop.first and has_selection == false
             assign step_open = true
           endif
 
-          assign step_option_label = option.name
+          assign step_label = option.name
           if is_fabric_step
-            assign step_option_label = 'products.product.bed_builder.fabric_type_label' | t
+            assign step_label = 'products.product.bed_builder.fabric_type_label' | t
           endif
 
-          assign chip_shape = 'square'
+          assign sample_pool = 'wood_finish'
           if is_fabric_step
-            assign chip_shape = ''
+            assign sample_pool = 'fabric_color'
           endif
         -%}
         <collapsible-content
-          class="collapsible-content type-{{ picker_type }} bed-builder__step{% if is_fabric_step %} bed-builder__step--fabric{% endif %}{% if use_swatch_ui %} bed-builder__step--stay-open{% endif %}"
+          class="collapsible-content bed-builder__step{% if is_fabric_step %} bed-builder__step--fabric{% endif %}{% if use_swatches %} bed-builder__step--stay-open{% endif %}"
           id="bed-builder-step-{{ option.name | handleize }}-{{ forloop.index }}"
           data-option-position="{{ option.position }}"
           data-option-name="{{ option.name | escape }}"
@@ -119,10 +86,10 @@
           >
             <div>
               <span class="collapsible-content__title">
-                {{ 'products.product.bed_builder.step_title' | t: step_number: forloop.index, option_name: step_option_label }}
+                {{ 'products.product.bed_builder.step_title' | t: step_number: forloop.index, option_name: step_label }}
               </span>
               <span class="currently-selected-variant-option" data-step-summary>
-                {%- if has_explicit_selection -%}{{ option.selected_value }}{%- endif -%}
+                {%- if has_selection -%}{{ option.selected_value }}{%- endif -%}
               </span>
             </div>
             <span class="collapsible-content__icon">
@@ -134,187 +101,164 @@
             <div>
               {%- if is_fabric_step and fabric_types.size > 0 -%}
                 <div class="bed-builder__type-tier">
-                  <div class="bed-builder__type-buttons" data-fabric-type-buttons>
-                    {%- for type_entry in fabric_types -%}
+                  <div class="bed-builder__type-buttons">
+                    {%- for fabric_type in fabric_types -%}
                       {%- liquid
-                        assign type_label = type_entry.name.value | default: type_entry.label.value | default: type_entry.title.value | default: type_entry.system.handle
-                        assign type_colours = type_entry.colours.value | default: type_entry.colors.value
-                        assign type_matches = 0
-                        for colour_ref in type_colours
-                          assign colour_handle = colour_ref.system.handle
-                          assign colour_label = colour_ref.label.value | default: colour_ref.name.value | default: colour_ref.title.value | default: colour_handle
-                          assign colour_label_handle = colour_label | handleize
+                        # Only show a fabric type when this product has at least one of its colours.
+                        assign type_has_colour = false
+                        for colour in fabric_type.colours.value
+                          assign colour_label = colour.label.value | handleize
                           for value in option.values
                             assign value_handle = value.name | handleize
-                            if value_handle == colour_handle or value_handle == colour_label_handle
-                              assign type_matches = type_matches | plus: 1
+                            if value_handle == colour.system.handle or value_handle == colour_label
+                              assign type_has_colour = true
                               break
                             endif
                           endfor
+                          if type_has_colour
+                            break
+                          endif
                         endfor
                       -%}
-                      {%- if type_matches > 0 -%}
-                        <button
-                          type="button"
-                          class="bed-builder__type-button"
-                          data-fabric-type="{{ type_entry.system.handle }}"
-                        >
-                          {{ type_label }}
+                      {%- if type_has_colour -%}
+                        <button type="button" class="bed-builder__type-button" data-fabric-type="{{ fabric_type.system.handle }}">
+                          {{ fabric_type.name.value }}
                         </button>
                       {%- endif -%}
                     {%- endfor -%}
                   </div>
                 </div>
-                <p class="bed-builder__colour-label">{{ 'products.product.bed_builder.fabric_colour_label' | t }}</p>
               {%- endif -%}
 
-              {%- if use_swatch_ui -%}
-                <fieldset
-                  data-fieldset-name="{{ option.name }}"
-                  data-fieldset-id="bed-option-{{ option.name | handleize }}-{{ forloop.index }}"
-                  class="js product-form__input product-form__input--swatch bed-builder__values"
-                >
-                  <legend class="form__label visually-hidden">{{ option.name }}</legend>
-                  {%- for value in option.values -%}
-                    {%- liquid
-                      assign value_types = ''
-                      if is_fabric_step
-                        assign value_handle = value.name | handleize
-                        for type_entry in fabric_types
-                          assign type_colours = type_entry.colours.value | default: type_entry.colors.value
-                          for colour_ref in type_colours
-                            assign colour_handle = colour_ref.system.handle
-                            assign colour_label = colour_ref.label.value | default: colour_ref.name.value | default: colour_ref.title.value | default: colour_handle
-                            assign colour_label_handle = colour_label | handleize
-                            if value_handle == colour_handle or value_handle == colour_label_handle
-                              assign value_types = value_types | append: ' ' | append: type_entry.system.handle
+              {%- if use_swatches -%}
+                {%- comment -%} Row layout: label and swatches on the left, the "Add Swatch to Cart" sample on the right. {%- endcomment -%}
+                <div class="bed-builder__swatch-row">
+                  <div class="bed-builder__swatch-main">
+                    {%- if is_fabric_step and fabric_types.size > 0 -%}
+                      <p class="bed-builder__colour-label">{{ 'products.product.bed_builder.fabric_colour_label' | t }}</p>
+                    {%- endif -%}
+                    <fieldset
+                      data-fieldset-id="bed-option-{{ option.name | handleize }}-{{ forloop.index }}"
+                      class="js product-form__input product-form__input--swatch bed-builder__values"
+                    >
+                      <legend class="form__label visually-hidden">{{ option.name }}</legend>
+                      {%- for value in option.values -%}
+                        {%- liquid
+                          assign value_handle = value.name | handleize
+
+                          # Fabric types this colour belongs to, used by the type filter.
+                          assign value_types = ''
+                          if is_fabric_step
+                            for fabric_type in fabric_types
+                              for colour in fabric_type.colours.value
+                                assign colour_label = colour.label.value | handleize
+                                if value_handle == colour.system.handle or value_handle == colour_label
+                                  assign value_types = value_types | append: ' ' | append: fabric_type.system.handle
+                                  break
+                                endif
+                              endfor
+                            endfor
+                            assign value_types = value_types | strip
+                          endif
+
+                          # The swatch sample product for this value (metaobject "product" field, a variant).
+                          assign sample_variant = nil
+                          for entry in shop.metaobjects[sample_pool].values
+                            assign entry_label = entry.label.value | handleize
+                            if entry.system.handle == value_handle or entry_label == value_handle
+                              assign sample_variant = entry.product.value
                               break
                             endif
                           endfor
-                        endfor
-                        assign value_types = value_types | strip
-                      endif
 
-                      assign value_checked = false
-                      if has_explicit_selection and value.selected
-                        assign value_checked = true
-                      endif
-
-                      assign option_disabled = true
-                      if value.available
-                        assign option_disabled = false
-                      endif
-
-                      assign input_value = value.name | escape
-                    -%}
-                    {%- capture input_id -%}
-                      bed-{{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}
-                    {%- endcapture -%}
-                    {%- capture input_name -%}
-                      {{ option.name }}-{{ option.position }}
-                    {%- endcapture -%}
-                    <div
-                      class="bed-builder__swatch{% if is_fabric_step %} hidden{% endif %}"
-                      {% if is_fabric_step %}
-                        data-fabric-types="{{ value_types }}"
-                      {% endif %}
+                          assign value_checked = false
+                          if has_selection and value.selected
+                            assign value_checked = true
+                          endif
+                          assign input_id = 'bed-' | append: section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0
+                        -%}
+                        <div
+                          class="bed-builder__swatch{% if is_fabric_step %} hidden{% endif %}"
+                          {% if is_fabric_step %}
+                            data-fabric-types="{{ value_types }}"
+                          {% endif %}
+                          {% if sample_variant.id %}
+                            data-swatch-variant-id="{{ sample_variant.id }}"
+                            data-swatch-available="{{ sample_variant.available }}"
+                          {% endif %}
+                        >
+                          <input
+                            type="radio"
+                            id="{{ input_id }}"
+                            name="{{ option.name }}-{{ option.position }}"
+                            value="{{ value.name | escape }}"
+                            form="{{ product_form_id }}"
+                            class="swatch-input__input{% unless value.available %} visually-disabled{% endunless %}{% if value_checked %} input-checked{% endif %}"
+                            {% if value_checked %}
+                              checked
+                            {% endif %}
+                            data-option-value-id="{{ value.id }}"
+                          >
+                          <label for="{{ input_id }}" title="{{ value.name | escape }}" class="swatch-input__label">
+                            {% render 'ua_custom-swatch', value_name: value.name, shape: 'square' %}
+                            <span class="swatch_name">{{ value.name | escape }}</span>
+                            <span class="visually-hidden label-unavailable">
+                              {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
+                            </span>
+                          </label>
+                        </div>
+                      {%- endfor -%}
+                    </fieldset>
+                  </div>
+                  <div class="bed-builder__sample" data-swatch-sample hidden>
+                    <span class="swatch swatch--square bed-builder__sample-chip" data-sample-chip></span>
+                    <button
+                      type="button"
+                      class="bed-builder__sample-button"
+                      data-add-swatch-to-cart
+                      data-added-label="{{ 'products.product.bed_builder.swatch_added' | t | escape }}"
                     >
-                      <input
-                        type="radio"
-                        id="{{ input_id }}"
-                        name="{{ input_name | strip }}"
-                        value="{{ input_value }}"
-                        form="{{ product_form_id }}"
-                        class="swatch-input__input{% if option_disabled %} visually-disabled{% endif %}{% if value_checked %} input-checked{% endif %}"
-                        {% if value_checked %}
-                          checked
-                        {% endif %}
-                        data-product-url="{{ value.product_url }}"
-                        data-option-value-id="{{ value.id }}"
-                      >
-                      <label for="{{ input_id }}" title="{{ input_value }}" class="swatch-input__label">
-                        {%- if value.swatch -%}
-                          {% render 'swatch', swatch: value.swatch, shape: chip_shape %}
-                        {%- else -%}
-                          {% render 'ua_custom-swatch', value_name: value.name, shape: chip_shape %}
-                        {%- endif -%}
-                        <span class="swatch_name" data-value="{{ value | escape }}">{{ value | escape }}</span>
-                        <span class="visually-hidden label-unavailable">
-                          {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
-                        </span>
-                      </label>
-                    </div>
-                  {%- endfor -%}
-                </fieldset>
+                      <span data-sample-label>{{ 'products.product.bed_builder.add_swatch_to_cart' | t }}</span>
+                    </button>
+                  </div>
+                </div>
               {%- else -%}
                 <fieldset
-                  data-fieldset-name="{{ option.name }}"
                   data-fieldset-id="bed-option-{{ option.name | handleize }}-{{ forloop.index }}"
                   class="js product-form__input product-form__input--pill bed-builder__values"
                 >
                   <legend class="form__label visually-hidden">{{ option.name }}</legend>
                   {%- for value in option.values -%}
                     {%- liquid
-                      assign value_types = ''
-                      if is_fabric_step
-                        assign value_handle = value.name | handleize
-                        for type_entry in fabric_types
-                          assign type_colours = type_entry.colours.value | default: type_entry.colors.value
-                          for colour_ref in type_colours
-                            assign colour_handle = colour_ref.system.handle
-                            assign colour_label = colour_ref.label.value | default: colour_ref.name.value | default: colour_ref.title.value | default: colour_handle
-                            assign colour_label_handle = colour_label | handleize
-                            if value_handle == colour_handle or value_handle == colour_label_handle
-                              assign value_types = value_types | append: ' ' | append: type_entry.system.handle
-                              break
-                            endif
-                          endfor
-                        endfor
-                        assign value_types = value_types | strip
-                      endif
-
                       assign value_checked = false
-                      if has_explicit_selection and value.selected
+                      if has_selection and value.selected
                         assign value_checked = true
                       endif
-
-                      assign option_disabled = true
-                      if value.available
-                        assign option_disabled = false
-                      endif
+                      assign input_id = 'bed-' | append: section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0
                     -%}
-                    {%- capture input_id -%}
-                      bed-{{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}
-                    {%- endcapture -%}
-                    {%- if is_fabric_step -%}
-                      <div class="bed-builder__swatch hidden" data-fabric-types="{{ value_types }}">
-                    {%- endif -%}
                     <input
                       type="radio"
                       id="{{ input_id }}"
                       name="{{ option.name }}-{{ option.position }}"
-                      value="{{ value | escape }}"
+                      value="{{ value.name | escape }}"
                       form="{{ product_form_id }}"
-                      class="{% if value_checked %}input-checked{% endif %}{% if option_disabled %} visually-disabled{% endif %}"
+                      class="{% if value_checked %}input-checked{% endif %}{% unless value.available %} visually-disabled{% endunless %}"
                       {% if value_checked %}
                         checked
                       {% endif %}
-                      data-product-url="{{ value.product_url }}"
                       data-option-value-id="{{ value.id }}"
                     >
                     <label for="{{ input_id }}">
                       <div class="label-text">
                         <div class="label-text__name">
-                          <span data-value="{{ value }}" class="js-option-value">{{ value }}</span>
+                          {%- comment -%} Values can carry dimensions, e.g. "Full (54x75 inch)"; the button shows only "Full". {%- endcomment -%}
+                          <span>{{ value.name | split: ' (' | first }}</span>
                           <span class="visually-hidden label-unavailable">
                             {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
                           </span>
                         </div>
                       </div>
                     </label>
-                    {%- if is_fabric_step -%}
-                      </div>
-                    {%- endif -%}
                   {%- endfor -%}
                 </fieldset>
               {%- endif -%}
@@ -327,46 +271,26 @@
     <div class="variant-selects__summary-box bed-builder__summary" data-bed-summary>
       <div class="divider"></div>
       <div class="variant-selects__summary">
-        {%- assign bed_summary_default = 'products.product.bed_builder.summary_title' | t -%}
+        {%- assign summary_title = 'products.product.bed_builder.summary_title' | t -%}
         <p class="variant-selects__summary--title">
-          {{- product.metafields.custom.summary_box_title | default: bed_summary_default -}}
+          {{- product.metafields.custom.summary_box_title | default: summary_title -}}
         </p>
         {%- for option in product.options_with_values -%}
-          <p class="variant-selects__summary--option{% unless has_explicit_selection %} hidden{% endunless %}">
+          <p class="variant-selects__summary--option{% unless has_selection %} hidden{% endunless %}">
             <span class="variant-selects__summary--option--name" data-summary-option-name="{{ option.name }}">
               {{- option.name -}}:
             </span>
             <span data-selected-value>
-              {%- if has_explicit_selection %}{{ option.selected_value }}{% endif -%}
+              {%- if has_selection %}{{ option.selected_value }}{% endif -%}
             </span>
           </p>
         {%- endfor -%}
-        <p class="variant-selects__summary--option hidden" data-summary-fabric-type-row>
-          <span class="variant-selects__summary--option--name">
-            {{- 'products.product.bed_builder.fabric_type_label' | t -}}:
-          </span>
-          <span data-summary-fabric-type></span>
-        </p>
       </div>
     </div>
 
-    {% comment %} Slot reserved for a future "Add Swatch to Cart" sample-ordering feature (out of scope). {% endcomment %}
-
-    <input
-      type="hidden"
-      name="properties[Fabric Type]"
-      value=""
-      form="{{ product_form_id }}"
-      data-fabric-type-property
-      disabled
-    >
-
+    {%- comment -%} The resolved variant, read by the script after each re-render. {%- endcomment -%}
     <script type="application/json" data-bed-builder-variant>
-      {%- if product.selected_or_first_available_variant -%}
-        {{- product.selected_or_first_available_variant | json -}}
-      {%- else -%}
-        null
-      {%- endif -%}
+      {{- product.selected_or_first_available_variant | json -}}
     </script>
   </ua-bed-builder>
 {%- endunless -%}

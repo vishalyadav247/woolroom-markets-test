@@ -1,17 +1,25 @@
-/* US bed Mix & Match builder (snippets/pdp-bed-builder.liquid + ua_bed-builder.js).
-   Accordion collapse mechanics come from base.css collapsible-content rules;
-   visual language follows the Draft 3 mockups (clay pills, chips with labels
-   underneath, square wood-finish chips). */
+/* Bed builder (snippets/pdp-bed-builder.liquid) and bed gallery (snippets/pdp-bed-gallery.liquid).
+   Layout follows the Draft 3 desktop and mobile mockups. */
 
+/* Size container: the compact rules key off the builder's own width, not the screen's. */
 ua-bed-builder {
   display: block;
+  container-type: inline-size;
+  container-name: bed-builder;
 }
 
-/* ---- step cards ---- */
+/* On the bed page the gallery image is the pinned column, so the product column scrolls normally. */
+@media screen and (min-width: 750px) {
+  .product__column-sticky:has(ua-bed-builder) {
+    position: static;
+  }
+}
+
+/* ---- step cards (same border as the bundle builder accordion) ---- */
 
 ua-bed-builder collapsible-content.collapsible-content {
-  border: 1px solid rgba(var(--color-base-brand-septenary), 0.7);
-  border-radius: 6px;
+  border: 1px solid rgba(var(--color-base-brand-septenary), 1);
+  border-radius: 4px;
   background: white;
   display: block;
   padding: 16px 16px 0 16px;
@@ -52,7 +60,9 @@ ua-bed-builder .collapsible-content__header span.currently-selected-variant-opti
   margin: 0;
 }
 
-ua-bed-builder .collapsible-content__header span.currently-selected-variant-option:empty {
+/* The chosen value under the heading only shows while the step is collapsed. */
+ua-bed-builder .collapsible-content__header span.currently-selected-variant-option:empty,
+ua-bed-builder .collapsible-content__header[aria-expanded="true"] span.currently-selected-variant-option {
   display: none;
 }
 
@@ -62,7 +72,7 @@ ua-bed-builder collapsible-content button .icon-minus {
   width: var(--space-8);
 }
 
-/* ---- fabric type filter tier (pill grid, mock style) ---- */
+/* ---- fabric type buttons ---- */
 
 ua-bed-builder .bed-builder__type-tier {
   margin-bottom: var(--space-4);
@@ -78,10 +88,10 @@ ua-bed-builder .bed-builder__type-button {
   font-family: inherit;
   font-size: var(--text-size-xs);
   color: rgb(var(--color-base-text));
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-3) var(--space-4);
   text-align: center;
   border: 1px solid rgba(var(--color-base-brand-septenary), 0.7);
-  border-radius: 4px;
+  border-radius: 0;
   background: transparent;
   cursor: pointer;
   transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out;
@@ -92,19 +102,20 @@ ua-bed-builder .bed-builder__type-button:hover {
 }
 
 ua-bed-builder .bed-builder__type-button.active {
-  background-color: rgba(var(--color-base-brand-septenary), 0.5);
+  background-color: rgba(var(--color-base-brand-septenary), 1);
   border-color: rgb(var(--color-base-brand-septenary));
   color: rgb(var(--color-base-dark));
 }
 
 ua-bed-builder .bed-builder__colour-label {
   font-size: var(--text-size-s);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium) !important;
   color: rgb(var(--color-base-dark));
   margin: var(--space-6) 0 var(--space-5) 0;
+  padding-top: 7px;
 }
 
-/* ---- swatch chips (chip on top, name underneath, per mock) ---- */
+/* ---- colour and finish swatches (chip on top, name underneath) ---- */
 
 ua-bed-builder fieldset.bed-builder__values {
   display: flex;
@@ -140,8 +151,8 @@ ua-bed-builder .bed-builder__swatch .swatch-input__label {
 }
 
 ua-bed-builder .bed-builder__swatch .swatch {
-  height: 40px;
-  width: 40px;
+  height: 44px;
+  width: 44px;
   display: block;
   border-radius: 50%;
   border: 1px solid rgb(var(--color-light-grey));
@@ -156,15 +167,34 @@ ua-bed-builder .bed-builder__swatch .swatch.swatch--square {
 }
 
 ua-bed-builder .bed-builder__swatch .swatch_name {
-  font-size: var(--text-size-xs);
-  font-weight: var(--font-weight-normal);
+  font-size: var(--text-size-xxs);
+  font-weight: var(--font-weight-medium);
   color: rgb(var(--color-base-text));
   text-align: center;
   line-height: 1.3;
 }
 
-ua-bed-builder .bed-builder__swatch .swatch-input__input:checked + .swatch-input__label .swatch,
-ua-bed-builder .bed-builder__swatch .swatch-input__input.input-checked + .swatch-input__label .swatch,
+/* Undo the theme's variant-button box (border, background, shadow) around each chip. */
+ua-bed-builder .bed-builder__swatch .swatch-input__input + .swatch-input__label {
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0 0 5px 0 !important;
+  justify-content: flex-start !important;
+  width: 65px !important;
+}
+
+ua-bed-builder .bed-builder__swatch .swatch-input__input + .swatch-input__label:before {
+  content: none;
+}
+
+/* The selected swatch gets a straight underline (per the mock); the outline is for keyboard focus only. */
+ua-bed-builder .bed-builder__swatch:has(.swatch-input__input.input-checked) {
+  border-bottom: 2px solid black;
+}
+
 ua-bed-builder .bed-builder__swatch .swatch-input__input:focus-visible + .swatch-input__label .swatch {
   outline: 2px solid rgb(var(--color-base-dark));
   outline-offset: 2px;
@@ -174,7 +204,176 @@ ua-bed-builder .bed-builder__swatch .swatch-input__input.visually-disabled + .sw
   opacity: 0.4;
 }
 
-/* ---- size pills (plain rectangles in a grid, clay fill when selected) ---- */
+/* Narrow builder (phones, tablets, small laptops): smaller chips, two fabric type buttons per row. */
+@container bed-builder (max-width: 419px) {
+  ua-bed-builder .bed-builder__type-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  ua-bed-builder fieldset.bed-builder__values {
+    gap: var(--space-4);
+  }
+
+  ua-bed-builder .bed-builder__swatch .swatch {
+    height: 28px;
+    width: 28px;
+  }
+
+  ua-bed-builder .bed-builder__swatch .swatch-input__input + .swatch-input__label {
+    width: 50px !important;
+  }
+
+  ua-bed-builder .bed-builder__swatch .swatch_name {
+    font-size: 8px;
+  }
+}
+
+/* ---- swatch sample ("Add Swatch to Cart") ---- */
+
+ua-bed-builder .bed-builder__swatch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+ua-bed-builder .bed-builder__swatch-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The theme zeroes a first child's top margin, so the gap under the fabric type buttons lives here. */
+ua-bed-builder .bed-builder__step--fabric .bed-builder__swatch-row {
+  margin-top: var(--space-6);
+}
+
+/* Wide builder (desktop): on the wood step the tile sits level with the step heading.
+   It is positioned against the card so the accordion's clipping doesn't cut it off. */
+@container bed-builder (min-width: 420px) {
+  ua-bed-builder collapsible-content.bed-builder__step {
+    position: relative;
+  }
+
+  ua-bed-builder .bed-builder__step--stay-open:not(.bed-builder__step--fabric):not(.bed-builder__step--sample-inflow) .bed-builder__sample {
+    position: absolute;
+    top: 16px;
+    right: 40px;
+    padding-bottom: 0;
+    /* Opens and closes top-down with the accordion's own timing. */
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    visibility: visible;
+    transition:
+      clip-path 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0s;
+  }
+
+  ua-bed-builder .bed-builder__step--stay-open:not(.bed-builder__step--fabric):not(.bed-builder__step--sample-inflow) .bed-builder__swatch-main {
+    padding-right: calc(120px + 24px + var(--space-6));
+  }
+
+  /* Keep the heading clear of the 96px tile. */
+  ua-bed-builder .bed-builder__step--stay-open:not(.bed-builder__step--fabric):not(.bed-builder__step--sample-inflow) .collapsible-content__header > div {
+    padding-right: calc(96px + 36px + var(--space-6) - var(--space-8));
+  }
+
+  /* Line the fabric tile (and a wrapped wood tile) up with the heading-level wood tile. */
+  ua-bed-builder .bed-builder__step--fabric .bed-builder__sample,
+  ua-bed-builder .bed-builder__step--sample-inflow .bed-builder__sample {
+    margin-right: 24px;
+  }
+
+  ua-bed-builder
+    .bed-builder__step--stay-open:not(.bed-builder__step--fabric):not(.bed-builder__step--sample-inflow):has(> .collapsible-content__header[aria-expanded="false"])
+    .bed-builder__sample {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      clip-path 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0.3s;
+  }
+}
+
+ua-bed-builder .bed-builder__sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  width: 120px;
+  padding-bottom: var(--space-8);
+}
+
+ua-bed-builder .bed-builder__sample[hidden] {
+  display: none;
+}
+
+ua-bed-builder .bed-builder__sample .bed-builder__sample-chip {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 4px;
+  border: 1px solid rgb(var(--color-light-grey));
+  background-color: var(--swatch--background);
+  background-image: var(--swatch--background);
+  background-position: var(--swatch-focal-point, 50% 50%);
+  background-size: cover;
+}
+
+ua-bed-builder .bed-builder__sample-button {
+  font-family: inherit;
+  font-size: var(--text-size-xs);
+  color: rgb(var(--color-base-text));
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  text-align: center;
+}
+
+ua-bed-builder .bed-builder__sample-button span {
+  font-size: var(--text-size-xs) !important;
+}
+
+ua-bed-builder .bed-builder__sample-button:hover {
+  color: rgb(var(--color-base-dark));
+}
+
+ua-bed-builder .bed-builder__sample-button.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Narrow builder: the sample sits under the swatches as a row (tile, then the link), per the mobile mock. */
+@container bed-builder (max-width: 419px) {
+  ua-bed-builder .bed-builder__swatch-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  ua-bed-builder .bed-builder__sample {
+    flex-direction: row;
+    align-items: flex-end;
+    width: auto;
+    gap: var(--space-8);
+  }
+
+  ua-bed-builder .bed-builder__sample .bed-builder__sample-chip {
+    width: 60px;
+    height: 60px;
+  }
+
+  ua-bed-builder .bed-builder__sample-button {
+    padding-bottom: var(--space-2);
+  }
+}
+
+/* ---- bed size buttons ---- */
 
 ua-bed-builder fieldset.product-form__input--pill.bed-builder__values {
   display: grid;
@@ -194,9 +393,9 @@ ua-bed-builder .product-form__input--pill input[type="radio"] + label {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-3) var(--space-4);
   border: 1px solid rgba(var(--color-base-brand-septenary), 0.7);
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
   font-size: var(--text-size-xs);
   transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out;
@@ -207,9 +406,10 @@ ua-bed-builder .product-form__input--pill input[type="radio"]:focus-visible + la
   border-color: rgb(var(--color-base-brand-septenary));
 }
 
-ua-bed-builder .product-form__input--pill input[type="radio"]:checked + label,
-ua-bed-builder .product-form__input--pill input[type="radio"].input-checked + label {
-  background-color: rgba(var(--color-base-brand-septenary), 0.5);
+/* Extra class in the selector so this beats the theme rule that paints a selected button black. */
+ua-bed-builder .bed-builder__values.product-form__input--pill input[type="radio"]:checked + label,
+ua-bed-builder .bed-builder__values.product-form__input--pill input[type="radio"].input-checked + label {
+  background-color: rgba(var(--color-base-brand-septenary), 1);
   border-color: rgb(var(--color-base-brand-septenary));
   color: rgb(var(--color-base-dark));
 }
@@ -218,18 +418,28 @@ ua-bed-builder .product-form__input--pill input[type="radio"].visually-disabled 
   opacity: 0.4;
 }
 
-/* summary box: base styles come from .variant-selects__summary-box rules in
-   section-main-product.css; only spacing tweaks here */
+/* Tablets and small laptops: compact size and fabric type buttons (phones keep the regular size).
+   The theme sets 14px text on everything in an accordion, hence the long selectors. */
+@media screen and (min-width: 750px) {
+  @container bed-builder (max-width: 419px) {
+    ua-bed-builder collapsible-content .bed-builder__type-buttons button.bed-builder__type-button,
+    ua-bed-builder .product-form__input--pill input[type="radio"] + label .label-text__name span {
+      font-size: var(--text-size-xs);
+      line-height: 1.3;
+    }
+
+    ua-bed-builder collapsible-content .bed-builder__type-buttons button.bed-builder__type-button,
+    ua-bed-builder .product-form__input--pill input[type="radio"] + label {
+      padding: var(--space-2) var(--space-3);
+    }
+  }
+}
 
 ua-bed-builder .bed-builder__summary {
   margin-top: var(--space-4);
 }
 
-/* ---- bed gallery ---- */
-
-.product__media-wrapper:has(> .bed-gallery) {
-  position: relative;
-}
+/* ---- gallery ---- */
 
 .bed-gallery__hero {
   aspect-ratio: 1 / 1;
@@ -259,30 +469,180 @@ ua-bed-builder .bed-builder__summary {
   border-radius: 4px;
 }
 
-/* mobile: shared images become a thumbnail strip under the hero (per mock) */
-@media screen and (max-width: 989px) {
-  .bed-gallery__grid {
+/* Extra slides and thumbnails belong to the mobile carousel only. */
+.bed-gallery__slide--extra,
+.bed-gallery__thumbs {
+  display: none;
+}
+
+/* Tablet/desktop: the main image pins below the header; the spacer (sized by the script) sets how long. */
+@media screen and (min-width: 750px) {
+  .bed-gallery__sticky {
+    position: sticky;
+    top: var(--bed-hero-top, 16rem);
+    z-index: 1;
+  }
+
+  /* The spacer is an empty div, which the theme hides by default. */
+  .bed-gallery .bed-gallery__pin-spacer {
+    display: block;
+  }
+
+  .bed-gallery__nav,
+  .bed-gallery__dots {
+    display: none;
+  }
+}
+
+/* Mobile: the pinned main image is a swipeable carousel with arrows, dots and thumbnails. */
+@media screen and (max-width: 749px) {
+  .bed-gallery__grid,
+  .bed-gallery__pin-spacer {
+    display: none;
+  }
+
+  .bed-gallery__sticky {
+    position: relative;
+  }
+
+  /* The script keeps the image fixed; it zooms out once Add to Cart is in view and back in on the way up. */
+  .bed-gallery__sticky.is-pinned {
+    position: fixed;
+    z-index: 4;
+    transform-origin: 50% 0;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+
+  .bed-gallery__sticky.is-pinned.is-released {
+    transform: scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .bed-gallery__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-radius: 4px;
+  }
+
+  .bed-gallery__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bed-gallery__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  .bed-gallery__slide--extra {
+    display: block;
+    background: rgb(var(--color-base-light));
+  }
+
+  .bed-gallery__thumbs {
+    display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: var(--space-2);
     margin-top: var(--space-2);
   }
 
-  .bed-gallery__grid-item {
+  .bed-gallery__thumb {
+    display: block;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
     border-radius: 2px;
-  }
-}
-
-/* ---- sticky mobile hero (pin/release driven by ua_bed-builder.js) ---- */
-
-@media screen and (max-width: 989px) {
-  .bed-gallery__sticky.is-pinned {
-    position: fixed;
-    z-index: 4;
+    background: rgb(var(--color-base-light));
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 150ms ease, border-color 150ms ease;
   }
 
-  .bed-gallery__sticky.is-released {
+  .bed-gallery__thumb.is-active {
+    border-color: rgb(var(--color-base-dark));
+    opacity: 1;
+  }
+
+  .bed-gallery__thumb-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Arrows styled like the standard product gallery's. */
+  .bed-gallery__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .bed-gallery__nav svg {
+    height: var(--space-8);
+    width: auto;
+    transform: rotate(90deg);
+    color: rgb(var(--color-base-light));
+    filter: drop-shadow(0px 0px 3px rgba(0, 0, 0, 1));
+  }
+
+  .bed-gallery__nav--next svg {
+    transform: rotate(-90deg);
+  }
+
+  .bed-gallery__nav--prev {
+    left: 0;
+  }
+
+  .bed-gallery__nav--next {
+    right: 0;
+  }
+
+  .bed-gallery__nav.is-disabled {
+    pointer-events: none;
+  }
+
+  .bed-gallery__nav.is-disabled svg {
+    opacity: 0.5;
+  }
+
+  .bed-gallery__dots {
     position: absolute;
     left: 0;
     right: 0;
+    bottom: calc(var(--space-3) + 5px);
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    z-index: 1;
+  }
+
+  .bed-gallery__dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #d6d6d6;
+    cursor: pointer;
+  }
+
+  .bed-gallery__dot.active {
+    background: #8c8c8c;
   }
 }
